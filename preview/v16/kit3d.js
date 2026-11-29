@@ -41,7 +41,7 @@ function init() {
   const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
   const box = (parent, w, h, d, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
   const white = std({ color: 0xf4f4f2, roughness: 0.42 }), inner = std({ color: 0xdcdcda, roughness: 0.7 });
-  /* 슬리브: +x 쪽이 열린 통 */
+  /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
   const topM = [white, white, std({ map: tex("kit-layer1.webp"), roughness: 0.38 }), white, white, white];
@@ -49,15 +49,33 @@ function init() {
   box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, -SD / 2 + T / 2, white);
-  box(sleeve, T, SH_, SD, -SW_ / 2 + T / 2, SH_ / 2, 0, white);
   /* 트레이(서랍): 흰 벽 + 회색 바닥(구성품) + 빨간 탭 */
   const tray = new THREE.Group(); scene.add(tray);
   const floorM = [inner, inner, std({ map: tex("kit-layer3.webp"), roughness: 0.75 }), inner, inner, inner];
-  box(tray, W, T, D, 0, T / 2, 0, floorM);
+  box(tray, W, T, D, 0, T / 2, 0, inner);
+  box(tray, W - T * 2, 0.012, D - T * 2, 0, H * 0.7, 0, floorM); /* 간지: 구성품이 놓인 회색 판 */
   box(tray, W, H, T, 0, H / 2, D / 2 - T / 2, white);
   box(tray, W, H, T, 0, H / 2, -D / 2 + T / 2, white);
   box(tray, T, H, D, W / 2 - T / 2, H / 2, 0, white);
   box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
+  /* 구성품: 간지 그림을 위에서 그대로 입힌 볼록한 덩어리(사원증·카드 상자·틴 케이스·마우스·머그·허브) */
+  const IW = W - T * 2, ID = D - T * 2, IY = H * 0.7 + 0.006, itemM = std({ map: floorM[2].map, roughness: 0.5 });
+  const item = (geo, x0, y0, x1, y1, h) => {
+    const w = (x1 - x0) / 554 * IW, d = (y1 - y0) / 251 * ID, cx = ((x0 + x1) / 2 / 554 - 0.5) * IW, cz = ((y0 + y1) / 2 / 251 - 0.5) * ID;
+    const m = new THREE.Mesh(geo, itemM); m.scale.set(w, h, d); m.position.set(cx, IY, cz); m.castShadow = true; m.receiveShadow = true; tray.add(m);
+    const pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (cx + pos.getX(i) * w) / IW + 0.5, 1 - ((cz + pos.getZ(i) * d) / ID + 0.5));
+    uv.needsUpdate = true; return m;
+  };
+  const slabG = () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+  const domeG = () => new THREE.SphereGeometry(0.5, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 2, 1);
+  const rollG = () => new THREE.CylinderGeometry(0.5, 0.5, 1, 40, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).scale(1, 2, 1);
+  item(slabG(), 25, 68, 73, 165, 0.03);
+  item(slabG(), 95, 69, 216, 137, 0.11);
+  item(slabG(), 100, 152, 212, 230, 0.09);
+  item(domeG(), 238, 62, 304, 221, 0.2);
+  item(rollG(), 327, 85, 430, 205, 0.24);
+  item(slabG(), 486, 70, 530, 210, 0.13);
   box(tray, 0.26, 0.05, 0.24, W / 2 + 0.12, H * 0.5, 0, std({ color: 0xe5392e, roughness: 0.55 }));
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
