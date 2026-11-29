@@ -29,6 +29,7 @@
 
   var card = function (it, alt) {
     if (it.v) return '<div class="card"><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
+    if (it.slides) return '<div class="card card--auto" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { return '<img src="' + IMG + s + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.long) return '<div class="card card--long" tabindex="0"><img src="' + IMG + it.long + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
     return '<div class="card"><img src="' + IMG + it + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
   };
@@ -90,7 +91,7 @@
       var out = [];
       rows.forEach(function (r) {
         r.items.forEach(function (it) {
-          if (it.slides) it.slides.forEach(function (s) { out.push(soc(s)); });
+          if (it.slides) out.push({ slides: it.slides.map(soc) });
           else if (it.scroll) out.push({ long: it.scroll });
           else if (VIDEO[it.src]) out.push({ v: VIDEO[it.src][0], poster: VIDEO[it.src][1] });
           else out.push(soc(it.src));
@@ -194,6 +195,24 @@
     });
   }, { threshold: 0.35 });
   document.querySelectorAll("video[data-src]").forEach(function (v) { vio.observe(v); });
+
+  /* ───── 여러 장짜리 콘텐츠: 화면에 들어오면 영상처럼 자동으로 다음 장으로 넘어간다 ───── */
+  var AUTO_MS = 2600, autoRM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var aio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var c = e.target; if (e.isIntersecting) c.__play(); else c.__stop(); });
+  }, { threshold: 0.5 });
+  document.querySelectorAll("[data-auto]").forEach(function (c) {
+    var t = c.querySelector(".auto__t"), n = t.children.length, bars = c.querySelectorAll(".auto__bar i"), i = 0, tm = 0;
+    c.style.setProperty("--ms", AUTO_MS + "ms");
+    var show = function () {
+      [].forEach.call(t.children, function (im, k) { im.style.transform = "translateX(" + (k < i ? -100 : k > i ? 100 : 0) + "%)"; });
+      bars.forEach(function (b, k) { b.className = k < i ? "done" : k === i && tm ? "on" : ""; });
+    };
+    var step = function () { i = (i + 1) % n; show(); };
+    c.__play = function () { if (tm || autoRM || n < 2) return; tm = setInterval(step, AUTO_MS); show(); };
+    c.__stop = function () { clearInterval(tm); tm = 0; };
+    show(); aio.observe(c);
+  });
 
   /* ───── 등장 ───── */
   var rio = new IntersectionObserver(function (es) {

@@ -1,5 +1,5 @@
 // 웰컴키트 구조 영상(v16): 원본 구조도(structure)의 세 판 — layer 1 뚜껑, layer 2 칼선 트레이, layer 3 구성품 시트 — 을 얇은 상자로 쌓아 두고,
-// 스크롤을 내리면 뚜껑이 먼저 들리고 이어서 트레이가 들려 세 층으로 벌어진다(스크롤에 맞춰 앞뒤로 감김). 다 벌어지면 잠시 멈춰 보여 준다.
+// 슬라이드 박스라서 스크롤을 내리면 뚜껑이 옆으로 밀리고 이어서 구성품 판이 반대쪽으로 밀려 나와 세 층이 펼쳐진다(스크롤에 맞춰 앞뒤로 감김). 다 벌어지면 잠시 멈춰 보여 준다.
 // 판 그림은 structure.webp에서 잘라 낸 것(img/kit-layer1~3). layer 2는 원본에서 다른 판에 가려진 귀퉁이만 같은 회색과 테두리 선으로 메웠다.
 // 이름표는 원본에 있는 글자(layer 1, layer 2, layer 3)만 쓴다.
 // WebGL이 안 되거나 움직임 줄이기 설정이면 원래 구조도 이미지를 그대로 둔다.
@@ -66,14 +66,15 @@ function init() {
   const v = new THREE.Vector3();
   function draw(p) {
     const e1 = ease(seg(p, 0.06, 0.42)), e2 = ease(seg(p, 0.3, 0.66)), ec = ease(seg(p, 0, 0.8));
-    sheet.position.y = 0.025;
-    tray.position.y = 0.05 + 0.17 + e2 * 1.25;
-    lid.position.y = 0.05 + 0.34 + 0.075 + e1 * 1.3 + e2 * 1.25;
-    lid.rotation.x = -0.1 * Math.sin(e1 * Math.PI); lid.rotation.z = 0.04 * Math.sin(e1 * Math.PI);
-    tray.rotation.x = -0.06 * Math.sin(e2 * Math.PI);
+    /* 슬라이드 박스: 들어 올리지 않고 옆으로 밀어서 연다. 뚜껑(layer 1)이 먼저 왼쪽으로, 이어서 구성품 판(layer 3)이 오른쪽으로 밀려 나와 계단처럼 펼쳐진다 */
+    const S = W * 0.66;
+    sheet.position.set(e2 * S, 0.025, e2 * D * 0.16);
+    tray.position.set(0, 0.05 + 0.17, 0);
+    lid.position.set(-e1 * S, 0.05 + 0.34 + 0.075 + 0.02 * Math.sin(e1 * Math.PI), -e1 * D * 0.16);
     /* 카메라: 3/4 위에서, 벌어지는 동안 조금 돌며 물러선다 */
-    const az = ((mobile ? 66 : 44) - 12 * ec) * Math.PI / 180, el = (34 - 8 * ec) * Math.PI / 180, dist = (mobile ? 14.8 : 10.6) + ec * 1.4;
-    const ty = 0.4 + ec * 1.1;
+    const ex = Math.max(e1, e2);
+    const az = ((mobile ? 30 : 26) - 8 * ec) * Math.PI / 180, el = (40 - 4 * ec) * Math.PI / 180, dist = (mobile ? 14.8 : 10.6) + ex * (mobile ? 16 : 6.2);
+    const ty = 0.3;
     cam.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(0, ty, 0);
     renderer.render(scene, cam);
@@ -81,9 +82,9 @@ function init() {
     const shown = [e1 > 0.55, e2 > 0.55, e2 > 0.55];
     layers.forEach((m, i) => {
       m.updateMatrixWorld();
-      v.set(mobile ? -W / 2 : W / 2, heights[i] / 2, D / 2).applyMatrix4(m.matrixWorld).project(cam);
+      v.set(i === 2 ? W / 4 : i === 1 ? 0 : -W / 4, heights[i] / 2, -D / 2).applyMatrix4(m.matrixWorld).project(cam);
       const ax = (v.x * 0.5 + 0.5) * SW, ay = (-v.y * 0.5 + 0.5) * SH;
-      const right = mobile ? ax - 110 < 0 : ax + 150 < SW, lx = right ? ax + (mobile ? 14 : 64) : ax - (mobile ? 34 : 64), ly = ay - (mobile ? 34 : 26);
+      const right = ax + 100 < SW, lx = ax + (right ? 1 : -1) * (mobile ? 10 : 36), ly = ay - (mobile ? 30 : 56);
       lines[i].setAttribute("x1", ax); lines[i].setAttribute("y1", ay); lines[i].setAttribute("x2", lx); lines[i].setAttribute("y2", ly);
       lines[i].classList.toggle("on", shown[i]);
       labs[i].style.transform = `translate(${(right ? lx + 8 : lx - 8).toFixed(1)}px, ${ly.toFixed(1)}px) translate(${right ? "0" : "-100%"}, -50%)`;
