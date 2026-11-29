@@ -37,7 +37,7 @@ function init() {
   const loader = new THREE.TextureLoader();
   const tex = f => { const t = loader.load(new URL("img/" + f, import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   /* 실물 구조: ① 흰 슬리브 케이스에서 빨간 탭을 당기면 속 트레이가 서랍처럼 옆으로 빠진다 ② 트레이 위를 덮은 투명판(구성품 선 그림)을 들어 올리면 ③ 회색 트레이 안 구성품이 보인다 */
-  const W = 4.6, D = W * 252 / 560, H = 0.74, T = 0.035;
+  const W = 4.6, D = W * 252 / 560, H = 1.02, T = 0.04;
   const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
   const box = (parent, w, h, d, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
   const white = std({ color: 0xf4f4f2, roughness: 0.42 }), inner = std({ color: 0xdcdcda, roughness: 0.7 });
@@ -58,7 +58,7 @@ function init() {
   box(tray, W, H, T, 0, H / 2, -D / 2 + T / 2, white);
   box(tray, T, H, D, W / 2 - T / 2, H / 2, 0, white);
   box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
-  box(tray, 0.16, 0.012, 0.3, W / 2 + 0.07, H * 0.5, 0, std({ color: 0xe5392e, roughness: 0.55 }));
+  box(tray, 0.26, 0.05, 0.24, W / 2 + 0.12, H * 0.5, 0, std({ color: 0xe5392e, roughness: 0.55 }));
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
