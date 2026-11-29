@@ -1,0 +1,55 @@
+/* 체레미마카 패키지 3D 단독 시제품. v15/v16 톤(검정 한 색, 흰 글자, 크림 #FFF3BF 포인트 하나) */
+:root {
+  --bg: #000;
+  --ink: #fff;
+  --mute: #8d8d8d;
+  --accent: #FFF3BF;
+  --gut: clamp(20px, 3.5vw, 50px);
+  --cg: 24px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --disp: "Clash Display", "Wanted Sans Variable", sans-serif;
+  --sans: "Wanted Sans Variable", "Wanted Sans", "Apple SD Gothic Neo", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; font-weight: 500; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; }
+p, h2 { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { padding: 0 var(--gut); }
+
+/* 3D 무대: 스크롤 동안 고정, 스크롤 진행에 따라 패키지가 돈다 */
+.stage { height: 420vh; position: relative; }
+.stage__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#c3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; }
+#c3d.is-drag { cursor: grabbing; }
+.stage__head { position: absolute; left: 0; right: 0; top: calc(var(--gut) + 6px); text-align: center; pointer-events: none; }
+.kor { font-size: 15px; color: var(--mute); letter-spacing: -0.01em; }
+
+.hint { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 999px; background: rgba(255,255,255,0.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 13px; color: rgba(255,255,255,0.8); pointer-events: none; white-space: nowrap; transition: opacity .6s var(--ease); }
+.hint svg { width: 18px; height: 18px; }
+.hint.is-off { opacity: 0; }
+
+.pick { position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(34,34,34,0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); white-space: nowrap; }
+.pick button { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.7); transition: background .25s var(--ease), color .25s var(--ease); }
+.pick button:hover { color: #fff; }
+.pick button.is-on { background: var(--accent); color: #000; }
+.pick button[disabled] { opacity: .35; cursor: default; }
+
+/* 글: 12칸 그리드, 제목 1칸 시작, 글 7칸 시작 */
+.copy { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--cg); padding-top: 18vh; padding-bottom: 22vh; }
+.copy__h { grid-column: 1 / 6; font-family: var(--disp); font-weight: 600; font-size: clamp(40px, 5.6vw, 92px); line-height: 0.98; letter-spacing: -0.01em; }
+.copy__p { grid-column: 7 / 12; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.75; color: rgba(255,255,255,0.86); padding-top: 0.4em; }
+.tail { height: 10vh; }
+
+@media (max-width: 760px) {
+  .stage { height: 380vh; }
+  .hint { bottom: 86px; }
+  .pick button { padding: 0 11px; font-size: 12px; }
+  .copy { display: block; padding-top: 12vh; padding-bottom: 16vh; }
+  .copy__h { margin-bottom: 28px; }
+}
+.pick button.is-wait { animation: wait 1s ease-in-out infinite alternate; }
+@keyframes wait { to { color: rgba(255,255,255,0.3); } }
+/* 2판: 비교 버튼이 빠져서 안내 알약을 아래로 내림, 가장자리 비네트 */
+.hint { bottom: max(32px, env(safe-area-inset-bottom)); }
+.stage__pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%); }

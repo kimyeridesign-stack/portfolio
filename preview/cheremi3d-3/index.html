@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheremimaka — Package 3D v3</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="cheremi3d.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage">
+    <div class="stage__pin">
+      <canvas id="c3d" aria-label="체레미마카 리얼 0.035 패키지 3D, 드래그해서 돌려볼 수 있음"></canvas>
+      <div class="stage__head">
+        <p class="kor">체레미마카 리브랜딩 프로젝트</p>
+      </div>
+      <div class="hint" id="hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12h8M8 12l2.5-2.5M8 12l2.5 2.5M16 12l-2.5-2.5M16 12l-2.5 2.5"/></svg>
+        <span>드래그해서 돌려보기 · 스크롤하면 열려요</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="copy wrap">
+    <h2 class="copy__h">PRODUCT<br>PACKAGE</h2>
+    <p class="copy__p">지평선의 브랜드 아이덴티티를 바탕으로 고급스러운 무드를 녹여냈습니다. 모듈형 디자인으로 제품의 명칭과 정보를 빠르게 습득할 수 있도록 디자인했습니다.<br><br>지기 구조부터 인쇄 감리까지 제품 디자인을 리드하고 설득하며, 제품 생산의 처음과 끝을 경험해 본 뜻깊은 프로젝트였습니다.</p>
+  </section>
+  <div class="tail"></div>
+</main>
+<script type="module" src="cheremi3d.js?v=1"></script>
+</body>
+</html>
