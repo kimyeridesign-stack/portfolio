@@ -1,6 +1,6 @@
-// 웰컴키트 구조 영상(v16): 원본 구조도(structure)의 세 판 — layer 1 뚜껑, layer 2 칼선 트레이, layer 3 구성품 시트 — 을 얇은 상자로 쌓아 두고,
-// 슬라이드 박스라서 스크롤을 내리면 뚜껑이 옆으로 밀리고 이어서 구성품 판이 반대쪽으로 밀려 나와 세 층이 펼쳐진다(스크롤에 맞춰 앞뒤로 감김). 다 벌어지면 잠시 멈춰 보여 준다.
-// 판 그림은 structure.webp에서 잘라 낸 것(img/kit-layer1~3). layer 2는 원본에서 다른 판에 가려진 귀퉁이만 같은 회색과 테두리 선으로 메웠다.
+// 웰컴키트 구조 영상(v16): 실물 구조대로 — 흰 슬리브 케이스에서 빨간 탭을 당기면 속 트레이가 서랍처럼 옆으로 빠지고,
+// 트레이를 덮은 투명판(구성품 선 그림)을 들어 올리면 회색 트레이 안 구성품이 보인다. 스크롤에 맞춰 앞뒤로 감긴다.
+// 그림은 structure.webp에서 잘라 낸 것(img/kit-layer1, kit-layer3)과 layer 2에서 선만 남긴 투명 그림(kit-acrylic.png).
 // 이름표는 원본에 있는 글자(layer 1, layer 2, layer 3)만 쓴다.
 // WebGL이 안 되거나 움직임 줄이기 설정이면 원래 구조도 이미지를 그대로 둔다.
 import * as THREE from "three";
@@ -36,23 +36,42 @@ function init() {
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
   const loader = new THREE.TextureLoader();
   const tex = f => { const t = loader.load(new URL("img/" + f, import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
-  const W = 4.6, D = W * 252 / 560;
+  /* 실물 구조: ① 흰 슬리브 케이스에서 빨간 탭을 당기면 속 트레이가 서랍처럼 옆으로 빠진다 ② 트레이 위를 덮은 투명판(구성품 선 그림)을 들어 올리면 ③ 회색 트레이 안 구성품이 보인다 */
+  const W = 4.6, D = W * 252 / 560, H = 0.74, T = 0.035;
   const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
-  const slab = (w, h, d, top, side, rough) => {
-    const sm = std({ color: side, roughness: rough });
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [sm, sm, std({ map: top, roughness: rough }), sm, sm, sm]);
-    m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
-  };
-  const sheet = slab(W, 0.05, D, tex("kit-layer3.webp"), 0x9c9c9c, 0.7);
-  const tray = slab(W, 0.34, D, tex("kit-layer2.webp"), 0x7f7f7f, 0.65);
-  const lid = slab(W * 1.012, 0.15, D * 1.012, tex("kit-layer1.webp"), 0xf1f1f1, 0.35);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.45 }));
+  const box = (parent, w, h, d, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+  const white = std({ color: 0xf4f4f2, roughness: 0.42 }), inner = std({ color: 0xdcdcda, roughness: 0.7 });
+  /* 슬리브: +x 쪽이 열린 통 */
+  const sleeve = new THREE.Group(); scene.add(sleeve);
+  const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
+  const topM = [white, white, std({ map: tex("kit-layer1.webp"), roughness: 0.38 }), white, white, white];
+  box(sleeve, SW_, T, SD, 0, SH_ - T / 2, 0, topM);
+  box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
+  box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
+  box(sleeve, SW_, SH_, T, 0, SH_ / 2, -SD / 2 + T / 2, white);
+  box(sleeve, T, SH_, SD, -SW_ / 2 + T / 2, SH_ / 2, 0, white);
+  /* 트레이(서랍): 흰 벽 + 회색 바닥(구성품) + 빨간 탭 */
+  const tray = new THREE.Group(); scene.add(tray);
+  const floorM = [inner, inner, std({ map: tex("kit-layer3.webp"), roughness: 0.75 }), inner, inner, inner];
+  box(tray, W, T, D, 0, T / 2, 0, floorM);
+  box(tray, W, H, T, 0, H / 2, D / 2 - T / 2, white);
+  box(tray, W, H, T, 0, H / 2, -D / 2 + T / 2, white);
+  box(tray, T, H, D, W / 2 - T / 2, H / 2, 0, white);
+  box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
+  box(tray, 0.16, 0.012, 0.3, W / 2 + 0.07, H * 0.5, 0, std({ color: 0xe5392e, roughness: 0.55 }));
+  /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
+  const plate = new THREE.Group(); tray.add(plate);
+  const PW = W - T * 2.4, PD = D - T * 2.4;
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.13, depthWrite: false }));
+  const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic.png"), transparent: true, depthWrite: false }));
+  lines3.rotation.x = -Math.PI / 2; lines3.position.y = 0.009; plate.add(glass); plate.add(lines3);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.4 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  /* 이름표: 각 판의 오른쪽 앞 모서리에서 가는 선을 끌어 낸다 */
+  /* 이름표: layer 1 슬리브, layer 2 투명판, layer 3 트레이 */
   const labs = [...kit.querySelectorAll(".kit__lab")];
   const svg = kit.querySelector(".kit__lines"), lines = labs.map(() => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); svg.appendChild(l); return l; });
-  const layers = [lid, tray, sheet], heights = [0.15, 0.34, 0.05];
+  const anchors = [[sleeve, -W * 0.28, SH_, -SD / 2], [plate, 0, 0, -PD / 2], [tray, W * 0.3, 0, D / 2]];
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
@@ -65,26 +84,24 @@ function init() {
   const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const v = new THREE.Vector3();
   function draw(p) {
-    const e1 = ease(seg(p, 0.06, 0.42)), e2 = ease(seg(p, 0.3, 0.66)), ec = ease(seg(p, 0, 0.8));
-    /* 슬라이드 박스: 들어 올리지 않고 옆으로 밀어서 연다. 뚜껑(layer 1)이 먼저 왼쪽으로, 이어서 구성품 판(layer 3)이 오른쪽으로 밀려 나와 계단처럼 펼쳐진다 */
-    const S = W * 0.66;
-    sheet.position.set(e2 * S, 0.025, e2 * D * 0.16);
-    tray.position.set(0, 0.05 + 0.17, 0);
-    lid.position.set(-e1 * S, 0.05 + 0.34 + 0.075 + 0.02 * Math.sin(e1 * Math.PI), -e1 * D * 0.16);
-    /* 카메라: 3/4 위에서, 벌어지는 동안 조금 돌며 물러선다 */
-    const ex = Math.max(e1, e2);
-    const az = ((mobile ? 30 : 26) - 8 * ec) * Math.PI / 180, el = (40 - 4 * ec) * Math.PI / 180, dist = (mobile ? 14.8 : 10.6) + ex * (mobile ? 16 : 6.2);
-    const ty = 0.3;
+    const e1 = ease(seg(p, 0.05, 0.42)), e2 = ease(seg(p, 0.42, 0.74)), ec = ease(seg(p, 0, 0.78));
+    const S = W * 0.94 * e1;
+    sleeve.position.x = -S * 0.5;
+    tray.position.set(S * 0.5, T * 1.5, 0);
+    plate.position.set(0, H - 0.03 + e2 * 0.55, 0);
+    plate.rotation.x = -0.14 * e2;
+    /* 카메라: 처음엔 낮은 3/4, 서랍이 빠지면 물러서고, 판이 들리면 위에서 내려다본다 */
+    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 15 : 10.4) + e1 * (mobile ? 13 : 5.2);
+    const ty = 0.35 + e2 * 0.25;
     cam.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(0, ty, 0);
     renderer.render(scene, cam);
-    /* 이름표 */
-    const shown = [e1 > 0.55, e2 > 0.55, e2 > 0.55];
-    layers.forEach((m, i) => {
-      m.updateMatrixWorld();
-      v.set(i === 2 ? W / 4 : i === 1 ? 0 : -W / 4, heights[i] / 2, -D / 2).applyMatrix4(m.matrixWorld).project(cam);
-      const ax = (v.x * 0.5 + 0.5) * SW, ay = (-v.y * 0.5 + 0.5) * SH;
-      const right = ax + 100 < SW, lx = ax + (right ? 1 : -1) * (mobile ? 10 : 36), ly = ay - (mobile ? 30 : 56);
+    const shown = [e1 > 0.5, e2 > 0.5, e2 > 0.5];
+    anchors.forEach((a, i) => {
+      a[0].updateWorldMatrix(true, false);
+      v.set(a[1], a[2], a[3]).applyMatrix4(a[0].matrixWorld).project(cam);
+      const ax = (v.x * 0.5 + 0.5) * SW, ay = (-v.y * 0.5 + 0.5) * SH, down = i === 2;
+      const right = ax + 100 < SW, lx = ax + (right ? 1 : -1) * (mobile ? 10 : 36), ly = ay + (down ? 1 : -1) * (mobile ? 30 : 56);
       lines[i].setAttribute("x1", ax); lines[i].setAttribute("y1", ay); lines[i].setAttribute("x2", lx); lines[i].setAttribute("y2", ly);
       lines[i].classList.toggle("on", shown[i]);
       labs[i].style.transform = `translate(${(right ? lx + 8 : lx - 8).toFixed(1)}px, ${ly.toFixed(1)}px) translate(${right ? "0" : "-100%"}, -50%)`;
