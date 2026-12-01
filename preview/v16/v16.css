@@ -582,3 +582,16 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .pst { position: relative; }
 .pst__gl3d { position: absolute; left: 0; top: -60px; pointer-events: none; z-index: 1; }
 .pst.is-3d .pst__in { visibility: hidden; }
+
+/* ───── 홈 소셜: 큰 제목 + 흩뿌린 영상 카드(social3d.js, 12/01). 더미 → 흩어짐 → 카메라 통과 ───── */
+.soc { height: 360vh; position: relative; margin: -24px 0 0; }
+.soc__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; perspective: 1100px; perspective-origin: 50% 50%; }
+.soc__stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.soc__ttl { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); font-family: var(--disp); font-weight: 500; font-size: clamp(64px, 11.2vw, 230px); line-height: .9; letter-spacing: -0.035em; text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--ink); pointer-events: none; }
+.soc__c { position: absolute; left: 50%; top: 50%; height: 36vh; aspect-ratio: var(--a); display: block; overflow: hidden; background: var(--card); will-change: transform, filter, opacity; backface-visibility: hidden; }
+.soc__c video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.soc--still { height: 100vh; height: 100svh; }
+@media (max-width: 760px) {
+  .soc { height: 280vh; }
+  .soc__ttl { font-size: clamp(48px, 15.5vw, 92px); }
+}

@@ -83,10 +83,10 @@
     works.innerHTML = P.map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
-        
+        (p.slug === "social-content" ? '<div class="soc" data-soc></div>' : "") +   // 소셜: 흩뿌린 영상 카드 무대(social3d.js가 채움, 예리 12/01)
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
-        (p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
+        (p.slug === "social-content" ? "" : p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
 
@@ -188,7 +188,7 @@
     if (p.slug === "social-content") html += phone("reels", REELS.map(function (v, i) { return '<video class="phone__v' + (i ? "" : " on") + '" muted loop playsinline preload="none" poster="' + IMG + "video/" + v + '-poster.webp" data-psrc="' + IMG + "video/" + v + '.mp4"></video>'; }).join(""));
     if (p.slug === "detail-pages") html += phone("long", '<img class="phone__long" src="' + IMG + 'detail-pages/cetaphil-m1.webp" alt="' + esc(p.kor) + '">');
     p.sections.forEach(function (s) {
-      html += '<section class="sec' + (s.h ? "" : " sec--flush") + '">';
+      html += '<section class="sec' + (s.h ? "" : " sec--flush") + '"' + (s.h ? ' id="' + s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-") + '"' : "") + '>';   // 홈 소셜 카드에서 브랜드로 바로 온다(#crocs 등)
       if (s.h) html += '<div class="sec__head rv"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>";
       if (s.rows) html += strip(rowItems(s.rows), p.kor);
       if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
@@ -202,6 +202,12 @@
     var nimg = (STRIPS[next.slug] || []).filter(function (x) { return typeof x === "string"; })[0];
     html += '<a class="next" href="case.html?p=' + next.slug + '">' + (nimg ? '<span class="next__bg" aria-hidden="true"><img src="' + IMG + nimg + '.webp" alt="" loading="lazy" decoding="async"></span>' : "") + '<p class="say rv">Next<i>' + esc(next.row.title) + "</i></p></a>";
     cs.innerHTML = html;
+    /* 주소에 #브랜드가 있으면 그 브랜드 섹션으로 바로(격자가 자리 잡은 뒤 한 번 더 맞춘다) */
+    var tgt = location.hash && document.getElementById(location.hash.slice(1));
+    if (tgt) {
+      var jump = function () { var y = tgt.getBoundingClientRect().top + scrollY - 24; scrollTo({ top: y, behavior: "instant" }); };
+      requestAnimationFrame(jump); addEventListener("load", function () { setTimeout(jump, 60); });
+    }
   }
 
   /* ───── 이미지 묶음: 가로로 흐르지 않고, 줄마다 높이를 맞춘 정돈된 격자(사진 비율 그대로, 줄 양끝을 딱 맞춤).
