@@ -8,7 +8,7 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": ["strip/s-crocs-3", { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-crocs-6", "strip/s-abbvie-c1-1", "strip/s-crocs-8", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, "strip/s-theraflu-c-2", "strip/s-samsung-1", "strip/s-crocs-5", "strip/s-abbvie-c3-1"],
+    "social-content": ["strip/s-crocs-3", { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-crocs-6", "strip/s-abbvie-c1-1", "strip/s-crocs-8", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, "strip/s-samsung-1", "strip/s-crocs-5", "strip/s-abbvie-c3-1"],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/hero", "strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
     "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -85,7 +85,10 @@
     var p = P[idx], next = P[(idx + 1) % P.length];
     document.title = p.row.title + " — Kim Yeri";
     var pic = function (src, w, h) { return '<img src="' + IMG + src + '.webp"' + (w ? ' width="' + w + '" height="' + h + '"' : "") + ' alt="' + esc(p.kor) + '" loading="lazy" decoding="async">'; };
-    var soc = function (src) { return "strip/s-" + src.split("/")[1]; };
+    var soc = function (src) {
+      var m = /theraflu-c-(\d)$/.exec(src); if (m) return "../../v16/img/theraflu/tip-0" + m[1];   // 테라플루 카드: 예리가 준 원본(June_Tip_01~05)
+      return "strip/s-" + src.split("/")[1];
+    };
     var rowItems = function (rows) {
       var out = [];
       rows.forEach(function (r) {
