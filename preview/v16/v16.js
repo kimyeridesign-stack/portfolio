@@ -10,7 +10,7 @@
   var STRIPS = {
     "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-1", poster: "theraflu-reel-1-poster" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],   // 홈은 완성도 높은 영상만(예리 12/01). 이미지·캐러셀·삼성 폰은 상세에만
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
-    "cheremimaka": ["strip/hero", "strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
+    "cheremimaka": ["strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
     "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
     "welcome-kit": ["welcome-kit/hero", "strip/welcome-kit-row3-1", "strip/welcome-kit-row2-1", "strip/welcome-kit-row3-2", "strip/welcome-kit-row2-2", "strip/welcome-kit-row3-3"],
     "event-poster": ["strip/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1", "strip/event-poster-femi-2", "strip/event-poster-standup-2-2", "strip/event-poster-standup-1-1"]
@@ -33,6 +33,13 @@
       if (/(^|\.)githack\.com$/.test(a.hostname) && m) return "https://cdn.jsdelivr.net/gh/" + m[1] + "/" + m[2] + "@" + m[3] + "/" + m[4];
       return a.href;
     } catch (e) { return u; }
+  };
+  /* 상세페이지: 갤럭시 폰 세 대(세타필·돌체구스토·브라운), 각 폰 안에서 긴 상세페이지 원본 세 장이 이어 붙어 천천히 내려간다 */
+  var dphones = function (alt) {
+    return '<div class="dph rv">' + ["cetaphil", "dolcegusto", "braun"].map(function (b) {
+      return '<div class="dph__p"><div class="gx__scr"><div class="dph__col">' + [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("") +
+        '</div></div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
+    }).join("") + "</div>";
   };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
   var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
@@ -69,7 +76,7 @@
         '<div class="pj__bar rv">' + tags(p) + '<a class="btn" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__head rv"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + "</span></a></h2>" +
         '<div class="pj__txt"><p>' + flat(p.summary) + "</p>" + meta(p) + "</div></div>" +
-        strip(STRIPS[p.slug] || [], p.kor) + "</article>";
+        (p.slug === "detail-pages" ? dphones(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
 
