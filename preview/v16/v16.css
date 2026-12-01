@@ -578,3 +578,7 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .strip--flow .card { scroll-snap-align: start; max-width: 86vw; }
 }
 .strip--flow .auto__bar { display: none; }
+/* 포스터 3D(poster3d.js): 휜 종이 판이 뜨면 CSS 판은 자리만 지키고 숨긴다 */
+.pst { position: relative; }
+.pst__gl3d { position: absolute; left: 0; top: -60px; pointer-events: none; z-index: 1; }
+.pst.is-3d .pst__in { visibility: hidden; }
