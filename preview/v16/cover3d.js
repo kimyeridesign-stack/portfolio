@@ -1,5 +1,5 @@
 // 표지 3D 글자(v16): K·I·M / Y·E·R·I 일곱 글자를 질감이 확실히 다른 재질로 띄운다.
-// K 맑은 유리(굴절·분산), I 헤어라인 브러시 금속, M 오렌지 젤리(반투명), Y 분홍 털, E 코발트 벨벳, R 홀로그램 호일, I 라벤더 무광 고무.
+// K 연두 젤리 유리(굴절), I 은박 풍선(구김), M 오렌지 스펀지(구멍), Y 분홍 털, E 파랑 퀼팅 패딩, R 보라·하늘 체커, I 흰 골지 플라스틱.
 // 처음엔 화면 아래에서 풍선처럼 하나씩 떠올라 하늘 곳곳에 자리 잡고, 느리게 둥실 떠다니며 기운다. 큰 글자(DESIGN PORTFOLIO, 클라이언트 줄)는 피해 다닌다.
 // 마우스가 가까이 오면 밀려나고, 잡아서 던질 수 있다(손가락도: 글자를 짚었을 때만 화면 스크롤을 막는다).
 // 큰 흰 글자는 WebGL 안에 다시 그려 유리 글자가 굴절해 보이게 한다. 스크롤로 내용이 덮어 올라오면 글자들이 속도를 달리해 위로 흩어진다.
@@ -89,55 +89,105 @@ function furGroup(geo) {
   g.userData.tick = t => { u.uT.value = t; };
   return g;
 }
-/* 재질용 캔버스 무늬 */
-function canvasTex(w, h, draw, rep) {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(...rep); t.anisotropy = 8; return t;
+/* ───── 재질(12/01 예리 레퍼런스: 연두 젤리 유리, 은박 풍선, 분홍 털, 오렌지 스펀지, 퀼팅 패딩, 체커, 흰 골지 플라스틱) ─────
+   무늬는 전부 코드로 만든다: 높이 지도 → 이어 붙여도 이음새 없는 노멀맵(+ 색 맵) */
+function canvasOf(n, put) {
+  const c = document.createElement("canvas"); c.width = c.height = n;
+  const x = c.getContext("2d"), d = x.createImageData(n, n);
+  for (let i = 0; i < n * n; i++) { const p = put(i); d.data[i * 4] = p[0]; d.data[i * 4 + 1] = p[1]; d.data[i * 4 + 2] = p[2]; d.data[i * 4 + 3] = 255; }
+  x.putImageData(d, 0, 0); return c;
 }
+function tex(c, rep, srgb) {
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function field(n, f) { const h = new Float32Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) h[y * n + x] = f(x / n, y / n, x, y); return h; }
+function normalOf(h, n, str) {
+  const v = new Float32Array(3);
+  return canvasOf(n, i => {
+    const x = i % n, y = (i / n) | 0;
+    const L = h[y * n + (x - 1 + n) % n], R = h[y * n + (x + 1) % n], U = h[((y - 1 + n) % n) * n + x], D = h[((y + 1) % n) * n + x];
+    v[0] = (L - R) * str; v[1] = (D - U) * str; v[2] = 1; const l = Math.hypot(v[0], v[1], v[2]);
+    return [(v[0] / l * 0.5 + 0.5) * 255, (v[1] / l * 0.5 + 0.5) * 255, (v[2] / l * 0.5 + 0.5) * 255];
+  });
+}
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(20261201);   // 매번 같은 무늬
+const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 let texCache = null;
 function texes() {
   if (texCache) return texCache;
-  /* 헤어라인: 가로로 가는 결 */
-  const brush = canvasTex(512, 512, (x, w, h) => {
-    x.fillStyle = "#808080"; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) { const y = Math.random() * h, v = 90 + Math.random() * 90 | 0; x.strokeStyle = `rgba(${v},${v},${v},${0.25 + Math.random() * 0.4})`; x.lineWidth = 0.4 + Math.random() * 1.2; x.beginPath(); x.moveTo(Math.random() * w - w * 0.5, y); x.lineTo(Math.random() * w + w * 0.5, y + (Math.random() - 0.5) * 2); x.stroke(); }
-  }, [3, 3]);
-  /* 홀로그램 호일: 비스듬한 무지개 띠 + 잔 회절 줄 */
-  const holo = canvasTex(1024, 1024, (x, w, h) => {
-    const g = x.createLinearGradient(0, 0, w, h);
-    const hs = [0, 40, 70, 130, 190, 230, 280, 320, 360, 40, 130, 230, 320];
-    hs.forEach((hh, i) => g.addColorStop(i / (hs.length - 1), `hsl(${hh},85%,72%)`));
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.globalCompositeOperation = "overlay";
-    for (let i = 0; i < 220; i++) { const p = i / 220 * w * 2 - w * 0.5; x.strokeStyle = `hsla(${(i * 37) % 360},100%,${50 + (i % 3) * 15}%,0.35)`; x.lineWidth = 2 + (i % 4); x.beginPath(); x.moveTo(p, 0); x.lineTo(p - w * 0.6, h); x.stroke(); }
-    x.globalCompositeOperation = "source-over";
-  }, [1.4, 1.4]);
-  /* 벨벳·고무 결: 잔 노이즈 */
-  const noise = canvasTex(256, 256, (x, w, h) => {
-    const d = x.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const v = 110 + Math.random() * 80; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0);
-  }, [6, 6]);
-  return (texCache = { brush, holo, noise });
+  const N = 512;
+  /* 은박 풍선: 정수 방향 사인 주름을 겹쳐 꺾인 면(구김)을 만든다 */
+  const fk = []; for (let i = 0; i < 16; i++) { let a = 0, b = 0; while (!a && !b) { a = Math.round(rnd() * 8 - 4); b = Math.round(rnd() * 8 - 4); } fk.push([a, b, rnd() * 6.283, 1 / Math.hypot(a, b)]); }
+  const foilH = field(N, (u, v) => { let s = 0; for (const k of fk) s += k[3] * Math.abs(Math.sin(Math.PI * (k[0] * u + k[1] * v) + k[2])); return s; });
+  /* 스펀지: 크기가 다른 오목한 구멍 수백 개 */
+  const spH = new Float32Array(N * N).fill(1);
+  for (let i = 0; i < 620; i++) {
+    const cx = rnd() * N, cy = rnd() * N, r = 2.5 + Math.pow(rnd(), 2.2) * 11, dep = 0.55 + rnd() * 0.45, R = Math.ceil(r);
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+      const d2 = (x * x + y * y) / (r * r); if (d2 >= 1) continue;
+      const j = ((Math.floor(cy) + y + N) % N) * N + (Math.floor(cx) + x + N) % N; spH[j] = Math.min(spH[j], 1 - dep * (1 - d2));
+    }
+  }
+  for (let i = 0; i < N * N; i++) spH[i] += (rnd() - 0.5) * 0.06;
+  /* 퀼팅 패딩: 45도 마름모 칸마다 볼록, 박음선은 깊게, 바늘땀 점선 + 잔 원단 결 */
+  const QK = 2, quH = field(N, (u, v) => {
+    const s = (u + v) * QK, t = (u - v) * QK, fs = s - Math.floor(s) - 0.5, ft = t - Math.floor(t) - 0.5;
+    const d = Math.max(Math.abs(fs), Math.abs(ft)) * 2;
+    let h = Math.sqrt(Math.max(0, 1 - Math.pow(d, 4)));
+    h += 0.05 * Math.sin(38 * (fs + ft) + 9 * fs * ft) * d * d;                       // 박음선 쪽으로 잡히는 주름
+    if (d > 0.9) { const along = Math.abs(fs) > Math.abs(ft) ? ft : fs; if (Math.sin(along * 70) > 0.2) h -= 0.12; }
+    return h + 0.012 * Math.sin(u * N * 0.5 * 6.283) * Math.sin(v * N * 0.5 * 6.283);
+  });
+  /* 흰 골지: 둥근 세로 리브 */
+  const ribH = field(N, u => Math.sqrt(Math.abs(Math.sin(Math.PI * u * 5))));
+
+  const foilN = normalOf(foilH, N, 5), spN = normalOf(spH, N, 9), quN = normalOf(quH, N, 14), ribN = normalOf(ribH, N, 16);
+  /* 색 맵 */
+  const spC = canvasOf(N, i => mix3([120, 36, 6], [255, 128, 52], Math.max(0, Math.min(1, spH[i] * 1.15 - 0.1))));
+  const fleck = new Uint8Array(N * N); for (let i = 0; i < 160; i++) { const c = (rnd() * N | 0) + (rnd() * N | 0) * N; fleck[c] = fleck[(c + 1) % (N * N)] = fleck[(c + N) % (N * N)] = 1; }
+  const quC = canvasOf(N, i => fleck[i] ? [255, 214, 64] : mix3([18, 70, 190], [92, 160, 255], Math.max(0, Math.min(1, quH[i]))));
+  const ckC = canvasOf(N, i => (((i % N) / 64 | 0) + ((i / N | 0) / 64 | 0)) % 2 ? [128, 66, 255] : [70, 214, 255]);
+  return (texCache = {
+    foilN: tex(foilN, 1.4), spN: tex(spN, 1.2), spC: tex(spC, 1.2, true), quN: tex(quN, 2.4), quC: tex(quC, 2.4, true),
+    ckC: tex(ckC, 1.0, true), ribN: tex(ribN, 2.2)
+  });
+}
+/* 은박 전용 반사판: 검은 방에 흰 띠 조명 몇 줄. 거울 면에 밝고 어두운 줄이 또렷이 비쳐 풍선 호일처럼 보이게 */
+let foilEnv = null;
+function makeFoilEnv(renderer) {
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x5a5e66);
+  const strip = (c, w, h, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); sc.add(m); };
+  strip([6, 6, 6], 16, 3, [0, 7, 2]); strip([3, 3, 3.4], 2.4, 14, [-7, 0, 3]); strip([4, 4, 4], 2, 14, [7, 1, -2]);
+  strip([2.2, 2.2, 2.4], 14, 1.6, [0, -6, 4]); strip([5, 5, 5], 5, 4, [2, 2, 8]); strip([1.8, 1.6, 2.4], 8, 8, [-3, -2, -7]); strip([3.5, 3.5, 3.8], 3, 10, [-1, 0, 7]);
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(sc, 0.03).texture; pm.dispose(); return t;
 }
 /* 글자마다 다른 재질 */
-function letterObj(geo, kind) {
+function letterObj(geo, kind, renderer) {
   const P = o => new THREE.MeshPhysicalMaterial(o);
   const g = new THREE.Group();
   if (kind === "fur") return furGroup(geo);
-  const T = texes();
+  const T = texes(), V2 = (a, b) => new THREE.Vector2(a, b);
   const M = {
-    glass: () => P({ color: 0xf2fbff, emissive: 0x0c1c2a, transmission: 1, thickness: 1.4, roughness: 0.04, ior: 2.0, dispersion: 10, attenuationColor: new THREE.Color(0xbfe8ff), attenuationDistance: 2.4, iridescence: 0.55, iridescenceIOR: 1.4, iridescenceThicknessRange: [200, 700], clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 4.5 }),
-    brushed: () => P({ color: 0xe9e3d8, metalness: 1, roughness: 0.42, roughnessMap: T.brush, anisotropy: 1, anisotropyRotation: 0, bumpMap: T.brush, bumpScale: 1.4, envMapIntensity: 1.6 }),
-    jelly: () => P({ color: 0xff8a3d, emissive: 0xb02a00, emissiveIntensity: 0.55, transmission: 0.7, thickness: 1.2, roughness: 0.14, ior: 1.38, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.9, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5 }),
-    velvet: () => P({ color: 0x0c1f86, roughness: 1, roughnessMap: T.noise, metalness: 0, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0x7d9bff), bumpMap: T.noise, bumpScale: 0.5, envMapIntensity: 0.3 }),
-    holo: () => P({ color: 0xffffff, map: T.holo, metalness: 1, roughness: 0.12, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessRange: [200, 900], clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.7 }),
-    rubber: () => P({ color: 0xb7a2ff, roughness: 0.68, roughnessMap: T.noise, metalness: 0, clearcoat: 0.15, clearcoatRoughness: 0.6, bumpMap: T.noise, bumpScale: 0.15, envMapIntensity: 0.8 })
+    /* 연두 젤리 유리: 속이 비치고 뒤 글자가 굴절, 두꺼운 곳일수록 진한 연두 */
+    lime: () => P({ color: 0xe8ff6e, emissive: 0x6aa800, emissiveIntensity: 0.55, transmission: 0.62, thickness: 1.4, roughness: 0.03, ior: 1.5, dispersion: 4,
+      attenuationColor: new THREE.Color(0xc8ff3a), attenuationDistance: 3.2, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 2.6 }),
+    /* 은박 풍선: 거울 같은 은색 + 구김 */
+    foil: () => P({ color: 0xdfe3ea, metalness: 1, roughness: 0.16, normalMap: T.foilN, normalScale: V2(0.4, 0.4), clearcoat: 0.5, clearcoatRoughness: 0.06, envMap: foilEnv, envMapIntensity: 1.25 }),
+    /* 오렌지 스펀지: 완전 무광 + 구멍 */
+    sponge: () => P({ color: 0xffffff, map: T.spC, roughness: 1, metalness: 0, normalMap: T.spN, normalScale: V2(1.2, 1.2), sheen: 0.4, sheenRoughness: 0.9, sheenColor: new THREE.Color(0xffb27a), envMapIntensity: 0.55 }),
+    /* 퀼팅 패딩: 볼록한 마름모 칸 + 박음선, 원단 결 광택 */
+    quilt: () => P({ color: 0xffffff, map: T.quC, roughness: 0.82, metalness: 0, normalMap: T.quN, normalScale: V2(1, 1), sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xa9d0ff), envMapIntensity: 0.75 }),
+    /* 체커 풍선: 보라·하늘 바둑판, 반무광 비닐 */
+    checker: () => P({ color: 0xffffff, map: T.ckC, roughness: 0.42, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.25, envMapIntensity: 0.9 }),
+    /* 흰 골지 플라스틱: 진주빛 도는 흰색 + 둥근 리브 */
+    rib: () => P({ color: 0xf4f1ec, roughness: 0.28, metalness: 0, normalMap: T.ribN, normalScale: V2(1, 1), clearcoat: 0.8, clearcoatRoughness: 0.12, iridescence: 0.35, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 500], envMapIntensity: 1.1 })
   };
-  const m = M[kind](); if (m.map) m.map.colorSpace = THREE.SRGBColorSpace;
+  if (kind === "foil" && !foilEnv && renderer) foilEnv = makeFoilEnv(renderer);
+  const m = M[kind]();
   g.add(new THREE.Mesh(geo, m));
-  if (kind === "glass") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.95, 1.7, true)));     // 검은 배경에서도 윤곽이 읽히게 가는 무지갯빛 테
-  if (kind === "holo") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.45, 2.0, true)));
-  if (kind === "jelly") g.add(new THREE.Mesh(geo, rimMat(0xffc27a, 0.6, 1.8, false)));    // 젤리 속에서 빛이 번지는 가장자리
-  if (kind === "velvet") g.add(new THREE.Mesh(geo, rimMat(0x8fa9ff, 0.85, 1.4, false)));   // 벨벳 특유의 가장자리 솜털 빛
+  if (kind === "lime") g.add(new THREE.Mesh(geo, rimMat(0xd9ff5c, 0.75, 1.7, false)));   // 검은 배경에서도 윤곽이 읽히게 가는 연두 테
+  if (kind === "foil") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.25, 2.2, false)));
   return g;
 }
 function newRenderer() {
@@ -196,7 +246,7 @@ function paintText(cv, dpr, R) {
 }
 /* 자리: x, y는 표지 가로·세로 비율, h는 글자 높이(표지 높이 비율), z 깊이, r 기본 기울기, k 스크롤 때 흩어지는 빠르기.
    큰 글자 자리를 비워 두고 하늘 곳곳(위 띠, 양옆, 아래)에 크기를 달리해 흩어 놓는다. 혹시 겹치면 fit()이 글자 밖으로 밀어낸다 */
-const LETTERS = [["K", "glass"], ["I", "brushed"], ["M", "jelly"], ["Y", "fur"], ["E", "velvet"], ["R", "holo"], ["I", "rubber"]];
+const LETTERS = [["K", "lime"], ["I", "foil"], ["M", "sponge"], ["Y", "fur"], ["E", "quilt"], ["R", "checker"], ["I", "rib"]];
 const LAYOUT_D = [
   { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
   { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
@@ -232,7 +282,7 @@ function initCover(font) {
   txt.position.z = TZ; scene.add(txt);
 
   const L = LETTERS.map(([ch, kind], i) => {
-    const geo = letterGeo(font, ch), g = letterObj(geo, kind); scene.add(g);
+    const geo = letterGeo(font, ch), g = letterObj(geo, kind, renderer); scene.add(g);
     const bb = geo.boundingBox;
     return { g, i, gh: bb.max.y - bb.min.y, ga: (bb.max.x - bb.min.x) / (bb.max.y - bb.min.y), s: null, home: [0, 0], pos: [0, 0], vel: [0, 0], rp: 0, born: STILL ? 1 : 0, ph: i * 1.37 + 0.4, spin: 0, hp: 0 };
   });
@@ -386,3 +436,4 @@ async function init() {
   initCover(font);
 }
 init();
+export { loadFont, letterGeo, letterObj, makeEnv, lights, newRenderer, LETTERS };   // 글자 클로즈업 확인용(letters.html)

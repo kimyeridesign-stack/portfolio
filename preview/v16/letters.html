@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표지 글자 재질 보기</title>
+<style>html,body{margin:0;height:100%;background:#000}canvas{display:block;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// 표지 일곱 글자를 한 줄로 크게 놓고 천천히 돌려 재질을 가까이 본다. ?still 이면 멈춘 한 장
+import * as THREE from "three";
+import { loadFont, letterGeo, letterObj, makeEnv, lights, newRenderer, LETTERS } from "./cover3d.js?v=25";
+const STILL = /[?&]still/.test(location.search);
+const font = await loadFont(), r = newRenderer(); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.environment = makeEnv(r); lights(scene);
+/* 유리 글자가 굴절해 보이도록 뒤에 모눈 판 */
+const c = document.createElement("canvas"); c.width = 2048; c.height = 512; const x = c.getContext("2d");
+x.fillStyle = "#000"; x.fillRect(0, 0, 2048, 512); x.strokeStyle = "#3a3a3a"; x.lineWidth = 2;
+for (let i = 0; i <= 2048; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.stroke(); } for (let i = 0; i <= 512; i += 64) { x.beginPath(); x.moveTo(0, i); x.lineTo(2048, i); x.stroke(); }
+const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); bg.position.z = -6; scene.add(bg);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100); cam.position.z = 20;
+const G = LETTERS.map(([ch, kind], i) => { const g = letterObj(letterGeo(font, ch), kind, r); scene.add(g); return g; });
+function fit() {
+  const W = innerWidth, H = innerHeight, mob = W < H; r.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix();
+  const vh = 2 * Math.tan(cam.fov * Math.PI / 360) * 20, vw = vh * cam.aspect;
+  G.forEach((g, i) => {
+    const s = mob ? 2.3 : Math.min(vw / 9, vh / 2.4);
+    if (mob) { const col = i % 2, row = i / 2 | 0; g.position.set((col - 0.5) * vw * 0.48 + (i === 6 ? vw * 0.24 : 0), (1.5 - row) * vh * 0.24, 0); }
+    else g.position.set((i - 3) * vw / 7.6, 0, 0);
+    g.scale.setScalar(s);
+  });
+}
+fit(); addEventListener("resize", fit);
+(function loop(now) {
+  const tt = STILL ? 1.2 : now / 1000;
+  G.forEach((g, i) => { g.rotation.set(0.12 + Math.sin(tt * 0.5 + i) * 0.1, -0.3 + Math.sin(tt * 0.4 + i * 0.8) * 0.4, Math.sin(tt * 0.3 + i) * 0.05); if (g.userData.tick) g.userData.tick(tt); });
+  r.render(scene, cam); if (!STILL) requestAnimationFrame(loop);
+})(0);
+</script>
+</body>
+</html>
