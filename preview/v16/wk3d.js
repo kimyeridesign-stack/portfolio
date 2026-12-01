@@ -31,7 +31,7 @@
   var list = P.filter(function (p) { return PICK[p.slug]; });
   /* 클라이언트 줄은 가운뎃점 앞에서만 줄바꿈(줄이 '·'로 시작하지 않게): 이름과 뒤 점을 한 덩어리로 묶는다 */
   var nwc = function (t) { var a = String(t).split(" · "); return a.map(function (x, i) { return '<span class="nw">' + esc(x) + (i < a.length - 1 ? " ·" : "") + "</span>"; }).join(" "); };
-  var img = function (k, alt) { return '<img src="' + k.src + '.webp" width="' + k.w + '" height="' + k.h + '" alt="' + esc(alt) + '" decoding="async"' + (k.pos ? ' style="object-position:' + k.pos + '"' : "") + ">"; };
+  var img = function (k, alt) { return '<img loading="lazy" src="' + k.src + '.webp" width="' + k.w + '" height="' + k.h + '" alt="' + esc(alt) + '" decoding="async"' + (k.pos ? ' style="object-position:' + k.pos + '"' : "") + ">"; };
 
   box.innerHTML = '<div class="wk__pin"><div class="wk__stage">' +
     '<h2 class="wk__ttl">Work</h2>' +
@@ -43,7 +43,7 @@
     }).join("") + "</div>" +
     '<div class="wk__pv" aria-hidden="true">' + list.map(function (p, i) {
       var sh = SHOTS[p.slug] || [[PICK[p.slug].src, PICK[p.slug].pos]];
-      return sh.map(function (x, j) { return '<img src="' + x[0] + '.webp" alt="" decoding="async" data-g="' + i + '" data-j="' + j + '"' + (x[1] ? ' style="object-position:' + x[1] + '"' : "") + ">"; }).join("");
+      return sh.map(function (x, j) { return '<img ' + (j ? 'data-src' : 'loading="lazy" src') + '="' + x[0] + '.webp" alt="" decoding="async" data-g="' + i + '" data-j="' + j + '"' + (x[1] ? ' style="object-position:' + x[1] + '"' : "") + ">"; }).join("");
     }).join("") + "</div>" +
     '<div class="wk__cards">' + list.map(function (p) {
       var k = PICK[p.slug];
@@ -54,6 +54,11 @@
   var rows = [].slice.call(box.querySelectorAll(".wk__row"));
   var deck = box.querySelector(".wk__cards"), cards = [].slice.call(deck.querySelectorAll(".wk__c"));
   var pv = box.querySelector(".wk__pv"), pvs = [].slice.call(pv.querySelectorAll("img"));
+  /* 속도 점검(12/01): 프로젝트별 첫 컷만 바로, 나머지 컷은 페이지가 다 뜬 뒤 한가할 때(또는 그 행에 마우스를 올렸을 때) 받는다. 모바일은 오른쪽 자리가 없어 안 받음 */
+  var fill = function (g) { pvs.forEach(function (im) { if (im.dataset.src && (g == null || +im.dataset.g === g)) { im.src = im.dataset.src; im.removeAttribute("data-src"); } }); };
+  var DESK = matchMedia("(min-width: 761px)");
+  var idle = function () { if (DESK.matches) (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { fill(); }, { timeout: 4000 }); };
+  if (document.readyState === "complete") idle(); else addEventListener("load", idle);
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
   var M = matchMedia("(max-width: 760px)");
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -80,7 +85,7 @@
   setInterval(function () { if (hov < 0 && ready && on && !document.hidden) { auto = (auto + 1) % pvs.length; paint(); } }, 4000);
   if (matchMedia("(hover: hover)").matches) {
     rows.forEach(function (r, i) {
-      r.addEventListener("mouseenter", function () { if (ready) show(i); });
+      r.addEventListener("mouseenter", function () { fill(i); if (ready) show(i); });
       r.addEventListener("focus", function () { show(i); });
       r.addEventListener("blur", function () { show(-1); });
     });

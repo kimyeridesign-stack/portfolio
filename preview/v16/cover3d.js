@@ -516,11 +516,12 @@ function initCover(font) {
 async function init() {
   /* 큰 제목을 캔버스에 그리기 전에 그 글꼴이 실제로 받아졌는지 기다린다.
      fonts.ready만 기다리면 글꼴을 아직 요청도 안 한 순간에 끝나 버려, 다른 글꼴로 그린 글자를 가로로 늘려 붙이는 일이 생겼다(예리 12/01 "감도가 바뀌었다") */
+  /* 속도 점검(12/01): 페이지 전체 글꼴(fonts.ready)까지 기다리지 않고, 표지 제목 글꼴과 3D 글자 글꼴만 동시에 받는다 */
+  const fp = loadFont();
   try {
-    await document.fonts.ready;
     await Promise.all(TXT.map(sel => { const el = cover && cover.querySelector(sel); if (!el) return 0; const cs = getComputedStyle(el); return document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, el.textContent); }));
   } catch (e) {}
-  let font; try { font = await loadFont(); } catch (e) { console.warn("cover3d: font", e); return; }
+  let font; try { font = await fp; } catch (e) { console.warn("cover3d: font", e); return; }
   initCover(font);
 }
 init();
