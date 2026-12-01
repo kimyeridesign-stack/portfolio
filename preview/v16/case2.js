@@ -160,6 +160,9 @@
     if (im.complete && im.naturalWidth) on(); else { im.addEventListener("load", on, { once: true }); im.addEventListener("error", on, { once: true }); }
   });
   /* 메뉴: 내려갈 때 숨고 올릴 때 보임 */
+  /* 홈 표지와 같은 첫 화면: 메뉴는 숨겼다가 화면 70%를 지나면 나온다(대표 이미지를 덮지 않게) */
+  var dock0 = document.querySelector(".dock");
+  if (dock0) { document.body.classList.add("has-cover"); var dk = function () { dock0.classList.toggle("show", scrollY > innerHeight * 0.7); }; addEventListener("scroll", dk, { passive: true }); dk(); }
   var dock = document.querySelector(".dock"), ly = scrollY;
   if (dock) addEventListener("scroll", function () {
     var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 4;

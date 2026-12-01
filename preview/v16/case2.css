@@ -2,7 +2,7 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; }
+[data-cv2] { display: block; --media-r: 0; } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -45,7 +45,7 @@
 .c2-rows { display: flex; flex-direction: column; gap: var(--cg); padding: 0 var(--gut); margin-top: var(--sp-l); }
 /* 칸 폭 = 이미지 가로세로비(--a) 비율 → 한 행 높이가 같고 아무것도 잘리지 않는다 */
 .c2-row { display: flex; gap: var(--cg); align-items: flex-start; }
-.c2-m { flex: var(--a, 1) 1 0%; min-width: 0; margin: 0; position: relative; overflow: hidden; border-radius: var(--r); background: transparent; isolation: isolate; }
+.c2-m { flex: var(--a, 1) 1 0%; min-width: 0; margin: 0; position: relative; overflow: hidden; border-radius: var(--media-r); background: transparent; isolation: isolate; }
 .c2-m > img, .c2-m > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .c2-win__col { will-change: transform; }
 .c2-win__col img { display: block; width: 100%; height: auto; }
@@ -56,8 +56,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 
 /* 3D 무대: 판 없이 전체폭, 페이지 바탕색 */
 [data-cv2] .kit.is-3d { height: 170vh; margin: 0; }
-[data-cv2] .kit__stage { border-radius: var(--r); background: #000; height: 100svh; }
+[data-cv2] .kit__stage { border-radius: var(--media-r); background: #000; height: 100svh; }
 [data-cv2] .kit.is-3d + .kit-fb { display: none; }
+[data-cv2] .pst__in { border-radius: var(--media-r); }
 /* 이벤트 포스터 무대: 1~12 전체폭, 세 장 높이를 폭에 맞춰 키우고 좌우 끝을 그리드 여백에 */
 .c2-poster .pst { margin-top: 0; --gap: var(--cg); --h: min(82vh, calc((100vw - var(--gut) * 2 - var(--cg) * 2 - 24px) / 2.207)); padding: clamp(16px, 2.6vh, 28px) var(--gut); justify-content: center; }
 
