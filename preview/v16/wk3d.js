@@ -84,7 +84,8 @@
     paint();
   };
   paint();
-  setInterval(function () { if (hov < 0 && ready && on && !document.hidden) { auto = (auto + 1) % pvs.length; paint(); } }, 4000);
+  /* 자동 순환은 프로젝트 수(그룹 6개)만큼만. pvs는 컷 전체(27장)라 예전엔 빈 틱이 생겼음 */
+  setInterval(function () { if (hov < 0 && ready && on && !document.hidden) { auto = (auto + 1) % rows.length; paint(); } }, 4000);
   if (matchMedia("(hover: hover)").matches) {
     rows.forEach(function (r, i) {
       r.addEventListener("mouseenter", function () { fill(i); if (ready) show(i); });
