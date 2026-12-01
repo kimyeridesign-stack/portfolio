@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const box = document.querySelector(".about__photo");
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
@@ -20,31 +21,29 @@ async function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x000000, 0);
   const cv = renderer.domElement; cv.className = "about__3d"; cv.setAttribute("aria-hidden", "true");
 
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.6;
+  scene.environmentIntensity = 0.75;
 
-  // 앞쪽 따뜻한 키 + 양옆 분홍·하늘 테두리 빛(표지 3D 글자 반사판 색과 맞춤)
-  const key = new THREE.DirectionalLight(0xfff1e4, 1.15); key.position.set(1.5, 2.5, 4); scene.add(key);
-  const rimL = new THREE.DirectionalLight(0xffc2e2, 1.1); rimL.position.set(-4, 1.5, -2.5); scene.add(rimL);
-  const rimR = new THREE.DirectionalLight(0xbfe4ff, 1.1); rimR.position.set(4, 2, -2.5); scene.add(rimR);
+  // 밝고 부드러운 스튜디오 빛: 위앞 큰 키 + 아래에서 받쳐 주는 반사 + 뒤 흰 테두리(색 섞지 않음)
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e2dc, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 1.3); key.position.set(1.2, 2.5, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.6); rim.position.set(-1.5, 2.5, -3); scene.add(rim);   // 검은 머리 윤곽이 검은 배경에서 읽히게
 
   const gltf = await new GLTFLoader().loadAsync(GLB);
   const model = gltf.scene;
   model.traverse(o => {
     if (!o.isMesh) return;
     const m = o.material;
-    // 매끈한 말랑 플라스틱: 울퉁불퉁하게 만드는 노멀맵·거칠기맵은 버리고 색만 쓴다. 얇은 광택 막으로 장난감 느낌
-    const p = new THREE.MeshPhysicalMaterial({
-      map: m.map, roughness: 0.48, metalness: 0,
-      clearcoat: 0.35, clearcoatRoughness: 0.35,
-      sheen: 0.2, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffffff),
-    });
+    // 매트한 클레이: 울퉁불퉁하게 만드는 노멀맵·거칠기맵은 버리고 색만 쓴다. 번들거림 없이 부드러운 그라데이션만
+    // 색 지도 조각 경계가 밉맵에서 번져 머리카락에 흰 점이 생기지 않게 밉맵을 끈다
+    if (m.map) { m.map.generateMipmaps = false; m.map.minFilter = THREE.LinearFilter; m.map.needsUpdate = true; }
+    const p = new THREE.MeshStandardMaterial({ map: m.map, roughness: 0.82, metalness: 0, envMapIntensity: 0.8 });
     o.material = p; m.dispose();
   });
 
@@ -58,18 +57,47 @@ async function start() {
   const g = sh.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, "rgba(255,255,255,.2)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.scale.y = 0.3; shadow.position.y = -0.78; scene.add(shadow);
+  shadow.rotation.x = -Math.PI / 2; shadow.scale.y = 0.3; shadow.position.y = -0.82; scene.add(shadow);
 
   const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 50);
   const fit = () => {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h;
-    // 머리(가로 s.x·k)가 칸 폭의 약 80%(캔버스는 칸의 1.5배 폭)를 채우도록. 위아래는 머리+그림자가 다 들어오게
-    const vw = s.x * k * 1.9, vh = 1.7;
+    // 얼굴+둘레 오브제가 캔버스(칸보다 크게 잡힘, css) 가운데에 들어오도록. 얼굴이 칸 폭을 거의 채운다
+    const vw = 2.3, vh = 1.8;
     const tf = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const d = Math.max(vh / 2 / tf, vw / 2 / (tf * cam.aspect));
-    cam.position.set(0, 0.05, d); cam.lookAt(0, -0.1, 0); cam.updateProjectionMatrix();
+    cam.position.set(0, 0.04, d); cam.lookAt(0, -0.02, 0); cam.updateProjectionMatrix();
   };
+
+  // 얼굴 둘레에 크고 작은 오브제(표지 3D 글자와 같은 재질 계열): 앞뒤 깊이를 달리해 각자 박자로 둥실
+  const ck = document.createElement("canvas"); ck.width = ck.height = 256;
+  const cx = ck.getContext("2d"); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { cx.fillStyle = (i + j) % 2 ? "#9d8cff" : "#bfe6ff"; cx.fillRect(i * 32, j * 32, 32, 32); }
+  const ckT = new THREE.CanvasTexture(ck); ckT.colorSpace = THREE.SRGBColorSpace; ckT.wrapS = ckT.wrapT = THREE.RepeatWrapping; ckT.repeat.set(2, 1);
+  const P = o => new THREE.MeshPhysicalMaterial(o);
+  const mats = {
+    jelly: P({ color: 0xe8ff6e, transmission: 0.7, thickness: 0.6, roughness: 0.05, ior: 1.45, attenuationColor: new THREE.Color(0xc8ff3a), attenuationDistance: 0.6, clearcoat: 1, clearcoatRoughness: 0.03 }),
+    checker: P({ map: ckT, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25 }),
+    cream: P({ color: 0xfff3bf, roughness: 0.85, sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffffff) }),
+    chrome: P({ color: 0xe3e6ec, metalness: 1, roughness: 0.14 }),
+    pink: P({ color: 0xff9ec7, roughness: 0.9, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd9ea) }),
+    orange: P({ color: 0xff8a3d, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.15 }),
+  };
+  const capsule = new THREE.CapsuleGeometry(0.11, 0.2, 12, 24), ball = new THREE.SphereGeometry(1, 40, 28), cube = new RoundedBoxGeometry(1, 1, 1, 6, 0.28), ring = new THREE.TorusGeometry(0.1, 0.045, 24, 48);
+  // [지오메트리, 재질, 크기, x, y, z]: 얼굴(지름 약 1.3) 왼쪽 위·오른쪽 아래가 크고, 나머지는 작게
+  const props = [
+    [capsule, "jelly", 1.0, -0.66, 0.45, 0.25],
+    [ball, "checker", 0.17, 0.8, -0.32, 0.25],
+    [cube, "cream", 0.2, -0.64, -0.5, -0.1],
+    [ring, "chrome", 0.9, 0.7, 0.55, -0.3],
+    [ball, "pink", 0.06, -0.35, 0.78, 0.3],
+    [cube, "orange", 0.08, 0.42, -0.68, 0.45],
+    [ball, "jelly", 0.05, 0.95, 0.12, -0.4],
+  ].map(([geo, mk, sc, x, y, z], i) => {
+    const m = new THREE.Mesh(geo, mats[mk]); m.scale.setScalar(sc); m.position.set(x, y, z);
+    m.rotation.set(i * 0.7, i * 1.1, i * 0.4); m.userData = { x, y, z, ph: i * 1.7, sp: 0.6 + (i % 3) * 0.18 }; scene.add(m); return m;
+  });
+
   box.appendChild(cv); fit();
   new ResizeObserver(fit).observe(cv);
 
@@ -91,6 +119,9 @@ async function start() {
     pivot.rotation.y = cur.x * 0.6 + Math.sin(t * 0.35) * 0.1;
     pivot.rotation.x = cur.y * 0.25;
     pivot.rotation.z = Math.sin(t * 0.8 + 0.8) * 0.07;   // 둥실 뜨면서 좌우로 갸웃
+    for (const m of props) { const u = m.userData;
+      m.position.set(u.x + cur.x * 0.05 * (u.z + 0.6), u.y + Math.sin(t * u.sp + u.ph) * 0.05 - cur.y * 0.03 * (u.z + 0.6), u.z);
+      m.rotation.x += 0.0025; m.rotation.y += 0.004; }
     const f = 1 - bob * 2.5; shadow.scale.set(f, f * 0.3, 1); shadow.material.opacity = f;
     renderer.render(scene, cam);
   };
