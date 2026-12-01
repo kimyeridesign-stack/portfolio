@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 1380" shape-rendering="geometricPrecision">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfcfd1"/><stop offset=".04" stop-color="#f4f4f5"/><stop offset=".5" stop-color="#e6e6e8"/><stop offset=".96" stop-color="#f4f4f5"/><stop offset="1" stop-color="#c4c4c6"/>
+    </linearGradient>
+  </defs>
+  <!-- 몸체(은색 테) : 화면 자리(21,89 ~ 639,1279)는 뚫어 둔다 -->
+  <path fill-rule="evenodd" fill="url(#rim)" d="M78 1h508a77 77 0 0 1 77 77v1224a77 77 0 0 1-77 77H78a77 77 0 0 1-77-77V78A77 77 0 0 1 78 1Z M21 89v1190h618V89Z"/>
+  <path fill="none" stroke="#a9a9ac" stroke-width="1.5" d="M78 1.75h508a76.25 76.25 0 0 1 76.25 76.25v1224a76.25 76.25 0 0 1-76.25 76.25H78A76.25 76.25 0 0 1 1.75 1302V78A76.25 76.25 0 0 1 78 1.75Z"/>
+  <!-- 검은 베젤 -->
+  <path fill-rule="evenodd" fill="#050505" d="M72 9h520a64 64 0 0 1 64 64v1234a64 64 0 0 1-64 64H72a64 64 0 0 1-64-64V73A64 64 0 0 1 72 9Z M21 89v1190h618V89Z"/>
+  <!-- 상태바 -->
+  <path fill="#f2f2f4" d="M74 21h512a53 53 0 0 1 53 53v15H21V74a53 53 0 0 1 53-53Z"/>
+  <text x="52" y="66" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#111" letter-spacing="-0.3">12:45</text>
+  <circle cx="332" cy="55" r="13" fill="#0b0b0d"/><circle cx="328" cy="51" r="3.5" fill="#2a2f3a"/>
+  <!-- 와이파이 -->
+  <g fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round">
+    <path d="M509 50a26 26 0 0 1 32 0"/><path d="M514.5 56.5a17 17 0 0 1 21 0"/>
+  </g>
+  <circle cx="525" cy="63" r="3.4" fill="#111"/>
+  <!-- 신호 -->
+  <g fill="#111"><rect x="551" y="59" width="4" height="7" rx="1"/><rect x="557.5" y="54" width="4" height="12" rx="1"/><rect x="564" y="49" width="4" height="17" rx="1"/><rect x="570.5" y="44" width="4" height="22" rx="1" opacity=".35"/></g>
+  <!-- 배터리 -->
+  <rect x="582" y="42" width="44" height="26" rx="13" fill="#111"/>
+  <text x="604" y="61" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">100</text>
+  <!-- 내비게이션 바 -->
+  <path fill="#f2f2f4" d="M21 1279h618v14a53 53 0 0 1-53 53H74a53 53 0 0 1-53-53Z"/>
+  <g fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M189 1300v24M198 1300v24M207 1300v24"/>
+    <rect x="320" y="1300" width="24" height="24" rx="10"/>
+    <path d="M482 1300l-11 12 11 12"/>
+  </g>
+</svg>

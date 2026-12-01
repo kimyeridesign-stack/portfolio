@@ -317,8 +317,11 @@ function paintText(cv, dpr, R) {
       try { x.letterSpacing = L.cs.letterSpacing; } catch (e) {}
       x.fillStyle = INK; x.textBaseline = "alphabetic";
       const m = x.measureText(L.text), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
-      const sx = (L.r - L.l) / m.width, by = L.top - R.top + L.h * a / (a + d);
-      x.save(); x.translate(L.l - R.left, by); x.scale(sx, 1); x.fillText(L.text, 0, 0); x.restore();
+      /* 화면 글자(DOM) 자리와 크기에 가로·세로 모두 맞춘다. 캔버스 글꼴 크기가 화면과 어긋나도(예리 PC에서 납작하게 늘어남) 비율이 깨지지 않게,
+         가로 배율이 세로와 크게 다르면 세로 배율로 통일하고 가운데 맞춤 */
+      const sy = L.h / (a + d), sx0 = (L.r - L.l) / m.width, sx = Math.abs(sx0 / sy - 1) < 0.12 ? sx0 : sy;
+      const ox = (L.r - L.l - m.width * sx) / 2, by = L.top - R.top + a * sy;
+      x.save(); x.translate(L.l - R.left + ox, by); x.scale(sx, sy); x.fillText(L.text, 0, 0); x.restore();
     }
   }
 }
@@ -329,10 +332,10 @@ const LAYOUT_D = [
   { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
   { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
   { x: 0.865, y: 0.24, h: 0.15, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
-  { x: 0.6, y: 0.915, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
-  { x: 0.935, y: 0.66, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
-  { x: 0.8, y: 0.92, h: 0.13, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
-  { x: 0.44, y: 0.9, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
+  { x: 0.665, y: 0.88, h: 0.11, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.9, y: 0.62, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
+  { x: 0.83, y: 0.88, h: 0.105, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
+  { x: 0.52, y: 0.885, h: 0.09, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
 ];
 const LAYOUT_M = [
   { x: 0.17, y: 0.18, h: 0.085, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
@@ -392,7 +395,8 @@ function initCover(font) {
     L.forEach((o, i) => {
       o.s = LAY[i]; o.hp = o.s.h * H * (mobile ? 1.45 : 1.7); o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
       let hx = o.s.x * W, hy = o.s.y * H;
-      for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 0.75, o.hp * 0.5); if (!p) break; hx = p[0]; hy = p[1]; }
+      for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 0.8, o.hp * (o.s.y > 0.7 ? 0.62 : 0.5)); if (!p) break; hx = p[0]; hy = p[1]; }
+      hx = Math.max(o.hw * 1.15 + 6, Math.min(W - o.hw * 1.15 - 6, hx)); hy = Math.max(top + o.hp * 0.6, Math.min(H - o.hp * 0.62, hy));   // 화면 안에 온전히
       o.home = [hx, hy];
       if (o.born && !o.drag) { o.pos = o.home.slice(); }
     });
@@ -461,7 +465,7 @@ function initCover(font) {
         if (out) { o.vel[0] += (out[0] - o.pos[0]) * 6 * dt; o.vel[1] += (out[1] - o.pos[1]) * 6 * dt; }
         o.pos[0] += o.vel[0] * dt; o.pos[1] += o.vel[1] * dt;
       }
-      const bx0 = o.rp * 0.3, bx1 = W - o.rp * 0.3, by0 = top + o.hp * 0.2, by1 = H - o.hp * 0.08;
+      const bx0 = o.hw * 1.15 + 6, bx1 = W - o.hw * 1.15 - 6, by0 = top + o.hp * 0.6, by1 = H - o.hp * 0.62;   // 떠다녀도 화면 밖으로 안 잘리게(예리 12/01)
       if (o.pos[0] < bx0) { o.pos[0] = bx0; o.vel[0] = Math.abs(o.vel[0]) * 0.5; } if (o.pos[0] > bx1) { o.pos[0] = bx1; o.vel[0] = -Math.abs(o.vel[0]) * 0.5; }
       if (o.pos[1] < by0) { o.pos[1] = by0; o.vel[1] = Math.abs(o.vel[1]) * 0.5; } if (o.pos[1] > by1) { o.pos[1] = by1; o.vel[1] = -Math.abs(o.vel[1]) * 0.5; }
       o.spin *= Math.pow(0.25, dt);
