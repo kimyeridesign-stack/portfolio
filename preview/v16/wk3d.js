@@ -10,7 +10,7 @@
   /* 프로젝트마다 가장 완성도 높은 원본 컷 하나(고해상도). w, h: 원본 크기, d: 흩어졌을 때 자리(화면 대비 x, y, 깊이 px), r: 더미 기울기 */
   var PICK = {
     "social-content": { src: "../v12/img/strip/s-crocs-3", w: 1080, h: 1350, d: [-0.31, -0.2, -160], r: -13 },
-    "detail-pages":   { src: "../v12/img/detail-pages/braun", w: 1800, h: 2303, pos: "50% 0%", d: [0.32, 0.17, 60], r: 19 },
+    "detail-pages":   { src: "../v12/img/detail-pages/braun-m1", w: 1080, h: 1350, pos: "50% 0%", d: [0.32, 0.17, 60], r: 19 },
     "cheremimaka":    { src: "../v12/img/strip/hero", w: 1920, h: 1080, pos: "62% 50%", d: [0.03, -0.3, -460], r: -27 },
     "kt-jinro":       { src: "../v12/img/kt-jinro/hero", w: 1800, h: 1367, d: [0.36, -0.22, -320], r: 8 },
     "welcome-kit":    { src: "../v12/img/welcome-kit/hero", w: 1800, h: 1013, pos: "38% 50%", d: [-0.29, 0.2, -120], r: -6 },
@@ -47,16 +47,19 @@
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var FOC = 1100;   // 원근 거리(px)
 
-  /* PC: 마우스 올린 행의 대표 컷을 오른쪽 빈 자리에(표가 다 정렬된 뒤에만) */
-  var ready = false;
-  var show = function (i) { pvs.forEach(function (im, k) { im.classList.toggle("on", k === i); }); tbl.classList.toggle("is-pv", i >= 0); };
+  /* 오른쪽 자리: 늘 대표 컷 하나가 떠 있고(4초마다 천천히 다음 프로젝트로), PC에서 행에 마우스를 올리면 그 프로젝트 컷으로 바뀐다 */
+  var ready = false, hov = -1, auto = 0;
+  var paint = function () { var i = hov >= 0 ? hov : auto; pvs.forEach(function (im, k) { im.classList.toggle("on", k === i); }); tbl.classList.toggle("is-pv", hov >= 0); };
+  var show = function (i) { hov = i; paint(); };
+  paint();
+  setInterval(function () { if (hov < 0 && ready && on && !document.hidden) { auto = (auto + 1) % pvs.length; paint(); } }, 4000);
   if (matchMedia("(hover: hover)").matches) {
     rows.forEach(function (r, i) {
       r.addEventListener("mouseenter", function () { if (ready) show(i); });
       r.addEventListener("focus", function () { show(i); });
       r.addEventListener("blur", function () { show(-1); });
     });
-    tbl.addEventListener("mouseleave", function () { show(-1); });
+    tbl.addEventListener("mouseleave", function () { if (hov >= 0) auto = hov; show(-1); });
   }
 
   var on = false, raf = 0, t0 = performance.now();
@@ -94,6 +97,7 @@
     /* 오른쪽 자리에 반듯한 더미로 모인 뒤, 더미째 사라진다(낱장이 겹쳐 비치지 않게) */
     var fade = 1 - seg(land, 0.72, 1);
     deck.style.opacity = fade.toFixed(3); deck.style.visibility = fade < 0.01 ? "hidden" : "";
+    pv.style.opacity = (1 - fade).toFixed(3);   // 더미가 사라지는 자리에 대표 컷이 남는다
     /* WORK: 가운데 크게 → 표 위 남는 자리로 작아지며 올라감 */
     var tb = tbl.getBoundingClientRect(), th = ttl.offsetHeight || 1;
     var room = tb.top - pr.top - 56, ts = lerp(1, clamp(room / th, 0.2, 1), land);
@@ -106,7 +110,7 @@
     });
     tbl.classList.toggle("is-on", tx > 0.02);
     ready = p > 0.84;
-    if (!ready) show(-1);
+    if (!ready && hov >= 0) show(-1);
     if (on && !RM && burst > 0 && land < 1) raf = requestAnimationFrame(frame);
   }
   function tick() { if (!raf) raf = requestAnimationFrame(frame); }

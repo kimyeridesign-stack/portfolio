@@ -74,32 +74,49 @@ async function start() {
     cam.position.set(0, 0.04, d); cam.lookAt(0, -0.02, 0); cam.updateProjectionMatrix();
   };
 
-  // 얼굴 둘레에 크고 작은 오브제(표지 3D 글자와 같은 재질 계열): 앞뒤 깊이를 달리해 각자 박자로 둥실
-  const ck = document.createElement("canvas"); ck.width = ck.height = 256;
-  const cx = ck.getContext("2d"); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { cx.fillStyle = (i + j) % 2 ? "#9d8cff" : "#bfe6ff"; cx.fillRect(i * 32, j * 32, 32, 32); }
-  const ckT = new THREE.CanvasTexture(ck); ckT.colorSpace = THREE.SRGBColorSpace; ckT.wrapS = ckT.wrapT = THREE.RepeatWrapping; ckT.repeat.set(2, 1);
-  const P = o => new THREE.MeshPhysicalMaterial(o);
-  const mats = {
-    jelly: P({ color: 0xe8ff6e, transmission: 0.7, thickness: 0.6, roughness: 0.05, ior: 1.45, attenuationColor: new THREE.Color(0xc8ff3a), attenuationDistance: 0.6, clearcoat: 1, clearcoatRoughness: 0.03 }),
-    checker: P({ map: ckT, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25 }),
-    cream: P({ color: 0xfff3bf, roughness: 0.85, sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffffff) }),
-    chrome: P({ color: 0xe3e6ec, metalness: 1, roughness: 0.14 }),
-    pink: P({ color: 0xff9ec7, roughness: 0.9, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd9ea) }),
-    orange: P({ color: 0xff8a3d, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.15 }),
+  // 얼굴 둘레에 디자인 툴 아이콘(커서·펜툴·T·컬러칩·레이어·베지어 핸들)을 캐릭터와 같은 말랑한 매트 재질로 띄운다
+  const P = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.62, metalness: 0, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff) });
+  const C = { white: 0xf7f5f2, cream: 0xfff3bf, lilac: 0xa996ff, sky: 0x9fd8ff, pink: 0xff9ec7, lime: 0xd6f56a, orange: 0xff8a4c };
+  const ext = (pts, holes = [], depth = 0.26) => {
+    const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    for (const [hx, hy, hr] of holes) { const h = new THREE.Path(); h.absarc(hx, hy, hr, 0, Math.PI * 2, true); sh.holes.push(h); }
+    const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 8, curveSegments: 24 });
+    g.center(); return g;
   };
-  const capsule = new THREE.CapsuleGeometry(0.11, 0.2, 12, 24), ball = new THREE.SphereGeometry(1, 40, 28), cube = new RoundedBoxGeometry(1, 1, 1, 6, 0.28), ring = new THREE.TorusGeometry(0.1, 0.045, 24, 48);
-  // [지오메트리, 재질, 크기, x, y, z]: 얼굴(지름 약 1.3) 왼쪽 위·오른쪽 아래가 크고, 나머지는 작게
+  const mesh = (g, c) => new THREE.Mesh(g, P(c));
+  // 마우스 커서
+  const cursor = mesh(ext([[0, 0], [0, -1], [0.27, -0.76], [0.46, -1.16], [0.62, -1.08], [0.43, -0.69], [0.78, -0.69]]), C.white);
+  // 펜툴 펜촉(가운데 구멍)
+  const pen = mesh(ext([[-0.34, 0.55], [0.34, 0.55], [0.34, 0.12], [0.06, -0.62], [-0.06, -0.62], [-0.34, 0.12]], [[0, 0.02, 0.1]]), C.lilac);
+  // 텍스트 툴 T
+  const text = mesh(ext([[-0.5, 0.5], [0.5, 0.5], [0.5, 0.26], [0.13, 0.26], [0.13, -0.5], [-0.13, -0.5], [-0.13, 0.26], [-0.5, 0.26]]), C.orange);
+  // 컬러칩 부채
+  const swatch = new THREE.Group();
+  [C.pink, C.orange, C.lime, C.sky].forEach((c, i) => {
+    const g = new RoundedBoxGeometry(0.3, 0.95, 0.06, 4, 0.05); g.translate(0, 0.42, 0);
+    const m = mesh(g, c); m.rotation.z = 0.5 - i * 0.33; m.position.z = i * 0.07; swatch.add(m);
+  });
+  swatch.children.forEach(m => m.position.y -= 0.35);
+  // 레이어 판 3장
+  const layers = new THREE.Group();
+  [C.cream, C.lilac, C.white].forEach((c, i) => { const m = mesh(new RoundedBoxGeometry(0.85, 0.08, 0.85, 4, 0.04), c); m.position.y = (i - 1) * 0.2; layers.add(m); });
+  // 베지어 핸들: 가운데 앵커 + 양쪽 손잡이
+  const bez = new THREE.Group();
+  const bar = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.1, 16), C.white); bar.rotation.z = Math.PI / 2; bez.add(bar);
+  const anchor = mesh(new RoundedBoxGeometry(0.22, 0.22, 0.22, 4, 0.05), C.white); anchor.rotation.z = Math.PI / 4; bez.add(anchor);
+  for (const sx of [-0.56, 0.56]) { const k = mesh(new THREE.SphereGeometry(0.09, 32, 20), C.lime); k.position.x = sx; bez.add(k); }
+
+  // [오브제, 크기, x, y, z, 기본 기울기(x,y,z)]: 왼쪽 위 커서·오른쪽 아래 컬러칩이 크고, 나머지는 작게
   const props = [
-    [capsule, "jelly", 1.0, -0.66, 0.45, 0.25],
-    [ball, "checker", 0.17, 0.8, -0.32, 0.25],
-    [cube, "cream", 0.2, -0.64, -0.5, -0.1],
-    [ring, "chrome", 0.9, 0.7, 0.55, -0.3],
-    [ball, "pink", 0.06, -0.35, 0.78, 0.3],
-    [cube, "orange", 0.08, 0.42, -0.68, 0.45],
-    [ball, "jelly", 0.05, 0.95, 0.12, -0.4],
-  ].map(([geo, mk, sc, x, y, z], i) => {
-    const m = new THREE.Mesh(geo, mats[mk]); m.scale.setScalar(sc); m.position.set(x, y, z);
-    m.rotation.set(i * 0.7, i * 1.1, i * 0.4); m.userData = { x, y, z, ph: i * 1.7, sp: 0.6 + (i % 3) * 0.18 }; scene.add(m); return m;
+    [cursor, 0.32, -0.56, 0.5, 0.25, [0.25, 0.6, 0.25]],
+    [swatch, 0.38, 0.78, -0.3, 0.2, [0.15, -0.4, -0.1]],
+    [layers, 0.28, -0.56, -0.5, -0.05, [0.55, 0.6, 0.1]],
+    [pen, 0.28, 0.72, 0.5, -0.25, [0.2, -0.65, -0.5]],
+    [text, 0.17, -0.12, 0.8, 0.3, [0.25, 0.6, 0.15]],
+    [bez, 0.32, 0.4, -0.7, 0.45, [0.3, -0.3, 0.25]],
+  ].map(([m, sc, x, y, z, r], i) => {
+    m.scale.setScalar(sc); m.position.set(x, y, z); m.rotation.set(...r);
+    m.userData = { x, y, z, r, ph: i * 1.7, sp: 0.6 + (i % 3) * 0.18 }; scene.add(m); return m;
   });
 
   box.appendChild(cv); fit();
@@ -125,7 +142,7 @@ async function start() {
     pivot.rotation.z = Math.sin(t * 0.8 + 0.8) * 0.07;   // 둥실 뜨면서 좌우로 갸웃
     for (const m of props) { const u = m.userData;
       m.position.set(u.x + cur.x * 0.05 * (u.z + 0.6), u.y + Math.sin(t * u.sp + u.ph) * 0.05 - cur.y * 0.03 * (u.z + 0.6), u.z);
-      m.rotation.x += 0.0025; m.rotation.y += 0.004; }
+      m.rotation.set(u.r[0] + Math.sin(t * 0.5 + u.ph) * 0.12, u.r[1] + Math.sin(t * 0.4 + u.ph) * 0.25, u.r[2] + Math.sin(t * 0.45 + u.ph * 0.7) * 0.08); }   // 빙빙 돌지 않고 살랑살랑만
     const f = 1 - bob * 2.5; shadow.scale.set(f, f * 0.3, 1); shadow.material.opacity = f;
     renderer.render(scene, cam);
   };
