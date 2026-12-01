@@ -222,7 +222,7 @@
     }
     /* 디지털 디자인은 첫 장 그림이 없어서, 상세페이지 대표 컷 세 장을 첫 화면 아래에 건다(톤 통일 12/01: 첫 화면에 작업이 보이게) */
     if (p.slug === "digital-design") html += '<div class="chero3">' + ["cetaphil", "dolcegusto", "braun"].map(function (b, i) { return '<figure><img src="img/dp/' + b + '-1.webp" width="1080" height="1350" alt="' + esc(p.kor) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"></figure>'; }).join("") + "</div>";
-    if (p.slug === "event-poster") html += '<div class="cposter">' + posters(p.kor) + "</div>";   // 바람에 흩날리는 3D 포스터 세 장(poster3d.js, 예리 12/01 홈에서 상세 표지로 옮김)
+    if (p.slug === "event-poster") html += '<div class="cposter">' + posters(p.kor).replace('class="pst rv"', 'class="pst"') + "</div>";   // 바람에 흩날리는 3D 포스터 세 장(poster3d.js, 예리 12/01 홈에서 상세 표지로 옮김)
     html += '<div class="clead"><p class="clead__p rv">' + flat(p.summary) + "</p>" + (p.result ? '<p class="clead__r rv">' + flat(p.result) + "</p>" : "") + "</div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
@@ -732,7 +732,7 @@
   }, { passive: true });
   var fade = function () {
     cs.querySelectorAll("img:not(.fi)").forEach(function (im) {
-      if (im.closest(".dpc__roll")) return;
+      if (im.closest(".dpc__roll, .chero, .chero3, .cposter")) return;   /* 첫 화면 대표 이미지는 페이드 없이 디코드되는 즉시(느린 망 LCP) */
       im.classList.add("fi");
       var on = function () { im.classList.add("ld"); };
       if (im.complete && im.naturalWidth) requestAnimationFrame(on); else { im.addEventListener("load", on, { once: true }); im.addEventListener("error", on, { once: true }); }
