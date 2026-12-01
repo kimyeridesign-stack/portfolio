@@ -51,7 +51,7 @@
     }).join("") + "</div>";
   };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
-  var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
+  var PSEQ = { samsung: [["tip-cover"], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
 
   var card = function (it, alt) {
@@ -209,6 +209,7 @@
         var its = rowItems(s.rows);
         if (s.h === "THERAFLU") its.splice(2, 0, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" });   // 홈에 쓰던 테라플루 릴스 원본
         var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit || (typeof it === "string" && /reel/.test(it)); };   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
+        its = its.filter(function (it) { return !it.long; });   // 삼성 아티클 이미지는 원본이 325px라 흐려서 뺌(12/01)
         var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
         if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
         if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
@@ -266,7 +267,7 @@
       return;
     }
     if (g.stage) {
-      var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.76), 760, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
+      var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.64), 680, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
       g.cards.forEach(function (c, k) { c.style.height = SH.toFixed(2) + "px"; c.style.width = (SH * g.a[k]).toFixed(2) + "px"; });
       return;
     }
