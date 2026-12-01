@@ -135,7 +135,7 @@ function init() {
   let SW = 1, SH = 1, mobile = false;
   function fit() {
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
-    renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 34 : 26; cam.updateProjectionMatrix();
+    renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 26;   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.updateProjectionMatrix();
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
@@ -147,7 +147,7 @@ function init() {
     tray.position.set(S * 0.5, T * 1.5, 0);
     plate.position.set(0, H - 0.03, 0);
     /* 카메라: 처음엔 낮은 3/4, 서랍이 빠지면 물러서고, 판이 들리면 위에서 내려다본다 */
-    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 15 : 10.4) + e1 * (mobile ? 13 : 5.2);
+    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 15 : 10.4) + e1 * (mobile ? 12 : 5.2);
     const ty = 0.35 + e2 * 0.25;
     cam.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(0, ty, 0);

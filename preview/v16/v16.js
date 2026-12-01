@@ -11,7 +11,7 @@
     /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 배 밀기 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
     "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster", b: "theraflu" }, { vs: "img/crocs/put-finger", b: "crocs" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster", b: "abbvie" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster", b: "theraflu" }, { vs: "img/crocs/calling-friends", b: "crocs" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster", b: "abbvie" }],   // 높이를 줄인 만큼 영상 두 개 더(테라플루는 2개 그대로)
     "kt-diary": ["kt-diary/hero"],
-    "digital-design": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1"],   // 소셜+상세페이지 합침(예리 12/01). 다음 프로젝트 배경용
+    "digital-design": ["../../../assets/img/social-content/crocs-3", "strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1"],   // 소셜+상세페이지 합침(예리 12/01). 다음 프로젝트 배경용
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "strip/ph14", "../../v16/img/crop/web", "strip/ph2", "strip/ph16"],
     "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab1-2", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -241,7 +241,7 @@
       if (!s.h && !s.rows && !(s.blocks && s.blocks.length)) return;
       var sid = s.h ? s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";   // 앵커: case.html?p=social-content#crocs 처럼 섹션으로 바로
       html += '<section class="sec' + (s.h ? "" : " sec--flush") + '"' + (sid ? ' id="' + sid + '"' : "") + ">";
-      if (s.h) html += '<div class="sec__head rv"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>";
+      var ddS = null;
       if (s.rows && p.slug === "digital-design") {
         /* 소셜(12/01 예리 "어떡하지"): 브랜드마다 영상(릴스·폰)을 먼저 크게 한 줄로, 카드뉴스·포스트는 그 아래 작은 줄로 */
         var its = rowItems(s.rows);
@@ -251,8 +251,19 @@
         its = its.filter(function (it) { return !it.long; });   // 삼성 아티클 이미지는 원본이 325px라 흐려서 뺌(12/01)
         var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
         if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
-        if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
-        if (rest.length) html += strip(rest, p.kor).replace('class="strip rv"', 'class="strip strip--sub rv"');
+        ddS = { stage: stage, rest: rest };
+      }
+      /* 톤 통일(12/02 검수 A·B): 영상이 두 편 이하인 브랜드는 "왼쪽 영상 + 오른쪽 카드 묶음" 한 덩어리(dd). 카드가 없으면 오른쪽에 제목·설명 */
+      var ddOn = !!(ddS && ddS.stage.length && ddS.stage.length <= 2), ddSolo = ddOn && !ddS.rest.length;
+      var headH = s.h ? '<div class="sec__head rv' + (ddSolo ? " dd__head" : "") + '"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>" : "";
+      if (!ddSolo) html += headH;
+      if (s.rows && p.slug === "digital-design") {
+        var stage = ddS.stage, rest = ddS.rest;
+        if (ddOn) html += '<div class="dd' + (ddSolo ? " dd--solo" : "") + '">' + strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage strip--dd rv"') + (ddSolo ? headH : '<div class="dd__cards rv">' + rest.map(function (it) { return card(it, p.kor); }).join("") + "</div>") + "</div>";
+        else {
+          if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
+          if (rest.length) html += strip(rest, p.kor).replace('class="strip rv"', 'class="strip strip--sub rv"');
+        }
       } else if (s.rows) html += strip(rowItems(s.rows), p.kor);
       if (s.blocks && s.blocks[0] && s.blocks[0].m && /^detail-pages\//.test(s.blocks[0].img)) html += dpch(s.blocks[0]);
       else if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
@@ -296,6 +307,29 @@
     cards.forEach(function (c, k) { aspectOf(c, function (a) { g.a[k] = a; if (--left === 0) lay(g); }); });
     grids.push(g); lay(g);
   });
+  /* 디지털 디자인 브랜드 덩어리(dd): 영상 + 카드 묶음이 본문 폭을 꽉 채우는 한 줄 높이를 계산한다.
+     카드는 한 브랜드 안에서 같은 크기, 두 장씩 위아래로 쌓고, 홀수면 첫 장을 두 칸 높이로 크게(남는 줄 없게) */
+  function ddLay(g, W, gap, mob) {
+    var dd = g.t.closest(".dd"), box = dd.querySelector(".dd__cards"), R = box ? [].slice.call(box.children) : [];
+    R.forEach(function (c) { if (c._a == null) { c._a = 0; aspectOf(c, function (a) { c._a = a; ddLay(g, W, gap, innerWidth <= 760); }); } });
+    var known = R.map(function (c) { return c._a; }).filter(Boolean).sort(), A = known.length ? known[known.length >> 1] : 0.8;
+    var n = R.length, feat = n % 2, pairs = n >> 1, sumS = g.a.reduce(function (p, q) { return p + q; }, 0);
+    var setS = function (H) { g.cards.forEach(function (c, k) { c.style.height = H.toFixed(2) + "px"; c.style.width = (H * g.a[k]).toFixed(2) + "px"; }); };
+    if (mob) {
+      setS(Math.min(innerHeight * 0.62, 560));
+      R.forEach(function (c, k) { c.style.width = ""; c.style.height = ""; c.style.aspectRatio = String(A); c.style.gridRow = ""; c.style.gridColumn = feat && k === 0 ? "span 2" : ""; });
+      if (box) { box.style.gridTemplateRows = ""; box.style.gridTemplateColumns = ""; }
+      return;
+    }
+    var dcs = getComputedStyle(dd); W = dd.clientWidth - parseFloat(dcs.paddingLeft) - parseFloat(dcs.paddingRight);
+    if (!n) { setS(Math.min(680, Math.max(420, innerHeight * 0.64))); return; }
+    var cols = g.cards.length + feat + pairs, k1 = sumS + feat * A;
+    var h = (W - gap * (cols - 1) - k1 * gap) / (2 * k1 + pairs * A), H2 = 2 * h + gap;
+    if (H2 > 680) { H2 = 680; h = (H2 - gap) / 2; }
+    setS(H2);
+    box.style.gridTemplateRows = h.toFixed(2) + "px " + h.toFixed(2) + "px";
+    R.forEach(function (c, k) { var f = feat && k === 0; c.style.aspectRatio = ""; c.style.gridColumn = ""; c.style.gridRow = f ? "span 2" : ""; c.style.height = (f ? H2 : h).toFixed(2) + "px"; c.style.width = ((f ? H2 : h) * A).toFixed(2) + "px"; });
+  }
   function lay(g) {
     var cs = getComputedStyle(g.t), W = g.t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     if (W <= 0) return;
@@ -306,6 +340,7 @@
       g.cards.forEach(function (c, k) { c.style.height = ""; c.style.width = (FH * Math.min(g.a[k], 1.9)).toFixed(2) + "px"; });
       return;
     }
+    if (g.stage && g.t.closest(".dd")) return ddLay(g, W, gap, mob);
     if (g.stage) {
       var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.64), 680, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
       g.cards.forEach(function (c, k) { c.style.height = SH.toFixed(2) + "px"; c.style.width = (SH * g.a[k]).toFixed(2) + "px"; });

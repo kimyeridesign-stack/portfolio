@@ -21,9 +21,15 @@
     var i0 = Math.floor(p), f = p - i0, a = its[i0], b = its[Math.min(n - 1, i0 + 1)];
     var c = (a._x + a._w / 2) * (1 - f) + (b._x + b._w / 2) * f;
     row.style.transform = "translate3d(" + (vw / 2 - c).toFixed(1) + "px,0,0)";
+    /* 검수 1차 E: 화면 끝에 걸려 조각으로만 보이는 사진은 감춘다(거의 다 보일 때만 보이게) */
+    var off = vw / 2 - c, m = 24;
+    its.forEach(function (it) {
+      var l = off + it._x, r = l + it._w, vis = Math.max(0, Math.min(r, vw - m) - Math.max(l, m)) / it._w;
+      it.style.opacity = Math.max(0, Math.min(1, (vis - 0.75) / 0.2)).toFixed(3);
+    });
   }
   function req() { if (!raf) raf = requestAnimationFrame(frame); }
-  function mode() { g.classList.toggle("is-on", !mq.matches); if (mq.matches) { row.style.transform = ""; its.forEach(function (it) { it.style.removeProperty("--h"); }); } cur = -1; req(); }
+  function mode() { g.classList.toggle("is-on", !mq.matches); if (mq.matches) { row.style.transform = ""; its.forEach(function (it) { it.style.removeProperty("--h"); it.style.opacity = ""; }); } cur = -1; req(); }
   mq.addEventListener ? mq.addEventListener("change", mode) : mq.addListener(mode);
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", function () { cur = -1; req(); });
   mode();
