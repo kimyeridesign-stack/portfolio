@@ -153,8 +153,7 @@
       return '<div class="only-m rv">' + strip(items.map(function (c) { return c[0]; }), p.kor).replace('class="strip rv"', 'class="strip strip--m' + (wide ? " strip--pan" : "") + '" style="--mh:' + mh + '"') + "</div>";
     };
     /* 웰컴키트 구조도: 3D 구조 영상(kit3d.js) 자리 + 원래 이미지(WebGL이 안 되거나 움직임 줄이기면 이것만 보인다) */
-    var KIT = '<div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"><svg class="kit__lines" aria-hidden="true"></svg>' +
-      '<span class="kit__lab">layer 1</span><span class="kit__lab">layer 2</span><span class="kit__lab">layer 3</span></div></div></div>';
+    var KIT = '<div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div>';
     var block = function (bl) {
       if (bl.img === "welcome-kit/structure") { var b2 = Object.assign({}, bl); b2.img = bl.img + "#"; return KIT + '<div class="kit-fb">' + block(b2).split(bl.img + "#").join(bl.img) + "</div>"; }
       if (bl.img) {

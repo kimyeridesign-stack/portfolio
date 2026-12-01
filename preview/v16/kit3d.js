@@ -1,7 +1,7 @@
 // 웰컴키트 구조 영상(v16): 실물 구조대로 — 흰 슬리브 케이스에서 빨간 탭을 당기면 속 트레이가 서랍처럼 옆으로 빠지고,
 // 트레이를 덮은 투명판(구성품 선 그림)을 들어 올리면 회색 트레이 안 구성품이 보인다. 스크롤에 맞춰 앞뒤로 감긴다.
 // 그림은 structure.webp에서 잘라 낸 것(img/kit-layer1, kit-layer3)과 layer 2에서 선만 남긴 투명 그림(kit-acrylic.png).
-// 이름표는 원본에 있는 글자(layer 1, layer 2, layer 3)만 쓴다.
+// 이름표(layer 1·2·3)와 지시선은 뺐다(12/1 예리). 빨간 탭은 천 고리, 투명판은 트레이 안에 그대로 있고 밖으로 튀어나오지 않는다.
 // WebGL이 안 되거나 움직임 줄이기 설정이면 원래 구조도 이미지를 그대로 둔다.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -76,7 +76,10 @@ function init() {
   item(domeG(), 238, 62, 304, 221, 0.2);
   item(rollG(), 327, 85, 430, 205, 0.24);
   item(slabG(), 486, 70, 530, 210, 0.13);
-  box(tray, 0.26, 0.05, 0.24, W / 2 + 0.12, H * 0.5, 0, std({ color: 0xe5392e, roughness: 0.55 }));
+  /* 빨간 당김 고리: 트레이 끝 벽에 양 끝이 박힌 납작한 천 리본 고리(살짝 아래로 처짐) */
+  const loopG = new THREE.TorusGeometry(0.2, 0.011, 12, 72, Math.PI).rotateZ(-Math.PI / 2).scale(1, 1, 5).rotateX(Math.PI / 2);
+  const loop = new THREE.Mesh(loopG, std({ color: 0xe5392e, roughness: 0.85, side: THREE.DoubleSide }));
+  loop.position.set(W / 2 - 0.01, H * 0.5, 0); loop.rotation.z = -0.18; loop.castShadow = true; tray.add(loop);
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
@@ -86,45 +89,26 @@ function init() {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.4 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  /* 이름표: layer 1 슬리브, layer 2 투명판, layer 3 트레이 */
-  const labs = [...kit.querySelectorAll(".kit__lab")];
-  const svg = kit.querySelector(".kit__lines"), lines = labs.map(() => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); svg.appendChild(l); return l; });
-  const anchors = [[sleeve, -W * 0.28, SH_, -SD / 2], [plate, 0, 0, -PD / 2], [tray, W * 0.3, 0, D / 2]];
-
   let SW = 1, SH = 1, mobile = false;
   function fit() {
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 34 : 26; cam.updateProjectionMatrix();
-    svg.setAttribute("viewBox", `0 0 ${SW} ${SH}`);
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
   const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-  const v = new THREE.Vector3();
   function draw(p) {
     const e1 = ease(seg(p, 0.05, 0.42)), e2 = ease(seg(p, 0.42, 0.74)), ec = ease(seg(p, 0, 0.78));
     const S = W * 0.94 * e1;
     sleeve.position.x = -S * 0.5;
     tray.position.set(S * 0.5, T * 1.5, 0);
-    plate.position.set(0, H - 0.03 + e2 * 0.55, 0);
-    plate.rotation.x = -0.14 * e2;
+    plate.position.set(0, H - 0.03, 0);
     /* 카메라: 처음엔 낮은 3/4, 서랍이 빠지면 물러서고, 판이 들리면 위에서 내려다본다 */
     const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 15 : 10.4) + e1 * (mobile ? 13 : 5.2);
     const ty = 0.35 + e2 * 0.25;
     cam.position.set(Math.sin(az) * Math.cos(el) * dist, ty + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(0, ty, 0);
     renderer.render(scene, cam);
-    const shown = [e1 > 0.5, e2 > 0.5, e2 > 0.5];
-    anchors.forEach((a, i) => {
-      a[0].updateWorldMatrix(true, false);
-      v.set(a[1], a[2], a[3]).applyMatrix4(a[0].matrixWorld).project(cam);
-      const ax = (v.x * 0.5 + 0.5) * SW, ay = (-v.y * 0.5 + 0.5) * SH, down = i === 2;
-      const right = ax + 100 < SW, lx = ax + (right ? 1 : -1) * (mobile ? 10 : 36), ly = ay + (down ? 1 : -1) * (mobile ? 30 : 56);
-      lines[i].setAttribute("x1", ax); lines[i].setAttribute("y1", ay); lines[i].setAttribute("x2", lx); lines[i].setAttribute("y2", ly);
-      lines[i].classList.toggle("on", shown[i]);
-      labs[i].style.transform = `translate(${(right ? lx + 8 : lx - 8).toFixed(1)}px, ${ly.toFixed(1)}px) translate(${right ? "0" : "-100%"}, -50%)`;
-      labs[i].classList.toggle("on", shown[i]);
-    });
   }
 
   const prog = () => { const r = kit.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
