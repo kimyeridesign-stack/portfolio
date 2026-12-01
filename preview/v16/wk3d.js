@@ -57,8 +57,10 @@
   /* 속도 점검(12/01): 프로젝트별 첫 컷만 바로, 나머지 컷은 페이지가 다 뜬 뒤 한가할 때(또는 그 행에 마우스를 올렸을 때) 받는다. 모바일은 오른쪽 자리가 없어 안 받음 */
   var fill = function (g) { pvs.forEach(function (im) { if (im.dataset.src && (g == null || +im.dataset.g === g)) { im.src = im.dataset.src; im.removeAttribute("data-src"); } }); };
   var DESK = matchMedia("(min-width: 761px)");
-  var idle = function () { if (DESK.matches) (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { fill(); }, { timeout: 4000 }); };
-  if (document.readyState === "complete") idle(); else addEventListener("load", idle);
+  /* 페이지가 다 뜬 뒤, WORK가 화면 한두 장 거리로 다가왔을 때 한가한 틈에 받는다(안 내려오는 사람은 안 받음) */
+  var idle = function () { if (DESK.matches) (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { fill(); }, { timeout: 3000 }); };
+  var near = function () { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); idle(); } }, { rootMargin: "150% 0px" }); io.observe(box); };
+  if (document.readyState === "complete") near(); else addEventListener("load", near);
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
   var M = matchMedia("(max-width: 760px)");
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
