@@ -36,13 +36,12 @@
   var chev = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 L5 8 L10 13" : "M6 3 L11 8 L6 13") + '"/></svg>'; };
   var strip = function (items, alt) {
     return '<div class="strip rv" data-strip><div class="strip__track">' + items.map(function (it) { return card(it, alt); }).join("") + "</div>" +
-      '<button class="arrow arrow--prev" type="button" aria-label="이전" hidden>' + chev(-1) + "</button>" +
-      '<button class="arrow arrow--next" type="button" aria-label="다음">' + chev(1) + "</button></div>";
+      '<div class="strip__bar" aria-hidden="true"><i></i></div></div>';
   };
   var tags = function (p) { return '<div class="pj__tags">' + p.row.cat.split(" · ").map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div>"; };
   /* 값은 " · " 단위로만 줄이 바뀌게 묶는다(글자는 그대로) */
   var keep = function (v) { var a = flat(v).split(" · "); return a.map(function (t, i) { return '<span class="nw">' + t + (i < a.length - 1 ? " ·" : "") + "</span>"; }).join(" "); };
-  var meta = function (p) { return '<ul class="pj__meta">' + p.info.map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>"; };
+  var meta = function (p) { return '<ul class="pj__meta">' + p.info.filter(function (r) { return !/^\d+$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>"; };
 
   /* ───── 홈: 프로젝트 행 ───── */
   var works = document.querySelector("[data-works]");
@@ -157,34 +156,49 @@
     cs.innerHTML = html;
   }
 
-  /* ───── 이미지 띠: 끌어서 넘기기 + 화살표(첫 장은 다음만, 마지막은 이전만) ───── */
+  /* ───── 이미지 띠: 데스크톱은 세로 스크롤에 맞춰 가로로 부드럽게 흘러가고(띠가 화면을 지나가는 동안 처음부터 끝까지),
+     모바일은 손가락으로 넘기고 아래 얇은 진행 바로 위치를 보여 준다 ───── */
+  var SCRUB = matchMedia("(min-width: 761px)");
+  var RMS = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrubs = [];
   document.querySelectorAll("[data-strip]").forEach(function (s) {
-    var t = s.querySelector(".strip__track"), prev = s.querySelector(".arrow--prev"), nxt = s.querySelector(".arrow--next");
-    var sync = function () {
-      var max = t.scrollWidth - t.clientWidth;
-      prev.hidden = t.scrollLeft < 8;
-      nxt.hidden = max < 8 || t.scrollLeft > max - 8;
+    var t = s.querySelector(".strip__track"), bar = s.querySelector(".strip__bar i");
+    var o = { s: s, t: t, cur: 0 };
+    var paint = function () {
+      var max = t.scrollWidth - t.clientWidth, w = t.clientWidth / Math.max(1, t.scrollWidth);
+      s.classList.toggle("strip--fits", max < 8);
+      if (bar) { bar.style.width = (w * 100).toFixed(2) + "%"; bar.style.transform = "translateX(" + (max > 0 ? t.scrollLeft / max * (1 / w - 1) * 100 : 0).toFixed(2) + "%)"; }
     };
-    var step = function (d) {
-      var cards = [].slice.call(t.children), mid = t.scrollLeft + t.clientWidth / 2, one = matchMedia("(max-width:760px)").matches;
-      if (one && cards.length > 1) {
-        var i = 0, best = 1e9;
-        cards.forEach(function (c, k) { var m = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (m < best) { best = m; i = k; } });
-        var c = cards[Math.max(0, Math.min(cards.length - 1, i + d))];
-        t.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - t.clientWidth / 2, behavior: "smooth" });
-      } else t.scrollBy({ left: d * t.clientWidth * 0.7, behavior: "smooth" });
-    };
-    prev.addEventListener("click", function () { step(-1); });
-    nxt.addEventListener("click", function () { step(1); });
-    t.addEventListener("scroll", sync, { passive: true });
-    t.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", sync); });
-    addEventListener("resize", sync);
-    var x0 = null, s0 = 0, moved = false;
-    t.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = t.scrollLeft; moved = false; });
-    addEventListener("pointermove", function (e) { if (x0 == null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; t.classList.add("drag"); } t.scrollLeft = s0 - dx; });
-    addEventListener("pointerup", function () { x0 = null; t.classList.remove("drag"); });
-    sync();
+    o.paint = paint;
+    t.addEventListener("scroll", paint, { passive: true });
+    t.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", paint); });
+    addEventListener("resize", paint);
+    paint();
+    scrubs.push(o);
   });
+  var scrubOn = function () { return SCRUB.matches && !RMS; };
+  var setMode = function () { scrubs.forEach(function (o) { o.s.classList.toggle("strip--scrub", scrubOn()); o.paint(); }); };
+  setMode(); if (SCRUB.addEventListener) SCRUB.addEventListener("change", setMode);
+  if (scrubs.length) {
+    var sraf = 0;
+    var sloop = function () {
+      sraf = 0; if (!scrubOn()) return;
+      var vh = innerHeight, again = false;
+      scrubs.forEach(function (o) {
+        var r = o.t.getBoundingClientRect(); if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+        var max = o.t.scrollWidth - o.t.clientWidth; if (max < 8) return;
+        /* 띠 아래쪽이 화면 바닥에 닿을 때 처음, 띠 위쪽이 화면 위 12% 지점에 닿을 때 끝 */
+        var k = Math.max(0, Math.min(1, (vh - r.bottom) / Math.max(1, vh * 0.88 - r.height)));
+        var goal = k * max;
+        o.cur += (goal - o.cur) * 0.09;
+        if (Math.abs(goal - o.cur) > 0.4) again = true; else o.cur = goal;
+        o.t.scrollLeft = o.cur;
+      });
+      if (again) sraf = requestAnimationFrame(sloop);
+    };
+    var skick = function () { if (!sraf) sraf = requestAnimationFrame(sloop); };
+    addEventListener("scroll", skick, { passive: true }); addEventListener("resize", skick); skick();
+  }
 
   /* ───── 영상: 화면에 들어오면 재생 ───── */
   var vio = new IntersectionObserver(function (es) {
@@ -297,19 +311,6 @@
     });
   }
 
-  /* 9. 첫 문장의 낙서: 그려진 뒤 스크롤에 따라 몇 도 돈다 */
-  var dood = document.querySelector(".intro .doodle");
-  if (dood) {
-    var dReady = false, dh = dood.closest(".say");
-    var dmo = new MutationObserver(function () { if (dh.classList.contains("in")) { dmo.disconnect(); setTimeout(function () { dReady = true; dood.classList.add("spin"); kick(); }, 2300); } });
-    dmo.observe(dh, { attributes: true, attributeFilter: ["class"] });
-    tasks.push(function () {
-      if (!dReady) return;
-      var r = dood.getBoundingClientRect(), k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      dood.style.transform = "rotate(" + Math.max(-9, Math.min(9, -k * 14)).toFixed(2) + "deg)";
-    });
-  }
-
   /* 4. 폰 오브제: 스크롤로 들어오면 일어서며 자리 잡고, 그 뒤엔 마우스 쪽으로 살짝 기운다(최대 8도) */
   document.querySelectorAll(".phone").forEach(function (ph) {
     ph.classList.add("phone--3d");
@@ -339,28 +340,6 @@
     s.classList.add("st");
     sio.observe(s);
   });
-  if (HOVER && document.querySelector("[data-strip]")) {
-    var cur = document.createElement("div");
-    cur.className = "cur"; cur.setAttribute("aria-hidden", "true");
-    cur.innerHTML = '<svg viewBox="0 0 28 12"><path d="M6 1 1 6l5 5M22 1l5 5-5 5"/></svg>';
-    document.body.appendChild(cur); root.classList.add("has-cur");
-    var px = -100, py = -100, qx = -100, qy = -100, craf = 0, over = null;
-    var cl = function () {
-      qx += (px - qx) * 0.22; qy += (py - qy) * 0.22;
-      cur.style.transform = "translate3d(" + qx.toFixed(1) + "px," + qy.toFixed(1) + "px,0)";
-      craf = Math.abs(px - qx) + Math.abs(py - qy) > 0.3 ? requestAnimationFrame(cl) : 0;
-    };
-    addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var t = e.target.closest && e.target.closest(".strip__track");
-      if (t !== over) { over = t; cur.classList.toggle("on", !!t); if (t) { qx = px = e.clientX; qy = py = e.clientY; } }
-      px = e.clientX; py = e.clientY;
-      if (!craf) craf = requestAnimationFrame(cl);
-    }, { passive: true });
-    addEventListener("pointerdown", function () { if (over) cur.classList.add("down"); });
-    addEventListener("pointerup", function () { cur.classList.remove("down"); });
-    document.addEventListener("mouseleave", function () { over = null; cur.classList.remove("on"); });
-  }
 
   /* 6. 버튼: 마우스 쪽으로 살짝 끌려오고(최대 6px) 화살표가 한 번 더 움직인다 */
   if (HOVER) {

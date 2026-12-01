@@ -1,6 +1,8 @@
-// 표지 3D 글자(v16): K·I·M / Y·E·R·I 일곱 글자를 서로 다른 재질(파란 액체 크롬, 금, 무지갯빛 유리, 분홍 털, 크림 도자기, 빨간 사탕 플라스틱, 진주)로 띄운다.
-// 처음엔 화면 밖에서 날아와 자리 잡고, 천천히 떠다니며 돈다. 마우스가 가까이 오면 밀려나고, 잡아서 던질 수 있다(손가락도: 글자를 짚었을 때만 화면 스크롤을 막는다).
-// 큰 흰 글자(DESIGN PORTFOLIO)는 WebGL 안에 다시 그려 유리 글자가 굴절해 보이게 한다. 스크롤로 내용이 덮어 올라오면 글자들이 속도를 달리해 위로 흩어진다.
+// 표지 3D 글자(v16): K·I·M / Y·E·R·I 일곱 글자를 질감이 확실히 다른 재질로 띄운다.
+// K 맑은 유리(굴절·분산), I 헤어라인 브러시 금속, M 오렌지 젤리(반투명), Y 분홍 털, E 코발트 벨벳, R 홀로그램 호일, I 라벤더 무광 고무.
+// 처음엔 화면 아래에서 풍선처럼 하나씩 떠올라 하늘 곳곳에 자리 잡고, 느리게 둥실 떠다니며 기운다. 큰 글자(DESIGN PORTFOLIO, 클라이언트 줄)는 피해 다닌다.
+// 마우스가 가까이 오면 밀려나고, 잡아서 던질 수 있다(손가락도: 글자를 짚었을 때만 화면 스크롤을 막는다).
+// 큰 흰 글자는 WebGL 안에 다시 그려 유리 글자가 굴절해 보이게 한다. 스크롤로 내용이 덮어 올라오면 글자들이 속도를 달리해 위로 흩어진다.
 // 스크롤 연동: window.__cover3d.setScroll(p) (p: 0 = 표지 그대로, 1 = 내용이 표지를 다 덮음)
 // ?still 이나 움직임 줄이기 설정이면 정해진 자세 한 장만 그린다. WebGL이 안 되거나 글꼴을 못 불러오면 원래 DOM 표지 그대로.
 // 글자 모양: Titan One(SIL OFL, fonts/OFL.txt)
@@ -87,23 +89,55 @@ function furGroup(geo) {
   g.userData.tick = t => { u.uT.value = t; };
   return g;
 }
+/* 재질용 캔버스 무늬 */
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(...rep); t.anisotropy = 8; return t;
+}
+let texCache = null;
+function texes() {
+  if (texCache) return texCache;
+  /* 헤어라인: 가로로 가는 결 */
+  const brush = canvasTex(512, 512, (x, w, h) => {
+    x.fillStyle = "#808080"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const y = Math.random() * h, v = 90 + Math.random() * 90 | 0; x.strokeStyle = `rgba(${v},${v},${v},${0.25 + Math.random() * 0.4})`; x.lineWidth = 0.4 + Math.random() * 1.2; x.beginPath(); x.moveTo(Math.random() * w - w * 0.5, y); x.lineTo(Math.random() * w + w * 0.5, y + (Math.random() - 0.5) * 2); x.stroke(); }
+  }, [3, 3]);
+  /* 홀로그램 호일: 비스듬한 무지개 띠 + 잔 회절 줄 */
+  const holo = canvasTex(1024, 1024, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, w, h);
+    const hs = [0, 40, 70, 130, 190, 230, 280, 320, 360, 40, 130, 230, 320];
+    hs.forEach((hh, i) => g.addColorStop(i / (hs.length - 1), `hsl(${hh},85%,72%)`));
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = "overlay";
+    for (let i = 0; i < 220; i++) { const p = i / 220 * w * 2 - w * 0.5; x.strokeStyle = `hsla(${(i * 37) % 360},100%,${50 + (i % 3) * 15}%,0.35)`; x.lineWidth = 2 + (i % 4); x.beginPath(); x.moveTo(p, 0); x.lineTo(p - w * 0.6, h); x.stroke(); }
+    x.globalCompositeOperation = "source-over";
+  }, [1.4, 1.4]);
+  /* 벨벳·고무 결: 잔 노이즈 */
+  const noise = canvasTex(256, 256, (x, w, h) => {
+    const d = x.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const v = 110 + Math.random() * 80; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0);
+  }, [6, 6]);
+  return (texCache = { brush, holo, noise });
+}
 /* 글자마다 다른 재질 */
 function letterObj(geo, kind) {
   const P = o => new THREE.MeshPhysicalMaterial(o);
   const g = new THREE.Group();
   if (kind === "fur") return furGroup(geo);
+  const T = texes();
   const M = {
-    chrome: P({ color: 0x2a62ff, metalness: 1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.7 }),
-    gold: P({ color: 0xffc640, metalness: 1, roughness: 0.16, clearcoat: 0.6, clearcoatRoughness: 0.06, envMapIntensity: 1.6 }),
-    glass: P({ color: 0xeaf6ff, transmission: 1, thickness: 0.9, attenuationColor: new THREE.Color(0x9fdcff), attenuationDistance: 1.2, roughness: 0.03, ior: 1.45, dispersion: 6, iridescence: 1, iridescenceIOR: 1.5, iridescenceThicknessRange: [180, 820], clearcoat: 1, envMapIntensity: 1.8 }),
-    ceramic: P({ color: 0xf6eddb, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.1 }),
-    candy: P({ color: 0xff1430, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.3 }),
-    pearl: P({ color: 0xf3e6ff, metalness: 0.35, roughness: 0.22, iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessRange: [280, 720], sheen: 1, sheenColor: new THREE.Color(0xff9ad5), clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.5 })
+    glass: () => P({ color: 0xf2fbff, emissive: 0x0c1c2a, transmission: 1, thickness: 1.4, roughness: 0.04, ior: 2.0, dispersion: 10, attenuationColor: new THREE.Color(0xbfe8ff), attenuationDistance: 2.4, iridescence: 0.55, iridescenceIOR: 1.4, iridescenceThicknessRange: [200, 700], clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 4.5 }),
+    brushed: () => P({ color: 0xe9e3d8, metalness: 1, roughness: 0.42, roughnessMap: T.brush, anisotropy: 1, anisotropyRotation: 0, bumpMap: T.brush, bumpScale: 1.4, envMapIntensity: 1.6 }),
+    jelly: () => P({ color: 0xff8a3d, emissive: 0xb02a00, emissiveIntensity: 0.55, transmission: 0.7, thickness: 1.2, roughness: 0.14, ior: 1.38, attenuationColor: new THREE.Color(0xff5a00), attenuationDistance: 0.9, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5 }),
+    velvet: () => P({ color: 0x0c1f86, roughness: 1, roughnessMap: T.noise, metalness: 0, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0x7d9bff), bumpMap: T.noise, bumpScale: 0.5, envMapIntensity: 0.3 }),
+    holo: () => P({ color: 0xffffff, map: T.holo, metalness: 1, roughness: 0.12, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessRange: [200, 900], clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.7 }),
+    rubber: () => P({ color: 0xb7a2ff, roughness: 0.68, roughnessMap: T.noise, metalness: 0, clearcoat: 0.15, clearcoatRoughness: 0.6, bumpMap: T.noise, bumpScale: 0.15, envMapIntensity: 0.8 })
   };
-  g.add(new THREE.Mesh(geo, M[kind]));
-  if (kind === "chrome") g.add(new THREE.Mesh(geo, rimMat(0xb8ff2e, 1.25, 2.6, false)));   // 연두 테
-  if (kind === "glass") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 1.05, 1.35, true)));   // 검은 배경에서도 빛나 보이게 넓은 무지갯빛 테     // 무지갯빛 테
-  if (kind === "pearl") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.35, 2.4, true)));
+  const m = M[kind](); if (m.map) m.map.colorSpace = THREE.SRGBColorSpace;
+  g.add(new THREE.Mesh(geo, m));
+  if (kind === "glass") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.95, 1.7, true)));     // 검은 배경에서도 윤곽이 읽히게 가는 무지갯빛 테
+  if (kind === "holo") g.add(new THREE.Mesh(geo, rimMat(0xffffff, 0.45, 2.0, true)));
+  if (kind === "jelly") g.add(new THREE.Mesh(geo, rimMat(0xffc27a, 0.6, 1.8, false)));    // 젤리 속에서 빛이 번지는 가장자리
+  if (kind === "velvet") g.add(new THREE.Mesh(geo, rimMat(0x8fa9ff, 0.85, 1.4, false)));   // 벨벳 특유의 가장자리 솜털 빛
   return g;
 }
 function newRenderer() {
@@ -158,25 +192,26 @@ function paintText(cv, dpr, R) {
     }
   }
 }
-/* 자리: x, y는 표지 가로·세로 비율, h는 글자 높이(표지 높이 비율), z 깊이, r 기본 기울기, k 스크롤 때 흩어지는 빠르기 */
-const LETTERS = [["K", "chrome"], ["I", "gold"], ["M", "glass"], ["Y", "fur"], ["E", "ceramic"], ["R", "candy"], ["I", "pearl"]];
+/* 자리: x, y는 표지 가로·세로 비율, h는 글자 높이(표지 높이 비율), z 깊이, r 기본 기울기, k 스크롤 때 흩어지는 빠르기.
+   큰 글자 자리를 비워 두고 하늘 곳곳(위 띠, 양옆, 아래)에 크기를 달리해 흩어 놓는다. 혹시 겹치면 fit()이 글자 밖으로 밀어낸다 */
+const LETTERS = [["K", "glass"], ["I", "brushed"], ["M", "jelly"], ["Y", "fur"], ["E", "velvet"], ["R", "holo"], ["I", "rubber"]];
 const LAYOUT_D = [
-  { x: 0.105, y: 0.305, h: 0.19, z: 0.6, r: [0.12, 0.26, -0.12], k: 1.2 },
-  { x: 0.185, y: 0.245, h: 0.15, z: -0.4, r: [-0.12, -0.2, 0.14], k: 1.8 },
-  { x: 0.27, y: 0.3, h: 0.18, z: 1.0, r: [0.08, -0.24, 0.06], k: 1.0 },
-  { x: 0.665, y: 0.865, h: 0.17, z: 1.0, r: [-0.1, 0.24, 0.1], k: 1.5 },
-  { x: 0.745, y: 0.89, h: 0.145, z: 0.0, r: [0.14, -0.16, -0.08], k: 2.1 },
-  { x: 0.83, y: 0.86, h: 0.165, z: 0.7, r: [-0.08, 0.2, -0.12], k: 1.3 },
-  { x: 0.9, y: 0.885, h: 0.14, z: -0.3, r: [0.12, -0.26, 0.14], k: 1.9 }
+  { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
+  { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
+  { x: 0.835, y: 0.3, h: 0.16, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
+  { x: 0.575, y: 0.885, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.905, y: 0.53, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
+  { x: 0.745, y: 0.9, h: 0.13, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
+  { x: 0.6, y: 0.17, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }
 ];
 const LAYOUT_M = [
-  { x: 0.25, y: 0.22, h: 0.1, z: 0.6, r: [0.12, 0.26, -0.12], k: 1.2 },
-  { x: 0.42, y: 0.185, h: 0.082, z: -0.4, r: [-0.12, -0.2, 0.14], k: 1.8 },
-  { x: 0.6, y: 0.225, h: 0.096, z: 1.0, r: [0.08, -0.24, 0.06], k: 1.0 },
-  { x: 0.26, y: 0.72, h: 0.095, z: 1.0, r: [-0.1, 0.24, 0.1], k: 1.5 },
-  { x: 0.44, y: 0.75, h: 0.08, z: 0.0, r: [0.14, -0.16, -0.08], k: 2.1 },
-  { x: 0.62, y: 0.715, h: 0.092, z: 0.7, r: [-0.08, 0.2, -0.12], k: 1.3 },
-  { x: 0.78, y: 0.745, h: 0.078, z: -0.3, r: [0.12, -0.26, 0.14], k: 1.9 }
+  { x: 0.17, y: 0.18, h: 0.085, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
+  { x: 0.42, y: 0.15, h: 0.07, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
+  { x: 0.78, y: 0.19, h: 0.08, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
+  { x: 0.2, y: 0.71, h: 0.08, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.45, y: 0.745, h: 0.06, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
+  { x: 0.68, y: 0.715, h: 0.072, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
+  { x: 0.87, y: 0.755, h: 0.065, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }
 ];
 
 function initCover(font) {
@@ -199,7 +234,17 @@ function initCover(font) {
     const bb = geo.boundingBox;
     return { g, i, gh: bb.max.y - bb.min.y, ga: (bb.max.x - bb.min.x) / (bb.max.y - bb.min.y), s: null, home: [0, 0], pos: [0, 0], vel: [0, 0], rp: 0, born: STILL ? 1 : 0, ph: i * 1.37 + 0.4, spin: 0, hp: 0 };
   });
-  let W = 0, H = 0, top = 0, gut = 20, mobile = null, txtScale = [1, 1];
+  let W = 0, H = 0, top = 0, gut = 20, mobile = null, txtScale = [1, 1], boxes = [];
+  /* (x, y) 중심, 반폭 hw·반높이 hh인 글자가 글자 상자와 겹치면 가장 짧은 쪽으로 빼낸 자리를 돌려준다 */
+  const outOf = (x, y, hw, hh) => {
+    for (const b of boxes) {
+      if (x + hw < b[0] || x - hw > b[2] || y + hh < b[1] || y - hh > b[3]) continue;
+      const c = [[b[0] - hw - x, 0], [b[2] + hw - x, 0], [0, b[1] - hh - y], [0, b[3] + hh - y]];
+      c.sort((p, q) => Math.abs(p[0] + p[1]) - Math.abs(q[0] + q[1]));
+      return [x + c[0][0], y + c[0][1]];
+    }
+    return null;
+  };
   const wppAt = z => 2 * Math.tan(cam.fov * Math.PI / 360) * (CZ - z) / H;
   function fit() {
     const R = cover.getBoundingClientRect(); W = Math.round(R.width); H = Math.round(R.height);
@@ -208,10 +253,17 @@ function initCover(font) {
     const vh = 2 * Math.tan(cam.fov * Math.PI / 360) * (CZ - TZ); txtScale = [vh * cam.aspect, vh]; txt.scale.set(txtScale[0], txtScale[1], 1);
     mobile = W < 760; gut = parseFloat(getComputedStyle(cover).paddingLeft) || 20;
     const nav = cover.querySelector(".cover__strip") || cover.querySelector(".cover__nav"); top = nav ? nav.getBoundingClientRect().bottom - R.top + 8 : 90;
+    /* 피해 다닐 글자 상자(표지 좌표). 큰 제목·클라이언트 줄·아래 소개글 */
+    const pad = mobile ? 6 : 14;
+    boxes = [];
+    for (const sel of TXT) { const e = cover.querySelector(sel); if (e) for (const ln of lines(e)) boxes.push([ln.l - R.left - pad, ln.top - R.top - pad * 0.5, ln.r - R.left + pad, ln.top - R.top + ln.h + pad * 0.5]); }
+    const ds = cover.querySelector(".cover__ds"); if (ds) { const b = ds.getBoundingClientRect(); boxes.push([b.left - R.left - pad, b.top - R.top - pad, b.right - R.left + pad, b.bottom - R.top + pad]); }
     const LAY = mobile ? LAYOUT_M : LAYOUT_D;
     L.forEach((o, i) => {
-      o.s = LAY[i]; o.hp = o.s.h * H; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
-      o.home = [o.s.x * W, o.s.y * H];
+      o.s = LAY[i]; o.hp = o.s.h * H; o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
+      let hx = o.s.x * W, hy = o.s.y * H;
+      for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 1.25, o.hp * 0.68); if (!p) break; hx = p[0]; hy = p[1]; }
+      o.home = [hx, hy];
       if (o.born && !o.drag) { o.pos = o.home.slice(); }
     });
   }
@@ -251,14 +303,15 @@ function initCover(font) {
   }
 
   let scroll = 0, sc = 0, lean = [0, 0], dirty = true;
-  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const ORDER = [0, 4, 2, 5, 1, 6, 3];   // 떠오르는 순서(왼쪽부터 차례로가 아니라 섞어서)
   function step(t, dt) {
     for (const o of L) {
-      const dx = Math.sin(t * 0.5 + o.ph) * 0.03 * o.hp, dy = Math.cos(t * 0.42 + o.ph * 1.3) * 0.04 * o.hp;
-      if (!o.born) {                                     // 화면 밖에서 날아 들어온다
-        const k = Math.max(0, Math.min(1, (t - 0.25 - o.i * 0.11) / 1.5)), e = easeOut(k);
-        const cx = W / 2, cy = H / 2, ang = Math.atan2(o.home[1] - cy, o.home[0] - cx), far = Math.max(W, H) * 0.85;
-        const sx = o.home[0] + Math.cos(ang) * far, sy = o.home[1] + Math.sin(ang) * far + H * 0.2;
+      /* 둥실: 서로 다른 느린 주기를 겹쳐 하늘에 뜬 풍선처럼 천천히 떠돈다 */
+      const dx = (Math.sin(t * 0.19 + o.ph) * 0.16 + Math.sin(t * 0.11 + o.ph * 2.3) * 0.08) * o.hp;
+      const dy = (Math.cos(t * 0.16 + o.ph * 1.3) * 0.15 + Math.sin(t * 0.27 + o.ph * 0.7) * 0.05) * o.hp;
+      if (!o.born) {                                     // 화면 아래에서 하나씩 둥실 떠오른다
+        const k = Math.max(0, Math.min(1, (t - 0.2 - ORDER[o.i] * 0.22) / 2.6)), e = 1 - Math.pow(1 - k, 4);
+        const sx = o.home[0] + (o.i % 2 ? 1 : -1) * o.hp * 0.4, sy = H + o.hp * 1.2 + (o.home[1] / H) * H * 0.35;
         o.pos = [sx + (o.home[0] + dx - sx) * e, sy + (o.home[1] + dy - sy) * e];
         o.fly = 1 - e;
         if (k >= 1) { o.born = 1; o.fly = 0; }
@@ -274,6 +327,8 @@ function initCover(font) {
           const ddx = o.pos[0] - P.x, ddy = o.pos[1] - P.y, l = Math.hypot(ddx, ddy), rr = o.rp + 70;
           if (l < rr && l > 1e-3) { const f = (rr - l) / l * 9 * dt; o.vel[0] += ddx * f; o.vel[1] += ddy * f; }
         }
+        const out = outOf(o.pos[0], o.pos[1], o.hw, o.hp * 0.5);   // 큰 글자 위로 올라가면 살살 밀어낸다
+        if (out) { o.vel[0] += (out[0] - o.pos[0]) * 6 * dt; o.vel[1] += (out[1] - o.pos[1]) * 6 * dt; }
         o.pos[0] += o.vel[0] * dt; o.pos[1] += o.vel[1] * dt;
       }
       const bx0 = gut + o.rp * 0.6, bx1 = W - gut - o.rp * 0.6, by0 = top + o.hp * 0.45, by1 = H - o.hp * 0.45;
@@ -295,12 +350,12 @@ function initCover(font) {
       o.scx = sc * (o.home[0] - W / 2) * 0.25 * k; o.scy = -sc * H * (0.55 + 0.35 * k);      // 스크롤: 속도를 달리해 위로 흩어진다
       const x = o.pos[0] + o.scx, y = o.pos[1] + o.scy, z = s.z + sc * 3 * (k - 1.4), wpp = wppAt(z);
       o.g.position.set((x - W / 2) * wpp, (H / 2 - y) * wpp, z);
-      const sz = o.hp * wpp / o.gh * (1 + (o.fly || 0) * 0.3); o.g.scale.setScalar(sz);
+      const sz = o.hp * wpp / o.gh * (1 - (o.fly || 0) * 0.25); o.g.scale.setScalar(sz);
       const fly = o.fly || 0, bob = STILL ? 0 : 1;
       o.g.rotation.set(
-        s.r[0] + bob * Math.sin(t * 0.37 + o.ph) * 0.12 - o.vel[1] * 0.0004 + lean[1] * 0.35 + fly * 1.4 + sc * k * 0.9,
-        s.r[1] + bob * Math.sin(t * 0.29 + o.ph * 1.7) * 0.22 + o.vel[0] * 0.0005 + lean[0] * 0.6 - fly * 2.2 + sc * k * 1.3,
-        s.r[2] + bob * Math.sin(t * 0.23 + o.ph) * 0.06 + o.spin + fly * (o.i % 2 ? 1 : -1) * 1.2);
+        s.r[0] + bob * Math.sin(t * 0.21 + o.ph) * 0.16 - o.vel[1] * 0.0004 + lean[1] * 0.35 + fly * 0.5 + sc * k * 0.9,
+        s.r[1] + bob * Math.sin(t * 0.17 + o.ph * 1.7) * 0.38 + o.vel[0] * 0.0005 + lean[0] * 0.6 - fly * 1.1 + sc * k * 1.3,
+        s.r[2] + bob * Math.sin(t * 0.14 + o.ph) * 0.1 + o.spin + fly * Math.sin(t * 2.2 + o.ph) * 0.25);
       if (o.g.userData.tick) o.g.userData.tick(t);
     }
     txt.scale.set(txtScale[0] * (1 - 0.06 * sc), txtScale[1] * (1 - 0.06 * sc), 1);
@@ -323,41 +378,9 @@ function initCover(font) {
   })(t0);
 }
 
-/* ───── 맺음 위: 글자 두 개(Y 파란 크롬, I 금). SVG 낙서 자리 ───── */
-function initBye(font) {
-  const svg = document.querySelector(".bye .doodle--big"); if (!svg) return;
-  const renderer = newRenderer(); if (!renderer) return;
-  const el = renderer.domElement; el.className = "bye__gl"; el.setAttribute("aria-hidden", "true");
-  const scene = new THREE.Scene(); scene.background = new THREE.Color("#000"); scene.environment = makeEnv(renderer); lights(scene);
-  const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100); cam.position.z = 10;
-  const W = 240, H = 180; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-  const wpp = 2 * Math.tan(cam.fov * Math.PI / 360) * cam.position.z / H;
-  const spec = [["Y", "chrome", 0.4, 0.52, 0.78, [0.1, 0.35, -0.12]], ["I", "gold", 0.7, 0.5, 0.62, [-0.12, -0.4, 0.16]]];
-  const objs = spec.map(([ch, kind, u, v, h, r], i) => {
-    const geo = letterGeo(font, ch), g = letterObj(geo, kind); scene.add(g);
-    const gh = geo.boundingBox.max.y - geo.boundingBox.min.y; g.scale.setScalar(h * H * wpp / gh);
-    return { g, home: [(u * W - W / 2) * wpp, (H / 2 - v * H) * wpp], r, ph: i * 2.1 };
-  });
-  let lx = 0, ly = 0, tx = 0, ty = 0;
-  const frame = t => {
-    lx += (tx - lx) * 0.06; ly += (ty - ly) * 0.06;
-    objs.forEach(o => {
-      o.g.position.set(o.home[0] + Math.sin(t * 0.5 + o.ph) * 0.04, o.home[1] + Math.sin(t * 0.7 + o.ph) * 0.07, 0);
-      o.g.rotation.set(o.r[0] + Math.sin(t * 0.4 + o.ph) * 0.12 + ly * 0.4, o.r[1] + Math.sin(t * 0.3 + o.ph) * 0.3 + lx * 0.7, o.r[2]);
-    });
-    renderer.render(scene, cam);
-  };
-  try { frame(1.2); } catch (e) { renderer.dispose(); return; }
-  svg.replaceWith(el);
-  if (!STILL) addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / innerWidth * 2)); ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / innerHeight * 2)); }, { passive: true });
-  let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && STILL) frame(1.2); }).observe(el);
-  const t0 = performance.now();
-  (function loop(now) { requestAnimationFrame(loop); if (STILL || !vis || document.hidden) return; frame((now - t0) / 1000); })(t0);
-}
-
 async function init() {
   try { await document.fonts.ready; } catch (e) {}
   let font; try { font = await loadFont(); } catch (e) { console.warn("cover3d: font", e); return; }
-  initCover(font); initBye(font);
+  initCover(font);
 }
 init();
