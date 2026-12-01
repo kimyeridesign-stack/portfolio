@@ -1,6 +1,6 @@
 /* 상세 페이지 v2(12/02 예리: "보이는 방식이 희안" → 스튜디오식 구성). 규칙: qa/case-v2/spec.md
    12단 그리드, 큰 제목·섹션 이름은 1번 칸, 읽는 글은 전부 7번 칸. 이미지는 판·테두리·둥근 모서리 없이 바탕 위에 바로,
-   행은 전체 / 2분할 / 3분할 / 세로형 4분할뿐(한 행은 같은 비율·같은 높이), 이미지 사이 간격은 --g 한 값.
+   행은 전체 / 2분할 / 3분할 / 세로형 4분할뿐. 한 행은 같은 높이, 칸 폭은 각 이미지 가로세로비만큼(잘림 없음), 이미지 사이 간격은 --g 한 값.
    글과 숫자는 ../../assets/js/data.js(피그마 원문) 그대로. 홈은 이 파일을 쓰지 않는다. */
 (function () {
   var cs = document.querySelector("[data-cv2]");
@@ -27,7 +27,7 @@
   var S = function (s) { return IMG + "strip/s-" + s + ".webp"; };
 
   var media = function (m, first) {
-    var ar = m.w + " / " + m.h, lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
+    var ar = m.w + " / " + m.h + ";--a:" + (m.w / m.h).toFixed(4), lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
@@ -93,8 +93,9 @@
     body += sec("application", head("APPLICATION") + rows([[i(V12("cheremimaka/application"), 1800, 730)]]));
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     var N = function (k, w, h) { return i("img/cm/n" + k + ".webp", w, h); };
-    body += sec("brand-photography", head(ph.h) + cols(pc.map(function (c) { return { h: c[0], b: paras([c[1]]) }; })) +
-      '<p class="c2-display">' + esc(dsp) + "</p>" + rows([[N(1, 714, 952), N(4, 714, 952), N(5, 960, 1280), N(7, 714, 952)], [N(2, 1200, 1200), N(6, 1000, 1000), N(9, 1200, 1195)]]));
+    /* 섹션 이름 옆(7번 칸)에 글 단을 붙이고, 바로 아래 Naked with Nature와 화보가 --sp-l로 이어지게(글만 있는 화면이 생기지 않게) */
+    body += sec("brand-photography", '<div class="c2-sh c2-grid"><h2 class="c2-h">' + esc(ph.h) + '</h2>' + cols(pc.map(function (c) { return { h: c[0], b: paras([c[1]]) }; })).replace(/^<div class="c2-text c2-grid">|<\/div>$/g, "") + "</div>" +
+      '<p class="c2-display">' + esc(dsp) + "</p>" + rows([[N(1, 714, 952), N(4, 714, 952), N(5, 960, 1280), N(7, 714, 952)], [N(2, 1200, 1200), N(6, 1000, 1000), N(9, 1200, 1195)], [N(3, 842, 1083), N(8, 932, 993)]]));   // n10(492px)만 저화질이라 뺌
     var wb = secBy("WEB DESIGN");
     body += sec("web-design", head(wb.h, wb.desc) + rows([[i(V12("cheremimaka/web"), 1800, 1177)]]));
   } else if (p.slug === "kt-jinro") {
@@ -109,7 +110,7 @@
   } else if (p.slug === "kt-diary") {
     html += hero("kt-diary/hero", 1340, 1019) + lead;
     body += sec("", rows([[i(V12("kt-diary/board"), 1340, 1272), win([[V12("kt-diary/illustration"), 1340, 3153]], 1340, 1272, 70)],
-      [i(V12("kt-diary/calendar"), 1340, 1110), i(V12("kt-diary/pages"), 1340, 1110)]]));
+      [i(V12("kt-diary/calendar"), 1340, 1110), i(V12("kt-diary/pages"), 1340, 1030)]]));
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
