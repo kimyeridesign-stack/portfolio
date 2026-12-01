@@ -53,8 +53,7 @@
   };
   var chev = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 L5 8 L10 13" : "M6 3 L11 8 L6 13") + '"/></svg>'; };
   var strip = function (items, alt) {
-    return '<div class="strip rv" data-strip><div class="strip__track">' + items.map(function (it) { return card(it, alt); }).join("") + "</div>" +
-      '<div class="strip__bar" aria-hidden="true"><i></i></div></div>';
+    return '<div class="strip rv" data-strip><div class="strip__track">' + items.map(function (it) { return card(it, alt); }).join("") + "</div></div>";
   };
   var tags = function (p) { return '<div class="pj__tags">' + p.row.cat.split(" · ").map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div>"; };
   /* 값은 " · " 단위로만 줄이 바뀌게 묶는다(글자는 그대로) */
@@ -183,49 +182,48 @@
     cs.innerHTML = html;
   }
 
-  /* ───── 이미지 띠: 데스크톱은 세로 스크롤에 맞춰 가로로 부드럽게 흘러가고(띠가 화면을 지나가는 동안 처음부터 끝까지),
-     모바일은 손가락으로 넘기고 아래 얇은 진행 바로 위치를 보여 준다 ───── */
-  var SCRUB = matchMedia("(min-width: 761px)");
-  var RMS = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var scrubs = [];
+  /* ───── 이미지 묶음: 가로로 흐르지 않고, 줄마다 높이를 맞춘 정돈된 격자(사진 비율 그대로, 줄 양끝을 딱 맞춤).
+     마지막 줄은 늘리지 않고 왼쪽부터. 모바일의 상세 전용 가로 띠(strip--m)는 그대로 둔다 ───── */
+  var aspectOf = function (c, done) {
+    if (c.classList.contains("card--phone")) return done(664 / 1380);
+    if (c.classList.contains("card--fit")) return done(4 / 5);
+    if (c.classList.contains("card--long")) return done(9 / 16);
+    var im = c.querySelector("img"), v = c.querySelector("video");
+    var src = im ? im.currentSrc || im.src : v && v.getAttribute("poster");
+    if (im && im.complete && im.naturalWidth) return done(im.naturalWidth / im.naturalHeight);
+    if (!src) return done(4 / 5);
+    var t = new Image(); t.onload = function () { done(t.naturalWidth / t.naturalHeight || 0.8); }; t.onerror = function () { done(0.8); }; t.src = src;
+  };
+  var grids = [];
   document.querySelectorAll("[data-strip]").forEach(function (s) {
-    var t = s.querySelector(".strip__track"), bar = s.querySelector(".strip__bar i");
-    var o = { s: s, t: t, cur: 0 };
-    var paint = function () {
-      var max = t.scrollWidth - t.clientWidth, w = t.clientWidth / Math.max(1, t.scrollWidth);
-      s.classList.toggle("strip--fits", max < 8);
-      if (bar) { bar.style.width = (w * 100).toFixed(2) + "%"; bar.style.transform = "translateX(" + (max > 0 ? t.scrollLeft / max * (1 / w - 1) * 100 : 0).toFixed(2) + "%)"; }
-    };
-    o.paint = paint;
-    t.addEventListener("scroll", paint, { passive: true });
-    t.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", paint); });
-    addEventListener("resize", paint);
-    paint();
-    scrubs.push(o);
+    if (s.classList.contains("strip--m")) return;
+    s.classList.add("strip--grid");
+    var t = s.querySelector(".strip__track"), cards = [].slice.call(t.children), left = cards.length;
+    var g = { t: t, cards: cards, a: cards.map(function () { return 0.8; }) };
+    cards.forEach(function (c, k) { aspectOf(c, function (a) { g.a[k] = a; if (--left === 0) lay(g); }); });
+    grids.push(g); lay(g);
   });
-  var scrubOn = function () { return SCRUB.matches && !RMS; };
-  var setMode = function () { scrubs.forEach(function (o) { o.s.classList.toggle("strip--scrub", scrubOn()); o.paint(); }); };
-  setMode(); if (SCRUB.addEventListener) SCRUB.addEventListener("change", setMode);
-  if (scrubs.length) {
-    var sraf = 0;
-    var sloop = function () {
-      sraf = 0; if (!scrubOn()) return;
-      var vh = innerHeight, again = false;
-      scrubs.forEach(function (o) {
-        var r = o.t.getBoundingClientRect(); if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
-        var max = o.t.scrollWidth - o.t.clientWidth; if (max < 8) return;
-        /* 띠 아래쪽이 화면 바닥에 닿을 때 처음, 띠 위쪽이 화면 위 12% 지점에 닿을 때 끝 */
-        var k = Math.max(0, Math.min(1, (vh - r.bottom) / Math.max(1, vh * 0.88 - r.height)));
-        var goal = k * max;
-        o.cur += (goal - o.cur) * 0.09;
-        if (Math.abs(goal - o.cur) > 0.4) again = true; else o.cur = goal;
-        o.t.scrollLeft = o.cur;
-      });
-      if (again) sraf = requestAnimationFrame(sloop);
+  function lay(g) {
+    var cs = getComputedStyle(g.t), W = g.t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (W <= 0) return;
+    var gap = parseFloat(cs.columnGap) || 10, mob = innerWidth <= 760;
+    var target = mob ? Math.max(170, W * 0.62) : Math.max(240, Math.min(420, innerHeight * 0.42));
+    /* 줄 수를 먼저 정하고 기준 높이를 거기 맞춰, 마지막 줄만 덩그러니 남지 않게 한다 */
+    var all = g.a.reduce(function (p, q) { return p + q; }, 0), n = Math.max(1, Math.ceil(all * target / W - 0.15));
+    target = Math.min(target * 1.35, (W - gap * (g.cards.length / n - 1)) * n / all);
+    var row = [], sum = 0;
+    var flush = function (last) {
+      var h = last ? target : (W - gap * (row.length - 1)) / sum;
+      row.forEach(function (k) { var c = g.cards[k]; c.style.height = h.toFixed(2) + "px"; c.style.width = (h * g.a[k]).toFixed(2) + "px"; });
+      row = []; sum = 0;
     };
-    var skick = function () { if (!sraf) sraf = requestAnimationFrame(sloop); };
-    addEventListener("scroll", skick, { passive: true }); addEventListener("resize", skick); skick();
+    g.cards.forEach(function (c, k) {
+      row.push(k); sum += g.a[k];
+      if (sum * target + gap * (row.length - 1) >= W * 0.97) flush(false);
+    });
+    if (row.length) flush(sum * target + gap * (row.length - 1) < W * 0.6);
   }
+  var gr; addEventListener("resize", function () { clearTimeout(gr); gr = setTimeout(function () { grids.forEach(lay); }, 120); });
 
   /* ───── 영상: 화면에 들어오면 재생 ───── */
   var vio = new IntersectionObserver(function (es) {

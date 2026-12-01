@@ -227,7 +227,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .goods__c { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--r); background: var(--tile, #151515); display: grid; place-items: center; transition: background var(--dur) var(--ease), opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 .goods__c img { position: absolute; inset: 0; margin: auto; width: var(--w, 62%); height: var(--h, 62%); max-width: none; object-fit: contain; transition: transform var(--dur) var(--ease); }
 .goods__c:hover { background: var(--accent); }
-.goods__c:hover img { transform: scale(1.08) rotate(-3deg); }
+
 @media (max-width: 760px) { .goods { grid-template-columns: repeat(2, 1fr); gap: 8px; } .phone { height: min(74vh, 640px); } }
 @media (prefers-reduced-motion: reduce) { .phone__long { animation: none; } }
 
@@ -372,7 +372,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .st.go .card { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .card:not(.card--long) img, .card video { transition: transform .7s var(--ease); }
-  .card:not(.card--long):hover img, .card:hover video { transform: scale(1.04); }
+  /* 카드에 마우스를 올려도 커지지 않는다(예리 12/01) */
 }
 /* 6. 자석 버튼 + 화살표 */
 .mag { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: background var(--dur) var(--ease), transform .16s ease; }
@@ -467,12 +467,6 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .auto__bar { mix-blend-mode: difference; }
 .auto__bar i { background: rgba(255,255,255,.3); box-shadow: none; }
 
-/* 이미지 띠: 데스크톱은 스크롤 연동(손으로 끌지 않음), 모바일은 스와이프 + 얇은 진행 바 */
-.strip--scrub .strip__track { overflow-x: hidden; scroll-snap-type: none; }
-.strip__bar { display: none; position: relative; height: 2px; margin: 14px var(--gut) 0; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-.strip__bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; width: 30%; }
-@media (max-width: 760px) { .strip__bar { display: block; } .strip--fits .strip__bar { display: none; } .strip--m .strip__bar { margin-top: 10px; } }
-
 /* 띠 안의 폰(삼성 멤버스): 원래 쓰던 갤럭시 목업(상태바·내비 바 포함)이 띠 높이를 꽉 채우고, 화면 속 원본이 차례로 바뀐다 */
 .card--phone { position: relative; aspect-ratio: 664 / 1380; background: none; border-radius: 0; overflow: visible; }
 .card--phone .gx__scr { position: absolute; left: 3.163%; top: 6.449%; width: 93.072%; height: 86.232%; overflow: hidden; background: #000; }
@@ -489,3 +483,13 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 
 /* 자동으로 넘어가는 카드 위 진행 줄은 쓰지 않는다(예리 12/01) */
 .auto__bar { display: none !important; }
+
+/* 이미지 묶음 격자(가로 흐름 대신): 줄마다 높이를 맞춘 정돈된 배치. 크기는 v16.js가 정한다 */
+.strip--grid .strip__track { flex-wrap: wrap; height: auto; overflow: visible; scroll-snap-type: none; gap: 10px; }
+.strip--grid .card { flex: none; max-width: none; height: 300px; width: 240px; scroll-snap-align: none; }
+.strip--grid .card img, .strip--grid .card video { width: 100%; height: 100%; max-width: none; }
+.strip--grid .card--auto .auto__t img:first-child { width: 100%; }
+.strip--grid .card--long img { height: auto; }
+.st.strip--grid .card { transform: translateY(40px); }
+.st.go.strip--grid .card { transform: none; }
+@media (max-width: 760px) { .strip--grid .strip__track { gap: 8px; } }
