@@ -328,11 +328,11 @@ const LETTERS = [["K", "lime"], ["I", "foil"], ["M", "sponge"], ["Y", "fur"], ["
 const LAYOUT_D = [
   { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
   { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
-  { x: 0.835, y: 0.3, h: 0.16, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
-  { x: 0.595, y: 0.885, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
-  { x: 0.905, y: 0.53, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
-  { x: 0.745, y: 0.9, h: 0.13, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
-  { x: 0.43, y: 0.86, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
+  { x: 0.865, y: 0.24, h: 0.15, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
+  { x: 0.6, y: 0.915, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.935, y: 0.66, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
+  { x: 0.8, y: 0.92, h: 0.13, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
+  { x: 0.44, y: 0.9, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
 ];
 const LAYOUT_M = [
   { x: 0.17, y: 0.18, h: 0.085, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
@@ -388,11 +388,11 @@ function initCover(font) {
     boxes = [];
     for (const sel of TXT) { const e = cover.querySelector(sel); if (e) for (const ln of lines(e)) boxes.push([ln.l - R.left - pad, ln.top - R.top - pad * 0.5, ln.r - R.left + pad, ln.top - R.top + ln.h + pad * 0.5]); }
     const ds = cover.querySelector(".cover__ds"); if (ds) { const b = ds.getBoundingClientRect(); boxes.push([b.left - R.left - pad, b.top - R.top - pad, b.right - R.left + pad, b.bottom - R.top + pad]); }
-    const LAY = mobile ? LAYOUT_M : LAYOUT_D;
+    const LAY = mobile ? LAYOUT_M : LAYOUT_D;   // 글자 크기는 자리표의 1.7배(모바일 1.45배): 예리 12/01 "너무 작다"
     L.forEach((o, i) => {
-      o.s = LAY[i]; o.hp = o.s.h * H; o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
+      o.s = LAY[i]; o.hp = o.s.h * H * (mobile ? 1.45 : 1.7); o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
       let hx = o.s.x * W, hy = o.s.y * H;
-      for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 1.25, o.hp * 0.68); if (!p) break; hx = p[0]; hy = p[1]; }
+      for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 0.75, o.hp * 0.5); if (!p) break; hx = p[0]; hy = p[1]; }
       o.home = [hx, hy];
       if (o.born && !o.drag) { o.pos = o.home.slice(); }
     });
@@ -457,11 +457,11 @@ function initCover(font) {
           const ddx = o.pos[0] - P.x, ddy = o.pos[1] - P.y, l = Math.hypot(ddx, ddy), rr = o.rp + 70;
           if (l < rr && l > 1e-3) { const f = (rr - l) / l * 9 * dt; o.vel[0] += ddx * f; o.vel[1] += ddy * f; }
         }
-        const out = outOf(o.pos[0], o.pos[1], o.hw, o.hp * 0.5);   // 큰 글자 위로 올라가면 살살 밀어낸다
+        const out = outOf(o.pos[0], o.pos[1], o.hw * 0.6, o.hp * 0.3);   // 큰 글자 위로 올라가면 살살 밀어낸다
         if (out) { o.vel[0] += (out[0] - o.pos[0]) * 6 * dt; o.vel[1] += (out[1] - o.pos[1]) * 6 * dt; }
         o.pos[0] += o.vel[0] * dt; o.pos[1] += o.vel[1] * dt;
       }
-      const bx0 = gut + o.rp * 0.6, bx1 = W - gut - o.rp * 0.6, by0 = top + o.hp * 0.45, by1 = H - o.hp * 0.45;
+      const bx0 = o.rp * 0.3, bx1 = W - o.rp * 0.3, by0 = top + o.hp * 0.2, by1 = H - o.hp * 0.08;
       if (o.pos[0] < bx0) { o.pos[0] = bx0; o.vel[0] = Math.abs(o.vel[0]) * 0.5; } if (o.pos[0] > bx1) { o.pos[0] = bx1; o.vel[0] = -Math.abs(o.vel[0]) * 0.5; }
       if (o.pos[1] < by0) { o.pos[1] = by0; o.vel[1] = Math.abs(o.vel[1]) * 0.5; } if (o.pos[1] > by1) { o.pos[1] = by1; o.vel[1] = -Math.abs(o.vel[1]) * 0.5; }
       o.spin *= Math.pow(0.25, dt);

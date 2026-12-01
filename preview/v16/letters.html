@@ -11,7 +11,7 @@
 <script type="module">
 // 표지 일곱 글자를 한 줄로 크게 놓고 천천히 돌려 재질을 가까이 본다. ?still 이면 멈춘 한 장
 import * as THREE from "three";
-import { loadFont, letterGeo, letterObj, makeEnv, lights, newRenderer, LETTERS } from "./cover3d.js?v=27";
+import { loadFont, letterGeo, letterObj, makeEnv, lights, newRenderer, LETTERS } from "./cover3d.js?v=29";
 const STILL = /[?&]still/.test(location.search);
 const font = await loadFont(), r = newRenderer(); document.body.appendChild(r.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.environment = makeEnv(r); lights(scene);
