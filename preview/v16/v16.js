@@ -220,6 +220,8 @@
       html += '<figure class="chero">' + pic(b0.img, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
       p = Object.assign({}, p, { sections: [Object.assign({}, s0, { blocks: s0.blocks.slice(1) })].concat(p.sections.slice(1)) });
     }
+    /* 디지털 디자인은 첫 장 그림이 없어서, 상세페이지 대표 컷 세 장을 첫 화면 아래에 건다(톤 통일 12/01: 첫 화면에 작업이 보이게) */
+    if (p.slug === "digital-design") html += '<div class="chero3">' + ["cetaphil", "dolcegusto", "braun"].map(function (b, i) { return '<figure><img src="img/dp/' + b + '-1.webp" width="1080" height="1350" alt="' + esc(p.kor) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"></figure>'; }).join("") + "</div>";
     if (p.slug === "event-poster") html += '<div class="cposter">' + posters(p.kor) + "</div>";   // 바람에 흩날리는 3D 포스터 세 장(poster3d.js, 예리 12/01 홈에서 상세 표지로 옮김)
     html += '<div class="clead"><p class="clead__p rv">' + flat(p.summary) + "</p>" + (p.result ? '<p class="clead__r rv">' + flat(p.result) + "</p>" : "") + "</div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
@@ -659,4 +661,26 @@
   if (STILL) { document.querySelectorAll(".wr").forEach(function (n) { n.classList.add("in"); }); document.querySelectorAll(".st").forEach(function (n) { n.classList.add("go"); }); }
   kick();
   if (STILL) run();
+})();
+
+/* 톤 통일(12/01): 상세 페이지 전용 — 메뉴는 내려갈 때 숨고 올릴 때 보이고, 이미지는 다 읽힌 뒤 페이드로 */
+(function () {
+  var cs = document.querySelector("[data-case]");
+  if (!cs) return;
+  var dock = document.querySelector(".dock"), ly = scrollY;
+  if (dock) addEventListener("scroll", function () {
+    var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 4;
+    if (Math.abs(y - ly) < 6) return;
+    dock.classList.toggle("dock--off", y > ly && y > 160 && !end);
+    ly = y;
+  }, { passive: true });
+  var fade = function () {
+    cs.querySelectorAll("img:not(.fi)").forEach(function (im) {
+      if (im.closest(".dpc__roll")) return;
+      im.classList.add("fi");
+      var on = function () { im.classList.add("ld"); };
+      if (im.complete && im.naturalWidth) requestAnimationFrame(on); else { im.addEventListener("load", on, { once: true }); im.addEventListener("error", on, { once: true }); }
+    });
+  };
+  fade(); new MutationObserver(fade).observe(cs, { childList: true, subtree: true });
 })();
