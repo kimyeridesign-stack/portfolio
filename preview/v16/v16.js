@@ -80,7 +80,8 @@
   /* ───── 홈: 프로젝트 행 ───── */
   var works = document.querySelector("[data-works]");
   if (works) {
-    works.innerHTML = P.map(function (p) {
+    var only = works.getAttribute("data-works");   // 홈은 WORK 표(wk3d.js)로 바꾸고 포스터 섹션만 남김(12/01). 비어 있으면 전부(예전 프로젝트별 섹션)
+    works.innerHTML = P.filter(function (p) { return !only || only.split(" ").indexOf(p.slug) > -1; }).map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
