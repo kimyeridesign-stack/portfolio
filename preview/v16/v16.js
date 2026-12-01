@@ -162,6 +162,9 @@
     /* 웰컴키트 구조도: 3D 구조 영상(kit3d.js) 자리 + 원래 이미지(WebGL이 안 되거나 움직임 줄이기면 이것만 보인다) */
     var KIT = '<div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div>';
     var block = function (bl) {
+      /* 웰컴키트 촬영 사진 5장(피그마 원본 고해상도): 썸네일 한 줄 중 지금 사진만 크게. 스크롤하면 다음 사진이 커지고 이전은 작아진다(wkgal.js). row3은 이 안에 같이 들어가 따로 안 그린다 */
+      if (bl.img === "welcome-kit/row3") return "";
+      if (bl.img === "welcome-kit/row2") return '<div class="wkg" data-wkg><div class="wkg__pin"><div class="wkg__row">' + [1, 2, 3, 4, 5].map(function (n) { return '<figure class="wkg__it"><img src="img/wk-photos/' + n + '.webp" width="2000" height="1333" alt="' + esc(p.kor) + '" loading="lazy" decoding="async"></figure>'; }).join("") + "</div></div></div>";
       if (bl.img === "welcome-kit/structure") { var b2 = Object.assign({}, bl); b2.img = bl.img + "#"; return KIT + '<div class="kit-fb">' + block(b2).split(bl.img + "#").join(bl.img) + "</div>"; }
       if (bl.img) {
         if (bl.m) return '<figure class="full rv"><div class="only-d">' + pic(bl.img, bl.w, bl.h) + '</div><div class="only-m">' + bl.m.map(function (c) { return pic(c[0], c[1], c[2]); }).join("") + "</div></figure>";
@@ -234,7 +237,7 @@
     /* 굿즈는 누끼로 한 칸씩 모아 보여준다 */
     /* 누끼마다 눈에 보이는 크기가 비슷하도록 칸 안 크기(가로 %, 세로 %)를 따로 준다. 불투명 면적과 비율로 계산한 값 */
     var GSIZE = {"kt-bag": [27.3, 76.0], "kt-bottle": [23.6, 76.0], "kt-bottle2": [23.7, 76.0], "kt-case": [60.9, 52.1], "kt-game": [68.1, 54.4], "kt-glass": [51.5, 58.9], "kt-speaker": [44.9, 65.5], "kt-towel": [69.8, 40.3], "wk-card-1": [74.7, 50.2], "wk-card-2": [72.5, 51.2], "wk-card-4": [71.0, 52.0], "wk-card-box": [69.8, 48.3], "wk-frame-card": [76.0, 75.6], "wk-id-badge": [72.3, 62.4], "wk-mouse": [76.0, 48.7], "wk-mug": [75.2, 49.5], "wk-number-cards": [76.0, 35.0], "wk-quest-card-3": [70.9, 52.4], "wk-quest-guide-card": [73.2, 51.1], "wk-sticker-set": [76.0, 58.4], "wk-tin-case": [66.3, 53.1], "wk-usb-hub": [76.0, 42.6]};
-    var GOODS = { "kt-jinro": ["kt-bag", "kt-game", "kt-bottle", "kt-case", "kt-glass", "kt-towel", "kt-bottle2", "kt-speaker"], "welcome-kit": ["wk-mug", "wk-tin-case", "wk-card-1", "wk-sticker-set", "wk-mouse", "wk-quest-guide-card", "wk-frame-card", "wk-card-2", "wk-id-badge", "wk-quest-card-3", "wk-number-cards", "wk-card-4"] };
+    var GOODS = { "kt-jinro": ["kt-bag", "kt-game", "kt-bottle", "kt-case", "kt-glass", "kt-towel", "kt-bottle2", "kt-speaker"] };   /* 웰컴키트 누끼 무대는 뺐다(12/01 예리: 허접해서) */
     if (GOODS[p.slug]) html += '<section class="sec"><div class="goods"' + (p.slug === "welcome-kit" ? ' style="--tile:#c5352f"' : "") + '>' + GOODS[p.slug].map(function (g) { var z = GSIZE[g] || [62, 62]; return '<div class="goods__c rv"><img style="--w:' + z[0] + "%;--h:" + z[1] + '%" src="img/goods/' + g + '.webp" alt="' + esc(p.kor) + '" loading="lazy"></div>'; }).join("") + "</div></section>";
     var nimg = (STRIPS[next.slug] || []).filter(function (x) { return typeof x === "string"; })[0];
     html += '<a class="next" href="case.html?p=' + next.slug + '">' + (nimg ? '<span class="next__bg" aria-hidden="true"><img src="' + IMG + nimg + '.webp" alt="" loading="lazy" decoding="async"></span>' : "") + '<p class="say rv">Next<i>' + esc(next.row.title) + "</i></p></a>";

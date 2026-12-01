@@ -1,15 +1,16 @@
-// 소개 3D 캐릭터(v16): 예리를 닮은 매끈한 클레이 머리(GLB) 하나를 소개 왼쪽 칸에 크게 띄운다.
+// 소개 3D 캐릭터(v16): 예리를 닮은 비닐 아트토이 머리(GLB) 하나를 소개 왼쪽 칸에 크게 띄운다.
 // 몸 없이 머리만 천천히 둥실 떠 있고, 마우스(손가락) 쪽으로 고개를 돌린다. 화면에 보일 때만 그린다.
 // 휴대폰·움직임 줄이기·?still·WebGL 실패면 같은 머리를 찍어 둔 정지 이미지(img/about/yeri-toy.webp)만 보인다.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 
 const box = document.querySelector(".about__photo");
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
 const SMALL = matchMedia("(max-width: 760px)").matches;
-const GLB = new URL("img/about/yeri-toy.glb", import.meta.url).href;
+const GLB = new URL("img/about/yeri-toy.glb?v=5", import.meta.url).href;
 
 if (box && !STILL && !SMALL) {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start().catch(() => {}); } }, { rootMargin: "600px 0px" });
@@ -20,7 +21,7 @@ async function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping;   // ACES는 살구빛 피부를 하얗게 바래게 해서 색을 살리는 쪽으로
   renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x000000, 0);
   const cv = renderer.domElement; cv.className = "about__3d"; cv.setAttribute("aria-hidden", "true");
@@ -40,11 +41,14 @@ async function start() {
   model.traverse(o => {
     if (!o.isMesh) return;
     const m = o.material;
-    // 매트한 클레이: 울퉁불퉁하게 만드는 노멀맵·거칠기맵은 버리고 색만 쓴다. 번들거림 없이 부드러운 그라데이션만
+    // 울퉁불퉁하게 만드는 노멀맵은 버린다(GLB에서 미리 뺌). 거칠기 지도는 머리=광택·피부=반광으로 새로 그려 넣음
     // 색 지도 조각 경계가 밉맵에서 번져 머리카락에 흰 점이 생기지 않게 밉맵을 끈다
-    if (m.map) { m.map.generateMipmaps = false; m.map.minFilter = THREE.LinearFilter; m.map.needsUpdate = true; }
-    const p = new THREE.MeshStandardMaterial({ map: m.map, roughness: 0.82, metalness: 0, envMapIntensity: 0.8 });
+    for (const t of [m.map, m.roughnessMap]) if (t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; }
+    // 비닐 아트토이: 머리카락은 반들반들(거칠기 지도에서 낮게), 피부는 은은한 광. 얇은 코팅으로 장난감 표면 느낌
+    const p = new THREE.MeshPhysicalMaterial({ map: m.map, roughnessMap: m.roughnessMap, roughness: 1, metalness: 0, clearcoat: 0.2, clearcoatRoughness: 0.42, envMapIntensity: 1.0 });
     o.material = p; m.dispose();
+    // 세로로 쪼개진 색 지도 경계에서 면이 각져 보이지 않게, 같은 자리 점끼리 법선을 매끈하게 다시 계산
+    o.geometry = toCreasedNormals(o.geometry, Math.PI / 3);
   });
 
   // 크기 맞추기: 머리 높이 1, 머리 가운데 = 원점(여기를 축으로 고개를 돌린다)

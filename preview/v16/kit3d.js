@@ -28,13 +28,13 @@ function init() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor || "#0f0f0f");
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.7;
+  scene.environmentIntensity = 0.32;
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
-  scene.add(new THREE.HemisphereLight(0xfffaf2, 0x1a1a1a, 0.42));
-  const key = new THREE.DirectionalLight(0xfff6ec, 2.0); key.position.set(-3, 9, 5); key.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xfffaf2, 0x0a0a0a, 0.18));
+  const key = new THREE.DirectionalLight(0xfff6ec, 3.1); key.position.set(-4, 9, 4); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
-  const fill = new THREE.DirectionalLight(0xeef2ff, 0.55); fill.position.set(7, 3, 4); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(2, 5, -8); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xeef2ff, 0.22); fill.position.set(7, 2, 5); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.3); rim.position.set(3, 6, -8); scene.add(rim);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); scene.add(key);
 
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
@@ -68,16 +68,15 @@ function init() {
   box(tray, T, H, D, W / 2 - T / 2, H / 2, 0, white);
   box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
   /* 구성품: 간지 그림을 위에서 그대로 입힌 볼록한 덩어리(사원증·카드 상자·틴 케이스·마우스·머그·허브) */
-  const IW = W - T * 2, ID = D - T * 2, IY = H * 0.7 + 0.006, itemM = std({ map: floorM[2].map, roughness: 0.5 });
+  const IW = W - T * 2, ID = D - T * 2, IY = H * 0.7 + 0.006, itemM = std({ map: floorM[2].map, roughness: 0.5 }), sideM = std({ color: 0xe8e8e6, roughness: 0.55 });
   const item = (geo, x0, y0, x1, y1, h) => {
     const w = (x1 - x0) / 554 * IW, d = (y1 - y0) / 251 * ID, cx = ((x0 + x1) / 2 / 554 - 0.5) * IW, cz = ((y0 + y1) / 2 / 251 - 0.5) * ID;
-    const m = new THREE.Mesh(geo, itemM); m.scale.set(w, h, d); m.position.set(cx, IY, cz); m.castShadow = true; m.receiveShadow = true; tray.add(m);
+    const m = new THREE.Mesh(geo, geo.groups.length === 6 ? [sideM, sideM, itemM, sideM, sideM, sideM] : itemM); m.scale.set(w, h, d); m.position.set(cx, IY, cz); m.castShadow = true; m.receiveShadow = true; tray.add(m);
     const pos = geo.attributes.position, uv = geo.attributes.uv;
     for (let i = 0; i < pos.count; i++) uv.setXY(i, (cx + pos.getX(i) * w) / IW + 0.5, 1 - ((cz + pos.getZ(i) * d) / ID + 0.5));
     uv.needsUpdate = true; return m;
   };
   const slabG = () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  const rollG = () => new THREE.CylinderGeometry(0.5, 0.5, 1, 40, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).scale(1, 2, 1);
   item(slabG(), 25, 68, 73, 165, 0.03);
   item(slabG(), 95, 69, 216, 137, 0.11);
   item(slabG(), 100, 152, 212, 230, 0.09);
@@ -97,31 +96,41 @@ function init() {
       }
       g.computeVertexNormals(); return g;
     };
-    const body = new THREE.Mesh(geo(w - 0.02, d - 0.02, 0.05, 0.03), itemM), base = new THREE.Mesh(geo(w - 0.06, d - 0.06, 0.006, 0.006), std({ color: 0x8e9398, roughness: 0.5 }));
+    const body = new THREE.Mesh(geo(w - 0.02, d - 0.02, 0.05, 0.03), [itemM, sideM]), base = new THREE.Mesh(geo(w - 0.06, d - 0.06, 0.006, 0.006), std({ color: 0x8e9398, roughness: 0.5 }));
     const uv = body.geometry.attributes.uv, pos = body.geometry.attributes.position;
     for (let i = 0; i < pos.count; i++) uv.setXY(i, (cx + pos.getX(i)) / IW + 0.5, 1 - ((cz + pos.getZ(i)) / ID + 0.5));
     uv.needsUpdate = true;
     body.position.set(cx, IY + 0.012, cz); base.position.set(cx, IY, cz);
     [body, base].forEach(m => { m.castShadow = true; m.receiveShadow = true; tray.add(m); });
   };
-  mouse(238, 62, 305, 200);
-  item(rollG(), 327, 85, 430, 205, 0.24);
+  mouse(238, 62, 305, 221);
+  item(slabG(), 330, 86, 431, 204, 0.16); /* 머그: 그림이 옆모습이라 볼록한 원통 대신 반듯한 덩어리로(원통에 감으면 그림이 접혀 깨져 보였다) */
   item(slabG(), 486, 70, 530, 210, 0.13);
-  /* 빨간 당김 손잡이(레퍼 사진대로): 트레이 끝 벽 가운데에서 바깥으로 수평하게 나온 두툼한 실리콘 혀 — 끝은 둥글고 가운데 손가락 구멍 */
-  const tabS = new THREE.Shape(), TL = 0.24, TR = 0.15;
-  tabS.moveTo(-0.04, -TR); tabS.lineTo(TL, -TR); tabS.absarc(TL, 0, TR, -Math.PI / 2, Math.PI / 2, false); tabS.lineTo(-0.04, TR); tabS.lineTo(-0.04, -TR);
-  const hole = new THREE.Path(); hole.absarc(TL + 0.02, 0, 0.058, 0, Math.PI * 2, true); tabS.holes.push(hole);
-  const tabG = new THREE.ExtrudeGeometry(tabS, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 5, curveSegments: 40 }).rotateX(-Math.PI / 2).translate(0, -0.025, 0);
-  const tab = new THREE.Mesh(tabG, new THREE.MeshPhysicalMaterial({ color: 0xd8302a, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5 }));
-  tab.position.set(W / 2, H * 0.52, 0); tab.castShadow = true; tab.receiveShadow = true; tray.add(tab);
+  /* 빨간 당김 손잡이(레퍼 사진대로): 무광 실리콘 띠를 반으로 접은 고리. 띠 두 끝은 벽 안에 박히고, 바깥으로 통통한 물방울(D자) 고리가 나온다.
+     옆에서 보면 고리 안쪽이 비어 있어 손가락을 걸 수 있다. 옆모습을 그려서 띠 폭만큼 밀어낸 덩어리 */
+  const LR = 0.1, LX = 0.26, th = 0.03;
+  const loopS = new THREE.Shape();
+  loopS.moveTo(-0.03, -0.05); loopS.quadraticCurveTo(0.08, -0.05, LX, -LR); loopS.absarc(LX, 0, LR, -Math.PI / 2, Math.PI / 2, false); loopS.quadraticCurveTo(0.08, 0.05, -0.03, 0.05); loopS.lineTo(-0.03, -0.05);
+  const gap = new THREE.Path(), r2 = LR - th;
+  gap.moveTo(0.03, -0.006); gap.quadraticCurveTo(0.1, -0.012, LX, -r2); gap.absarc(LX, 0, r2, -Math.PI / 2, Math.PI / 2, false); gap.quadraticCurveTo(0.1, 0.012, 0.03, 0.006); gap.lineTo(0.03, -0.006);
+  loopS.holes.push(gap);
+  const TW = 0.26, tabG = new THREE.ExtrudeGeometry(loopS, { depth: TW - 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.008, bevelSegments: 6, curveSegments: 48 }).translate(0, 0, -(TW - 0.03) / 2);
+  const tab = new THREE.Mesh(tabG, std({ color: 0xd2312a, roughness: 0.68 }));
+  tab.position.set(W / 2 - 0.01, H * 0.55, 0); tab.rotation.z = -0.12; tab.castShadow = true; tab.receiveShadow = true; tray.add(tab);
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
   const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }));
   const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic.png"), transparent: true, depthWrite: false }));
   lines3.rotation.x = -Math.PI / 2; lines3.position.y = 0.009; plate.add(glass); plate.add(lines3);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.75 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  /* 바닥에 닿는 부분의 진한 접지 그림자(AO): 가장자리로 갈수록 흐려지는 판을 슬리브·트레이 밑에 하나씩 */
+  const aoT = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const g = c.getContext("2d");
+    for (let i = 0; i < 24; i++) { const k = i / 24; g.fillStyle = `rgba(0,0,0,${0.06})`; const r = 10 + k * 44; g.beginPath(); g.roundRect(r * 1.2, r * 0.6, 256 - r * 2.4, 128 - r * 1.2, 50); g.fill(); }
+    return new THREE.CanvasTexture(c); })();
+  const ao = (parent, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, opacity: 0.9 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.003; m.renderOrder = -1; parent.add(m); };
+  ao(sleeve, SW_ + 0.5, SD + 0.45); ao(tray, W + 0.45, D + 0.4);
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
