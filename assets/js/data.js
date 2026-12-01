@@ -1,17 +1,18 @@
 /* 모든 글은 피그마 원본(Yeri_Portfolio_2027)에서 그대로 옮김. 임의 작성 금지. */
 window.PROJECTS = [
   {
-    slug: "social-content",
-    title: "Brand Social\nContents",
-    kor: "소셜 콘텐츠 디자인",
-    row: { title: "Brand Social Contents", cat: "콘텐츠", client: "크록스 · 삼성 · 애브비 · 헤일리온", period: "2022 – 2026" },
+    slug: "digital-design",
+    title: "Digital\nDesign",
+    kor: "디지털 디자인",
+    row: { title: "Digital Design", cat: "콘텐츠 · 웹", client: "크록스 · 삼성 · 애브비 · 세타필 외", period: "2022 – 2026" },
     info: [
-      ["CLIENT", "크록스 · 삼성 · 애브비 · 헤일리온"],
-      ["TYPE", "릴스 · 포스트 · 카드뉴스"],
-      ["BRANDS", "04"],
+      ["CLIENT", "크록스 · 삼성 · 애브비 · 헤일리온 ·\n세타필 · 돌체구스토 · 브라운 · 체레미마카"],
+      ["TYPE", "릴스 · 포스트 · 카드뉴스 · 상세페이지"],
+      ["PERIOD", "2022 – 2026"],
       ["CONTRIBUTION", "100%"]
     ],
-    summary: "브랜드마다 다른 톤앤매너를 분석해, 릴스·카드뉴스·포스트까지\n채널에 맞는 소셜 콘텐츠를 기획하고 디자인했습니다.\nAI를 활용해 모션그래픽을 고도화하고 있으며,\n기획부터 영상 제작까지 가능합니다.",
+    /* 예리 12/01: 소셜 콘텐츠 + 상세페이지를 '디지털 디자인' 하나로. 요약은 두 프로젝트 피그마 원문 첫 문장을 그대로 이음 */
+    summary: "브랜드마다 다른 톤앤매너를 분석해, 릴스·카드뉴스·포스트까지\n채널에 맞는 소셜 콘텐츠를 기획하고 디자인했습니다.\n각 제품과 기획전의 USP를 한눈에 읽히는 상세 이미지로 풀어,\n핵심 정보가 빠르게 전달되도록 디자인했습니다.",
     sections: [
       {
         h: "ABBVIE",
@@ -67,24 +68,11 @@ window.PROJECTS = [
             { r: "454/569", slides: ["social-content/theraflu-c-1", "social-content/theraflu-c-2", "social-content/theraflu-c-3", "social-content/theraflu-c-4", "social-content/theraflu-c-5"] }
           ] }
         ]
-      }
-    ]
-  },
-  {
-    slug: "detail-pages",
-    title: "Product\nDetail Page",
-    kor: "상세페이지 디자인",
-    row: { title: "Product Detail Page", cat: "웹 · 콘텐츠", client: "세타필 · 돌체구스토 · 브라운", period: "2025" },
-    info: [
-      ["CLIENT", "세타필 / 돌체구스토 / 브라운"],
-      ["PERIOD", "2022.11 – 2024.11"],
-      ["CONTRIBUTION", "100%"]
-    ],
-    summary: "각 제품과 기획전의 USP를 한눈에 읽히는 상세 이미지로 풀어,\n핵심 정보가 빠르게 전달되도록 디자인했습니다.\n기획에서 전달받은 제품·브랜드의 핵심 강점을 바탕으로,\n디자이너의 시선에서 먼저 제안하고 디벨롭하는\n기획형 디자이너입니다.",
-    sections: [
+      },
       { h: "CETAPHIL", desc: "세타필 세라마이드 로션 신제품 출시에 맞춰, 건조 피부 고민에서 트리플 배리어 성분, 수분량 증가 수치까지\n제품의 핵심 포인트가 차례로 읽히도록 설계했습니다.", blocks: [{ img: "detail-pages/cetaphil", w: 1800, h: 3124, m: [["detail-pages/cetaphil-m1", 1080, 6221], ["detail-pages/cetaphil-m2", 1080, 5266], ["detail-pages/cetaphil-m3", 1080, 5255]] }] },
       { h: "DOLCE GUSTO", desc: "네스카페 돌체구스토 네오의 스타벅스 카페 퀄리티, 앱 커넥티비티, 3가지 커피 등 제품의 USP를\n포인트 별로 나눠 한눈에 읽히는 상세 이미지로 구성했습니다.", blocks: [{ img: "detail-pages/dolcegusto", w: 1800, h: 2608, m: [["detail-pages/dolcegusto-m1", 1080, 4827], ["detail-pages/dolcegusto-m2", 1080, 4947], ["detail-pages/dolcegusto-m3", 1080, 4456]] }] },
-      { h: "BRAUN × MONAMI", desc: "브라운과 모나미의 콜라보 패키지 출시를 알리는 상세 이미지로, 제품 이미지와 핵심 메시지를\n또렷하게 강조해 콜라보의 특별함이 전달되도록 디자인했습니다.", blocks: [{ img: "detail-pages/braun", w: 1800, h: 2303, m: [["detail-pages/braun-m1", 1080, 4369], ["detail-pages/braun-m2", 1080, 3469], ["detail-pages/braun-m3", 1080, 3145]] }] }
+      { h: "BRAUN × MONAMI", desc: "브라운과 모나미의 콜라보 패키지 출시를 알리는 상세 이미지로, 제품 이미지와 핵심 메시지를\n또렷하게 강조해 콜라보의 특별함이 전달되도록 디자인했습니다.", blocks: [{ img: "detail-pages/braun", w: 1800, h: 2303, m: [["detail-pages/braun-m1", 1080, 4369], ["detail-pages/braun-m2", 1080, 3469], ["detail-pages/braun-m3", 1080, 3145]] }] },
+      { h: "CHEREMIMAKA", blocks: [{ img: "cheremimaka/product-page", w: 1800, h: 3797, m: [["cheremimaka/product-page-m1", 1080, 7470], ["cheremimaka/product-page-m2", 1080, 5929], ["cheremimaka/product-page-m3", 1080, 6957]] }] }
     ]
   },
   {
@@ -129,7 +117,6 @@ window.PROJECTS = [
           { img: "cheremimaka/photo-2", w: 1800, h: 543 },
           { img: "cheremimaka/photo-3", w: 1800, h: 543 }
         ] },
-      { h: "PRODUCT PAGE", blocks: [{ img: "cheremimaka/product-page", w: 1800, h: 3797, m: [["cheremimaka/product-page-m1", 1080, 7470], ["cheremimaka/product-page-m2", 1080, 5929], ["cheremimaka/product-page-m3", 1080, 6957]] }] },
       { h: "WEB DESIGN", desc: "콘텐츠의 영역을 명확히 분리하는 레이아웃으로 브랜드 결에 맞는 웹사이트를 구축했습니다. 웹 기획과 디자인은 물론 신규 브랜드 촬영 기획, 웹에 쓰이는 이미지 제작까지\n맡아 PC와 모바일 웹, 제품 패키지를 하나의 톤으로 이어냈습니다.", blocks: [{ img: "cheremimaka/web", w: 1800, h: 1177 }] }
     ]
   },
@@ -172,6 +159,29 @@ window.PROJECTS = [
           { img: "welcome-kit/structure", w: 1800, h: 577 },
           { img: "welcome-kit/row2", w: 1800, h: 493 },
           { img: "welcome-kit/row3", w: 1800, h: 519 }
+        ] }
+    ]
+  },
+  {
+    slug: "kt-diary",
+    title: "KT Diary\nDesign",
+    kor: "KT 연간 캘린더 다이어리 디자인",
+    row: { title: "KT Diary Design", cat: "인쇄 · 굿즈", client: "KT", period: "2019 – 2020" },
+    info: [
+      ["CLIENT", "KT"],
+      ["PERIOD", "2019.06 – 2020.11"],
+      ["TYPE", "일러스트 작가 협업"],
+      ["CONTRIBUTION", "70%"],
+      ["ROLE", "작가 선정 및 스케치 제안, 내지, 굿즈 디자인"]
+    ],
+    summary: "5G를 주제로 작가가 그린 밝은 일러스트를 캘린더, 다이어리, 굿즈 전반의\n디자인에 일관되게 녹여냈습니다.",
+    sections: [
+      { blocks: [
+          { img: "kt-diary/hero", w: 1340, h: 1019 },
+          { img: "kt-diary/board", w: 1340, h: 1272 },
+          { img: "kt-diary/calendar", w: 1340, h: 1110 },
+          { img: "kt-diary/pages", w: 1340, h: 1030 },
+          { img: "kt-diary/illustration", w: 1340, h: 3153 }
         ] }
     ]
   },

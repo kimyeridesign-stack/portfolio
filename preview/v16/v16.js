@@ -10,6 +10,8 @@
   var STRIPS = {
     /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 배 밀기 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
     "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster", b: "theraflu" }, { vs: "img/crocs/put-finger", b: "crocs" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster", b: "abbvie" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster", b: "theraflu" }, { vs: "img/crocs/calling-friends", b: "crocs" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster", b: "abbvie" }],   // 높이를 줄인 만큼 영상 두 개 더(테라플루는 2개 그대로)
+    "kt-diary": ["kt-diary/hero"],
+    "digital-design": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1"],   // 소셜+상세페이지 합침(예리 12/01). 다음 프로젝트 배경용
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "strip/ph14", "../../v16/img/crop/web", "strip/ph2", "strip/ph16"],
     "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab1-2", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -127,6 +129,7 @@
   var cs = document.querySelector("[data-case]");
   if (cs) {
     var slug = new URLSearchParams(location.search).get("p");
+    if (slug === "social-content" || slug === "detail-pages") slug = "digital-design";   // 예전 주소(소셜·상세페이지)는 합친 디지털 디자인으로
     var idx = Math.max(0, P.findIndex(function (p) { return p.slug === slug; }));
     var p = P[idx], next = P[(idx + 1) % P.length];
     document.title = p.row.title + " — Kim Yeri";
@@ -218,7 +221,7 @@
       var sid = s.h ? s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";   // 앵커: case.html?p=social-content#crocs 처럼 섹션으로 바로
       html += '<section class="sec' + (s.h ? "" : " sec--flush") + '"' + (sid ? ' id="' + sid + '"' : "") + ">";
       if (s.h) html += '<div class="sec__head rv"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>";
-      if (s.rows && p.slug === "social-content") {
+      if (s.rows && p.slug === "digital-design") {
         /* 소셜(12/01 예리 "어떡하지"): 브랜드마다 영상(릴스·폰)을 먼저 크게 한 줄로, 카드뉴스·포스트는 그 아래 작은 줄로 */
         var its = rowItems(s.rows);
         if (s.h === "SAMSUNG MEMBERS") its.push({ art: "img/samsung/article" });
@@ -230,7 +233,7 @@
         if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
         if (rest.length) html += strip(rest, p.kor).replace('class="strip rv"', 'class="strip strip--sub rv"');
       } else if (s.rows) html += strip(rowItems(s.rows), p.kor);
-      if (p.slug === "detail-pages" && s.blocks && s.blocks[0] && s.blocks[0].m) html += dpch(s.blocks[0]);
+      if (s.blocks && s.blocks[0] && s.blocks[0].m && /^detail-pages\//.test(s.blocks[0].img)) html += dpch(s.blocks[0]);
       else if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
       html += "</section>";
     });
