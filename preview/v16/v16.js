@@ -8,7 +8,7 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": [{ slides: ["strip/s-crocs-1", "strip/s-crocs-2", "strip/s-crocs-3", "strip/s-crocs-4", "strip/s-crocs-6", "strip/s-crocs-7", "strip/s-crocs-8"], fit: true }, { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-abbvie-c1-1", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, { pseq: "samsung" }, "strip/s-abbvie-c3-1"],
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-1", poster: "theraflu-reel-1-poster" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],   // 홈은 완성도 높은 영상만(예리 12/01). 이미지·캐러셀·삼성 폰은 상세에만
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/hero", "strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
     "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
