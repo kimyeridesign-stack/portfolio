@@ -8,7 +8,7 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": ["strip/s-crocs-3", { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-crocs-6", "strip/s-abbvie-c1-1", "strip/s-crocs-8", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, { pseq: "samsung" }, "strip/s-abbvie-c3-1"],
+    "social-content": [{ slides: ["strip/s-crocs-1", "strip/s-crocs-2", "strip/s-crocs-3", "strip/s-crocs-4", "strip/s-crocs-6", "strip/s-crocs-7", "strip/s-crocs-8"], fit: true }, { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-abbvie-c1-1", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, { pseq: "samsung" }, "strip/s-abbvie-c3-1"],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/hero", "strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
     "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -36,6 +36,8 @@
       var src = "img/" + it.pseq + "/" + x[0];
       return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
     }).join("") + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div>';
+    /* 크기가 제각각인 묶음(크록스): 4:5 칸 하나에 원본 비율 그대로 담고, 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
+    if (it.slides && it.fit) return '<div class="card card--auto card--fit" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { var a = ' alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async"'; return '<div class="fit__s"><img class="fit__bg" src="' + IMG + s + '.webp" alt="" aria-hidden="true"' + (i ? ' loading="lazy"' : "") + '><img class="fit__im" src="' + IMG + s + '.webp"' + a + "></div>"; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.slides) return '<div class="card card--auto" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { return '<img src="' + IMG + s + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.long) return '<div class="card card--long" tabindex="0"><img src="' + IMG + it.long + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
     return '<div class="card"><img src="' + IMG + it + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
@@ -97,12 +99,16 @@
       return "strip/s-" + src.split("/")[1];
     };
     var rowItems = function (rows) {
-      var out = [];
+      var out = [], crocs = null;
       rows.forEach(function (r) {
         r.items.forEach(function (it) {
           if (it.src === "social-content/crocs-5") return;   // 지비츠 데이 카드는 뺌(예리 12/01)
+          if (it.src && /^social-content\/crocs-/.test(it.src)) {   // 크록스는 한 칸에 모아 차례로 넘긴다
+            if (!crocs) { crocs = { slides: [], fit: true }; out.push(crocs); }
+            crocs.slides.push(soc(it.src)); return;
+          }
           if (it.slides && /samsung-1$/.test(it.slides[0])) out.push({ pseq: "samsung" });
-          if (it.slides) out.push({ slides: it.slides.map(soc) });
+          else if (it.slides) out.push({ slides: it.slides.map(soc) });
           else if (it.scroll) out.push({ long: it.scroll });
           else if (VIDEO[it.src]) out.push({ v: VIDEO[it.src][0], poster: VIDEO[it.src][1] });
           else out.push(soc(it.src));
