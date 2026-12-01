@@ -8,12 +8,12 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-1", poster: "theraflu-reel-1-poster" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],   // 홈은 완성도 높은 영상만(예리 12/01). 이미지·캐러셀·삼성 폰은 상세에만
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
-    "cheremimaka": ["strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
-    "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
-    "welcome-kit": ["welcome-kit/hero", "strip/welcome-kit-row3-1", "strip/welcome-kit-row2-1", "strip/welcome-kit-row3-2", "strip/welcome-kit-row2-2", "strip/welcome-kit-row3-3"],
-    "event-poster": ["strip/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1", "strip/event-poster-femi-2", "strip/event-poster-standup-2-2", "strip/event-poster-standup-1-1"]
+    "cheremimaka": ["strip/ph15", "strip/package", "strip/web"],
+    "kt-jinro": ["strip/w08", "strip/w07", "strip/kt-jinro-collab2-1"],
+    "welcome-kit": ["welcome-kit/hero", "strip/welcome-kit-row2-1", "strip/welcome-kit-row3-1"],
+    "event-poster": ["strip/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1"]
   };
   /* 넓은 합본 이미지를 이미 잘라 둔 조각들 [파일, 가로, 세로]. d: 데스크톱에서도 두 장으로 나눠 보여 준다.
      페미와락은 원본 합본에서 티켓이 오른쪽 끝에 붙어 잘려 보여서, 포스터/티켓 판을 따로 잘라 티켓 양옆에 같은 회색 여백을 둔 파일(v15/img)을 쓴다 */
@@ -73,12 +73,18 @@
     works.innerHTML = P.map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj">' +
-        '<div class="pj__bar rv">' + tags(p) + '<a class="btn" href="' + href + '">View Case ' + ARW + "</a></div>" +
+        
         '<div class="pj__head rv"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + "</span></a></h2>" +
-        '<div class="pj__txt"><p>' + flat(p.summary) + "</p>" + meta(p) + "</div></div>" +
+        '<div class="pj__txt"><p>' + flat(p.summary) + "</p>" + meta(p) + '<a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div></div>" +
         (p.slug === "detail-pages" ? dphones(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
+
+  /* 행의 이미지·제목 아무 데나 눌러도 케이스로(아래 넘어가기 연출은 그대로 타게 버튼을 대신 누른다) */
+  document.querySelectorAll(".pj").forEach(function (a) {
+    var go = a.querySelector(".pj__go"); if (!go) return;
+    a.querySelectorAll(".strip, .dph").forEach(function (m) { m.style.cursor = "pointer"; m.addEventListener("click", function () { go.click(); }); });
+  });
 
   /* ───── 홈 B안: 작업 목록 표 + 고정 미리보기 한 장 ───── */
   var wl = document.querySelector("[data-wl]"), pv = document.querySelector("[data-pv]");
@@ -164,7 +170,7 @@
       }
       return "";
     };
-    var html = '<header class="case-top">' + tags(p) + '<h1 class="say">' + esc(p.row.title) + "<i>" + esc(p.kor) + "</i></h1></header>" +
+    var html = '<header class="case-top"><h1 class="say">' + esc(p.row.title) + "<i>" + esc(p.kor) + "</i></h1></header>" +
       '<div class="case-info rv">' + meta(p) + '<div class="case-info__sum"><p>' + flat(p.summary) + "</p>" + (p.result ? "<p>" + flat(p.result) + "</p>" : "") + "</div></div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
@@ -216,8 +222,8 @@
     var gap = parseFloat(cs.columnGap) || 10, mob = innerWidth <= 760;
     var target = mob ? Math.max(170, W * 0.62) : Math.max(240, Math.min(420, innerHeight * 0.42));
     /* 줄 수를 먼저 정하고 기준 높이를 거기 맞춰, 마지막 줄만 덩그러니 남지 않게 한다 */
-    var all = g.a.reduce(function (p, q) { return p + q; }, 0), n = Math.max(1, Math.ceil(all * target / W - 0.15));
-    target = Math.min(target * 1.35, (W - gap * (g.cards.length / n - 1)) * n / all);
+    var all = g.a.reduce(function (p, q) { return p + q; }, 0), n = !mob && g.cards.length <= 4 ? 1 : Math.max(1, Math.ceil(all * target / W - 0.15));   // 몇 장 안 되면 PC는 한 줄로
+    target = Math.min(n === 1 && !mob ? 1e9 : target * 1.35, (W - gap * (g.cards.length / n - 1)) * n / all);
     var row = [], sum = 0;
     var flush = function (last) {
       var h = last ? target : (W - gap * (row.length - 1)) / sum;
