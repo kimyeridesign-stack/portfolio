@@ -8,7 +8,7 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": ["strip/s-crocs-3", { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-crocs-6", "strip/s-abbvie-c1-1", "strip/s-crocs-8", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, "strip/s-samsung-1", "strip/s-crocs-5", "strip/s-abbvie-c3-1"],
+    "social-content": ["strip/s-crocs-3", { v: "theraflu-reel", poster: "theraflu-reel-poster" }, "strip/s-crocs-6", "strip/s-abbvie-c1-1", "strip/s-crocs-8", { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { slides: ["../../v16/img/theraflu/tip-01", "../../v16/img/theraflu/tip-02", "../../v16/img/theraflu/tip-03", "../../v16/img/theraflu/tip-04", "../../v16/img/theraflu/tip-05"] }, { pseq: "samsung" }, "strip/s-crocs-5", "strip/s-abbvie-c3-1"],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/hero", "strip/ph15", "strip/logo-cm", "strip/ph10", "strip/package", "strip/ph14", "strip/ph2", "strip/logo-eve", "strip/ph16", "strip/web"],
     "kt-jinro": ["strip/kt-hero-cut", "strip/w08", "strip/kt-jinro-collab1-2", "strip/w07", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -25,10 +25,17 @@
     "welcome-kit/row3": { parts: [["strip/welcome-kit-row3-1", 778, 519], ["strip/welcome-kit-row3-2", 559, 519], ["strip/welcome-kit-row3-3", 425, 519]] }
   };
   /* 원본 영상이 있는 릴스 */
+  /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
+  var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
 
   var card = function (it, alt) {
     if (it.v) return '<div class="card"><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
+    /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
+    if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="phone__scr">' + PSEQ[it.pseq].map(function (x, i) {
+      var src = "img/" + it.pseq + "/" + x[0];
+      return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
+    }).join("") + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div>';
     if (it.slides) return '<div class="card card--auto" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { return '<img src="' + IMG + s + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.long) return '<div class="card card--long" tabindex="0"><img src="' + IMG + it.long + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
     return '<div class="card"><img src="' + IMG + it + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>';
@@ -93,6 +100,7 @@
       var out = [];
       rows.forEach(function (r) {
         r.items.forEach(function (it) {
+          if (it.slides && /samsung-1$/.test(it.slides[0])) out.push({ pseq: "samsung" });
           if (it.slides) out.push({ slides: it.slides.map(soc) });
           else if (it.scroll) out.push({ long: it.scroll });
           else if (VIDEO[it.src]) out.push({ v: VIDEO[it.src][0], poster: VIDEO[it.src][1] });
@@ -229,6 +237,30 @@
     c.__play = function () { if (tm || autoRM || n < 2) return; tm = setInterval(step, AUTO_MS); show(); };
     c.__stop = function () { clearInterval(tm); tm = 0; };
     show(); aio.observe(c);
+  });
+
+  /* ───── 폰 속 순서 재생: 사진은 2.6초, 영상은 끝까지 본 뒤 다음 장. 화면에 보일 때만 돈다 ───── */
+  var pio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) e.target.__play(); else e.target.__stop(); });
+  }, { threshold: 0.4 });
+  document.querySelectorAll("[data-pseq]").forEach(function (c) {
+    var sl = [].slice.call(c.querySelectorAll(".pseq__s")), i = 0, tm = 0, on = false;
+    var next = function () { clearTimeout(tm); tm = 0; i = (i + 1) % sl.length; show(); };
+    var show = function () {
+      sl.forEach(function (el, k) { el.classList.toggle("on", k === i); if (k !== i && el.tagName === "VIDEO") el.pause(); });
+      if (!on) return;
+      var el = sl[i];
+      if (el.tagName === "VIDEO" && !autoRM) {
+        if (!el.src) el.src = el.dataset.src;
+        el.currentTime = 0;
+        var pr = el.play(); if (pr && pr.catch) pr.catch(function () { tm = setTimeout(next, AUTO_MS); });
+        tm = setTimeout(next, 15000);                       // 영상이 멈춰 버려도 다음 장으로
+      } else if (!autoRM) tm = setTimeout(next, AUTO_MS);
+    };
+    sl.forEach(function (el) { if (el.tagName === "VIDEO") el.addEventListener("ended", function () { if (on && sl[i] === el) next(); }); });
+    c.__play = function () { if (on) return; on = true; show(); };
+    c.__stop = function () { on = false; clearTimeout(tm); tm = 0; sl.forEach(function (el) { if (el.tagName === "VIDEO") el.pause(); }); };
+    show(); pio.observe(c);
   });
 
   /* ───── 등장 ───── */
