@@ -822,3 +822,31 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 /* 이미지 줄은 모두 왼쪽 본문 시작선에서 시작, 간격 하나(10px) */
 [data-case] .strip--stage .strip__track, [data-case] .strip--sub .strip__track { justify-content: flex-start; gap: 10px; }
 [data-case] .strip--stage + .strip--sub { margin-top: 10px; }
+
+/* ===== 톤 통일 (12/01) 홈: WORK 표·소개·마지막 인사에 같은 토큰. WORK 표 글자·행 높이·브랜드 2줄·메뉴 위 24px은 WORK 작업값 그대로 ===== */
+.intro .say, .about > .say, .bye .say { font-size: var(--fs-h1); line-height: 1.25; }
+.intro { padding: var(--sp-xl) var(--gut); }
+.about { padding-top: var(--sp-xl); }
+.about__grid { padding-top: var(--sp-l); }
+.about__quote { font-size: var(--fs-h3); line-height: 1.5; }
+.about__bio { margin-top: var(--sp-s); font-size: var(--fs-b2); }
+.rows { margin-top: var(--sp-s); }
+.rows li { font-size: var(--fs-b2); }
+.rows span { font-size: var(--fs-m); letter-spacing: 0.04em; }
+.cv { padding-top: var(--sp-xl); }
+.cv__g + .cv__g { margin-top: var(--sp-l); }
+.cv__h { font-size: var(--fs-h3); }
+.acc__name { font-size: var(--fs-b1); }
+.acc__when { font-size: var(--fs-b2); }
+.acc__pad { font-size: var(--fs-b2); }
+.acc__a { transition: grid-template-rows var(--dur-m) var(--ease); }
+.acc__plus::before, .acc__plus::after { transition: transform var(--dur-s) var(--ease); }
+.bye { padding-top: var(--sp-xl); }
+.bye__btns { margin-top: var(--sp-s); }
+.btn { transition: background var(--dur-s) var(--ease); }
+.rv { transform: translateY(24px); transition: opacity var(--dur-m) var(--ease), transform var(--dur-m) var(--ease); }
+.rv.in { transform: none; }
+@media (max-width: 760px) {
+  .acc__when { font-size: var(--fs-m); }
+}
+@media (prefers-reduced-motion: reduce) { .rv { transform: none; transition: none; } }
