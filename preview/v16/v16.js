@@ -164,7 +164,26 @@
     };
     /* 웰컴키트 구조도: 3D 구조 영상(kit3d.js) 자리 + 원래 이미지(WebGL이 안 되거나 움직임 줄이기면 이것만 보인다) */
     var KIT = '<div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div>';
+    /* 체레미마카(12/01 예리): 화보는 움직이는 사진 벽, 제품 상세는 세 창 롤링으로 짧게, 웹은 피그마 구성(PC·패키지·PC 하단·폰) 그대로 움직이게. 동작은 cm.js, 모양은 cm.css */
+    var cmImg = function (f, w, h, alt) { return '<img src="img/cm/' + f + '.webp" width="' + w + '" height="' + h + '" alt="' + (alt ? esc(p.kor) : "") + '"' + (alt ? "" : ' aria-hidden="true"') + ' loading="lazy" decoding="async">'; };
+    var CMN = [[1, 714, 952], [2, 1200, 1200], [3, 842, 1083], [4, 714, 952], [5, 960, 1280], [6, 1000, 1000], [7, 714, 952], [8, 932, 993], [9, 1200, 1195], [10, 492, 492]];
+    var nwnCols = function (cols, cls) { return '<div class="nwn__cols ' + cls + '">' + cols.map(function (c, i) { return '<div class="nwn__col" data-dir="' + (i % 2 ? 1 : -1) + '">' + c.map(function (k) { var n = CMN[k - 1]; return '<figure class="nwn__it">' + cmImg("n" + n[0], n[1], n[2], true) + "</figure>"; }).join("") + "</div>"; }).join("") + "</div>"; };
+    var cmBlock = function (bl) {
+      if (bl.img === "cheremimaka/photo-1") return '<div class="nwn rv" data-nwn><div class="nwn__stage">' +
+        nwnCols([[1, 5, 9], [2, 6, 10], [3, 7, 1], [4, 8, 6]], "only-d") + nwnCols([[1, 3, 5, 7, 9], [2, 4, 6, 8, 10]], "only-m") + "</div></div>";
+      if (bl.img === "cheremimaka/photo-2" || bl.img === "cheremimaka/photo-3") return "";
+      if (bl.img === "cheremimaka/product-page") return '<div class="cmpp rv">' + bl.m.map(function (c, i) {
+        var im = pic(c[0], c[1], c[2]); return '<div class="cmpp__win"><div class="cmpp__col" style="--t:' + [120, 95, 112][i] + 's">' + im + im.replace(/alt="[^"]*"/, 'alt="" aria-hidden="true"') + "</div></div>"; }).join("") + "</div>";
+      if (bl.img === "cheremimaka/web") return '<div class="cwb rv" data-cwb><div class="cwb__bd">' +
+        '<div class="cwb__p cwb__p--pc" data-par="-36"><div class="cwb__win" data-t="26">' + cmImg("pc-main", 1832, 4096, true) + "</div></div>" +
+        '<div class="cwb__p cwb__p--pkg" data-par="-64"><div class="cwb__float">' + cmImg("pkg", 858, 452, true) + "</div></div>" +
+        '<div class="cwb__p cwb__p--btm" data-par="18"><div class="cwb__win" data-t="16">' + cmImg("pc-bottom", 1832, 1654, true) + "</div></div>" +
+        '<div class="cwb__p cwb__p--ph" data-par="-48"><div class="cwb__phone"><div class="cwb__scr">' + cmImg("mob-bar", 715, 145) + '<div class="cwb__win" data-t="30">' + cmImg("mob-body", 715, 3676, true) + "</div></div></div></div>" +
+        "</div></div>";
+      return null;
+    };
     var block = function (bl) {
+      if (p.slug === "cheremimaka" && bl.img) { var cb = cmBlock(bl); if (cb !== null) return cb; }
       /* 웰컴키트 촬영 사진 5장(피그마 원본 고해상도): 썸네일 한 줄 중 지금 사진만 크게. 스크롤하면 다음 사진이 커지고 이전은 작아진다(wkgal.js). row3은 이 안에 같이 들어가 따로 안 그린다 */
       if (bl.img === "welcome-kit/row3") return "";
       if (bl.img === "welcome-kit/row2") return '<div class="wkg" data-wkg><div class="wkg__pin"><div class="wkg__row">' + [1, 2, 3, 4, 5].map(function (n) { return '<figure class="wkg__it"><img src="img/wk-photos/' + n + '.webp" width="2000" height="1333" alt="' + esc(p.kor) + '" loading="lazy" decoding="async"></figure>'; }).join("") + "</div></div></div>";
