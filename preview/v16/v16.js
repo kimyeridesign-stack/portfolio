@@ -183,7 +183,7 @@
       return null;
     };
     var block = function (bl) {
-      if (p.slug === "cheremimaka" && bl.img) { var cb = cmBlock(bl); if (cb !== null) return cb; }
+      if (bl.img && bl.img.indexOf("cheremimaka/") === 0) { var cb = cmBlock(bl); if (cb !== null) return cb; }
       /* 웰컴키트 촬영 사진 5장(피그마 원본 고해상도): 썸네일 한 줄 중 지금 사진만 크게. 스크롤하면 다음 사진이 커지고 이전은 작아진다(wkgal.js). row3은 이 안에 같이 들어가 따로 안 그린다 */
       if (bl.img === "welcome-kit/row3") return "";
       if (bl.img === "welcome-kit/row2") return '<div class="wkg" data-wkg><div class="wkg__pin"><div class="wkg__row">' + [1, 2, 3, 4, 5].map(function (n) { return '<figure class="wkg__it"><img src="img/wk-photos/' + n + '.webp" width="2000" height="1333" alt="' + esc(p.kor) + '" loading="lazy" decoding="async"></figure>'; }).join("") + "</div></div></div>";
