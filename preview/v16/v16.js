@@ -9,11 +9,11 @@
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
     /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 배 밀기 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
-    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { vs: "img/crocs/put-finger" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { vs: "img/samsung/tip-3" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { vs: "img/crocs/put-finger" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
-    "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "../../v16/img/crop/web"],
-    "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab2-1"],
-    "welcome-kit": ["welcome-kit/hero", "../../v16/img/crop/welcome-kit-row2-1", "../../v16/img/crop/welcome-kit-row3-1"],
+    "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "strip/ph14", "../../v16/img/crop/web", "strip/ph2", "strip/ph16"],
+    "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab1-2", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
+    "welcome-kit": ["welcome-kit/hero", "../../v16/img/crop/welcome-kit-row2-1", "strip/welcome-kit-row3-2", "../../v16/img/crop/welcome-kit-row3-1", "strip/welcome-kit-row2-2"],
     "event-poster": ["../../v16/img/crop/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1"]
   };
   /* 넓은 합본 이미지를 이미 잘라 둔 조각들 [파일, 가로, 세로]. d: 데스크톱에서도 두 장으로 나눠 보여 준다.
@@ -38,7 +38,8 @@
   /* 상세페이지: 폰 없이 긴 상세페이지 원본(세타필·돌체구스토·브라운) 세 줄이 끊김 없이 위로 흘러간다. 위아래는 검정으로 스르르 사라짐(예리 12/01) */
   var dphones = function (alt) {
     return '<div class="dph rv">' + ["cetaphil", "dolcegusto", "braun"].map(function (b) {
-      var set = [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("");
+      var DH = { cetaphil: [6221, 5266, 5255], dolcegusto: [4827, 4947, 4456], braun: [4369, 3469, 3145] };   // 원본 세로 길이(가로 1080). 자리를 미리 잡아야 지연 로딩이 제때 걸린다
+      var set = [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" width="1080" height="' + DH[b][k - 1] + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("");
       return '<div class="dph__p"><div class="dph__col">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></div>";
     }).join("") + "</div>";
   };
@@ -81,7 +82,7 @@
   if (works) {
     works.innerHTML = P.map(function (p) {
       var href = "case.html?p=" + p.slug;
-      return '<article class="pj">' +
+      return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
         
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
@@ -219,9 +220,10 @@
   var grids = [];
   document.querySelectorAll("[data-strip]").forEach(function (s) {
     if (s.classList.contains("strip--m")) return;
-    s.classList.add("strip--grid");
+    var flow = !!s.closest(".pj");
+    s.classList.add(flow ? "strip--flow" : "strip--grid");
     var t = s.querySelector(".strip__track"), cards = [].slice.call(t.children), left = cards.length;
-    var g = { t: t, cards: cards, a: cards.map(function () { return 0.8; }) };
+    var g = { t: t, cards: cards, flow: flow, a: cards.map(function () { return 0.8; }) };
     cards.forEach(function (c, k) { aspectOf(c, function (a) { g.a[k] = a; if (--left === 0) lay(g); }); });
     grids.push(g); lay(g);
   });
@@ -229,6 +231,12 @@
     var cs = getComputedStyle(g.t), W = g.t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     if (W <= 0) return;
     var gap = parseFloat(cs.columnGap) || 10, mob = innerWidth <= 760;
+    /* 홈 프로젝트 행: 높이 고정 박스가 한 줄로 이어지고(사진 비율 그대로), 스크롤에 맞춰 옆으로 천천히 흘러간다(아래 flows). 모바일은 손가락으로 넘긴다 */
+    if (g.flow) {
+      var FH = g.t.clientHeight;
+      g.cards.forEach(function (c, k) { c.style.height = ""; c.style.width = (FH * Math.min(g.a[k], 1.9)).toFixed(2) + "px"; });
+      return;
+    }
     var target = mob ? Math.max(170, W * 0.62) : Math.max(240, Math.min(420, innerHeight * 0.42));
     /* 줄 수를 먼저 정하고 기준 높이를 거기 맞춰, 마지막 줄만 덩그러니 남지 않게 한다 */
     var all = g.a.reduce(function (p, q) { return p + q; }, 0), n = !mob && g.cards.length <= 4 ? 1 : Math.max(1, Math.ceil(all * target / W - 0.15));   // 몇 장 안 되면 PC는 한 줄로
@@ -379,6 +387,25 @@
       if (window.__cover3d) window.__cover3d.setScroll(p);
       /* WebGL이 없으면 글자 자체를 줄인다(있으면 캔버스 안 글자가 같은 일을 한다) */
       if (cmid) cmid.style.transform = cover.classList.contains("has-gl") || p === 0 ? "" : "translateY(" + (-p * 6).toFixed(2) + "vh) scale(" + (1 - p * 0.06).toFixed(4) + ")";
+    });
+  }
+
+  /* 3. 홈 이미지 띠: 화면을 지나가는 동안 왼쪽으로 살짝 흘러간다(최대 화면 폭의 42%, 부드럽게 따라감). 모바일은 손가락 스와이프 그대로 */
+  var flows = [].slice.call(document.querySelectorAll(".strip--flow")).map(function (s) { return { s: s, t: s.querySelector(".strip__track"), x: 0, tx: 0 }; });
+  if (flows.length) {
+    var floop = 0, fstep = function () {
+      floop = 0; var more = false;
+      flows.forEach(function (f) { f.x += (f.tx - f.x) * 0.09; if (Math.abs(f.tx - f.x) > 0.3) more = true; else f.x = f.tx; f.t.style.transform = "translate3d(" + (-f.x).toFixed(1) + "px,0,0)"; });
+      if (more) floop = requestAnimationFrame(fstep);
+    };
+    tasks.push(function () {
+      if (M760.matches) { flows.forEach(function (f) { f.x = f.tx = 0; f.t.style.transform = ""; }); return; }
+      flows.forEach(function (f) {
+        var r = f.s.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        var over = Math.min(Math.max(0, f.t.scrollWidth - f.s.clientWidth), innerWidth * 0.42), k = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+        f.tx = over * k;
+      });
+      if (!floop) floop = requestAnimationFrame(fstep);
     });
   }
 

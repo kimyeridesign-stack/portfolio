@@ -495,15 +495,15 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 @media (max-width: 760px) { .strip--grid .strip__track { gap: 8px; } }
 
 /* 홈 상세페이지: 갤럭시 폰 세 대가 화면 높이를 꽉 채우고, 안에서 상세페이지가 천천히 내려갔다 올라온다 */
-.dph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); padding: 0 var(--gut); margin-top: clamp(44px, 6.5vh, 68px); }
-.dph__p { position: relative; height: min(86vh, 860px); overflow: hidden; border-radius: var(--r);
+.dph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 56px); padding: 0 var(--gut); max-width: calc(1040px + var(--gut) * 2); margin-left: auto; margin-right: auto; margin-top: clamp(44px, 6.5vh, 68px); }
+.dph__p { position: relative; height: min(72vh, 720px); overflow: hidden; border-radius: var(--r);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); }
 .dph__col { animation: droll 160s linear infinite; will-change: transform; }
 .dph__p:nth-child(2) .dph__col { animation-duration: 140s; animation-delay: -50s; }
 .dph__p:nth-child(3) .dph__col { animation-duration: 120s; animation-delay: -25s; }
 .dph__col img { display: block; width: 100%; height: auto; }
 @keyframes droll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@media (max-width: 760px) { .dph { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dph__p { height: 78vh; } .dph__p:nth-child(3) { display: none; } }
+@media (max-width: 760px) { .dph { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dph { gap: 14px; max-width: none; } .dph__p { height: 62vh; } .dph__p:nth-child(3) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dph__col { animation: none; } }
 
 /* View Case: 설명 글 바로 아래, 글 시작선에 맞춰 */
@@ -565,3 +565,16 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .pst__p:nth-child(2) { --by: -6deg; --bz: 1.2deg; }
   .pst__p:nth-child(3) { --by: 7deg; --bz: -1deg; }
 }
+/* 홈 프로젝트 행: 높이 고정 박스가 한 줄로 이어지고 스크롤에 맞춰 옆으로 흘러간다(v16.js 3) */
+.strip--flow { overflow: hidden; }
+.strip--flow .strip__track { height: min(62vh, 640px); overflow: visible; scroll-snap-type: none; will-change: transform; }
+.strip--flow .card { flex: none; max-width: none; }
+.pj--social .strip--flow .strip__track { height: min(80vh, 860px); }
+@media (max-width: 760px) { .pj--social .strip--flow .strip__track { height: min(120vw, 68vh); } }
+.strip--flow .card > img, .strip--flow .card > video { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 760px) {
+  .strip--flow { overflow: visible; }
+  .strip--flow .strip__track { height: 92vw; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); will-change: auto; }
+  .strip--flow .card { scroll-snap-align: start; max-width: 86vw; }
+}
+.strip--flow .auto__bar { display: none; }
