@@ -8,12 +8,13 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
+    /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { slides: ["strip/s-crocs-1", "strip/s-crocs-2", "strip/s-crocs-3", "strip/s-crocs-4", "strip/s-crocs-6", "strip/s-crocs-7", "strip/s-crocs-8"], fit: true }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { vs: "img/samsung/tip-3" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
-    "cheremimaka": ["strip/ph15", "strip/package", "strip/web"],
-    "kt-jinro": ["strip/w08", "strip/w07", "strip/kt-jinro-collab2-1"],
-    "welcome-kit": ["welcome-kit/hero", "strip/welcome-kit-row2-1", "strip/welcome-kit-row3-1"],
-    "event-poster": ["strip/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1"]
+    "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "../../v16/img/crop/web"],
+    "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab2-1"],
+    "welcome-kit": ["welcome-kit/hero", "../../v16/img/crop/welcome-kit-row2-1", "../../v16/img/crop/welcome-kit-row3-1"],
+    "event-poster": ["../../v16/img/crop/event-poster-femi-1", "strip/event-poster-standup-1-2", "strip/event-poster-standup-2-1"]
   };
   /* 넓은 합본 이미지를 이미 잘라 둔 조각들 [파일, 가로, 세로]. d: 데스크톱에서도 두 장으로 나눠 보여 준다.
      페미와락은 원본 합본에서 티켓이 오른쪽 끝에 붙어 잘려 보여서, 포스터/티켓 판을 따로 잘라 티켓 양옆에 같은 회색 여백을 둔 파일(v15/img)을 쓴다 */
@@ -34,11 +35,11 @@
       return a.href;
     } catch (e) { return u; }
   };
-  /* 상세페이지: 갤럭시 폰 세 대(세타필·돌체구스토·브라운), 각 폰 안에서 긴 상세페이지 원본 세 장이 이어 붙어 천천히 내려간다 */
+  /* 상세페이지: 폰 없이 긴 상세페이지 원본(세타필·돌체구스토·브라운) 세 줄이 끊김 없이 위로 흘러간다. 위아래는 검정으로 스르르 사라짐(예리 12/01) */
   var dphones = function (alt) {
     return '<div class="dph rv">' + ["cetaphil", "dolcegusto", "braun"].map(function (b) {
-      return '<div class="dph__p"><div class="gx__scr"><div class="dph__col">' + [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("") +
-        '</div></div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
+      var set = [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("");
+      return '<div class="dph__p"><div class="dph__col">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></div>";
     }).join("") + "</div>";
   };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
@@ -46,6 +47,7 @@
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
 
   var card = function (it, alt) {
+    if (it.vs) return '<div class="card"><video muted loop playsinline preload="none" poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
     if (it.v) return '<div class="card"><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
     if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
@@ -74,8 +76,8 @@
       var href = "case.html?p=" + p.slug;
       return '<article class="pj">' +
         
-        '<div class="pj__head rv"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + "</span></a></h2>" +
-        '<div class="pj__txt"><p>' + flat(p.summary) + "</p>" + meta(p) + '<a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div></div>" +
+        '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
+        '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
         (p.slug === "detail-pages" ? dphones(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
