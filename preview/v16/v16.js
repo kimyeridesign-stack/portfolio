@@ -42,6 +42,13 @@
       return '<div class="dph__p"><div class="dph__col">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></div>";
     }).join("") + "</div>";
   };
+  /* 이벤트 포스터: 원본 이미지를 종이 포스터처럼(결·휘어짐 음영·반사광). 글씨는 원본 그대로 두고 빛과 질감만 위에 얹는다 */
+  var POSTERS = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
+  var posters = function (alt) {
+    return '<div class="pst rv" data-pst>' + POSTERS.map(function (x) {
+      return '<div class="pst__p" style="aspect-ratio:' + x[1] + " / " + x[2] + '"><div class="pst__in"><img src="img/posters/' + x[0] + '.webp" width="' + x[1] + '" height="' + x[2] + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><i class="pst__fx" aria-hidden="true"></i><i class="pst__gl" aria-hidden="true"></i></div></div>';
+    }).join("") + "</div>";
+  };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
   var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
@@ -78,14 +85,14 @@
         
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
-        (p.slug === "detail-pages" ? dphones(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
+        (p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
 
   /* 행의 이미지·제목 아무 데나 눌러도 케이스로(아래 넘어가기 연출은 그대로 타게 버튼을 대신 누른다) */
   document.querySelectorAll(".pj").forEach(function (a) {
     var go = a.querySelector(".pj__go"); if (!go) return;
-    a.querySelectorAll(".strip, .dph").forEach(function (m) { m.style.cursor = "pointer"; m.addEventListener("click", function () { go.click(); }); });
+    a.querySelectorAll(".strip, .dph, .pst").forEach(function (m) { m.style.cursor = "pointer"; m.addEventListener("click", function () { go.click(); }); });
   });
 
   /* ───── 홈 B안: 작업 목록 표 + 고정 미리보기 한 장 ───── */
@@ -403,6 +410,31 @@
     [].forEach.call(s.querySelectorAll(".card"), function (c, i) { c.style.setProperty("--i", Math.min(i, 7)); });
     s.classList.add("st");
     sio.observe(s);
+  });
+
+  /* 포스터: 마우스 쪽으로 종이가 살짝 돌아보고(최대 7도), 반사광이 따라 움직인다. 화면에 보일 때만 계산 */
+  document.querySelectorAll("[data-pst]").forEach(function (box) {
+    if (!HOVER || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ps = [].slice.call(box.querySelectorAll(".pst__p")), tx = 0, ty = 0, cx = 0, cy = 0, vis = false, raf = 0;
+    var tick = function () {
+      cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+      ps.forEach(function (p) {
+        p.style.setProperty("--ry", (cx * 7).toFixed(3) + "deg");
+        p.style.setProperty("--rx", (-cy * 4.5).toFixed(3) + "deg");
+        p.style.setProperty("--gx", (50 + cx * 38).toFixed(2) + "%");
+        p.style.setProperty("--gy", (34 + cy * 30).toFixed(2) + "%");
+      });
+      raf = vis && (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(tick) : 0;
+    };
+    var kick = function () { if (!raf && vis) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }).observe(box);
+    addEventListener("pointermove", function (e) {
+      if (!vis) return;
+      var r = box.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (innerHeight / 2)));
+      kick();
+    }, { passive: true });
   });
 
   /* 6. 버튼: 마우스 쪽으로 살짝 끌려오고(최대 6px) 화살표가 한 번 더 움직인다 */
