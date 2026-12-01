@@ -28,7 +28,7 @@ function init() {
   const ps = [].slice.call(box.querySelectorAll(".pst__p"));
   const loader = new THREE.TextureLoader();
   const aniso = renderer.capabilities.getMaxAnisotropy();
-  const grain = loader.load(new URL("img/posters/paper-grain.png", import.meta.url).href, () => draw());
+  const grain = loader.load(new URL("img/posters/paper-grain.webp", import.meta.url).href, () => draw());
   grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(3, 4);
 
   /* 포스터별 휘는 모양: a 물결 깊이(px 비율), f 물결 수, ph 시작 위치, c 들리는 모서리(-1 왼쪽 아래, 1 오른쪽 아래, 2 오른쪽 위), cs 들림 정도 */

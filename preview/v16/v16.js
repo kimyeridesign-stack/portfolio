@@ -217,7 +217,9 @@
     /* 첫 묶음이 제목 없는 그림으로 시작하면 그 그림을 대표 그림으로 뺀다 */
     var s0 = p.sections[0], b0 = s0 && !s0.h && s0.blocks && s0.blocks[0];
     if (b0 && b0.img && !b0.m && !SPLIT[b0.img] && b0.img !== "welcome-kit/structure") {
-      html += '<figure class="chero">' + pic(b0.img, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
+      /* 모바일은 대표 이미지를 1200px 판으로(느린 망 LCP, case.html head의 preload 주소와 같아야 함) */
+      var hsrc = /\/hero$/.test(b0.img) && matchMedia("(max-width: 760px)").matches ? b0.img + "-m" : b0.img;
+      html += '<figure class="chero">' + pic(hsrc, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
       p = Object.assign({}, p, { sections: [Object.assign({}, s0, { blocks: s0.blocks.slice(1) })].concat(p.sections.slice(1)) });
     }
     /* 디지털 디자인은 첫 장 그림이 없어서, 상세페이지 대표 컷 세 장을 첫 화면 아래에 건다(톤 통일 12/01: 첫 화면에 작업이 보이게) */
