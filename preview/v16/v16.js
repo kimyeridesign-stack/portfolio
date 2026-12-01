@@ -41,10 +41,10 @@
   var card = function (it, alt) {
     if (it.v) return '<div class="card"><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
-    if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="phone__scr">' + PSEQ[it.pseq].map(function (x, i) {
+    if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
       var src = "img/" + it.pseq + "/" + x[0];
       return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
-    }).join("") + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div>';
+    }).join("") + '</div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
     /* 크기가 제각각인 묶음(크록스): 4:5 칸 하나에 원본 비율 그대로 담고, 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
     if (it.slides && it.fit) return '<div class="card card--auto card--fit" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { var a = ' alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async"'; return '<div class="fit__s"><img class="fit__bg" src="' + IMG + s + '.webp" alt="" aria-hidden="true"' + (i ? ' loading="lazy"' : "") + '><img class="fit__im" src="' + IMG + s + '.webp"' + a + "></div>"; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.slides) return '<div class="card card--auto" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { return '<img src="' + IMG + s + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";

@@ -473,12 +473,12 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .strip__bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; width: 30%; }
 @media (max-width: 760px) { .strip__bar { display: block; } .strip--fits .strip__bar { display: none; } .strip--m .strip__bar { margin-top: 10px; } }
 
-/* 띠 안의 폰(삼성 멤버스): 폰이 띠 높이를 꽉 채우고, 화면 속 원본이 차례로 바뀐다 */
-.card--phone { position: relative; aspect-ratio: 615 / 1200; background: none; border-radius: 0; overflow: visible; }
-.card--phone .phone__frame { height: 100%; width: 100%; max-width: none; }
+/* 띠 안의 폰(삼성 멤버스): 원래 쓰던 갤럭시 목업(상태바·내비 바 포함)이 띠 높이를 꽉 채우고, 화면 속 원본이 차례로 바뀐다 */
+.card--phone { position: relative; aspect-ratio: 664 / 1380; background: none; border-radius: 0; overflow: visible; }
+.card--phone .gx__scr { position: absolute; left: 3.163%; top: 6.449%; width: 93.072%; height: 86.232%; overflow: hidden; background: #000; }
+.card--phone img.gx__frame { position: absolute; inset: 0; height: 100%; width: 100%; max-width: none; pointer-events: none; }
 .card--phone .pseq__s { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
 .card--phone .pseq__s.on { opacity: 1; }
-
 /* 크록스 묶음 칸 */
 .card--fit { aspect-ratio: 4 / 5; }
 .card--fit .auto__t { width: 100%; }
@@ -486,3 +486,6 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .card--fit .fit__s:first-child { position: relative; height: 100%; }
 .card--fit .auto__t img.fit__bg { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; filter: blur(28px) brightness(.62) saturate(1.15); transform: none !important; }
 .card--fit .auto__t img.fit__im { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; transform: none !important; }
+
+/* 자동으로 넘어가는 카드 위 진행 줄은 쓰지 않는다(예리 12/01) */
+.auto__bar { display: none !important; }
