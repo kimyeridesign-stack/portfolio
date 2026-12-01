@@ -10,7 +10,7 @@ import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 const box = document.querySelector(".about__photo");
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
 const SMALL = matchMedia("(max-width: 760px)").matches;
-const GLB = new URL("img/about/yeri-toy.glb?v=5", import.meta.url).href;
+const GLB = new URL("img/about/yeri-toy.glb?v=6", import.meta.url).href;
 
 if (box && !STILL && !SMALL) {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start().catch(() => {}); } }, { rootMargin: "600px 0px" });
@@ -29,12 +29,12 @@ async function start() {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.75;
+  scene.environmentIntensity = 1.0;
 
-  // 밝고 부드러운 스튜디오 빛: 위앞 큰 키 + 아래에서 받쳐 주는 반사 + 뒤 흰 테두리(색 섞지 않음)
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e2dc, 0.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.3); key.position.set(1.2, 2.5, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.6); rim.position.set(-1.5, 2.5, -3); scene.add(rim);   // 검은 머리 윤곽이 검은 배경에서 읽히게
+  // 시안처럼 밝고 확산된 스튜디오 빛: 부드러운 환경광 위주, 키는 약하게, 뒤 테두리는 머리 윤곽만 살짝(번들거림·색 번짐 없음)
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xf3ece6, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 0.7); key.position.set(0.6, 2, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(-1, 2, -3); scene.add(rim);
 
   const gltf = await new GLTFLoader().loadAsync(GLB);
   const model = gltf.scene;
@@ -44,8 +44,8 @@ async function start() {
     // 울퉁불퉁하게 만드는 노멀맵은 버린다(GLB에서 미리 뺌). 거칠기 지도는 머리=광택·피부=반광으로 새로 그려 넣음
     // 색 지도 조각 경계가 밉맵에서 번져 머리카락에 흰 점이 생기지 않게 밉맵을 끈다
     for (const t of [m.map, m.roughnessMap]) if (t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; }
-    // 비닐 아트토이: 머리카락은 반들반들(거칠기 지도에서 낮게), 피부는 은은한 광. 얇은 코팅으로 장난감 표면 느낌
-    const p = new THREE.MeshPhysicalMaterial({ map: m.map, roughnessMap: m.roughnessMap, roughness: 1, metalness: 0, clearcoat: 0.2, clearcoatRoughness: 0.42, envMapIntensity: 1.0 });
+    // 비닐 아트토이: 머리카락은 넓고 부드러운 광만(작은 번들 하이라이트 없이), 피부는 거의 매트
+    const p = new THREE.MeshPhysicalMaterial({ map: m.map, roughnessMap: m.roughnessMap, roughness: 1, metalness: 0, envMapIntensity: 1.0 });
     o.material = p; m.dispose();
     // 세로로 쪼개진 색 지도 경계에서 면이 각져 보이지 않게, 같은 자리 점끼리 법선을 매끈하게 다시 계산
     o.geometry = toCreasedNormals(o.geometry, Math.PI / 3);
