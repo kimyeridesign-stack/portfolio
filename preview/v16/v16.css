@@ -527,3 +527,9 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .dock__p a { padding: 0 11px; font-size: 15px; }
   .dock__cta { padding: 0 18px; font-size: 14px; }
 }
+/* 소개 3D 캐릭터: 카드 없이 검정 한 색 위에 피규어만. 정지 이미지는 3D가 뜨면 숨긴다 */
+.about__photo { background: transparent; border-radius: 0; overflow: visible; }
+.about__photo img { -webkit-mask-image: none; mask-image: none; height: 92%; transform: translateX(-50%); }
+.about__3d { position: absolute; top: -18%; left: -25%; width: 150%; height: 121%; display: block; pointer-events: none; }
+.about__photo.is-3d img { visibility: hidden; }
+@media (max-width: 760px) { .about__photo { aspect-ratio: 4 / 5; } .about__photo img { height: 96%; } }
