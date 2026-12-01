@@ -696,3 +696,15 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .wk__k { display: block; margin-top: 6px; font-size: 13px; color: var(--mute); }
   .wk__cl, .wk__y { display: none; }
 }
+/* 삼성 아티클 폰: 긴 원본 자동 스크롤 */
+.card--art .art__im { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; will-change: transform; animation: artScroll 50s linear infinite; }
+@keyframes artScroll {
+  0%, 5% { transform: translate3d(0, 0, 0); opacity: 1; }
+  92% { transform: translate3d(0, var(--d, 0px), 0); opacity: 1; }
+  96% { transform: translate3d(0, var(--d, 0px), 0); opacity: 0; }
+  96.5% { transform: translate3d(0, 0, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .card--art .art__im { animation: none; } }
+.strip--grid .card--art img.art__im { width: 100%; height: auto; animation-play-state: paused; }
+.strip--grid .card--art.on img.art__im { animation-play-state: running; }
