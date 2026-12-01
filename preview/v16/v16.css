@@ -712,3 +712,5 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .card--art .art__im { animation: none; } }
 .strip--grid .card--art img.art__im { width: 100%; height: auto; animation-play-state: paused; }
 .strip--grid .card--art.on img.art__im { animation-play-state: running; }
+/* 행사 포스터 상세: 머리 아래 대표 그림 자리에 흩날리는 포스터 세 장 */
+.cposter .pst { margin-top: clamp(8px, 2vh, 24px); }
