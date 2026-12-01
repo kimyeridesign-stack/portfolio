@@ -664,37 +664,41 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .strip--stage.strip--grid .card { scroll-snap-align: start; }
 }
 
-/* 홈 WORK(예리 12/01): 흩뿌린 대표 썸네일 → 스크롤하면 한 장의 표로 정렬(wk3d.js). 프로젝트별 띠 섹션 대신 */
-.wk { height: 320vh; position: relative; }
+/* 홈 WORK(예리 12/01): 흩뿌린 대표 컷 → 스크롤하면 글자만 있는 표로 정렬(wk3d.js). 표에 썸네일 없음, PC는 행에 마우스 올리면 오른쪽에 대표 컷. 프로젝트별 띠 섹션 대신 */
+.wk { --rh: clamp(72px, 10.4vh, 116px); height: 320vh; position: relative; }
 .wk__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
 .wk__stage { position: absolute; inset: 0; }
 .wk__ttl { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); font-family: var(--disp); font-weight: 500; font-size: clamp(120px, 23vw, 440px); line-height: .8; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; color: var(--ink); pointer-events: none; }
-.wk__tbl { position: absolute; left: var(--gut); right: var(--gut); bottom: 104px; }
-.wk__row { display: flex; gap: var(--cg); align-items: center; height: clamp(72px, 10.4vh, 116px); border-bottom: 1px solid var(--line); transition: border-color .6s var(--ease); }
+.wk__tbl { position: absolute; left: var(--gut); width: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 7 + var(--cg) * 6); bottom: 104px; }
+.wk__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: var(--cg); align-items: center; height: var(--rh); border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; transition: border-color .6s var(--ease), color var(--dur) var(--ease); }
 .wk__row:first-child { border-top: 1px solid var(--line); }
 .wk__tbl:not(.is-on) .wk__row { border-color: transparent; }
-.wk__slot { flex: none; position: relative; display: block; height: calc(100% - 14px); aspect-ratio: 4 / 3; }
-.wk__c { position: absolute; left: 50%; top: 50%; display: block; width: 100%; height: 100%; overflow: hidden; background: var(--card); will-change: transform; backface-visibility: hidden; }
-.wk__c img, .wk__c video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wk__tx { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--cg); align-items: center; height: 100%; font-size: 14.5px; line-height: 1.5; }
-.wk__t { grid-column: 1 / span 5; font-family: var(--disp); font-size: clamp(20px, 1.85vw, 32px); font-weight: 500; line-height: 1.16; letter-spacing: -0.005em; }
-.wk__t .lt { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.4; }
-.wk__k { grid-column: 6 / span 2; }
-.wk__cl { grid-column: 8 / span 2; color: #bdbdbd; }
-.wk__y { grid-column: 10; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wk__t { grid-column: 1 / span 4; font-family: var(--disp); font-size: clamp(20px, 1.75vw, 30px); font-weight: 500; line-height: 1.16; letter-spacing: -0.005em; }
+.wk__t .lt { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.4; transition: color var(--dur) var(--ease); }
+.wk__k { grid-column: 5 / span 2; }
+.wk__cl { display: block; color: #bdbdbd; transition: color var(--dur) var(--ease); }
+.wk__y { grid-column: 7; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible), .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .lt, .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .wk__cl { color: #4d4d4d; }
+.wk__row:focus-visible { outline: none; }
+.wk__pv { position: absolute; right: var(--gut); bottom: 104px; width: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 4 + var(--cg) * 3); height: calc(var(--rh) * 6); pointer-events: none; }
+.wk__pv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); }
+.wk__pv img.on { opacity: 1; }
+.wk__cards { position: absolute; inset: 0; pointer-events: none; }
+.wk__c { position: absolute; left: 0; top: 0; display: block; height: 40vh; aspect-ratio: var(--a); overflow: hidden; background: var(--card); will-change: transform, opacity; backface-visibility: hidden; pointer-events: auto; }
+.wk__c img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) {
   .wk { height: auto; padding: 96px var(--gut) 120px; }
   .wk__pin, .wk__stage { position: static; height: auto; overflow: visible; }
   .wk__ttl { position: static; transform: none; font-size: 31vw; line-height: .8; margin-bottom: 40px; }
-  .wk__tbl { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 12px; }
-  .wk__row, .wk__row:first-child { display: block; height: auto; border: 0; }
-  .wk__slot { height: auto; width: 100%; aspect-ratio: 4 / 5; }
-  .wk__c { left: 0; top: 0; }
-  .wk__tx { display: block; height: auto; margin-top: 12px; }
-  .wk__t { display: block; font-size: 17px; line-height: 1.2; }
-  .wk__t .lt { font-size: 13px; margin-top: 4px; }
-  .wk__k { display: block; margin-top: 6px; font-size: 13px; color: var(--mute); }
-  .wk__cl, .wk__y { display: none; }
+  .wk__tbl { position: static; width: auto; }
+  .wk__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; height: auto; padding: 20px 0; }
+  .wk__tbl:not(.is-on) .wk__row { border-color: var(--line); }
+  .wk__t { grid-column: 1; font-size: 21px; line-height: 1.2; }
+  .wk__t .lt { font-size: 13.5px; margin-top: 6px; }
+  .wk__k { grid-column: 1; grid-row: 2; margin-top: 10px; font-size: 13px; color: var(--mute); }
+  .wk__cl { display: none; }
+  .wk__y { grid-column: 2; grid-row: 1; font-size: 13px; padding-top: 4px; }
+  .wk__pv, .wk__cards { display: none; }
 }
 /* 삼성 아티클 폰: 긴 원본 자동 스크롤 */
 .card--art .art__im { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; will-change: transform; animation: artScroll 50s linear infinite; }
@@ -708,3 +712,5 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .card--art .art__im { animation: none; } }
 .strip--grid .card--art img.art__im { width: 100%; height: auto; animation-play-state: paused; }
 .strip--grid .card--art.on img.art__im { animation-play-state: running; }
+/* 행사 포스터 상세: 머리 아래 대표 그림 자리에 흩날리는 포스터 세 장 */
+.cposter .pst { margin-top: clamp(8px, 2vh, 24px); }
