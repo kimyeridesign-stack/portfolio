@@ -652,3 +652,13 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 [data-case] .brand__h { font-size: clamp(17px, 1.3vw, 22px); letter-spacing: -0.02em; }
 @media (max-width: 760px) { [data-case] .brand__grid { font-size: 15px; row-gap: 40px; } }
 [data-case] .sec[id] { scroll-margin-top: 24px; }
+/* 소셜 상세: 브랜드마다 영상 한 줄(크게, 가운데) + 카드뉴스 줄 */
+.strip--stage .strip__track { justify-content: center; gap: 14px; }
+.strip--stage + .strip--sub { margin-top: 14px; }
+@media (max-width: 760px) { .strip--stage .strip__track { justify-content: flex-start; gap: 8px; } .strip--stage + .strip--sub { margin-top: 8px; } }
+.strip--sub .strip__track { justify-content: center; }
+@media (max-width: 760px) { .strip--sub .strip__track { justify-content: flex-start; } }
+@media (max-width: 760px) {
+  .strip--stage.strip--grid .strip__track { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); }
+  .strip--stage.strip--grid .card { scroll-snap-align: start; }
+}
