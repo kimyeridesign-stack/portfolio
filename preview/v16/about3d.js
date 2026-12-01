@@ -1,4 +1,4 @@
-// 소개 3D 캐릭터(v16): 예리를 닮은 토이 피규어(GLB)를 소개 왼쪽 칸에 크게 세운다.
+// 소개 3D 캐릭터(v16): 예리를 닮은 큰 머리 펠트 인형(GLB)를 소개 왼쪽 칸에 크게 세운다.
 // 천천히 둥실 떠 있고, 마우스(손가락) 쪽으로 몸과 고개를 살짝 돌린다. 화면에 보일 때만 그린다.
 // 휴대폰·움직임 줄이기·?still·WebGL 실패면 같은 피규어를 찍어 둔 정지 이미지(img/about/yeri-toy.webp)만 보인다.
 import * as THREE from "three";
@@ -39,12 +39,12 @@ async function start() {
   model.traverse(o => {
     if (!o.isMesh) return;
     const m = o.material;
-    // 토이 느낌: 표면에 얇은 광택 막(클리어코트)과 은은한 비침 광택(시인)을 더한다
+    // 펠트·니트 인형 느낌: 광택 막 없이, 털 끝이 빛을 받아 보송하게 빛나는 시인(sheen)을 더한다
     const p = new THREE.MeshPhysicalMaterial({
       map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap,
       roughness: m.roughnessMap ? 1 : 0.55, metalness: 0,
-      clearcoat: 0.45, clearcoatRoughness: 0.3,
-      sheen: 0.25, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xfff0f6),
+      clearcoat: 0,
+      sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xfff8fb),
     });
     o.material = p; m.dispose();
   });
@@ -91,7 +91,7 @@ async function start() {
     pivot.position.y = bob;
     pivot.rotation.y = cur.x * 0.5 + Math.sin(t * 0.35) * 0.08;
     pivot.rotation.x = cur.y * 0.12;
-    pivot.rotation.z = Math.sin(t * 0.6) * 0.02;
+    pivot.rotation.z = Math.sin(t * 0.9 + 0.8) * 0.045;   // 인형이 둥실 뜨면서 좌우로 살짝 갸웃
     const f = 1 - bob * 4; shadow.scale.set(f, f * 0.32, 1); shadow.material.opacity = f;
     renderer.render(scene, cam);
   };
