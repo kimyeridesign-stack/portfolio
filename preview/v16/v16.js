@@ -58,6 +58,8 @@
     if (it.vs) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
     if (it.v) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
+    /* 삼성 아티클: 같은 갤럭시 폰 안에서 긴 원본이 위에서 아래로 천천히 자동 스크롤, 끝나면 살짝 사라졌다 처음부터(예리 12/01) */
+    if (it.art) return '<div class="card card--phone card--art" data-art><div class="gx__scr"><img class="art__im" src="' + it.art + '.webp" width="635" height="8000" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
     if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
       var src = "img/" + it.pseq + "/" + x[0];
       return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
@@ -80,7 +82,8 @@
   /* ───── 홈: 프로젝트 행 ───── */
   var works = document.querySelector("[data-works]");
   if (works) {
-    works.innerHTML = P.map(function (p) {
+    var only = works.getAttribute("data-works");   // 홈은 WORK 표(wk3d.js)로 바꾸고 포스터 섹션만 남김(12/01). 비어 있으면 전부(예전 프로젝트별 섹션)
+    works.innerHTML = P.filter(function (p) { return !only || only.split(" ").indexOf(p.slug) > -1; }).map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
@@ -191,7 +194,6 @@
       html += '<figure class="chero">' + pic(b0.img, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
       p = Object.assign({}, p, { sections: [Object.assign({}, s0, { blocks: s0.blocks.slice(1) })].concat(p.sections.slice(1)) });
     }
-    if (p.slug === "social-content") html += '<div class="soc" data-soc></div>';   // 소셜 표지: 흩뿌린 영상 카드(social3d.js, 예리 12/01)
     html += '<div class="clead"><p class="clead__p rv">' + flat(p.summary) + "</p>" + (p.result ? '<p class="clead__r rv">' + flat(p.result) + "</p>" : "") + "</div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
@@ -207,8 +209,9 @@
       if (s.rows && p.slug === "social-content") {
         /* 소셜(12/01 예리 "어떡하지"): 브랜드마다 영상(릴스·폰)을 먼저 크게 한 줄로, 카드뉴스·포스트는 그 아래 작은 줄로 */
         var its = rowItems(s.rows);
+        if (s.h === "SAMSUNG MEMBERS") its.push({ art: "img/samsung/article" });
         if (s.h === "THERAFLU") its.splice(2, 0, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" });   // 홈에 쓰던 테라플루 릴스 원본
-        var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit || (typeof it === "string" && /reel/.test(it)); };   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
+        var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit; };   // 정지 이미지(애브비 릴스 1번은 영상 원본 없음)는 영상 줄에 안 넣는다   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
         its = its.filter(function (it) { return !it.long; });   // 삼성 아티클 이미지는 원본이 325px라 흐려서 뺌(12/01)
         var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
         if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
@@ -288,7 +291,19 @@
     });
     if (row.length) flush(sum * target + gap * (row.length - 1) < W * 0.6);
   }
-  var gr; addEventListener("resize", function () { clearTimeout(gr); gr = setTimeout(function () { grids.forEach(lay); }, 120); });
+  var gr; addEventListener("resize", function () { clearTimeout(gr); gr = setTimeout(function () { grids.forEach(lay); artFit(); }, 120); });
+  /* 아티클 폰: 화면 높이를 뺀 만큼만 내려가게(원본 폭에 맞춘 높이 기준) */
+  var artFit = function () {
+    document.querySelectorAll("[data-art]").forEach(function (c) {
+      var sc = c.querySelector(".gx__scr"), im = c.querySelector(".art__im");
+      var d = sc.clientWidth * 8000 / 635 - sc.clientHeight;
+      im.style.setProperty("--d", (-Math.max(0, d)).toFixed(1) + "px");
+      im.style.animationDuration = Math.max(20, d / 70).toFixed(1) + "s";   // 초당 약 70px
+    });
+  };
+  artFit(); setTimeout(artFit, 400);
+  var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("on", e.isIntersecting); }); }, { threshold: 0.3 });   // 보일 때만 흐르고, 처음 보일 때는 맨 위부터
+  document.querySelectorAll("[data-art]").forEach(function (c) { aio.observe(c); });
 
   /* ───── 영상: 화면에 들어오면 재생 ───── */
   var vio = new IntersectionObserver(function (es) {
