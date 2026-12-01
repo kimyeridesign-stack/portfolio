@@ -4,7 +4,7 @@ window.PROJECTS = [
     slug: "digital-design",
     title: "Digital\nDesign",
     kor: "디지털 디자인",
-    row: { title: "Digital Design", cat: "콘텐츠 · 웹", client: "크록스 · 삼성 · 애브비 · 세타필 외", period: "2022 – 2026" },
+    row: { title: "Digital Design", cat: "콘텐츠 · 웹", client: "크록스 · 삼성 · 애브비 · 헤일리온 · 세타필 · 돌체구스토 · 브라운 · 체레미마카", period: "2022 – 2026" },
     info: [
       ["CLIENT", "크록스 · 삼성 · 애브비 · 헤일리온 ·\n세타필 · 돌체구스토 · 브라운 · 체레미마카"],
       ["TYPE", "릴스 · 포스트 · 카드뉴스 · 상세페이지"],
