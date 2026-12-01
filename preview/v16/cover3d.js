@@ -180,12 +180,14 @@ function paintText(cv, dpr, R) {
   cv.width = W * dpr; cv.height = H * dpr;
   const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
   x.fillStyle = getComputedStyle(cover).backgroundColor; x.fillRect(0, 0, W, H);
+  /* 글자색은 표지 글자색으로. DOM 글자는 3D가 뜬 뒤 투명으로 감추므로, 다시 그릴 때(창 크기 변경 등) 그 투명색을 읽으면 제목이 사라진다(예리 12/01) */
+  const INK = getComputedStyle(cover).color;
   for (const sel of TXT) {
     const el = cover.querySelector(sel); if (!el) continue;
     for (const L of lines(el)) {
       x.font = `${L.cs.fontWeight} ${L.cs.fontSize} ${L.cs.fontFamily}`;
       try { x.letterSpacing = L.cs.letterSpacing; } catch (e) {}
-      x.fillStyle = L.cs.color; x.textBaseline = "alphabetic";
+      x.fillStyle = INK; x.textBaseline = "alphabetic";
       const m = x.measureText(L.text), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
       const sx = (L.r - L.l) / m.width, by = L.top - R.top + L.h * a / (a + d);
       x.save(); x.translate(L.l - R.left, by); x.scale(sx, 1); x.fillText(L.text, 0, 0); x.restore();
