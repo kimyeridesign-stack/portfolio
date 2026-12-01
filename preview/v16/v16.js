@@ -25,6 +25,15 @@
     "welcome-kit/row3": { parts: [["strip/welcome-kit-row3-1", 778, 519], ["strip/welcome-kit-row3-2", 559, 519], ["strip/welcome-kit-row3-3", 425, 519]] }
   };
   /* 원본 영상이 있는 릴스 */
+  /* 영상 주소: githack 미리보기는 mp4를 '파일 받기' 형식으로 넘겨서 브라우저가 재생을 못 하는 경우가 있다.
+     커밋 주소로 열었을 때는 같은 파일을 영상 형식으로 주는 jsDelivr에서 받는다 */
+  var vurl = function (u) {
+    try {
+      var a = new URL(u, location.href), m = /^\/([^/]+)\/([^/]+)\/([0-9a-f]{40})\/(.+)$/.exec(a.pathname);
+      if (/(^|\.)githack\.com$/.test(a.hostname) && m) return "https://cdn.jsdelivr.net/gh/" + m[1] + "/" + m[2] + "@" + m[3] + "/" + m[4];
+      return a.href;
+    } catch (e) { return u; }
+  };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
   var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
@@ -222,7 +231,7 @@
   var vio = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); v.classList.add("vin"); }
+      if (e.isIntersecting) { if (!v.src) v.src = vurl(v.dataset.src); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); v.classList.add("vin"); }
       else if (v.src) v.pause();
     });
   }, { threshold: 0.35 });
@@ -258,7 +267,7 @@
       if (!on) return;
       var el = sl[i];
       if (el.tagName === "VIDEO" && !autoRM) {
-        if (!el.src) el.src = el.dataset.src;
+        if (!el.src) el.src = vurl(el.dataset.src);
         el.currentTime = 0;
         var pr = el.play(); if (pr && pr.catch) pr.catch(function () { tm = setTimeout(next, AUTO_MS); });
         tm = setTimeout(next, 15000);                       // 영상이 멈춰 버려도 다음 장으로
@@ -475,7 +484,7 @@
         if (i === act) return; act = i;
         vids.forEach(function (v, k) {
           v.classList.toggle("on", k === i);
-          if (k === i && pin) { if (!v.src) v.src = v.dataset.psrc; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          if (k === i && pin) { if (!v.src) v.src = vurl(v.dataset.psrc); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
           else if (v.src) v.pause();
         });
       };
