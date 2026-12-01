@@ -13,7 +13,7 @@
     "detail-pages":   { src: "../v12/img/strip/kv-dolcegusto-m1", a: 9 / 16, d: [0.32, 0.17, 110], r: 19, pos: "50% 0%" },
     "cheremimaka":    { src: "../v12/img/strip/ph15", a: 1, d: [0.03, -0.3, -460], r: -27 },
     "kt-jinro":       { src: "img/crop/w08", a: 859 / 868, d: [0.37, -0.21, -320], r: 8 },
-    "welcome-kit":    { src: "../v12/img/welcome-kit/hero", a: 16 / 9, d: [-0.34, 0.22, 50], r: -6 },
+    "welcome-kit":    { src: "../v12/img/welcome-kit/hero", a: 16 / 9, d: [-0.29, 0.2, -120], r: -6 },
     "event-poster":   { src: "img/crop/event-poster-femi-1", a: 804 / 1136, d: [0.05, 0.28, -220], r: 24 }
   };
   var PILE = [[-0.05, -0.03], [0.06, 0.04], [-0.02, 0.05], [0.05, -0.05], [-0.06, 0.04], [0.02, -0.02]];
