@@ -75,7 +75,7 @@ function letterGeo(font, ch) {
   };
   /* 3) 격자를 깔고 윤곽 근처 점은 윤곽 위로 끌어다 붙인 뒤, 거리만큼 앞뒤로 부풀린다 */
   const N = 150, cell = BH / N, nx = Math.ceil(BW / cell) + 1, ny = N + 1, e = cell * 0.5;
-  const R = 0.12, T = 0.2;   // R: 둥근 가장자리 폭, T: 가장 볼록한 곳 두께(한쪽)
+  const R = 0.09, T = 0.15;   // R: 둥근 가장자리 폭, T: 가장 볼록한 곳 두께(한쪽)
   const prof = d => { const t = Math.max(0, Math.min(1, d / R)); return T * Math.sqrt(t * (2 - t)) * (0.78 + 0.22 * Math.min(1, d / (R * 1.6))); };
   const pos = [], uv = [], id = new Int32Array(nx * ny).fill(-1), hv = [];
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -496,6 +496,7 @@ function initCover(font) {
 
   window.__cover3d = { setScroll(p) { scroll = Math.max(0, Math.min(1, p)); dirty = true; } };
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); dirty = true; }, 120); });
+  try { document.fonts.addEventListener("loadingdone", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); dirty = true; }, 60); }); } catch (e) {}   // 글꼴이 늦게 오면 다시 그린다
   /* 표지는 sticky라 늘 화면 안에 있다고 잡히므로, 바로 다음 구역이 표지를 다 덮으면 그리기를 멈춘다 */
   const nx = cover.nextElementSibling, t0 = performance.now(); let last = t0;
   (function loop(now) {
@@ -509,7 +510,12 @@ function initCover(font) {
 }
 
 async function init() {
-  try { await document.fonts.ready; } catch (e) {}
+  /* 큰 제목을 캔버스에 그리기 전에 그 글꼴이 실제로 받아졌는지 기다린다.
+     fonts.ready만 기다리면 글꼴을 아직 요청도 안 한 순간에 끝나 버려, 다른 글꼴로 그린 글자를 가로로 늘려 붙이는 일이 생겼다(예리 12/01 "감도가 바뀌었다") */
+  try {
+    await document.fonts.ready;
+    await Promise.all(TXT.map(sel => { const el = cover && cover.querySelector(sel); if (!el) return 0; const cs = getComputedStyle(el); return document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, el.textContent); }));
+  } catch (e) {}
   let font; try { font = await loadFont(); } catch (e) { console.warn("cover3d: font", e); return; }
   initCover(font);
 }
