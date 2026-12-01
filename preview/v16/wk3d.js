@@ -29,6 +29,8 @@
   var PILE = [[-0.05, -0.03], [0.06, 0.04], [-0.02, 0.05], [0.05, -0.05], [-0.06, 0.04], [0.02, -0.02]];
   var END_ROT = [-3, 2.5, 1.5, -2, 3, -1.5];
   var list = P.filter(function (p) { return PICK[p.slug]; });
+  /* 클라이언트 줄은 가운뎃점 앞에서만 줄바꿈(줄이 '·'로 시작하지 않게): 이름과 뒤 점을 한 덩어리로 묶는다 */
+  var nwc = function (t) { var a = String(t).split(" · "); return a.map(function (x, i) { return '<span class="nw">' + esc(x) + (i < a.length - 1 ? " ·" : "") + "</span>"; }).join(" "); };
   var img = function (k, alt) { return '<img src="' + k.src + '.webp" width="' + k.w + '" height="' + k.h + '" alt="' + esc(alt) + '" decoding="async"' + (k.pos ? ' style="object-position:' + k.pos + '"' : "") + ">"; };
 
   box.innerHTML = '<div class="wk__pin"><div class="wk__stage">' +
@@ -36,7 +38,7 @@
     '<div class="wk__tbl" role="list">' + list.map(function (p) {
       return '<a class="wk__row" role="listitem" href="case.html?p=' + p.slug + '">' +
         '<span class="wk__t">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + "</span></span>" +
-        '<span class="wk__k">' + esc(p.row.cat) + '<span class="wk__cl">' + esc(p.row.client) + "</span></span>" +
+        '<span class="wk__k">' + esc(p.row.cat) + '<span class="wk__cl">' + nwc(p.row.client) + "</span></span>" +
         '<span class="wk__y">' + esc(p.row.period) + "</span></a>";
     }).join("") + "</div>" +
     '<div class="wk__pv" aria-hidden="true">' + list.map(function (p, i) {

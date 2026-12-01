@@ -665,22 +665,23 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 }
 
 /* 홈 WORK(예리 12/01): 흩뿌린 대표 컷 → 스크롤하면 글자만 있는 표로 정렬(wk3d.js). 표에 썸네일 없음, PC는 행에 마우스 올리면 오른쪽에 대표 컷. 프로젝트별 띠 섹션 대신 */
-.wk { --rh: clamp(84px, 11.8vh, 136px); height: 320vh; position: relative; }
+.wk { --rh: clamp(84px, 11.2vh, 130px); --pvw: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 4 + var(--cg) * 3); height: 320vh; position: relative; }
 .wk__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
 .wk__stage { position: absolute; inset: 0; }
 .wk__ttl { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); font-family: var(--disp); font-weight: 500; font-size: clamp(120px, 23vw, 440px); line-height: .8; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; color: var(--ink); pointer-events: none; }
-.wk__tbl { position: absolute; left: var(--gut); width: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 7 + var(--cg) * 6); bottom: 72px; }
-.wk__row { display: grid; grid-template-columns: 57% minmax(0, 1fr) 104px; column-gap: var(--cg); align-items: center; height: var(--rh); border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; transition: border-color .6s var(--ease), color var(--dur) var(--ease); }
+.wk__tbl { position: absolute; left: var(--gut); width: calc(100% - var(--gut) * 2 - var(--pvw) - 48px); bottom: 104px; }   /* 아래 떠 있는 메뉴보다 24px 이상 위에서 끝나게 */
+.wk__row { display: grid; grid-template-columns: 52% minmax(0, 1fr) 96px; column-gap: var(--cg); align-items: center; height: var(--rh); border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; transition: border-color .6s var(--ease), color var(--dur) var(--ease); }
 .wk__row:first-child { border-top: 1px solid var(--line); }
 .wk__tbl:not(.is-on) .wk__row { border-color: transparent; }
 .wk__t { grid-column: 1; white-space: nowrap; font-family: var(--disp); font-size: clamp(22px, 1.85vw, 32px); font-weight: 500; line-height: 1.16; letter-spacing: -0.005em; }
 .wk__t .lt { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; transition: color var(--dur) var(--ease); }
 .wk__k { grid-column: 2; font-size: 15px; }
+.wk__cl .nw { white-space: nowrap; }
 .wk__cl { display: block; color: #bdbdbd; transition: color var(--dur) var(--ease); }
 .wk__y { grid-column: 3; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible), .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .lt, .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .wk__cl { color: #4d4d4d; }
 .wk__row:focus-visible { outline: none; }
-.wk__pv { position: absolute; right: var(--gut); bottom: 72px; width: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 4 + var(--cg) * 3); height: calc(var(--rh) * 6); pointer-events: none; }
+.wk__pv { position: absolute; right: var(--gut); bottom: 104px; width: var(--pvw); height: calc(var(--rh) * 6); pointer-events: none; }
 .wk__pv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease); }
 .wk__pv img.on { opacity: 1; }
 .wk__cards { position: absolute; inset: 0; pointer-events: none; }
@@ -696,7 +697,7 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .wk__t { grid-column: 1; white-space: normal; font-size: 21px; line-height: 1.2; }
   .wk__t .lt { font-size: 13.5px; margin-top: 6px; }
   .wk__k { grid-column: 1; grid-row: 2; margin-top: 10px; font-size: 13px; color: var(--mute); }
-  .wk__cl { display: none; }
+  .wk__cl { display: block; margin-top: 2px; color: var(--mute); }
   .wk__y { grid-column: 2; grid-row: 1; font-size: 13px; padding-top: 4px; }
   .wk__pv, .wk__cards { display: none; }
 }
