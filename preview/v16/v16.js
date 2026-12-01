@@ -59,11 +59,11 @@
     if (it.v) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
     /* 삼성 아티클: 같은 갤럭시 폰 안에서 긴 원본이 위에서 아래로 천천히 자동 스크롤, 끝나면 살짝 사라졌다 처음부터(예리 12/01) */
-    if (it.art) return '<div class="card card--phone card--art" data-art><div class="gx__scr"><img class="art__im" src="' + it.art + '.webp" width="635" height="8000" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
+    if (it.art) return '<div class="card card--phone card--art" data-art><div class="gx__scr"><img class="art__im" src="' + it.art + '.webp" width="635" height="8000" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div><img class="gx__frame" src="img/samsung/galaxy-frame.svg" alt=""></div>';
     if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
       var src = "img/" + it.pseq + "/" + x[0];
       return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
-    }).join("") + '</div><img class="gx__frame" src="img/samsung/galaxy-frame.png" alt=""></div>';
+    }).join("") + '</div><img class="gx__frame" src="img/samsung/galaxy-frame.svg" alt=""></div>';
     /* 크기가 제각각인 묶음(크록스): 4:5 칸 하나에 원본 비율 그대로 담고, 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
     if (it.slides && it.fit) return '<div class="card card--auto card--fit" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { var a = ' alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async"'; return '<div class="fit__s"><img class="fit__bg" src="' + IMG + s + '.webp" alt="" aria-hidden="true"' + (i ? ' loading="lazy"' : "") + '><img class="fit__im" src="' + IMG + s + '.webp"' + a + "></div>"; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
     if (it.slides) return '<div class="card card--auto" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { return '<img src="' + IMG + s + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
@@ -140,12 +140,13 @@
       rows.forEach(function (r) {
         r.items.forEach(function (it) {
           if (it.src === "social-content/crocs-5") return;   // 지비츠 데이 카드는 뺌(예리 12/01)
-          if (it.src && /^social-content\/crocs-/.test(it.src)) {   // 크록스는 한 칸에 모아 차례로 넘긴다
-            if (!crocs) { crocs = { slides: [], fit: true }; out.push(crocs); out.push({ vs: "img/crocs/put-finger" }); out.push({ vs: "img/crocs/calling-friends" }); }   // 예리가 준 크록스 영상 2개(12/01)
-            crocs.slides.push(soc(it.src)); return;
+          if (it.src && /^social-content\/crocs-/.test(it.src)) {   // 크록스: 묶음 풀고 한 장씩(예리 12/01 "합쳐져 있는 거 다 풀어"). 1·4번은 아래 영상 2개의 정지 컷이라 뺌
+            if (!crocs) { crocs = true; out.push({ vs: "img/crocs/put-finger" }); out.push({ vs: "img/crocs/calling-friends" }); }   // 예리가 준 크록스 영상 2개(12/01)
+            if (!/crocs-[14]$/.test(it.src)) out.push(soc(it.src));
+            return;
           }
           if (it.slides && /samsung-1$/.test(it.slides[0])) out.push({ pseq: "samsung" });
-          else if (it.slides) out.push({ slides: it.slides.map(soc) });
+          else if (it.slides) it.slides.forEach(function (x) { out.push(soc(x)); });   // 카드뉴스 묶음도 한 장씩
           else if (it.scroll) out.push({ long: it.scroll });
           else if (VIDEO[it.src]) out.push({ v: VIDEO[it.src][0], poster: VIDEO[it.src][1] });
           else out.push(soc(it.src));
