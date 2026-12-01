@@ -48,8 +48,8 @@
   /* 이벤트 포스터: 원본 이미지를 종이 포스터처럼(결·휘어짐 음영·반사광). 글씨는 원본 그대로 두고 빛과 질감만 위에 얹는다 */
   var POSTERS = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
   var posters = function (alt) {
-    return '<div class="pst rv" data-pst>' + POSTERS.map(function (x) {
-      return '<div class="pst__p" style="aspect-ratio:' + x[1] + " / " + x[2] + '"><div class="pst__in"><img src="img/posters/' + x[0] + '.webp" width="' + x[1] + '" height="' + x[2] + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><i class="pst__fx" aria-hidden="true"></i><i class="pst__gl" aria-hidden="true"></i></div></div>';
+    return '<div class="pst rv" data-pst>' + POSTERS.map(function (x, i) {
+      return '<div class="pst__p" style="aspect-ratio:' + x[1] + " / " + x[2] + '"><div class="pst__in"><img src="img/posters/' + x[0] + '.webp" width="' + x[1] + '" height="' + x[2] + '" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"><i class="pst__fx" aria-hidden="true"></i><i class="pst__gl" aria-hidden="true"></i></div></div>';
     }).join("") + "</div>";
   };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
@@ -57,14 +57,14 @@
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
 
   var card = function (it, alt) {
-    if (it.vs) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
-    if (it.v) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
+    if (it.vs) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" data-poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
+    if (it.v) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" data-poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
     /* 삼성 아티클: 같은 갤럭시 폰 안에서 긴 원본이 위에서 아래로 천천히 자동 스크롤, 끝나면 살짝 사라졌다 처음부터(예리 12/01) */
     if (it.art) return '<div class="card card--phone card--art" data-art><div class="gx__scr"><img class="art__im" src="' + it.art + '.webp" width="635" height="8000" alt="' + esc(alt) + '" loading="lazy" decoding="async"></div><img class="gx__frame" src="img/samsung/galaxy-frame.svg" alt=""></div>';
     if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
       var src = "img/" + it.pseq + "/" + x[0];
-      return x[1] ? '<video class="pseq__s" muted playsinline preload="none" poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
+      return x[1] ? '<video class="pseq__s" muted playsinline preload="none" data-poster="' + src + '.webp" data-src="' + src + '.mp4"></video>' : '<img class="pseq__s" src="' + src + '.webp" alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">';
     }).join("") + '</div><img class="gx__frame" src="img/samsung/galaxy-frame.svg" alt=""></div>';
     /* 크기가 제각각인 묶음(크록스): 4:5 칸 하나에 원본 비율 그대로 담고, 남는 자리는 같은 그림을 흐리게 깔아 채운다 */
     if (it.slides && it.fit) return '<div class="card card--auto card--fit" data-auto><div class="auto__t">' + it.slides.map(function (s, i) { var a = ' alt="' + esc(alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async"'; return '<div class="fit__s"><img class="fit__bg" src="' + IMG + s + '.webp" alt="" aria-hidden="true"' + (i ? ' loading="lazy"' : "") + '><img class="fit__im" src="' + IMG + s + '.webp"' + a + "></div>"; }).join("") + '</div><div class="auto__bar" aria-hidden="true">' + it.slides.map(function () { return "<i><b></b></i>"; }).join("") + "</div></div>";
@@ -292,8 +292,10 @@
     if (c.classList.contains("card--fit")) return done(4 / 5);
     if (c.classList.contains("card--long")) return done(9 / 16);
     var im = c.querySelector("img"), v = c.querySelector("video");
-    var src = im ? im.currentSrc || im.src : v && v.getAttribute("poster");
+    var src = im ? im.currentSrc || im.src : v && (v.getAttribute("poster") || v.getAttribute("data-poster"));
     if (im && im.complete && im.naturalWidth) return done(im.naturalWidth / im.naturalHeight);
+    var raw = im ? im.getAttribute("src") : v && (v.getAttribute("poster") || v.getAttribute("data-poster")), sz = window.IMGSZ && window.IMGSZ[raw];
+    if (sz) return done(sz[0] / sz[1]);   // 원본 크기를 미리 알면 이미지를 받지 않고 비율만 쓴다(늦게 불러오기가 살아 있게)
     if (!src) return done(4 / 5);
     var t = new Image(); t.onload = function () { done(t.naturalWidth / t.naturalHeight || 0.8); }; t.onerror = function () { done(0.8); }; t.src = src;
   };
@@ -376,6 +378,13 @@
   artFit(); setTimeout(artFit, 400);
   var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("on", e.isIntersecting); }); }, { threshold: 0.3 });   // 보일 때만 흐르고, 처음 보일 때는 맨 위부터
   document.querySelectorAll("[data-art]").forEach(function (c) { aio.observe(c); });
+
+  /* ───── 영상 첫 장면(포스터): 화면 가까이 오면 그때 받는다(속도 점검 12/01) ───── */
+  var setPoster = function (v) { if (v.dataset.poster && !v.getAttribute("poster")) v.setAttribute("poster", v.dataset.poster); };
+  var posterIO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); posterIO.unobserve(e.target); } });
+  }, { rootMargin: "900px 0px" }) : null;
+  document.querySelectorAll("video[data-poster]").forEach(function (v) { posterIO ? posterIO.observe(v) : setPoster(v); });
 
   /* ───── 영상: 화면에 들어오면 재생 ───── */
   var vio = new IntersectionObserver(function (es) {
@@ -696,6 +705,18 @@
   if (STILL) { document.querySelectorAll(".wr").forEach(function (n) { n.classList.add("in"); }); document.querySelectorAll(".st").forEach(function (n) { n.classList.add("go"); }); }
   kick();
   if (STILL) run();
+})();
+
+/* 홈 메뉴(검수 H): 상세처럼 아래로 내려가는 동안 숨고, 위로 올릴 때·맨 끝에서만 보인다 */
+(function () {
+  if (!document.body.classList.contains("has-cover")) return;
+  var dock = document.querySelector(".dock"), ly = scrollY;
+  if (dock) addEventListener("scroll", function () {
+    var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 4;
+    if (Math.abs(y - ly) < 6) return;
+    dock.classList.toggle("dock--off", y > ly && !end);
+    ly = y;
+  }, { passive: true });
 })();
 
 /* 톤 통일(12/01): 상세 페이지 전용 — 메뉴는 내려갈 때 숨고 올릴 때 보이고, 이미지는 다 읽힌 뒤 페이드로 */

@@ -41,7 +41,10 @@ function init() {
   const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = ps.map((p, i) => {
     const img = p.querySelector("img");
-    const tex = loader.load(img.currentSrc || img.src, () => { it.ready = true; draw(); });
+    /* 텍스처는 화면의 img를 그대로 쓴다(같은 그림을 한 번 더 받지 않게, 속도 점검 12/01) */
+    const tex = new THREE.Texture();
+    const use = () => { tex.image = img; tex.needsUpdate = true; it.ready = true; draw(); };
+    if (img.complete && img.naturalWidth) queueMicrotask(use); else img.addEventListener("load", use, { once: true });
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0, bumpMap: grain, bumpScale: 0.35, side: THREE.DoubleSide });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 1, 1), mat);

@@ -315,7 +315,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cover__nav { height: 60px; grid-template-columns: 1fr auto auto auto; column-gap: 14px; }
   .cover__nav a:nth-child(n) { grid-column: auto; }
   .cover__strip { display: flex; justify-content: space-between; }
-  .cover__nav a:not(:first-child), .cover__strip, .cover__ds b { font-size: 10px; }
+  .cover__strip, .cover__ds b { font-size: 10px; }
+  .cover__nav a:not(:first-child) { font-size: 13px; letter-spacing: 0.02em; }   /* 모바일 메뉴 글자 13px 이상(속도·모바일 점검 12/01) */
   .cover__ttl { font-size: 15.4vw; }
   .cover__cl { font-size: 4.5vw; margin-top: 3vh; line-height: 1.12; }
   .cover__mid { padding-bottom: 16vh; }
@@ -799,6 +800,9 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 /* 떠 있는 메뉴: 상세에서는 내려가는 동안 숨고, 올릴 때만 보인다 */
 .dock { transition: transform .5s var(--ease), opacity .3s ease; }
 .dock.dock--off { transform: translate(-50%, calc(100% + 40px)); opacity: 0; pointer-events: none; }
+/* 홈도 같은 동작(표지를 지난 뒤부터) */
+.has-cover .dock { transition: transform .5s var(--ease), opacity .35s ease; }
+.has-cover .dock.show.dock--off { opacity: 0; pointer-events: none; }
 /* 다음 프로젝트: 대표 컷을 크게 깔고 제목을 얹는다(항상 보임) */
 [data-case] .next { margin: var(--sp-xl) var(--gut) var(--sp-l); padding: 0; height: min(78vh, 760px); display: grid; place-items: center; border-top: 0; border-radius: var(--r); }
 [data-case] .next__bg { clip-path: inset(0 round var(--r)); opacity: 1; transition: none; }
