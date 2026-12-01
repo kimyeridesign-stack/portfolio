@@ -208,7 +208,7 @@
         /* 소셜(12/01 예리 "어떡하지"): 브랜드마다 영상(릴스·폰)을 먼저 크게 한 줄로, 카드뉴스·포스트는 그 아래 작은 줄로 */
         var its = rowItems(s.rows);
         if (s.h === "THERAFLU") its.splice(2, 0, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" });   // 홈에 쓰던 테라플루 릴스 원본
-        var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit || (typeof it === "string" && /reel/.test(it)); };   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
+        var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit; };   // 정지 이미지(애브비 릴스 1번은 영상 원본 없음)는 영상 줄에 안 넣는다   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
         its = its.filter(function (it) { return !it.long; });   // 삼성 아티클 이미지는 원본이 325px라 흐려서 뺌(12/01)
         var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
         if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
