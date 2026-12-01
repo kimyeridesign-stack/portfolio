@@ -205,7 +205,14 @@
     var phone = function (kind, inner) { return '<div class="phx" data-phx="' + kind + '"><div class="phx__pin"><div class="phone rv"><div class="phone__scr">' + inner + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div></div></div>'; };
     var REELS = ["abbvie-reel-3", "theraflu-reel", "abbvie-reel-2", "theraflu-reel-1"];
     if (false) html += phone("reels", REELS.map(function (v, i) { return '<video class="phone__v' + (i ? "" : " on") + '" muted loop playsinline preload="none" poster="' + IMG + "video/" + v + '-poster.webp" data-psrc="' + IMG + "video/" + v + '.mp4"></video>'; }).join(""));
-    if (p.slug === "detail-pages") html += phone("long", '<img class="phone__long" src="' + IMG + 'detail-pages/cetaphil-m1.webp" alt="' + esc(p.kor) + '">');
+    /* 상세페이지(12/01 예리 "허접"): 요약 아래 폰은 빼고, 브랜드마다 한 화면짜리 챕터로(아래 dpch) */
+    /* 상세페이지 챕터: 왼쪽 세로 프레임 안에서 긴 원본 전체가 천천히 위로 흐르고(끊김 없이 반복), 옆에 잘한 모듈 두 컷을 크게.
+       컷은 원본(1080 폭)에서 4:5로 잘라 둔 img/dp/브랜드-1·2 */
+    var dpch = function (bl) {
+      var b = bl.img.split("/")[1], set = bl.m.map(function (c) { return pic(c[0], c[1], c[2]); }).join("");
+      return '<div class="dpc rv"><div class="dpc__roll"><div class="dpc__col">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></div>" +
+        [1, 2].map(function (k) { return '<figure class="dpc__cut"><img src="img/dp/' + b + "-" + k + '.webp" width="1080" height="1350" alt="' + esc(p.kor) + '" loading="lazy" decoding="async"></figure>'; }).join("") + "</div>";
+    };
     p.sections.forEach(function (s) {
       if (!s.h && !s.rows && !(s.blocks && s.blocks.length)) return;
       var sid = s.h ? s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";   // 앵커: case.html?p=social-content#crocs 처럼 섹션으로 바로
@@ -223,7 +230,8 @@
         if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
         if (rest.length) html += strip(rest, p.kor).replace('class="strip rv"', 'class="strip strip--sub rv"');
       } else if (s.rows) html += strip(rowItems(s.rows), p.kor);
-      if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
+      if (p.slug === "detail-pages" && s.blocks && s.blocks[0] && s.blocks[0].m) html += dpch(s.blocks[0]);
+      else if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
       html += "</section>";
     });
     /* 굿즈는 누끼로 한 칸씩 모아 보여준다 */
