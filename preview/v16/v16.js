@@ -83,10 +83,10 @@
     works.innerHTML = P.map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
-        
+        (p.slug === "social-content" ? '<div class="soc" data-soc></div>' : "") +   // 소셜: 흩뿌린 영상 카드 무대(social3d.js가 채움, 예리 12/01)
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
-        (p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
+        (p.slug === "social-content" ? "" : p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
 
@@ -179,8 +179,16 @@
       }
       return "";
     };
-    var html = '<header class="case-top"><h1 class="say">' + esc(p.row.title) + "<i>" + esc(p.kor) + "</i></h1></header>" +
-      '<div class="case-info rv">' + meta(p) + '<div class="case-info__sum"><p>' + flat(p.summary) + "</p>" + (p.result ? "<p>" + flat(p.result) + "</p>" : "") + "</div></div>";
+    /* 머리: 큰 제목(피그마 원문 줄바꿈 그대로) + 한글 부제 + 정보 한 줄. 그다음 대표 그림을 화면 끝까지, 그 아래 요약을 큰 글씨로(12/01 예리: 상세 페이지답게 힘 있게) */
+    var facts = '<ul class="cfacts rv">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>";
+    var html = '<header class="case-top"><h1 class="say ctitle">' + p.title.split("\n").map(esc).join("<br>") + "<i>" + esc(p.kor) + "</i></h1>" + facts + "</header>";
+    /* 첫 묶음이 제목 없는 그림으로 시작하면 그 그림을 대표 그림으로 뺀다 */
+    var s0 = p.sections[0], b0 = s0 && !s0.h && s0.blocks && s0.blocks[0];
+    if (b0 && b0.img && !b0.m && !SPLIT[b0.img] && b0.img !== "welcome-kit/structure") {
+      html += '<figure class="chero">' + pic(b0.img, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
+      p = Object.assign({}, p, { sections: [Object.assign({}, s0, { blocks: s0.blocks.slice(1) })].concat(p.sections.slice(1)) });
+    }
+    html += '<div class="clead"><p class="clead__p rv">' + flat(p.summary) + "</p>" + (p.result ? '<p class="clead__r rv">' + flat(p.result) + "</p>" : "") + "</div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
     var phone = function (kind, inner) { return '<div class="phx" data-phx="' + kind + '"><div class="phx__pin"><div class="phone rv"><div class="phone__scr">' + inner + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div></div></div>'; };
@@ -188,7 +196,9 @@
     if (p.slug === "social-content") html += phone("reels", REELS.map(function (v, i) { return '<video class="phone__v' + (i ? "" : " on") + '" muted loop playsinline preload="none" poster="' + IMG + "video/" + v + '-poster.webp" data-psrc="' + IMG + "video/" + v + '.mp4"></video>'; }).join(""));
     if (p.slug === "detail-pages") html += phone("long", '<img class="phone__long" src="' + IMG + 'detail-pages/cetaphil-m1.webp" alt="' + esc(p.kor) + '">');
     p.sections.forEach(function (s) {
-      html += '<section class="sec' + (s.h ? "" : " sec--flush") + '">';
+      if (!s.h && !s.rows && !(s.blocks && s.blocks.length)) return;
+      var sid = s.h ? s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";   // 앵커: case.html?p=social-content#crocs 처럼 섹션으로 바로
+      html += '<section class="sec' + (s.h ? "" : " sec--flush") + '"' + (sid ? ' id="' + sid + '"' : "") + ">";
       if (s.h) html += '<div class="sec__head rv"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>";
       if (s.rows) html += strip(rowItems(s.rows), p.kor);
       if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
@@ -202,6 +212,12 @@
     var nimg = (STRIPS[next.slug] || []).filter(function (x) { return typeof x === "string"; })[0];
     html += '<a class="next" href="case.html?p=' + next.slug + '">' + (nimg ? '<span class="next__bg" aria-hidden="true"><img src="' + IMG + nimg + '.webp" alt="" loading="lazy" decoding="async"></span>' : "") + '<p class="say rv">Next<i>' + esc(next.row.title) + "</i></p></a>";
     cs.innerHTML = html;
+    /* 주소에 #브랜드가 있으면 그 브랜드 섹션으로 바로(격자가 자리 잡은 뒤 한 번 더 맞춘다) */
+    var tgt = location.hash && document.getElementById(location.hash.slice(1));
+    if (tgt) {
+      var jump = function () { var y = tgt.getBoundingClientRect().top + scrollY - 24; scrollTo({ top: y, behavior: "instant" }); };
+      requestAnimationFrame(jump); addEventListener("load", function () { setTimeout(jump, 60); });
+    }
   }
 
   /* ───── 이미지 묶음: 가로로 흐르지 않고, 줄마다 높이를 맞춘 정돈된 격자(사진 비율 그대로, 줄 양끝을 딱 맞춤).
@@ -515,14 +531,14 @@
   var M760 = matchMedia("(max-width: 760px)");
   if (cs) {
     /* 첫 그림: 둥근 작은 창에서 화면 폭까지 스크롤만큼 커진다(폰이 있는 소셜·상세페이지는 폰이 주인공) */
-    var hero = cs.querySelector(".phx") ? null : cs.querySelector(".sec .full:not(.only-m), .sec .pair");
+    var hero = cs.querySelector(".chero") || (cs.querySelector(".phx") ? null : cs.querySelector(".sec .full:not(.only-m), .sec .pair")), bleed = hero && hero.classList.contains("chero");
     if (hero) {
       hero.classList.add("hero-rv");
       tasks.push(function () {
         var r = hero.getBoundingClientRect(), k = clamp((innerHeight - r.top) / (innerHeight * 0.85), 0, 1), e = 1 - Math.pow(1 - k, 2);
-        var side = (M760.matches ? 7 : 16) * (1 - e), rad = 14 + 26 * (1 - e);
+        var side = (M760.matches ? 7 : 16) * (1 - e), rad = (bleed ? 0 : 14) + (bleed ? 36 : 26) * (1 - e);
         hero.style.clipPath = "inset(" + (side * 0.5).toFixed(2) + "% " + side.toFixed(2) + "% round " + rad.toFixed(1) + "px)";
-        hero.style.transform = "scale(" + (0.96 + 0.04 * e).toFixed(4) + ")";
+        if (!bleed) hero.style.transform = "scale(" + (0.96 + 0.04 * e).toFixed(4) + ")";
       });
     }
     /* 정보 표: 줄이 왼쪽에서 그어지고 글자가 뒤따른다 */
