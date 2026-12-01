@@ -193,14 +193,23 @@
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
     var phone = function (kind, inner) { return '<div class="phx" data-phx="' + kind + '"><div class="phx__pin"><div class="phone rv"><div class="phone__scr">' + inner + '</div><img class="phone__frame" src="img/phone-frame.webp" alt=""></div></div></div>'; };
     var REELS = ["abbvie-reel-3", "theraflu-reel", "abbvie-reel-2", "theraflu-reel-1"];
-    if (p.slug === "social-content") html += phone("reels", REELS.map(function (v, i) { return '<video class="phone__v' + (i ? "" : " on") + '" muted loop playsinline preload="none" poster="' + IMG + "video/" + v + '-poster.webp" data-psrc="' + IMG + "video/" + v + '.mp4"></video>'; }).join(""));
+    if (false) html += phone("reels", REELS.map(function (v, i) { return '<video class="phone__v' + (i ? "" : " on") + '" muted loop playsinline preload="none" poster="' + IMG + "video/" + v + '-poster.webp" data-psrc="' + IMG + "video/" + v + '.mp4"></video>'; }).join(""));
     if (p.slug === "detail-pages") html += phone("long", '<img class="phone__long" src="' + IMG + 'detail-pages/cetaphil-m1.webp" alt="' + esc(p.kor) + '">');
     p.sections.forEach(function (s) {
       if (!s.h && !s.rows && !(s.blocks && s.blocks.length)) return;
       var sid = s.h ? s.h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";   // 앵커: case.html?p=social-content#crocs 처럼 섹션으로 바로
       html += '<section class="sec' + (s.h ? "" : " sec--flush") + '"' + (sid ? ' id="' + sid + '"' : "") + ">";
       if (s.h) html += '<div class="sec__head rv"><h2 class="sec__h">' + esc(s.h) + "</h2>" + (s.desc ? '<p class="sec__desc">' + flat(s.desc) + "</p>" : "") + "</div>";
-      if (s.rows) html += strip(rowItems(s.rows), p.kor);
+      if (s.rows && p.slug === "social-content") {
+        /* 소셜(12/01 예리 "어떡하지"): 브랜드마다 영상(릴스·폰)을 먼저 크게 한 줄로, 카드뉴스·포스트는 그 아래 작은 줄로 */
+        var its = rowItems(s.rows);
+        if (s.h === "THERAFLU") its.splice(2, 0, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" });   // 홈에 쓰던 테라플루 릴스 원본
+        var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit || (typeof it === "string" && /reel/.test(it)); };   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
+        var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
+        if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
+        if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
+        if (rest.length) html += strip(rest, p.kor).replace('class="strip rv"', 'class="strip strip--sub rv"');
+      } else if (s.rows) html += strip(rowItems(s.rows), p.kor);
       if (s.blocks) html += '<div class="sec__media">' + s.blocks.map(block).join("") + "</div>";
       html += "</section>";
     });
@@ -238,7 +247,7 @@
     var flow = !!s.closest(".pj");
     s.classList.add(flow ? "strip--flow" : "strip--grid");
     var t = s.querySelector(".strip__track"), cards = [].slice.call(t.children), left = cards.length;
-    var g = { t: t, cards: cards, flow: flow, a: cards.map(function () { return 0.8; }) };
+    var g = { t: t, cards: cards, flow: flow, stage: s.classList.contains("strip--stage"), sub: s.classList.contains("strip--sub"), a: cards.map(function () { return 0.8; }) };
     cards.forEach(function (c, k) { aspectOf(c, function (a) { g.a[k] = a; if (--left === 0) lay(g); }); });
     grids.push(g); lay(g);
   });
@@ -252,13 +261,19 @@
       g.cards.forEach(function (c, k) { c.style.height = ""; c.style.width = (FH * Math.min(g.a[k], 1.9)).toFixed(2) + "px"; });
       return;
     }
-    var target = mob ? Math.max(170, W * 0.62) : Math.max(240, Math.min(420, innerHeight * 0.42));
+    if (g.stage) {
+      var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.76), 760, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
+      g.cards.forEach(function (c, k) { c.style.height = SH.toFixed(2) + "px"; c.style.width = (SH * g.a[k]).toFixed(2) + "px"; });
+      return;
+    }
+    var target = mob ? Math.max(170, W * 0.62) : Math.max(240, Math.min(g.sub ? 340 : 420, innerHeight * (g.sub ? 0.36 : 0.42)));
     /* 줄 수를 먼저 정하고 기준 높이를 거기 맞춰, 마지막 줄만 덩그러니 남지 않게 한다 */
     var all = g.a.reduce(function (p, q) { return p + q; }, 0), n = !mob && g.cards.length <= 4 ? 1 : Math.max(1, Math.ceil(all * target / W - 0.15));   // 몇 장 안 되면 PC는 한 줄로
     target = Math.min(n === 1 && !mob ? 1e9 : target * 1.35, (W - gap * (g.cards.length / n - 1)) * n / all);
     var row = [], sum = 0;
     var flush = function (last) {
       var h = last ? target : (W - gap * (row.length - 1)) / sum;
+      if (g.sub && !mob) h = Math.min(h, 400);   // 카드뉴스 줄은 영상 줄보다 작게
       row.forEach(function (k) { var c = g.cards[k]; c.style.height = h.toFixed(2) + "px"; c.style.width = (h * g.a[k]).toFixed(2) + "px"; });
       row = []; sum = 0;
     };
