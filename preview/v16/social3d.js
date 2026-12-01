@@ -1,6 +1,6 @@
-/* 홈 소셜: 가운데 큰 SOCIAL CONTENTS + 영상 카드 7장(예리 12/01 레퍼 두 장).
+/* 소셜 상세 표지: 가운데 큰 SOCIAL CONTENTS + 영상 카드 7장(예리 12/01 레퍼 두 장).
    처음엔 카드가 여러 각도로 겹겹이 쌓인 더미 → 스크롤하면 터지듯 앞뒤 깊이로 흩어지고 → 카메라가 카드 사이를 뚫고 지나간다.
-   카드를 누르면 그 브랜드 상세(case.html?p=social-content#브랜드)로 간다. 화살표·진행 바·hover 확대 없음 */
+   소셜 상세 표지에 놓인다. 카드를 누르면 같은 페이지의 그 브랜드 섹션(#crocs 등)으로 내려간다. 화살표·진행 바·hover 확대 없음 */
 (function () {
   var box = document.querySelector("[data-soc]");
   if (!box) return;
@@ -22,7 +22,7 @@
   box.innerHTML = '<div class="soc__pin"><div class="soc__stage">' +
     '<h2 class="soc__ttl" aria-label="Social Contents">Social<br>Contents</h2>' +
     CARDS.map(function (c, i) {
-      return '<a class="soc__c" href="case.html?p=social-content#' + c.b + '" style="--a:' + c.a.toFixed(4) + '" aria-label="' + c.b + ' 소셜 콘텐츠 보기">' +
+      return '<a class="soc__c" href="#' + c.b + '" style="--a:' + c.a.toFixed(4) + '" aria-label="' + c.b + ' 소셜 콘텐츠 보기">' +
         '<video muted loop playsinline preload="none" poster="' + c.src + (/v12/.test(c.src) ? "-poster" : "") + '.webp" data-s="' + c.src + '.mp4"></video></a>';
     }).join("") + "</div></div>";
 

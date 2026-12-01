@@ -9,7 +9,7 @@
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
     /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 배 밀기 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
-    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { vs: "img/crocs/put-finger" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster", b: "theraflu" }, { vs: "img/crocs/put-finger", b: "crocs" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster", b: "abbvie" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster", b: "theraflu" }, { vs: "img/crocs/calling-friends", b: "crocs" }, { v: "abbvie-reel-2", poster: "abbvie-reel-2-poster", b: "abbvie" }],   // 높이를 줄인 만큼 영상 두 개 더(테라플루는 2개 그대로)
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "strip/ph14", "../../v16/img/crop/web", "strip/ph2", "strip/ph16"],
     "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab1-2", "strip/kt-jinro-collab2-1", "strip/kt-jinro-collab2-3"],
@@ -51,12 +51,12 @@
     }).join("") + "</div>";
   };
   /* 삼성 멤버스 팁 캐러셀: 예리가 준 원본 1~7(1·3·4번은 영상) */
-  var PSEQ = { samsung: [["tip-1", 1], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
+  var PSEQ = { samsung: [["tip-cover"], ["tip-2"], ["tip-3", 1], ["tip-4", 1], ["tip-5"], ["tip-6"], ["tip-7"]] };
   var VIDEO = { "social-content/abbvie-reel-2": ["abbvie-reel-2", "abbvie-reel-2-poster"], "social-content/abbvie-reel-3": ["abbvie-reel-3", "abbvie-reel-3-poster"], "social-content/theraflu-reel-1": ["theraflu-reel-1", "theraflu-reel-1-poster"], "social-content/theraflu-reel-2": ["theraflu-reel", "theraflu-reel-poster"] };
 
   var card = function (it, alt) {
-    if (it.vs) return '<div class="card"><video muted loop playsinline preload="none" poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
-    if (it.v) return '<div class="card"><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
+    if (it.vs) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + it.vs + '.webp" data-src="' + it.vs + '.mp4"></video></div>';
+    if (it.v) return '<div class="card"' + (it.b ? ' data-b="' + it.b + '"' : "") + '><video muted loop playsinline preload="none" poster="' + IMG + "video/" + it.poster + '.webp" data-src="' + IMG + "video/" + it.v + '.mp4"></video></div>';
     /* 폰 한 대가 띠 높이를 꽉 채우고, 화면 안에서 원본이 순서대로 반복된다(영상 장은 영상으로) */
     if (it.pseq) return '<div class="card card--phone" data-pseq>' + '<div class="gx__scr">' + PSEQ[it.pseq].map(function (x, i) {
       var src = "img/" + it.pseq + "/" + x[0];
@@ -83,17 +83,20 @@
     works.innerHTML = P.map(function (p) {
       var href = "case.html?p=" + p.slug;
       return '<article class="pj' + (p.slug === "social-content" ? " pj--social" : "") + '">' +
-        (p.slug === "social-content" ? '<div class="soc" data-soc></div>' : "") +   // 소셜: 흩뿌린 영상 카드 무대(social3d.js가 채움, 예리 12/01)
         '<div class="pj__head rv"><div class="pj__l"><h2 class="pj__title"><a href="' + href + '">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></a></h2><a class="btn pj__go" href="' + href + '">View Case ' + ARW + "</a></div>" +
         '<div class="pj__txt"><div class="pj__d"><p>' + flat(p.summary) + "</p></div>" + meta(p) + "</div></div>" +
-        (p.slug === "social-content" ? "" : p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
+        (p.slug === "detail-pages" ? dphones(p.kor) : p.slug === "event-poster" ? posters(p.kor) : strip(STRIPS[p.slug] || [], p.kor)) + "</article>";
     }).join("");
   }
 
   /* 행의 이미지·제목 아무 데나 눌러도 케이스로(아래 넘어가기 연출은 그대로 타게 버튼을 대신 누른다) */
   document.querySelectorAll(".pj").forEach(function (a) {
     var go = a.querySelector(".pj__go"); if (!go) return;
-    a.querySelectorAll(".strip, .dph, .pst").forEach(function (m) { m.style.cursor = "pointer"; m.addEventListener("click", function () { go.click(); }); });
+    a.querySelectorAll(".strip, .dph, .pst").forEach(function (m) { m.style.cursor = "pointer"; m.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest(".card[data-b]"), base = go.getAttribute("href");   // 소셜 카드는 상세의 그 브랜드로(#crocs 등)
+      if (c) go.setAttribute("href", base + "#" + c.dataset.b);
+      go.click(); go.setAttribute("href", base);
+    }); });
   });
 
   /* ───── 홈 B안: 작업 목록 표 + 고정 미리보기 한 장 ───── */
@@ -188,6 +191,7 @@
       html += '<figure class="chero">' + pic(b0.img, b0.w, b0.h).replace(' loading="lazy"', ' fetchpriority="high"') + "</figure>";
       p = Object.assign({}, p, { sections: [Object.assign({}, s0, { blocks: s0.blocks.slice(1) })].concat(p.sections.slice(1)) });
     }
+    if (p.slug === "social-content") html += '<div class="soc" data-soc></div>';   // 소셜 표지: 흩뿌린 영상 카드(social3d.js, 예리 12/01)
     html += '<div class="clead"><p class="clead__p rv">' + flat(p.summary) + "</p>" + (p.result ? '<p class="clead__r rv">' + flat(p.result) + "</p>" : "") + "</div>";
     /* 프로젝트별 주인공 오브제: 소셜·상세페이지는 실사 폰 한 대 */
     /* 폰은 스크롤하는 동안 화면에 붙어 있는 뷰어: 소셜은 릴스 네 편이 차례로 바뀌고, 상세페이지는 긴 페이지가 스크롤만큼 내려간다 */
@@ -205,6 +209,7 @@
         var its = rowItems(s.rows);
         if (s.h === "THERAFLU") its.splice(2, 0, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" });   // 홈에 쓰던 테라플루 릴스 원본
         var isV = function (it) { return it.v || it.vs || it.pseq || it.long || it.fit || (typeof it === "string" && /reel/.test(it)); };   // 크록스 묶음(4:5)은 영상 옆에 같은 높이로
+        its = its.filter(function (it) { return !it.long; });   // 삼성 아티클 이미지는 원본이 325px라 흐려서 뺌(12/01)
         var stage = its.filter(isV), rest = its.filter(function (it) { return !isV(it); });
         if (rest.length === 1) { stage = stage.concat(rest); rest = []; }   // 하나 남은 카드뉴스는 따로 떨어뜨리지 않고 영상 줄에
         if (stage.length) html += strip(stage, p.kor).replace('class="strip rv"', 'class="strip strip--stage rv"');
@@ -262,7 +267,7 @@
       return;
     }
     if (g.stage) {
-      var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.76), 760, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
+      var tot = g.a.reduce(function (p, q) { return p + q; }, 0), SH = mob ? Math.min(innerHeight * 0.62, 560) : Math.min(Math.max(420, innerHeight * 0.64), 680, (W - gap * (g.cards.length - 1)) / tot);   // 모바일은 한 줄로 옆으로 넘김
       g.cards.forEach(function (c, k) { c.style.height = SH.toFixed(2) + "px"; c.style.width = (SH * g.a[k]).toFixed(2) + "px"; });
       return;
     }
