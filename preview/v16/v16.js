@@ -663,6 +663,18 @@
   if (STILL) run();
 })();
 
+/* 홈 메뉴(검수 H): 상세처럼 아래로 내려가는 동안 숨고, 위로 올릴 때·맨 끝에서만 보인다 */
+(function () {
+  if (!document.body.classList.contains("has-cover")) return;
+  var dock = document.querySelector(".dock"), ly = scrollY;
+  if (dock) addEventListener("scroll", function () {
+    var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 4;
+    if (Math.abs(y - ly) < 6) return;
+    dock.classList.toggle("dock--off", y > ly && !end);
+    ly = y;
+  }, { passive: true });
+})();
+
 /* 톤 통일(12/01): 상세 페이지 전용 — 메뉴는 내려갈 때 숨고 올릴 때 보이고, 이미지는 다 읽힌 뒤 페이드로 */
 (function () {
   var cs = document.querySelector("[data-case]");
