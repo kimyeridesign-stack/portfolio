@@ -529,10 +529,10 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 }
 /* 소개 3D 캐릭터: 카드 없이 검정 한 색 위에 피규어만. 정지 이미지는 3D가 뜨면 숨긴다 */
 .about__photo { background: transparent; border-radius: 0; overflow: visible; }
-.about__photo img { -webkit-mask-image: none; mask-image: none; height: auto; width: 86%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
-.about__3d { position: absolute; top: -18%; left: -25%; width: 150%; height: 121%; display: block; pointer-events: none; }
+.about__photo img { -webkit-mask-image: none; mask-image: none; height: auto; width: 100%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.about__3d { position: absolute; top: -20%; left: -30%; width: 160%; height: 140%; display: block; pointer-events: none; }
 .about__photo.is-3d img { visibility: hidden; }
-@media (max-width: 760px) { .about__photo { aspect-ratio: 1 / 1; } .about__photo img { width: 78%; height: auto; } }
+@media (max-width: 760px) { .about__photo { aspect-ratio: 1 / 1; } .about__photo img { width: 100%; height: auto; } }
 
 
 /* 홈 이벤트 포스터: 원본을 종이 포스터처럼. 글씨는 원본 그대로, 위에 종이 결·휘어진 음영·반사광만 얹는다. 마우스에 살짝 돌아본다(v16.js) */
