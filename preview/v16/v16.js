@@ -8,8 +8,8 @@
 
   /* 홈의 프로젝트별 이미지 띠. v: 영상 파일 이름, 나머지는 img/ 아래 이미지 */
   var STRIPS = {
-    /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
-    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { slides: ["strip/s-crocs-1", "strip/s-crocs-2", "strip/s-crocs-3", "strip/s-crocs-4", "strip/s-crocs-6", "strip/s-crocs-7", "strip/s-crocs-8"], fit: true }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { vs: "img/samsung/tip-3" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
+    /* 브랜드 골고루, 같은 브랜드 연달아 안 놓기(예리 12/01): 테라플루 피크닉 · 크록스 배 밀기 · 애브비 앨러간 · 삼성 서클 투 서치 · 테라플루 650mg */
+    "social-content": [{ v: "theraflu-reel", poster: "theraflu-reel-poster" }, { vs: "img/crocs/put-finger" }, { v: "abbvie-reel-3", poster: "abbvie-reel-3-poster" }, { vs: "img/samsung/tip-3" }, { v: "theraflu-reel-3", poster: "theraflu-reel-3-poster" }],
     "detail-pages": ["strip/kv-cetaphil-m1", "strip/kv-dolcegusto-m1", "strip/kv-braun-m1", "strip/kv-dolcegusto-m2", "strip/kv-braun-m3", "strip/kv-dolcegusto-m3"],
     "cheremimaka": ["strip/ph15", "../../v16/img/crop/package", "../../v16/img/crop/web"],
     "kt-jinro": ["../../v16/img/crop/w08", "../../v16/img/crop/w07", "strip/kt-jinro-collab2-1"],
@@ -127,7 +127,7 @@
         r.items.forEach(function (it) {
           if (it.src === "social-content/crocs-5") return;   // 지비츠 데이 카드는 뺌(예리 12/01)
           if (it.src && /^social-content\/crocs-/.test(it.src)) {   // 크록스는 한 칸에 모아 차례로 넘긴다
-            if (!crocs) { crocs = { slides: [], fit: true }; out.push(crocs); }
+            if (!crocs) { crocs = { slides: [], fit: true }; out.push(crocs); out.push({ vs: "img/crocs/put-finger" }); out.push({ vs: "img/crocs/calling-friends" }); }   // 예리가 준 크록스 영상 2개(12/01)
             crocs.slides.push(soc(it.src)); return;
           }
           if (it.slides && /samsung-1$/.test(it.slides[0])) out.push({ pseq: "samsung" });
