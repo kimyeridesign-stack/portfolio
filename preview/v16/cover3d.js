@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { TTFLoader } from "three/addons/loaders/TTFLoader.js";
 import { Font } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
@@ -20,10 +20,88 @@ const FONT_URL = new URL("fonts/TitanOne-Regular.ttf", import.meta.url).href;
 let fontP;
 const loadFont = () => fontP || (fontP = new Promise((res, rej) => new TTFLoader().load(FONT_URL, j => res(new Font(j)), undefined, rej)));
 const geoCache = {};
+/* 글자 형태: 빵빵하게 부푼 풍선/쿠션(예리 12/01 "글자가 너무 땅땅해").
+   글자 윤곽을 그림으로 그려 안쪽 거리(가장자리에서 얼마나 들어왔는지)를 재고, 그 거리만큼 앞뒤로 둥글게 부풀린다.
+   가장자리는 얇게 둥글고, 획 가운데로 갈수록 볼록. 윤곽은 원래 글자 그대로라 읽힘은 유지 */
+const M_SHAPE = (() => {   // M은 가운데 V가 깊게 파인 모양으로 따로 그린다(부풀리면 Titan One의 얕은 홈이 묻혀 M으로 안 읽혀서)
+  const s = new THREE.Shape(), P = [[0, 0], [0.27, 0], [0.27, 0.36], [0.42, 0.17], [0.58, 0.17], [0.73, 0.36], [0.73, 0], [1, 0], [1, 0.78], [0.75, 0.78], [0.5, 0.46], [0.25, 0.78], [0, 0.78]];
+  const r = 0.05, n = P.length;
+  for (let i = 0; i < n; i++) {   // 모서리마다 살짝 둥글게
+    const p = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n];
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1]), ra = Math.min(r, da * 0.45), rb = Math.min(r, db * 0.45);
+    const p0 = [p[0] + (a[0] - p[0]) / da * ra, p[1] + (a[1] - p[1]) / da * ra], p1 = [p[0] + (b[0] - p[0]) / db * rb, p[1] + (b[1] - p[1]) / db * rb];
+    if (i === 0) s.moveTo(p0[0], p0[1]); else s.lineTo(p0[0], p0[1]);
+    s.quadraticCurveTo(p[0], p[1], p1[0], p1[1]);
+  }
+  s.closePath(); return [s];
+})();
+function edt1(f, n, d, v, z) {   // Felzenszwalb 1차원 거리 변환(제곱)
+  let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+  for (let q = 1; q < n; q++) {
+    let s2; do { const r = v[k]; s2 = ((f[q] + q * q) - (f[r] + r * r)) / (2 * q - 2 * r); } while (s2 <= z[k] && --k >= 0);
+    k++; v[k] = q; z[k] = s2; z[k + 1] = 1e20;
+  }
+  k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; const r = v[k]; d[q] = (q - r) * (q - r) + f[r]; }
+}
+function edt(mask, w, h, inside) {   // 각 칸에서 반대편(안↔밖)까지 거리
+  const INF = 1e20, g = new Float64Array(w * h), n = Math.max(w, h), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+  for (let i = 0; i < w * h; i++) g[i] = (mask[i] > 127) === inside ? INF : 0;
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) f[y] = g[y * w + x]; edt1(f, h, d, v, z); for (let y = 0; y < h; y++) g[y * w + x] = d[y]; }
+  for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) f[x] = g[y * w + x]; edt1(f, w, d, v, z); for (let x = 0; x < w; x++) g[y * w + x] = Math.sqrt(d[x]); }
+  return g;
+}
 function letterGeo(font, ch) {
   if (geoCache[ch]) return geoCache[ch];
-  let g = new TextGeometry(ch, { font, size: 1, depth: 0.36, curveSegments: 16, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.06, bevelOffset: 0, bevelSegments: 8 });
-  g = toCreasedNormals(g, Math.PI / 3);              // 둥근 모서리는 매끈하게, 앞면과 옆면 사이 꺾임만 남긴다
+  const shapes = ch === "M" ? M_SHAPE : font.generateShapes(ch, 1);
+  const box = new THREE.Box2(); shapes.forEach(sh => sh.extractPoints(24).shape.forEach(p => box.expandByPoint(p)));
+  const pad = 0.06, X0 = box.min.x - pad, Y0 = box.min.y - pad, BW = box.max.x - box.min.x + 2 * pad, BH = box.max.y - box.min.y + 2 * pad;
+  /* 1) 윤곽을 촘촘한 그림으로 */
+  const PX = 520 / BH, cw = Math.ceil(BW * PX), ch2 = Math.ceil(BH * PX);
+  const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch2; const x = cv.getContext("2d");
+  x.fillStyle = "#fff"; x.beginPath();
+  for (const sh of shapes) {
+    const { shape, holes } = sh.extractPoints(32);
+    for (const loop of [shape, ...holes]) loop.forEach((p, i) => { const X = (p.x - X0) * PX, Y = ch2 - (p.y - Y0) * PX; i ? x.lineTo(X, Y) : x.moveTo(X, Y); });
+  }
+  x.fill("evenodd");
+  const img = x.getImageData(0, 0, cw, ch2).data, mask = new Uint8Array(cw * ch2); for (let i = 0; i < mask.length; i++) mask[i] = img[i * 4];
+  /* 2) 부호 거리(안쪽 +, 바깥 −), 글자 단위로 */
+  const din = edt(mask, cw, ch2, true), dout = edt(mask, cw, ch2, false), sd = new Float32Array(cw * ch2);
+  for (let i = 0; i < sd.length; i++) sd[i] = (mask[i] > 127 ? din[i] - 0.5 : -(dout[i] - 0.5)) / PX;
+  const S = (u, v) => {   // 글자 좌표 (u, v)의 거리(겹선형)
+    const fx = Math.max(0, Math.min(cw - 1.001, (u - X0) * PX - 0.5)), fy = Math.max(0, Math.min(ch2 - 1.001, ch2 - (v - Y0) * PX - 0.5));
+    const i = fx | 0, j = fy | 0, a = fx - i, b = fy - j, k = j * cw + i;
+    return (sd[k] * (1 - a) + sd[k + 1] * a) * (1 - b) + (sd[k + cw] * (1 - a) + sd[k + cw + 1] * a) * b;
+  };
+  /* 3) 격자를 깔고 윤곽 근처 점은 윤곽 위로 끌어다 붙인 뒤, 거리만큼 앞뒤로 부풀린다 */
+  const N = 150, cell = BH / N, nx = Math.ceil(BW / cell) + 1, ny = N + 1, e = cell * 0.5;
+  const R = 0.12, T = 0.2;   // R: 둥근 가장자리 폭, T: 가장 볼록한 곳 두께(한쪽)
+  const prof = d => { const t = Math.max(0, Math.min(1, d / R)); return T * Math.sqrt(t * (2 - t)) * (0.78 + 0.22 * Math.min(1, d / (R * 1.6))); };
+  const pos = [], uv = [], id = new Int32Array(nx * ny).fill(-1), hv = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    let u = X0 + i * cell, v = Y0 + j * cell, d = S(u, v);
+    if (d < -cell * 0.9) continue;
+    if (d < cell * 0.6) {   // 윤곽으로 끌어당김(거리 기울기 방향)
+      for (let it = 0; it < 3; it++) { const gx = (S(u + e, v) - S(u - e, v)) / (2 * e), gy = (S(u, v + e) - S(u, v - e)) / (2 * e), gl = Math.hypot(gx, gy) || 1; const dd = S(u, v); u -= gx / gl * dd; v -= gy / gl * dd; }
+      d = 0;
+    }
+    id[j * nx + i] = pos.length / 3; pos.push(u, v, 0); uv.push(u, v); hv.push(prof(d));
+  }
+  const nv = pos.length / 3, P = new Float32Array(nv * 6), U = new Float32Array(nv * 4);
+  for (let k = 0; k < nv; k++) {
+    P[k * 3] = pos[k * 3]; P[k * 3 + 1] = pos[k * 3 + 1]; P[k * 3 + 2] = hv[k];
+    P[(nv + k) * 3] = pos[k * 3]; P[(nv + k) * 3 + 1] = pos[k * 3 + 1]; P[(nv + k) * 3 + 2] = -hv[k];
+    U[k * 2] = uv[k * 2]; U[k * 2 + 1] = uv[k * 2 + 1]; U[(nv + k) * 2] = uv[k * 2]; U[(nv + k) * 2 + 1] = uv[k * 2 + 1];
+  }
+  const ix = [], inner = (a, b, c) => hv[a] > 0 || hv[b] > 0 || hv[c] > 0;   // 세 점 모두 윤곽 위인 조각(바깥 틈)은 버린다
+  for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const a = id[j * nx + i], b = id[j * nx + i + 1], c = id[(j + 1) * nx + i], d = id[(j + 1) * nx + i + 1];
+    const tri = (p, q, r) => { if (p < 0 || q < 0 || r < 0 || !inner(p, q, r)) return; ix.push(p, q, r, nv + p, nv + r, nv + q); };
+    tri(a, b, d); tri(a, d, c);
+  }
+  let g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.BufferAttribute(U, 2)); g.setIndex(ix);
+  g = mergeVertices(g, 1e-5); g.computeVertexNormals();   // 앞뒤가 만나는 테두리 점을 하나로 → 매끈한 둥근 옆면
   g.computeBoundingBox(); const c = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z);
   g.computeBoundingBox(); g.computeBoundingSphere();
   return (geoCache[ch] = g);
@@ -251,10 +329,10 @@ const LAYOUT_D = [
   { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
   { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
   { x: 0.835, y: 0.3, h: 0.16, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
-  { x: 0.575, y: 0.885, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.595, y: 0.885, h: 0.15, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
   { x: 0.905, y: 0.53, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
   { x: 0.745, y: 0.9, h: 0.13, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
-  { x: 0.6, y: 0.17, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }
+  { x: 0.43, y: 0.86, h: 0.11, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
 ];
 const LAYOUT_M = [
   { x: 0.17, y: 0.18, h: 0.085, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },

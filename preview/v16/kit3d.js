@@ -5,6 +5,7 @@
 // WebGL이 안 되거나 움직임 줄이기 설정이면 원래 구조도 이미지를 그대로 둔다.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const STILL = /[?&]still/.test(location.search);
@@ -27,10 +28,13 @@ function init() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor || "#0f0f0f");
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.55;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x202020, 0.5));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 9, 5); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+  scene.environmentIntensity = 0.7;
+  /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
+  scene.add(new THREE.HemisphereLight(0xfffaf2, 0x1a1a1a, 0.42));
+  const key = new THREE.DirectionalLight(0xfff6ec, 2.0); key.position.set(-3, 9, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
+  const fill = new THREE.DirectionalLight(0xeef2ff, 0.55); fill.position.set(7, 3, 4); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(2, 5, -8); scene.add(rim);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); scene.add(key);
 
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
@@ -39,12 +43,17 @@ function init() {
   /* 실물 구조: ① 흰 슬리브 케이스에서 빨간 탭을 당기면 속 트레이가 서랍처럼 옆으로 빠진다 ② 트레이 위를 덮은 투명판(구성품 선 그림)을 들어 올리면 ③ 회색 트레이 안 구성품이 보인다 */
   const W = 4.6, D = W * 252 / 560, H = 1.02, T = 0.04;
   const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
-  const box = (parent, w, h, d, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
-  const white = std({ color: 0xf4f4f2, roughness: 0.42 }), inner = std({ color: 0xdcdcda, roughness: 0.7 });
+  /* 판지 모서리를 살짝 굴려 빛이 모서리를 타게 한다 */
+  const box = (parent, w, h, d, x, y, z, mat) => { const r = Math.min(w, h, d) * 0.42, g = r > 0.004 ? new RoundedBoxGeometry(w, h, d, 3, Math.min(r, 0.016)) : new THREE.BoxGeometry(w, h, d); const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+  /* 종이 결: 아주 고운 노이즈를 범프로 깔아 매트 코팅 판지 느낌만 낸다 */
+  const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), im = g.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) { const n = 118 + Math.random() * 20; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14); return t; })();
+  const white = std({ color: 0xf3f2ee, roughness: 0.62, bumpMap: grain, bumpScale: 0.35 }), inner = std({ color: 0xdfdedb, roughness: 0.75, bumpMap: grain, bumpScale: 0.25 });
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
-  const topM = [white, white, std({ map: tex("kit-layer1.webp"), roughness: 0.38 }), white, white, white];
+  const topM = [white, white, std({ map: tex("kit-layer1.webp"), roughness: 0.5, bumpMap: grain, bumpScale: 0.3 }), white, white, white];
   box(sleeve, SW_, T, SD, 0, SH_ - T / 2, 0, topM);
   box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
@@ -68,25 +77,50 @@ function init() {
     uv.needsUpdate = true; return m;
   };
   const slabG = () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  const domeG = () => new THREE.SphereGeometry(0.5, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 2, 1);
   const rollG = () => new THREE.CylinderGeometry(0.5, 0.5, 1, 40, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).scale(1, 2, 1);
   item(slabG(), 25, 68, 73, 165, 0.03);
   item(slabG(), 95, 69, 216, 137, 0.11);
   item(slabG(), 100, 152, 212, 230, 0.09);
-  item(domeG(), 238, 62, 304, 221, 0.2);
+  /* 마우스: 원본 사진(goods/wk-mouse) 그대로 납작한 아크 마우스 — 위에서 보면 둥근 알약 모양, 길이 방향으로 살짝 휜 낮은 몸통 + 밑에 짙은 회색 밑판 */
+  const mouse = (x0, y0, x1, y1) => {
+    const w = (x1 - x0) / 554 * IW, d = (y1 - y0) / 251 * ID, cx = ((x0 + x1) / 2 / 554 - 0.5) * IW, cz = ((y0 + y1) / 2 / 251 - 0.5) * ID;
+    const geo = (iw, id, th, bv) => {
+      const r = iw * 0.42, a = iw / 2, b = id / 2, sh = new THREE.Shape();
+      sh.moveTo(-a + r, -b); sh.lineTo(a - r, -b); sh.quadraticCurveTo(a, -b, a, -b + r); sh.lineTo(a, b - r); sh.quadraticCurveTo(a, b, a - r, b);
+      sh.lineTo(-a + r, b); sh.quadraticCurveTo(-a, b, -a, b - r); sh.lineTo(-a, -b + r); sh.quadraticCurveTo(-a, -b, -a + r, -b);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 5, curveSegments: 24, steps: 1 }).rotateX(-Math.PI / 2);
+      g.translate(0, bv, 0);
+      const pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), k = Math.min(1, Math.abs(2 * z / id)), q = Math.min(1, Math.abs(2 * x / iw));
+        pos.setY(i, y + 0.05 * (1 - k * k) + (y > th * 0.5 ? 0.025 * (1 - q * q) : 0));
+      }
+      g.computeVertexNormals(); return g;
+    };
+    const body = new THREE.Mesh(geo(w - 0.02, d - 0.02, 0.05, 0.03), itemM), base = new THREE.Mesh(geo(w - 0.06, d - 0.06, 0.006, 0.006), std({ color: 0x8e9398, roughness: 0.5 }));
+    const uv = body.geometry.attributes.uv, pos = body.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (cx + pos.getX(i)) / IW + 0.5, 1 - ((cz + pos.getZ(i)) / ID + 0.5));
+    uv.needsUpdate = true;
+    body.position.set(cx, IY + 0.012, cz); base.position.set(cx, IY, cz);
+    [body, base].forEach(m => { m.castShadow = true; m.receiveShadow = true; tray.add(m); });
+  };
+  mouse(238, 62, 305, 200);
   item(rollG(), 327, 85, 430, 205, 0.24);
   item(slabG(), 486, 70, 530, 210, 0.13);
-  /* 빨간 당김 고리: 트레이 끝 벽에 양 끝이 박힌 납작한 천 리본 고리(살짝 아래로 처짐) */
-  const loopG = new THREE.TorusGeometry(0.2, 0.011, 12, 72, Math.PI).rotateZ(-Math.PI / 2).scale(1, 1, 5).rotateX(Math.PI / 2);
-  const loop = new THREE.Mesh(loopG, std({ color: 0xe5392e, roughness: 0.85, side: THREE.DoubleSide }));
-  loop.position.set(W / 2 - 0.01, H * 0.5, 0); loop.rotation.z = -0.18; loop.castShadow = true; tray.add(loop);
+  /* 빨간 당김 손잡이(레퍼 사진대로): 트레이 끝 벽 가운데에서 바깥으로 수평하게 나온 두툼한 실리콘 혀 — 끝은 둥글고 가운데 손가락 구멍 */
+  const tabS = new THREE.Shape(), TL = 0.24, TR = 0.15;
+  tabS.moveTo(-0.04, -TR); tabS.lineTo(TL, -TR); tabS.absarc(TL, 0, TR, -Math.PI / 2, Math.PI / 2, false); tabS.lineTo(-0.04, TR); tabS.lineTo(-0.04, -TR);
+  const hole = new THREE.Path(); hole.absarc(TL + 0.02, 0, 0.058, 0, Math.PI * 2, true); tabS.holes.push(hole);
+  const tabG = new THREE.ExtrudeGeometry(tabS, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 5, curveSegments: 40 }).rotateX(-Math.PI / 2).translate(0, -0.025, 0);
+  const tab = new THREE.Mesh(tabG, new THREE.MeshPhysicalMaterial({ color: 0xd8302a, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5 }));
+  tab.position.set(W / 2, H * 0.52, 0); tab.castShadow = true; tab.receiveShadow = true; tray.add(tab);
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.13, depthWrite: false }));
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }));
   const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic.png"), transparent: true, depthWrite: false }));
   lines3.rotation.x = -Math.PI / 2; lines3.position.y = 0.009; plate.add(glass); plate.add(lines3);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.4 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   let SW = 1, SH = 1, mobile = false;

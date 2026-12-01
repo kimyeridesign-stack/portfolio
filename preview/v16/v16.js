@@ -39,7 +39,7 @@
   var dphones = function (alt) {
     return '<div class="dph rv">' + ["cetaphil", "dolcegusto", "braun"].map(function (b) {
       var DH = { cetaphil: [6221, 5266, 5255], dolcegusto: [4827, 4947, 4456], braun: [4369, 3469, 3145] };   // 원본 세로 길이(가로 1080). 자리를 미리 잡아야 지연 로딩이 제때 걸린다
-      var set = [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp" width="1080" height="' + DH[b][k - 1] + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("");
+      var set = [1, 2, 3].map(function (k) { return '<img src="' + IMG + "detail-pages/" + b + "-m" + k + '.webp?v=2" width="1080" height="' + DH[b][k - 1] + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; }).join("");
       return '<div class="dph__p"><div class="dph__col">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></div>";
     }).join("") + "</div>";
   };
