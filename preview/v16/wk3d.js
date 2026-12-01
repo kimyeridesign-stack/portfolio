@@ -10,7 +10,7 @@
   /* 프로젝트마다 가장 완성도 높은 원본 컷 하나(고해상도). w, h: 원본 크기, d: 흩어졌을 때 자리(화면 대비 x, y, 깊이 px), r: 더미 기울기 */
   var PICK = {
     "social-content": { src: "../v12/img/strip/s-crocs-3", w: 1080, h: 1350, d: [-0.31, -0.2, -160], r: -13 },
-    "detail-pages":   { src: "../v12/img/detail-pages/braun", w: 1800, h: 2303, pos: "50% 0%", d: [0.32, 0.17, 60], r: 19 },
+    "detail-pages":   { src: "../v12/img/detail-pages/braun-m1", w: 1080, h: 1350, pos: "50% 0%", d: [0.32, 0.17, 60], r: 19 },
     "cheremimaka":    { src: "../v12/img/strip/hero", w: 1920, h: 1080, pos: "62% 50%", d: [0.03, -0.3, -460], r: -27 },
     "kt-jinro":       { src: "../v12/img/kt-jinro/hero", w: 1800, h: 1367, d: [0.36, -0.22, -320], r: 8 },
     "welcome-kit":    { src: "../v12/img/welcome-kit/hero", w: 1800, h: 1013, pos: "38% 50%", d: [-0.29, 0.2, -120], r: -6 },
