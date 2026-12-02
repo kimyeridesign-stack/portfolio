@@ -77,6 +77,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c2-cv b { font-family: var(--disp); font-weight: 500; font-size: var(--fs-d2); line-height: 1; letter-spacing: -0.03em; }
 .c2-cv span { font-size: var(--fs-b2); color: var(--mute); }
 .c2-g--txt .c2-cols { margin: 0; }
+.c2-st > .c2-m { flex: none; width: calc((100% - var(--cg) / 2) * 0.6); }
+.c2-st__r { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; gap: var(--cg); }
+.c2-st__r > .c2-m { flex: none; width: 100%; }
 
 /* 3D 무대: 판 없이 전체폭, 페이지 바탕색 */
 [data-cv2] .kit.is-3d { height: 170vh; margin: 0; }
@@ -105,6 +108,8 @@ img.c2-fi.c2-ld { opacity: 1; }
   .c2-poster .pst__p { width: min(84vw, 420px); }
   .c2-cols, .c2-col--wide { grid-template-columns: 1fr; }
   .c2-g > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
+  .c2-st > .c2-m, .c2-st__r { width: 100%; }
+  .c2-st__r { flex: none; }
   .c2-g > .c2-type, .c2-g > .c2-cols { margin-top: var(--sp-s) !important; }
   .c2-info .c2-facts, .c2-info__lead { grid-column: 1 / -1; }
   .c2-info__lead { margin-top: var(--sp-l); }

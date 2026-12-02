@@ -92,19 +92,20 @@
     html += hero("cheremimaka/hero", 1800, 852);
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var lab = function (h, b) { return '<div class="c2-col"><h3 class="c2-lab">' + esc(h) + "</h3>" + b + "</div>"; };
-    var logo = function (src, col) { return '<figure class="c2-m" style="grid-column:' + col + ';aspect-ratio:592 / 558"><img src="' + src + '" width="592" height="558" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
+    var logo = function (src, col) { return '<figure class="c2-m" style="grid-column:' + col + ';aspect-ratio:4346 / 4105"><img src="' + src + '" width="4346" height="4105" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
     /* 후 로고 6칸 + 같은 높이의 타이포 판(LOGO CONCEPT, 핵심 가치 세 단어를 선으로 끊음, 바탕 판 없음) → 전 로고는 3칸 작게, 옆은 글 */
     body += sec("rebranding", head("REBRANDING", d.overview) +
-      '<div class="c2-g">' + logo("img/cm-logo-cm.webp", "1 / span 6") +
+      '<div class="c2-g">' + logo("img/cm-logo-cm.svg", "1 / span 6") +
         '<div class="c2-type" style="grid-column:7 / -1">' + lab("LOGO CONCEPT", paras(d.logo)) +
         '<ul class="c2-cv">' + d.core.map(function (c) { return "<li><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul></div></div>" +
-      '<div class="c2-g c2-g--txt">' + logo("img/cm-logo-eve.webp", "1 / span 3") +
+      '<div class="c2-g c2-g--txt">' + logo("img/cm-logo-eve.svg", "1 / span 3") +
         '<div class="c2-cols" style="grid-column:7 / -1">' + lab("PROBLEM", paras([d.problem])) + lab("BRAND STORY", paras(d.story)) + "</div></div>");
     var N = function (k, w, h) { return i("img/cm/n" + k + ".webp", w, h); };
     var pk = secBy("PRODUCT PACKAGE");
     /* 전체폭 패키지 → 7+5 쌓기 */
     body += sec("product-package", head(pk.h, pk.desc) + rows([[i(V12("cheremimaka/package"), 1800, 571)]]) +
-      G([[N(5, 960, 1280), "1 / span 7;grid-row:1 / span 2"], [N(2, 1200, 1200), "8 / -1;grid-row:1"], [N(6, 1000, 1000), "8 / -1;grid-row:2"]]));
+      /* 7+5 쌓기: 왼쪽 폭 = (전체 - 간격/2) × 0.6 이면 n5(3:4) 높이 = 정사각 두 장 + 간격 → 위·아래선이 정확히 맞음(칸에서 반 칸 안쪽으로 벗어남) */
+      '<div class="c2-g"><div class="c2-row c2-st" style="grid-column:1 / -1">' + media(N(5, 960, 1280)) + '<div class="c2-st__r">' + media(N(2, 1200, 1200)) + media(N(6, 1000, 1000)) + "</div></div></div>");
     /* 응용물 8칸, 9~12칸은 일부러 비움 */
     body += sec("application", head("APPLICATION") + G([[i(V12("cheremimaka/application"), 1800, 730), "1 / span 8"]]));
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
@@ -113,7 +114,7 @@
       '<p class="c2-display">' + esc(dsp) + "</p>" +
       rows([[N(9, 1200, 1195), N(8, 932, 993)]]) +
       G([[N(7, 714, 952), "4 / span 6"], [N(4, 714, 952), "10 / -1;align-self:end"]]) +
-      G([[N(1, 714, 952), "7 / span 3"], [N(3, 842, 1083), "10 / -1"]]));   // n10(492px)만 저화질이라 뺌
+      '<div class="c2-g"><div class="c2-row" style="grid-column:7 / -1">' + media(N(1, 714, 952)) + media(N(3, 842, 1083)) + "</div></div>");   // n10(492px)만 저화질이라 뺌
     var wb = secBy("WEB DESIGN");
     body += sec("web-design", head(wb.h, wb.desc) + rows([[i(V12("cheremimaka/web"), 1800, 1177)]]));
   } else if (p.slug === "kt-jinro") {
