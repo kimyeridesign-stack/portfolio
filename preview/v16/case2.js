@@ -84,25 +84,36 @@
       body += sec(id, head(s.h, s.desc) + rows(R));
     });
   } else if (p.slug === "cheremimaka") {
-    /* 구성안(refs/case-pinterest/cheremimaka-plan.jpg): 균등 분할 대신 크기 대비. 칸 위치는 12단 그리드에 직접 꽂고, 이미지는 비율 그대로(잘림 없음) */
-    html += hero("cheremimaka/hero", 1800, 852) + lead;
+    /* 구성안 기준선 v2(refs/case-pinterest/cheremimaka-plan.jpg, 기준 레퍼 BYOMA·GBGT Rigid Boxes·Index Press).
+       칸 위치는 12단 그리드에 직접 꽂고, 이미지는 비율 그대로(잘림 없음) */
+    /* 3단 정보 머리: 라벨 1~2 / 정보 3~6 / 요약 7~12 (GBGT식). 제목 줄은 정보표를 빼고 제목·부제만 */
+    var facts = html.slice(html.indexOf('<ul class="c2-facts">'), html.indexOf("</ul></header>") + 5);
+    html = html.replace(facts, "") + '<div class="c2-info c2-grid">' + facts + '<div class="c2-info__lead"><p class="c2-lead__p">' + flat(p.summary) + "</p>" + (p.result ? '<p class="c2-lead__r">' + flat(p.result) + "</p>" : "") + "</div></div>";
+    html += hero("cheremimaka/hero", 1800, 852);
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
-    /* 전 4칸 / 후 8칸, 같은 높이: 후 칸은 원본 바탕색(로고 이미지 가장자리 색)을 넓혀 채움 */
-    var logo = function (src, col, bg, wide) { return '<figure class="c2-m c2-logo' + (wide ? " c2-logo--w" : "") + '" style="grid-column:' + col + ";background:" + bg + (wide ? "" : ";aspect-ratio:592 / 558") + '"><img src="' + src + '" width="592" height="558" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
-    body += sec("rebranding", head("REBRANDING") + '<div class="c2-g">' + logo("img/cm-logo-eve.webp", "1 / span 4", "rgb(154,122,112)") + logo("img/cm-logo-cm.webp", "5 / -1", "rgb(17,30,35)", 1) + "</div>" +
-      cols([{ h: "OVERVIEW", b: paras([d.overview]) }, { h: "PROBLEM", b: paras([d.problem]) }]) +
-      '<div class="c2-text c2-grid"><ul class="c2-cv">' + d.core.map(function (c) { return "<li><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>" +
-      cols([{ h: "LOGO CONCEPT", b: paras(d.logo) }, { h: "BRAND STORY", b: paras(d.story) }]).replace(/^<div class="c2-text c2-grid">|<\/div>$/g, "") + "</div>");
+    var lab = function (h, b) { return '<div class="c2-col"><h3 class="c2-lab">' + esc(h) + "</h3>" + b + "</div>"; };
+    var logo = function (src, col) { return '<figure class="c2-m" style="grid-column:' + col + ';aspect-ratio:592 / 558"><img src="' + src + '" width="592" height="558" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
+    /* 후 로고 6칸 + 같은 높이의 타이포 판(LOGO CONCEPT, 핵심 가치 세 단어를 선으로 끊음, 바탕 판 없음) → 전 로고는 3칸 작게, 옆은 글 */
+    body += sec("rebranding", head("REBRANDING", d.overview) +
+      '<div class="c2-g">' + logo("img/cm-logo-cm.webp", "1 / span 6") +
+        '<div class="c2-type" style="grid-column:7 / -1">' + lab("LOGO CONCEPT", paras(d.logo)) +
+        '<ul class="c2-cv">' + d.core.map(function (c) { return "<li><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul></div></div>" +
+      '<div class="c2-g c2-g--txt">' + logo("img/cm-logo-eve.webp", "1 / span 3") +
+        '<div class="c2-cols" style="grid-column:7 / -1">' + lab("PROBLEM", paras([d.problem])) + lab("BRAND STORY", paras(d.story)) + "</div></div>");
     var N = function (k, w, h) { return i("img/cm/n" + k + ".webp", w, h); };
     var pk = secBy("PRODUCT PACKAGE");
+    /* 전체폭 패키지 → 7+5 쌓기 */
     body += sec("product-package", head(pk.h, pk.desc) + rows([[i(V12("cheremimaka/package"), 1800, 571)]]) +
       G([[N(5, 960, 1280), "1 / span 7;grid-row:1 / span 2"], [N(2, 1200, 1200), "8 / -1;grid-row:1"], [N(6, 1000, 1000), "8 / -1;grid-row:2"]]));
+    /* 응용물 8칸, 9~12칸은 일부러 비움 */
     body += sec("application", head("APPLICATION") + G([[i(V12("cheremimaka/application"), 1800, 730), "1 / span 8"]]));
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
+    /* 전체폭 한 줄 → 사진·드로잉 같은 높이(칸 폭은 비율대로) → 가운데 인셋(n7, 옆 10~12칸에 n4 작게 바닥 맞춤) → 왼쪽 비우고 닫기(n1 + n3 드로잉) */
     body += sec("brand-photography", '<div class="c2-sh c2-grid"><h2 class="c2-h">' + esc(ph.h) + '</h2>' + cols(pc.map(function (c) { return { h: c[0], b: paras([c[1]]) }; })).replace(/^<div class="c2-text c2-grid">|<\/div>$/g, "") + "</div>" +
       '<p class="c2-display">' + esc(dsp) + "</p>" +
-      G([[N(1, 714, 952), "1 / span 3;align-self:end"], [N(4, 714, 952), "4 / span 3;align-self:end"], [N(9, 1200, 1195), "7 / -1"]]) +
-      G([[N(7, 714, 952), "1 / span 6"], [N(3, 842, 1083), "7 / span 3;margin-top:var(--sp-l)"], [N(8, 932, 993), "10 / -1;margin-top:var(--sp-l)"]]));   // n10(492px)만 저화질이라 뺌
+      rows([[N(9, 1200, 1195), N(8, 932, 993)]]) +
+      G([[N(7, 714, 952), "4 / span 6"], [N(4, 714, 952), "10 / -1;align-self:end"]]) +
+      G([[N(1, 714, 952), "7 / span 3"], [N(3, 842, 1083), "10 / -1"]]));   // n10(492px)만 저화질이라 뺌
     var wb = secBy("WEB DESIGN");
     body += sec("web-design", head(wb.h, wb.desc) + rows([[i(V12("cheremimaka/web"), 1800, 1177)]]));
   } else if (p.slug === "kt-jinro") {
