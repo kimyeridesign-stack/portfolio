@@ -92,7 +92,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 다음 프로젝트 카드(유지) */
 [data-cv2] .next { margin: var(--sp-xl) var(--gut) var(--sp-l); padding: 0; height: min(78vh, 760px); display: grid; place-items: center; border-top: 0; border-radius: var(--r); }
 [data-cv2] .next .say { font-family: var(--disp); font-weight: 500; font-size: var(--fs-d2); line-height: 1; }
-[data-cv2] .next .say i { font-family: var(--sans); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; margin-top: var(--sp-s); color: #e6e6e6; }
+[data-cv2] .next .say i { font-family: var(--sans); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; margin-top: var(--sp-s); color: var(--sec); }
 [data-cv2] .next__bg { clip-path: inset(0 round var(--r)); opacity: 1; transition: none; }
 [data-cv2] .next__bg img { filter: brightness(.42) saturate(.95); transform: scale(1.04); transition: transform var(--dur-l) var(--ease); }
 @media (hover: hover) { [data-cv2] .next:hover .next__bg { clip-path: inset(0 round var(--r)); } [data-cv2] .next:hover .next__bg img { transform: none; } }
