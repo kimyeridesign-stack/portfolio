@@ -351,31 +351,31 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 정보 영수증(12/03 예리 A안 "진짜 그래픽처럼, 덧붙여지게"): 바탕 위에 얹힌 종이 한 장. 위아래 톱니, 옅은 그림자, 살짝 기울기 */
 /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼: 책 정보 라벨·영양성분표·HANNI 영수증). 얹힌 종이 한 장, 1px 틀 안에
    굵은 제목 → 굵은 검정 띠(8px)로 덩어리 구획 → 라벨·값 양끝, 줄 사이 1px 실선 → 기여도 큰 굵은 줄 → 들여쓴 하위 줄 → 각주 글. 글자는 Wanted Sans/Inter 굵기 대비로만 */
-.rc { margin-top: 6.25cqi; padding: 0 2cqi; filter: drop-shadow(0 1px 1px rgba(17, 17, 17, .10)) drop-shadow(0 12px 20px rgba(17, 17, 17, .13)); }
-.rc__p { padding: 10px; background: var(--label); color: var(--ink); transform: rotate(-1.2deg); font-variant-numeric: tabular-nums; }
+.rc { margin: max(32px, 9cqi) 0 max(40px, 12cqi); }   /* 12/03 예리 "너무 튀어, 위아래 패딩": 기울기·그림자 없이 바탕에 평평하게, 위아래 여백 */
+.rc__p { padding: 10px; background: var(--label); color: var(--ink); font-variant-numeric: tabular-nums; }
 .rc__p > * { margin: 0; }
 .rc__p { outline: 1px solid var(--ink); outline-offset: -10px; }
 .rc__t, .rc__sub, .rc__l, .rc__note { margin-left: 10px !important; margin-right: 10px !important; }
-.rc__t { padding-top: 12px; font-family: var(--sans); font-weight: 800; font-size: max(26px, 9.6cqi); line-height: 1.12; letter-spacing: -0.03em; word-break: keep-all; }
+.rc__t { padding-top: max(20px, 6cqi); font-family: var(--sans); font-weight: 800; font-size: max(26px, 9.6cqi); line-height: 1.12; letter-spacing: -0.03em; word-break: keep-all; }
 .rc__t.is-long { font-size: var(--t-l); line-height: 1.35; letter-spacing: -0.02em; }
 .rc__t .nw { white-space: nowrap; }
-.rc__sub { padding: 4px 0 8px; border-bottom: 8px solid var(--ink); font-size: var(--t-xs); font-weight: 600; }
+.rc__sub { padding: 6px 0 12px; border-bottom: 6px solid var(--ink); font-size: var(--t-xs); font-weight: 600; }
 .rc__l { list-style: none; padding: 0; }
-.rc__l li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--ink); font-size: var(--t-s); line-height: 1.45; }
+.rc__l li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-size: var(--t-s); line-height: 1.45; }
 .rc__l li > span { flex: none; font-weight: 700; }
 .rc__l li > b { font-weight: 400; text-align: right; word-break: keep-all; }
 .rc__l li.is-in > span { flex: 1; padding-left: 1.2em; font-weight: 400; }
 .rc__l .nw { white-space: normal; }
-.rc__l--big { border-top: 8px solid var(--ink); }
-.rc__l--big li { padding: 6px 0 4px; border-bottom: 4px solid var(--ink); }
+.rc__l--big { border-top: 6px solid var(--ink); }
+.rc__l--big li { padding: 6px 0 4px; border-bottom: 3px solid var(--ink); }
 .rc__l--big li > span, .rc__l--big li > b { font-weight: 800; font-size: max(22px, 7.4cqi); line-height: 1.1; letter-spacing: -0.02em; }
-.rc__l--sec { border-top: 8px solid var(--ink); }
-.rc__l--sec li:last-child { border-bottom: 4px solid var(--ink); }
-.rc__note { padding: 10px 0 12px; }
+.rc__l--sec { border-top: 6px solid var(--ink); }
+.rc__l--sec li:last-child { border-bottom: 3px solid var(--ink); }
+.rc__note { padding: 14px 0 max(22px, 6.5cqi); }
 .rc__note p { font-size: var(--t-xs); line-height: 1.7; word-break: keep-all; text-wrap: pretty; }
 .rc__note p + p { margin-top: 8px; }
 .rc__note b { font-weight: 700; }
-@media (max-width: 760px) { .rc { padding: 0 4cqi; } .c3-side__in > .rc { margin-bottom: 40px; } }
+@media (max-width: 760px) { .rc { margin: 28px 0 40px; } }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
 .c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
