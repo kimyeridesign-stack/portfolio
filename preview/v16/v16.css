@@ -976,41 +976,45 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__strip { position: absolute; left: 16px; right: 16px; top: 16px; height: 46px; padding: 0 calc(var(--gut) - 16px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); font-size: calc(12 * var(--tu)); font-weight: 500; letter-spacing: 0.05em; z-index: 2; }
 .cv__strip span { display: flex; gap: clamp(18px, 2.4vw, 44px); }
 .cv__strip a { transition: opacity .2s; } .cv__strip a:hover { opacity: .55; }
-/* 표지 격자(12/03 예리 "딱딱 맞아야 되는데 안 맞아"): 모든 위치를 큰 글자 대문자 높이 C 하나로 계산한다.
-   Inter 대문자 높이 .727em · 줄높이 1일 때 대문자 윗선 = 글자 상자 위 + .137em (잰 값). 큰 글자 355u → C = 258.1u, 윗선 여유 48.6u
-   가로: 세로축 3개만 쓴다 — 0(왼쪽 여백선) / --lb(Portfolio 시작) / --lc(Design 민트 끝 = 오른쪽 단 시작)
-   세로: 0 = Design 대문자 윗선 = 민트 윗선 = Kim Yeri 대문자 윗선 / --b1 = Design 기준선 = 민트 아랫선 = 굵은 선 위
-         --t2 = 선 아래 = Portfolio 대문자 윗선 = 소개 글 첫 줄 윗선 / --b2 = Portfolio 기준선 = 둘째 굵은 선 위 / --t3 = 민트 줄 칸 시작 */
-.cv__stage { --C: calc(258.1 * var(--u)); --lb: calc(100% - 1277 * var(--u)); --lc: calc(1056.4 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + 2px); --b2: calc(var(--t2) + var(--C)); --t3: calc(var(--b2) + 2px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
-  position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--t3) + 3 * var(--row) + 40 * var(--u) + 60 * var(--u)); transform: translateY(-50%); }
+/* 표지 A안 "줄바꿈"(12/03 예리 선택): 표지 문장 "브랜드의 톤을 일관되게 이어갑니다"를 구조로 — 제목이 줄 끝에서 끊겨(Design Portfo-) 다음 줄(lio)로 이어지고, 민트 띠도 한 가닥으로 이어지다 lio 끝에서 멈춘다.
+   격자는 큰 글자 대문자 높이 C 하나로 계산(12/03 "딱딱 맞아야"). Inter 잰 값: 대문자 .727em, 줄높이 1일 때 대문자 윗선 = 상자 위 + .137em.
+   1줄 "Design Portfo-" 잉크 폭 6.3507em = 판 폭 1709u → 글자 269.1u, C = 195.6u, 윗선 여유 36.9u, 왼쪽 잉크 여유 .0781em = 21u. "lio" 잉크 폭 .9244em = 248.8u(왼쪽 여유 .0625em = 16.8u)
+   가로 세로축: 0 / --le(lio 민트 끝 = 분야 시작) / --lc(오른쪽 단 = 1709u - 652.6u) / 끝
+   세로: 0 = 1줄 대문자 윗선 = 민트 윗선 / --b1 기준선 = 굵은 선 위 / --t2 = 2줄 윗선 / --b2 = 2줄 기준선 = 굵은 선 위 / --t3 = 아래 다섯 줄 표 시작 */
+.cv__stage { --F: calc(269.1 * var(--u)); --C: calc(195.6 * var(--u)); --le: calc(248.8 * var(--u)); --lc: calc(1056.4 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + 2px); --b2: calc(var(--t2) + var(--C)); --t3: calc(var(--b2) + 2px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
+  position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--t3) + 5 * var(--row) + 40 * var(--u) + 60 * var(--u)); transform: translateY(-50%); }
 .cv__stage > * { position: absolute; margin: 0; }
-.cv__blk { background: var(--accent); transform-origin: 0 50%; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(0); transition: transform 1s var(--ease-io); }
-.cv.is-in .cv__blk { transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(1); }
+/* 민트 띠: 처음 열릴 때 1줄이 왼쪽→오른쪽 끝까지 닦인 뒤, 이어서 2줄이 닦인다(한 가닥이 줄을 바꿔 이어지는 순서) */
+.cv__blk { background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform .7s cubic-bezier(.65,0,.35,1); }
+.cv.is-in .cv__blk { transform: scaleX(1); }
 .cv.is-set .cv__blk { transition: none; }
-.cv__blk--a { --dx: 0; left: 0; top: 0; width: var(--lc); height: var(--b1); }
-.cv__blk--b { --dx: 0; left: var(--lb); right: 0; top: var(--t2); height: var(--C); transition-delay: .12s; }
-.cv__rule { height: 2px; background: var(--ink); right: 0; }
-.cv__rule--1 { left: 0; top: var(--b1); }
-.cv__rule--2 { left: var(--lb); top: var(--b2); }
-.cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
-.cv__w--1 { --dx: 0; left: calc(-27.7 * var(--u)); top: calc(-48.6 * var(--u)); }
-.cv__w--2 { --dx: 0; left: calc(var(--lb) - 27.7 * var(--u)); top: calc(var(--t2) - 48.6 * var(--u)); }
-/* 이름: 53u·줄 60u → 대문자 윗선이 상자 위에서 10.8u 아래. 그만큼 올려 Design 윗선(0)에 맞춤 */
-.cv__name { left: var(--lc); right: 0; top: calc(-10.8 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
+.cv__blk--a { left: 0; right: 0; top: 0; height: var(--b1); }
+.cv__blk--b { left: 0; top: var(--t2); width: var(--le); height: var(--C); transition-delay: .7s; transition-duration: .3s; transition-timing-function: cubic-bezier(.2,.6,.35,1); }
+.cv__rule { height: 2px; background: var(--ink); left: 0; right: 0; }
+.cv__rule--1 { top: var(--b1); }
+.cv__rule--2 { top: var(--b2); }
+.cv__w { font-weight: 400; font-size: var(--F); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.cv__w--1 { left: calc(-21 * var(--u)); top: calc(-36.9 * var(--u)); }
+.cv__w--2 { left: calc(-16.8 * var(--u)); top: calc(var(--t2) - 36.9 * var(--u)); }
+.cv__m { display: none; }
+/* 이름: lio와 같은 줄 안, 오른쪽 단. 마지막 줄 기준선 = 둘째 굵은 선 위 22u(53u·줄 60u → 기준선이 줄 위에서 49.3u) */
+.cv__name { left: var(--lc); right: 0; top: calc(var(--b2) - var(--in) - 68 * var(--u) - 1px - 49.3 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
 .cv__name span { display: block; padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
-/* 연락처: 전화 기준선 = 굵은 선에서 --in(22u) 위. 26u·줄 42u → 기준선이 줄 위에서 30.5u */
-.cv__contact { left: var(--lc); top: calc(var(--b1) - var(--in) - 30.5 * var(--u) - 42 * var(--u)); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
-.cv__contact a { display: block; line-height: calc(42 * var(--u)); min-height: 1.3em; }
-/* 소개 글: 마지막 줄 기준선 = Portfolio 기준선(--b2). 큰 글자와 같은 선 위에 앉는다. 14u·줄 1.5 → 마지막 줄 기준선 아래로 .3945em */
-.cv__lead { left: 0; top: calc(var(--b2) + 0.3945 * max(12px, calc(14 * var(--u)))); transform: translateY(-100%); width: calc(360 * var(--u)); min-width: 250px; font-family: var(--sans); }
-.cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
-.cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
-/* 분야: 반 칸(28u) 줄높이로 1·3·5번째가 민트 줄 1·2·3칸 가운데에 걸린다 */
-.cv__fields { left: var(--lb); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
-.cv__lines { left: var(--lc); right: 0; top: var(--t3); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
+.cv__name span:last-child { border-bottom: 0; }
+/* 오른쪽 단 아래 = 다섯 줄 표: 이메일·전화(미색) + 인사 세 줄(민트). 분야 다섯 개가 한 줄씩 맞물림 */
+.cv__contact { left: var(--lc); right: 0; top: var(--t3); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
+.cv__contact a { display: flex; align-items: center; height: var(--row); padding-left: var(--in); }
+.cv__contact a + a { border-top: 1px dashed var(--dot); }
+.cv__lines { left: var(--lc); right: 0; top: calc(var(--t3) + 2 * var(--row)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .9s; }
 .cv.is-in .cv__lines { transform: none; }
 .cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(21 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
-.cv__cta { left: var(--lc); right: 0; top: calc(var(--t3) + 3 * var(--row) + 40 * var(--u)); height: calc(60 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
+.cv__fields { left: calc(var(--le) + var(--in)); top: var(--t3); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); }
+.cv__fields li { height: var(--row); display: flex; align-items: center; }
+/* 소개 글: 첫 줄이 표 첫 칸 가운데에(22u·줄 1.45) */
+.cv__lead { left: 0; top: calc(var(--t3) + var(--row) / 2 - 0.725 * max(14px, calc(22 * var(--u)))); width: max(250px, calc(var(--le) - var(--in))); font-family: var(--sans); }
+.cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
+.cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
+.cv__cta { left: var(--lc); right: 0; top: calc(var(--t3) + 5 * var(--row) + 40 * var(--u)); height: calc(60 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
 .cv__cta span { background: var(--ink); border-radius: 999px; padding: .22em .67em; }
 .cv__cta i { font-style: normal; font-weight: 300; background: var(--ink); border-radius: 50%; width: 1.7em; height: 1.7em; display: grid; place-items: center; transition: transform .25s ease; }
 .cv__cta:hover i { transform: rotate(45deg); }
@@ -1024,9 +1028,15 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__stage > * { position: static; }
   .cv__blk, .cv__rule { display: none; }
   /* 모바일도 데스크톱과 같은 규칙: 민트 = 대문자 높이 띠(줄높이 .727 → 윗선·기준선이 상자 위·아래와 일치), 글자 잉크 양 끝 = 민트 양 끝(왼쪽 여백 .078em 당김, 폭은 잰 잉크 폭) */
-  .cv__w { font-size: 21.5vw; line-height: .727; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.078em; transform: none; }
-  .cv__w--1 { margin-top: 40px; width: 2.951em; }
-  .cv__w--2 { margin-left: auto; width: 3.557em; border-top: 2px solid var(--ink); }
+  /* 모바일 A안: Design / Portfo- / lio 세 줄, 같은 크기("Portfo-" 잉크 폭 2.9707em = 칸 폭). 줄마다 민트 = 대문자 띠(줄높이 .727), 아래 굵은 선은 칸 폭 전체, 민트는 그 줄 잉크 끝까지 */
+  .cv__w--2 { display: none; }
+  .cv__w--1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cv__m { display: block; margin-top: 40px; font-size: calc((100vw - 64px) / 2.9707); line-height: .727; letter-spacing: -0.035em; font-weight: 400; }
+  .cv__m span { display: block; width: 100%; border-bottom: 2px solid var(--ink); text-indent: -0.078em; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 2.951em 100% no-repeat; }
+  .cv__m span:nth-child(2) { background-size: 2.9707em 100%; }
+  .cv__m span:nth-child(3) { text-indent: -0.0625em; background-size: .9144em 100%; }
+  .cv__contact a { display: block; height: auto; padding-left: 0; } .cv__contact a + a { border-top: 0; }
+  .cv__name span:last-child { border-bottom: var(--rule-d); }
   .cv__name { margin-top: 24px; font-size: 30px; line-height: 1.2; }
   .cv__name span { width: auto; padding-bottom: 6px; margin-bottom: 6px; }
   .cv__contact { font-size: calc(16 * var(--tu)); } .cv__contact a { line-height: 1.7; }
