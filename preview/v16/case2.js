@@ -77,13 +77,16 @@
   var NX_HREF = LAST ? "index.html#work" : "case.html?p=" + next.slug;
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : V12(next.slug + "/hero"));
+  /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"] };
+  var NX_H = !LAST && HERO[next.slug];
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
     var t = LAST ? "<span>Back to works</span>" : next.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
-      (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
+      (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '"' + (NX_H ? ' style="object-position:' + NX_H[1] + '"' : "") + ' alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
   /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
      레퍼 문법: 굵은 산세리프 제목(클라이언트) → 굵은 검정 띠로 덩어리 구획 → 라벨 왼쪽 굵게 · 값 오른쪽 끝, 줄 사이 가는 실선
@@ -95,7 +98,7 @@
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
     var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
     var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
-    return '<div class="rc rc--n rc--' + ((location.search.match(/[?&]rc=([ab])/) || [])[1] || "a") + '"><div class="rc__p">' +
+    return '<div class="rc rc--n rc--a"><div class="rc__p">' +
       (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
       '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
       '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
@@ -152,6 +155,25 @@
         flab("LOGO CONCEPT", '<div class="cf-lc"><div><img class="cf-lc__g" src="img/cmf/globe-hd.webp" width="640" height="640" alt="" loading="lazy">' + P(d.logo[0]) + '</div><div><img class="cf-lc__a" src="img/cmf/arc.svg" width="138" height="18" alt="" loading="lazy">' + P(d.logo[1]) + "</div></div>", "cf-rb__m cf-rb__2") +
         flab("CORE VALUE", '<ul class="cf-cv">' + d.core.map(function (c) { return '<li><span class="cf-cv__o"><b>' + esc(c[0]) + "</b></span><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>", "cf-rb__r cf-rb__2") +
         flab("BRAND STORY", '<div class="cf-two">' + d.story.map(P).join("") + "</div>", "cf-rb__s") + "</div>");
+    /* BRAND GUIDE(12/03 예리 승인 "브랜드를 처음부터 끝까지"): 글·숫자는 CHEREMIMAKA_Brand guide.pdf(2022) 원문 그대로, 로고·엠블럼·패턴은 가이드 PDF 벡터를 그대로 뽑은 SVG(img/cmg) */
+    var G = function (n) { return "img/cmg/" + n; };
+    var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
+    {
+      /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
+      var ST = [["WHY", "더 나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
+      var COL = [["Pantone 5463 C", "#02262D", 1, 2], ["Pantone 7614 C", "#98705B", 1, 2], ["Pantone 2436 C", "#A45140", 1, 1], ["Pantone Black C", "#2A2822", 1, 1], ["Pantone 434 C", "#D3C7C2", 0, 1], ["Pantone 482 C 40%", "#F0E8E1", 0, 1], ["Pantone warm gray 1 C 40%", "#EEECEA", 0, 1], ["White", "#FFFFFF", 0, 1]];
+      var sw = function (c) { return '<li class="bg-sw" style="--c:' + c[1] + ";--f:" + c[3] + '"' + (c[2] ? " data-dk" : "") + "><b>" + esc(c[0]) + "</b><span>" + c[1] + "</span></li>"; };
+      var T = function (cls, st, lab, inner) { return '<div class="bg-t ' + cls + '"' + (st ? ' style="' + st + '"' : "") + ">" + (lab ? '<span class="bg-l">' + esc(lab) + "</span>" : "") + inner + "</div>"; };
+      body += fsec("brand-guide", fhead("BRAND GUIDE") + '<div class="bg-grid">' +
+        T("bg-t--hero", "--c:#02262D;--i:#EEECEA", "Logo + Tagline", GI("logo-sig-lt.svg", 303, 20, "bg-sig")) +
+        T("bg-t--emb", "--c:#98705B;--i:#F0E8E1", "Emblem", GI("emblem-lt.svg", 77, 76, "bg-emb")) +
+        T("bg-t--st", "", "Brand statement", '<dl class="bg-st">' + ST.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>") +
+        T("bg-t--ty", "--c:#FFFFFF", "Korean · 윤고딕 705", GI("type-ko-big.webp", 1245, 485, "bg-tyb")) +
+        T("bg-t--ty", "--c:#FFFFFF", "English · Gilroy", GI("type-en-big.webp", 1210, 405, "bg-tyb")) +
+        '<ul class="bg-col" data-keepcase>' + COL.slice(0, 4).map(sw).join("") + '<li class="bg-col__s"><ul>' + COL.slice(4).map(sw).join("") + "</ul></li></ul>" +
+        ["A", "B", "C"].map(function (k, n) { return T("bg-t--pat", "", n ? "" : "Pattern system", GI("pattern-" + k + ".svg", 93, 93, "bg-patim")); }).join("") +
+        "</div>");
+    }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
     var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 휴대용 콘돔", "0.045–0.050mm · 3pcs"], ["original", "ORIGINAL", "오리지널 콘돔 RRI", "0.045–0.049mm"], ["real", "REAL 0.035", "리얼 0.035 콘돔", "0.035–0.039mm"], ["fingerdom", "FINGERDOM", "핑거돔", "윤활제량 200–300mg"], ["aloe", "ALOE", "MD젤 케어 알로에", "3등급 의료기기 · 개인용 윤활제"], ["lavender", "LAVENDER", "MD젤 케어 라벤더", "3등급 의료기기 · 개인용 윤활제"], ["silicone", "SILICONE", "MD젤 케어 실리콘", "3등급 의료기기 · 개인용 윤활제"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["sterilizer", "STERILIZING CUP", "소독컵", "100% 무독성 실리콘"]];
     var CML = '<div class="cml" data-cml><ul class="cml__list">' + CMLP.map(function (c, k) { return '<li><button type="button" class="cml__it' + (k ? "" : " is-on") + '" data-k="' + k + '"><span class="cml__n">' + c[1] + '</span><span class="cml__d"><b>' + c[2] + "</b>" + c[3] + "</span></button></li>"; }).join("") + '</ul><div class="cml__fig">' +
@@ -182,18 +204,20 @@
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
-    html += '<div class="cf-hero">' + frow([i(V12(MOB ? "kt-jinro/hero-m" : "kt-jinro/hero"), 1800, 1367)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
-    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 같은 2장·3장 행 문법 */
+    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
     var c3 = secBy("COLLABORATION 3"), c4 = secBy("COLLABORATION 4");
     body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
-    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + frows([[FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16).replace('class="c2-row cf-row"', 'class="c2-row cf-row cf-row--3"'));
+    var r4 = frows([[FG("kbp-3d-1", 1699, 1400), FG("kbp-3d-2", 2357, 1400)], [FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16);
+    r4 = r4.replace(/class="c2-row cf-row"([^>]*>)(?=<figure[^>]*><img src="img\/fig\/kbp-1\.)/, 'class="c2-row cf-row cf-row--3"$1');   /* 펼친 그림 세 장 줄은 폰에서도 한 줄 */
+    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + r4);
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
-    html += '<div class="cf-hero">' + frow([i(V12("welcome-kit/hero"), 1800, 1013)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-m.webp" : "img/hero/welcome-kit.webp", 2400, 1351)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div><div class="kit-fb">' + frow([i(V12("welcome-kit/structure"), 1800, 577)], 0) + "</div></div>" +

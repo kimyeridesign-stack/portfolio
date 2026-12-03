@@ -7,12 +7,12 @@
   function fix(s) { return s.replace(RE, function (w) { if (KEEP.test(w)) return w; if (MAP[w]) return MAP[w]; return w.charAt(0) + w.slice(1).toLowerCase(); }); }
   function walk(root) {
     if (!root) return;
-    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return p === "SCRIPT" || p === "STYLE" ? 2 : 1; } });
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return p === "SCRIPT" || p === "STYLE" || (n.parentNode.closest && n.parentNode.closest("[data-keepcase]")) ? 2 : 1; } });
     var n; while ((n = tw.nextNode())) { var v = n.nodeValue; if (/[A-Z]{2}/.test(v)) { var w = fix(v); if (w !== v) n.nodeValue = w; } }
   }
   function run() { walk(document.body); }
   run(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   // 나중에 그려지는 글(상세 본문, WORK 줄 등)도 같이
   var busy = false;
-  new MutationObserver(function (ms) { if (busy) return; busy = true; ms.forEach(function (m) { m.addedNodes.forEach(function (a) { if (a.nodeType === 1) walk(a); else if (a.nodeType === 3 && /[A-Z]{2}/.test(a.nodeValue)) { var w = fix(a.nodeValue); if (w !== a.nodeValue) a.nodeValue = w; } }); }); busy = false; }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function (ms) { if (busy) return; busy = true; ms.forEach(function (m) { m.addedNodes.forEach(function (a) { if (a.nodeType === 1) { if (!(a.closest && a.closest("[data-keepcase]"))) walk(a); } else if (a.nodeType === 3 && /[A-Z]{2}/.test(a.nodeValue)) { var w = fix(a.nodeValue); if (w !== a.nodeValue) a.nodeValue = w; } }); }); busy = false; }).observe(document.documentElement, { childList: true, subtree: true });
 })();
