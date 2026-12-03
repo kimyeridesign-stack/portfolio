@@ -2,9 +2,9 @@
 /* 민트 감싸기 공통(12/03 예리 "직선으로 떨어지는 걸 다 곡선으로, 전체 적용"): 사각 블록·띠 대신 SVG 필터 하나로 그린다.
    글자 모양을 가로로 길게 번지게(단어 사이·글자 속 구멍까지 메움) → 문턱값으로 자름 → 한 번 더 살짝 번져 0.5에서 잘라 윤곽을 매끈하게.
    결과는 글자 바깥 약 .1em을 따라가는 곡선 덩어리라 양끝도 글자 곡선대로 끝난다. px 단위라 글자 크기마다 필터를 만든다.
-   CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on span, .c3-toc a.is-on)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
+   CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on .cml__n, .c3-toc a.is-on, .rc__tot b span, .bye__mail b)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
 (function () {
-  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__it > span, .c3-toc a";
+  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .bye__mail > b";
   var K = { sx: .11, sy: .055, t1: .035, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율 */
   var defs = null, made = {};
   function filt(px) {
