@@ -355,3 +355,13 @@ img.c2-fi.c2-ld { opacity: 1; }
 }
 /* 한 장짜리 줄은 세로로 긴 그림도 단 폭을 꽉 채운다(KT 다이어리 일러스트 보드, 피그마 전체폭) */
 .cf-row > .c2-m:only-child { flex: 1 1 100% !important; }
+/* 섹션 목록(Koto Index Press식): 작은 글자, 지금 섹션만 --ink + 왼쪽 점, 나머지 --mute, 0.2초 */
+.c3-toc { list-style: none; margin: max(16px, 4.5cqi) 0 0; padding: 0; }
+.c3-toc[hidden] { display: none; }
+.c3-toc a { display: flex; align-items: center; gap: 8px; padding: 0; font-size: clamp(12px, 2.9cqi, 13px); line-height: 1.55; letter-spacing: 0.02em; color: var(--mute); text-decoration: none; transition: color .2s var(--ease); }
+.c3-toc a::before { content: ""; flex: none; width: 5px; height: 5px; margin-left: -13px; border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(.4); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.c3-toc a.is-on { color: var(--ink); }
+.c3-toc a.is-on::before { opacity: 1; transform: none; }
+@media (hover: hover) { .c3-toc a:hover { color: var(--ink); } }
+@media (max-width: 760px) { .c3-toc { display: none; } }
+.c3-side__in > .c3-toc:not([hidden]) + .c3-next { padding-top: 20px; }   /* 목록이 들어가면 Next 위 여백을 줄여 자리를 만든다 */

@@ -179,8 +179,33 @@
   /* ── 동작 ── */
   /* 왼쪽 단 고정: 화면보다 길면(작은 노트북 등) 끝까지 내려간 뒤 아래쪽에 붙는다 */
   var sd = cs.querySelector(".c3-side");
+  /* 섹션 목록(12/03 예리 레퍼 Koto Index Press): 왼쪽 칸에 이 프로젝트 섹션 이름(data.js 그대로), 지금 섹션은 점 + 진하게, 누르면 이동. 모바일·낮은 화면은 없음 */
+  var secs = [].slice.call(cs.querySelectorAll(".c3-main > section[id]")).filter(function (s) { return s.querySelector(".c2-h"); });
+  var toc = null, tocA = [];
+  if (sd && secs.length > 1) {
+    toc = document.createElement("ul"); toc.className = "c3-toc";
+    toc.innerHTML = secs.map(function (s) { return '<li><a href="#' + s.id + '">' + esc(s.querySelector(".c2-h").textContent) + "</a></li>"; }).join("");
+    var nb = sd.querySelector(".c3-next--side"); nb.parentNode.insertBefore(toc, nb);
+    tocA = [].slice.call(toc.querySelectorAll("a"));
+    toc.addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return; e.preventDefault();
+      var el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+      if (window.__lenis) window.__lenis.scrollTo(el, { offset: -24 }); else el.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", a.getAttribute("href"));
+    });
+    var cur = -1, tick = 0;
+    var mark = function () {
+      tick = 0; var k = 0, y = innerHeight * 0.4;
+      for (var j = 0; j < secs.length; j++) if (secs[j].getBoundingClientRect().top <= y) k = j;
+      if (k === cur) return; cur = k;
+      tocA.forEach(function (a, j) { a.classList.toggle("is-on", j === k); if (j === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  }
   var fitSide = function () {
     if (!sd) return;
+    if (toc) { toc.hidden = false; if (sd.offsetHeight > innerHeight + 1) toc.hidden = true; }   /* 목록까지 넣으면 화면을 넘는 낮은 화면은 목록을 뺀다 */
     sd.style.top = Math.min(0, innerHeight - sd.offsetHeight) + "px";
   };
   fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
