@@ -211,6 +211,12 @@
   html += nextBtn("c3-next--end");
   html = '<div class="c3">' + side + '<div class="c3-main">' + html + "</div></div>";
   cs.innerHTML = html;
+  /* 12/03 예리 "넥스트 프로젝트 2개 겹치는 거": 페이지 끝 큰 판이 화면에 들어오면 옆 단 Next 링크는 16px 아래로 내려가며 사라지고, 위로 올리면 돌아온다 */
+  (function () {
+    var big = cs.querySelector(".nxc"), small = cs.querySelector(".nx--side");
+    if (!big || !small || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { small.classList.toggle("is-away", es[0].isIntersecting); }, { threshold: 0 }).observe(big);
+  })();
 
   /* 주소의 #브랜드로 바로 */
   var tgt = location.hash && document.getElementById(location.hash.slice(1));
