@@ -85,24 +85,26 @@
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
-  /* 정보표 = 영수증 한 장(12/03 예리 A안 "진짜 그래픽처럼"): 맨 위 클라이언트(글자에 붙은 민트, 영수증 상호 자리) + 기간(날짜 자리),
-     가운데 항목 줄(이름 왼쪽·값 오른쪽 끝), 합계 줄 = 기여도 큰 숫자. 종이(--paper) 위아래 톱니. 요약·결과는 영수증 밖 */
-  var rcpt = function (L) {
+  /* 정보표 = 영수증 한 장(12/03 예리 A안 → "Summary·Result까지 합해서 레퍼런스와 똑같은 형태로"). 영수증 줄 순서 그대로:
+     상호(클라이언트, 글자에 붙은 민트) → 날짜(기간) → 점선 사이 * * * 한 줄(작업 유형) * * * → 품목 머리줄(Role) + 품목(역할을 · 로 나눠 한 줄씩)
+     → 2px 위 합계 줄(기여도 큰 숫자 + 내역) → 점선 아래 요약·결과. 종이(--paper) 위아래 톱니 */
+  var rcpt = function (L, sum, res) {
     var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
-    var cl = g("CLIENT"), pe = g("PERIOD"), co = g("CONTRIBUTION");
-    var it = L.filter(function (r) { return r !== cl && r !== pe && r !== co; });
+    var cl = g("CLIENT"), pe = g("PERIOD"), co = g("CONTRIBUTION"), ty = g("TYPE"), ro = g("ROLE");
     var cm = co ? String(co[1]).match(/^(\d+%)\s*\((.*)\)$/) : null;
+    var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
+    var txt = function (k, v) { return v ? '<div class="rc__txt"><h2>' + k + "</h2><p>" + flat(v) + "</p></div>" : ""; };
     return '<div class="rc"><div class="rc__p">' +
       (cl ? '<p class="rc__head' + (String(cl[1]).length > 20 ? " rc__head--long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
       (pe ? '<p class="rc__date">' + esc(pe[1]) + "</p>" : "") +
-      (it.length ? '<ul class="rc__items">' + it.map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" : "") +
+      (ty ? '<p class="rc__star"><i>* * *</i><span>' + flat(ty[1]) + "</span><i>* * *</i></p>" : "") +
+      (parts.length ? '<div class="rc__items"><p class="rc__ih">' + esc(ro[0]) + '</p><ul>' + parts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "") +
       (co ? '<div class="rc__tot"><span>' + esc(co[0]) + '</span><b><span>' + esc(cm ? cm[1] : co[1]) + "</span></b>" + (cm ? "<small>" + esc(cm[2]) + "</small>" : "") + "</div>" : "") +
+      txt("SUMMARY", sum) + txt("RESULT", res) +
       "</div></div>";
   };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
-    rcpt(p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); })) +
-    '<div class="c3-sum"><h2 class="c2-lab">SUMMARY</h2><p>' + flat(p.summary) + "</p></div>" +
-    (p.result ? '<div class="c3-sum"><h2 class="c2-lab">RESULT</h2><p>' + flat(p.result) + "</p></div>" : "") +
+    rcpt(p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }), p.summary, p.result) +
     nextBtn("c3-next--side") + "</div></aside>";
   var html = "";
   var hero = function (src, w, h) { var hm = MOB && /\/hero$/.test(src) ? src + "-m" : src; return '<div class="c2-hero">' + rows([[i(V12(hm), w, h)]], true) + "</div>"; };
@@ -158,10 +160,11 @@
       CML +
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
-    var PH = function (r, n) { var a = []; for (var k = 1; k <= n; k++) a.push(i(CF("ph" + r + "-" + k), r < 3 ? 434 : 586, 543)); return a; };
+    /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
+    var PH = [[CF("ph1-1-hi"), CF("ph2-1"), CF("ph1-2"), CF("ph1-4-hi")], [CF("ph1-3"), CF("ph2-3-hi"), CF("ph3-3"), CF("ph3-1")]].map(function (r) { return r.map(function (s) { return i(s, 434, 543); }); });
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
-      '<p class="cf-display">' + esc(dsp) + "</p>" + frows([PH(1, 4), PH(2, 4), PH(3, 3)], 16));
+      '<p class="cf-display">' + esc(dsp) + "</p>" + frows(PH, 16));
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k), 530, PP[k - 1][1])); }).join("") + "</div>"; };
