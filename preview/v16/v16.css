@@ -1155,3 +1155,21 @@ html.lenis { scroll-behavior: auto !important; }
 .cv__name { font-size: calc(53 * var(--u)); }
 .cv__cta { top: calc(781 * var(--u)); }
 @media (max-width: 760px) { .cv__name { font-size: 30px; } .cv__name span, .cv__contact a { padding-left: 0; white-space: normal; } .cv__cta { margin-top: 12px; } }
+
+/* ── 소개 큰 글자 A+C (12/03 예리 확정): 줄마다 큰 글자 + 같은 높이 세리프 키워드, 민트가 글자 윤곽을 따라감 ── */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSerif-Regular-latin.woff2") format("woff2"); }
+.hi--k { --kg: .2em; font-size: calc((100vw - var(--gut) * 2) * var(--hik, .0877)); line-height: 1; letter-spacing: -0.04em; }
+.hi--k .hi__l { display: flex; align-items: center; gap: var(--kg); width: 100%; white-space: nowrap; }
+.hi--k .hi__l + .hi__l { margin-top: .2em; }
+.hi--k .hi__t { flex: none; line-height: .8; padding: .04em 0; }
+.hi--k .hi__k { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: .86em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -0.015em; line-height: 1; color: var(--ink); }
+.hi--k .hi__k::before { content: ""; position: absolute; inset: 0 -.05em; background: var(--accent); transform-origin: 0 50%; }
+.hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); }
+/* 등장: 큰 글자는 16px 올라오고, 키워드 민트는 왼쪽에서 곧게 닦임 */
+.hi--k.rv .hi__t { clip-path: none; transition: transform .6s var(--ease-io), opacity .6s var(--ease-io); }
+.hi--k.rv:not(.in) .hi__t { transform: translateY(16px); opacity: 0; clip-path: none; }
+.hi--k .hi__k { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .8s var(--ease-io); }
+.hi--k.rv:not(.in) .hi__k { clip-path: inset(-.3em 100% -.3em 0); }
+.hi--k .hi__l:nth-child(2) > * { transition-delay: .1s; } .hi--k .hi__l:nth-child(3) > * { transition-delay: .2s; }
+.hi--k .hi__k { transition-delay: .3s !important; } .hi--k .hi__l:nth-child(2) .hi__k { transition-delay: .4s !important; } .hi--k .hi__l:nth-child(3) .hi__k { transition-delay: .5s !important; }
+@media (prefers-reduced-motion: reduce) { .hi--k .hi__t, .hi--k .hi__k { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; } }
