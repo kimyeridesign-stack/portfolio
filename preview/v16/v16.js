@@ -1,4 +1,53 @@
 /* v16(3D 글자 표지, 웰컴키트 구조 영상, 상세 페이지 연출 판. v15 인터랙션 판 기반). v12부터: 글은 전부 ../../assets/js/data.js(피그마 원문)에서 가져온다. 여기는 화면 그리기와 이미지 띠 구성만 있다. */
+/* 민트 감싸기 공통(12/03 예리 "직선으로 떨어지는 걸 다 곡선으로, 전체 적용"): 사각 블록·띠 대신 SVG 필터 하나로 그린다.
+   글자 모양을 가로로 길게 번지게(단어 사이·글자 속 구멍까지 메움) → 문턱값으로 자름 → 한 번 더 살짝 번져 0.5에서 잘라 윤곽을 매끈하게.
+   결과는 글자 바깥 약 .1em을 따라가는 곡선 덩어리라 양끝도 글자 곡선대로 끝난다. px 단위라 글자 크기마다 필터를 만든다.
+   CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on span, .c3-toc a.is-on)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
+(function () {
+  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__it > span, .c3-toc a";
+  var K = { sx: .11, sy: .055, t1: .035, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율 */
+  var defs = null, made = {};
+  function filt(px) {
+    var id = "hug" + px;
+    if (made[id]) return id;
+    if (!defs) {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("aria-hidden", "true");
+      svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+      defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      svg.appendChild(defs); document.body.appendChild(svg);
+    }
+    var f = function (n) { return (px * n).toFixed(2); };
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.innerHTML = '<filter id="' + id + '" x="-25%" y="-60%" width="150%" height="220%" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(K.sx) + " " + f(K.sy) + '"/>' +
+      '<feComponentTransfer><feFuncA type="linear" slope="' + K.k + '" intercept="' + (-K.k * K.t1) + '"/></feComponentTransfer>' +
+      '<feGaussianBlur stdDeviation="' + f(K.s2) + '"/>' +
+      '<feComponentTransfer result="m"><feFuncA type="linear" slope="' + K.k + '" intercept="' + (-K.k * .5) + '"/></feComponentTransfer>' +
+      '<feFlood style="flood-color: var(--accent, #00F5A1)"/><feComposite operator="in" in2="m" result="c"/>' +
+      '<feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    defs.appendChild(g.firstChild);
+    made[id] = 1;
+    return id;
+  }
+  var q = 0;
+  function run() {
+    q = 0;
+    document.querySelectorAll(SEL).forEach(function (el) {
+      var px = Math.round(parseFloat(getComputedStyle(el).fontSize) || 0);
+      if (px && el._hug !== px) { el._hug = px; el.style.setProperty("--hug", "url(#" + filt(px) + ")"); }
+    });
+  }
+  function later() { if (!q) q = requestAnimationFrame(run); }
+  function start() {
+    run();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    addEventListener("resize", later);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
 (function () {
   var P = window.PROJECTS || [];
   var IMG = "../v12/img/";

@@ -1171,8 +1171,8 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__l + .hi__l { margin-top: .2em; }
 .hi--k .hi__t { flex: none; line-height: .8; padding: .04em 0; }
 .hi--k .hi__k { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: .86em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -0.015em; line-height: 1; color: var(--ink); }
-.hi--k .hi__k::before { content: ""; position: absolute; inset: 0 -.05em; background: var(--accent); transform-origin: 0 50%; }
-.hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); }
+.hi--k .hi__k::before { content: none; }   /* 직선 블록 폐기(12/03 예리): 민트는 span의 --hug 필터가 글자 윤곽 곡선으로 그림 */
+.hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); filter: var(--hug, none); }
 /* 등장(12/03 예리 "어지럽지 않을 정도의 애니메이션", "민트 쓸고 지나가는 건 에바"): 블록이 화면에 40% 들어오면 한 번.
    줄마다 0.15초 간격으로 단어들이 제자리에서 16px 올라오며 나타남(0.6초). 키워드 민트도 자기 글자와 같이 제자리에서 나타나고, 닦이거나 다른 글자 위로 지나가지 않음 */
 .hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; }
