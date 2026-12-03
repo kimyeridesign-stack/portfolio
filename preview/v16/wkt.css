@@ -37,3 +37,6 @@
 .wt--still *, .wt--still *::before { transition: none !important; }
 .wt--still .wa__t { transform: none; }
 .wt--still .wt-k { clip-path: inset(-.3em 0 -.3em 0); }
+
+/* 라인 규칙(12/03): 여는 선만, 닫는 선 없음 */
+.wa { border-bottom: 0; }

@@ -88,9 +88,9 @@
     box.style.width = lerp(F.w, R.w, e) + "px"; box.style.height = lerp(F.h, R.h, e) + "px";
     box.style.borderRadius = lerp(0, rad, e) + "px";
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
-    /* 줄마다 시차: 첫 줄이 먼저 출발, 마지막 줄이 끝에 착지. 줄 k의 시작 = 전체 제목을 s0배로 키운 자리 */
+    /* 세 줄은 한 덩어리로 같이(예리 12/03 "행간이 벌어지면서 사라져야 되나?" → 시차 뺌, 행간 일정). 줄 k의 시작 = 전체 제목을 s0배로 키운 자리 */
     L1.forEach(function (sp, k) {
-      var f = ease(seg(p, .08 + k * .06, .88 + k * .06)), s = lerp(s0, 1, f), yk = ys[k] || 0;
+      var f = ease(seg(p, .1, 1)), s = lerp(s0, 1, f), yk = ys[k] || 0;
       sp.style.transform = L2[k].style.transform = "translate3d(" + lerp(tx0, 0, f) + "px," + lerp(ty0 + yk * (s0 - 1), 0, f) + "px,0) scale(" + s + ")";
     });
     /* A: 칸이 줄어드는 동안 안의 사진은 1.15배 → 1배로 같이 빠짐(카메라가 뒤로 물러나는 깊이) */

@@ -1172,13 +1172,13 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__k { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: .86em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -0.015em; line-height: 1; color: var(--ink); }
 .hi--k .hi__k::before { content: ""; position: absolute; inset: 0 -.05em; background: var(--accent); transform-origin: 0 50%; }
 .hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); }
-/* 등장: 큰 글자는 16px 올라오고, 키워드 민트는 왼쪽에서 곧게 닦임 */
-.hi--k.rv .hi__t { clip-path: none; transition: transform .6s var(--ease-io), opacity .6s var(--ease-io); }
-.hi--k.rv:not(.in) .hi__t { transform: translateY(16px); opacity: 0; clip-path: none; }
-.hi--k .hi__k { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .8s var(--ease-io); }
-.hi--k.rv:not(.in) .hi__k { clip-path: inset(-.3em 100% -.3em 0); }
-.hi--k .hi__l:nth-child(2) > * { transition-delay: .1s; } .hi--k .hi__l:nth-child(3) > * { transition-delay: .2s; }
-.hi--k .hi__k { transition-delay: .3s !important; } .hi--k .hi__l:nth-child(2) .hi__k { transition-delay: .4s !important; } .hi--k .hi__l:nth-child(3) .hi__k { transition-delay: .5s !important; }
+/* 등장(12/03 예리 "어지럽지 않을 정도의 애니메이션", "민트 쓸고 지나가는 건 에바"): 블록이 화면에 40% 들어오면 한 번.
+   줄마다 0.15초 간격으로 단어들이 제자리에서 16px 올라오며 나타남(0.6초). 키워드 민트도 자기 글자와 같이 제자리에서 나타나고, 닦이거나 다른 글자 위로 지나가지 않음 */
+.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; }
+.hi--k.rv .hi__t, .hi--k .hi__k { clip-path: none; transition: transform .6s var(--ease-io) var(--d), opacity .6s var(--ease-io) var(--d); }
+.hi--k .hi__l > :nth-child(2) { transition-delay: calc(var(--d) + .08s); }
+.hi--k .hi__l > :nth-child(3) { transition-delay: calc(var(--d) + .16s); }
+.hi--k.rv:not(.in) .hi__t, .hi--k.rv:not(.in) .hi__k { transform: translateY(16px); opacity: 0; clip-path: none; }
 @media (prefers-reduced-motion: reduce) { .hi--k .hi__t, .hi--k .hi__k { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; } }
 /* (12/03 예리) 키워드 민트는 Brand Campaign처럼 글자에 딱 붙게, 왼쪽 정렬. 남는 폭은 줄 끝 큰 글자를 오른쪽 끝으로 */
 .hi--k .hi__k { flex: none; justify-content: flex-start; } /* (12/03 예리 "양끝정렬이라 난리") 민트는 키워드 글자에만 붙고 늘리지 않음. 줄은 왼쪽 정렬, 오른쪽 끝은 자연스럽게 */
@@ -1252,17 +1252,17 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .wk__y, .wk__k { font-size: var(--t-s); }
 .ab1__h { font-size: var(--t-xl); }
 /* ===== 하단 메뉴 다시 잡기(12/03 예리 "너무 못생겨졌어" → B 쪽번호 줄은 "너무 작아서 안 보여") ===== */
-/* D안: 여백선 사이 전체 폭 큰 표 줄. 높이 60px, 글자 20px, 칸마다 세로선, 지금 칸은 검정, CONTACT는 넓은 민트 칸 + 화살표. 모바일은 이름 빼고 Work/About/CONTACT만 크게 */
-.dock { left: var(--gut); right: var(--gut); bottom: 0; transform: none; max-width: none; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; gap: 0; background: var(--bg); border-top: var(--rule-b); display: grid; grid-template-columns: 1fr auto auto 30%; align-items: stretch; }
+/* D안: 표지 세로 틀선 사이 전체 폭 큰 표 줄(12/03 예리 "전체 넓이에 맞게"), 틀선이 아래에서 닫힘. 이름·화살표는 본문 여백선에 맞춤. 높이 60px, 글자 20px, 칸마다 세로선, 지금 칸은 검정, CONTACT는 넓은 민트 칸 + 화살표. 모바일은 이름 빼고 Work/About/CONTACT만 크게 */
+.dock { left: 16px; right: 16px; bottom: 0; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); transform: none; max-width: none; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; gap: 0; background: var(--bg); border-top: var(--rule-b); display: grid; grid-template-columns: 1fr auto auto 30%; align-items: stretch; }
 .dock.dock--off { transform: translateY(100%); }
 .dock__p { background: none; box-shadow: none; padding: 0; color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
-.dock__logo { padding: 0 20px; font: 600 20px/1 var(--disp); letter-spacing: -0.03em; display: flex; align-items: center; }
+.dock__logo { padding: 0 20px 0 calc(var(--gut) - 17px); font: 600 20px/1 var(--disp); letter-spacing: -0.03em; display: flex; align-items: center; }
 .dock > .dock__p:nth-child(2) { display: contents; }
 .dock__p a { padding: 0 36px; font: 500 20px/1 var(--disp); letter-spacing: -0.02em; border-left: 1px solid var(--ink); display: flex; align-items: center; transition: background .25s, color .25s; }
 .dock__p a::after { display: none; }
 .dock__p a:hover { color: var(--ink); background: var(--chip); }
 .dock__p a.is-on { background: var(--ink); color: var(--bg); }
-.dock__cta { justify-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; border-radius: 0; font: 600 20px/1 var(--disp); letter-spacing: 0.02em; background: var(--accent); color: var(--ink); }
+.dock__cta { justify-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 0 calc(var(--gut) - 17px) 0 22px; border-radius: 0; font: 600 20px/1 var(--disp); letter-spacing: 0.02em; background: var(--accent); color: var(--ink); }
 .dock__cta::after { content: "↗"; font-weight: 400; transition: transform .25s var(--ease); }
 .dock__cta:hover { background: var(--accent); color: var(--ink); }
 .dock__cta:hover::after { transform: translate(2px, -2px); }
@@ -1273,3 +1273,36 @@ body.has-cover::before { content: ""; position: fixed; top: 0; left: 0; right: 0
 html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft); left: 16px; right: 16px; border-top: 1px solid var(--ink); z-index: 42; pointer-events: none; }
 @media (min-width: 761px) { .cv__strip { top: var(--ft); } }
 @media (max-width: 760px) { .cover.cv { padding-top: var(--ft); } }
+
+/* ===== 라인 규칙 3종(12/03 예리 승인 "이대로 전체 적용") =====
+   ① 틀선 1px 검정 실선: 화면 틀(좌우·맨 위), 표지 틀, 하단 메뉴
+   ② 여는 선 2px 검정 실선(--rule-b): 덩어리 시작에만. 닫는 선 없음
+   ③ 줄선 1px 점선(--rule-d, dashed 하나): 덩어리 안 줄 "사이"에만. 마지막 줄 아래는 비움(다음 선과 겹침 방지). dotted 폐기 */
+:root { --rule-f: 1px solid var(--ink); }
+.rows { border-top: 0; }
+.rows li, .rows li:last-child { border-bottom: 0; border-top: var(--rule-d); }
+.cv__g:last-child { border-bottom: 0; }
+.acc__pad ul { border-top: 0; }
+.acc__pad li { border-bottom: 0; border-top: var(--rule-d); }
+.dock { border-top: var(--rule-f); }
+.cv__rule { height: 2px; }
+
+/* 예리 12/03 "대문자로 전체 한 건 없도록": CSS로 대문자 바꾸던 곳 모두 해제(글 자체는 titlecase.js가 첫 글자만 대문자로) */
+*, *::before, *::after { text-transform: none !important; }
+
+/* (12/03 예리 A안) 끝인사 = 미색 닫는 화면. 맨 끝 한 화면을 채우고, 이메일은 두 줄로 폭에 맞춰 크게 + 줄마다 글자 따라가는 민트.
+   도크 CONTACT는 이 화면에서 검정으로 꺼져 이메일 민트와 겹치지 않게 */
+.bye { min-height: 100vh; min-height: 100svh; padding: clamp(48px, 7vh, 96px) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
+.bye__row { margin-top: 0; border-bottom: var(--rule-b); padding-bottom: clamp(18px, 2.4vh, 28px); }
+.bye .say { font-size: var(--fs-h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
+.bye .say i { display: block; font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; line-height: 1.15; margin-top: .12em; color: var(--ink); }
+.bye__row .bye__tel { font-size: var(--fs-h3); }
+.bye .bye__mail { margin-top: auto; align-self: stretch; background: none; padding: 0; border: 0; font-size: var(--mfs, calc((100vw - var(--gut) * 2) * 0.13)); font-weight: 500; line-height: .98; letter-spacing: -0.045em; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: .06em; }
+.bye .bye__mail b { font-weight: 500; background: var(--accent); padding: .02em .04em 0; margin-left: -.04em; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), clip-path .8s var(--ease-io); clip-path: inset(-.1em 0 -.2em 0); }
+.bye .bye__mail:hover b { background: var(--ink); color: var(--accent); }
+.bye .bye__mail.rv { opacity: 1; transform: none; }
+.bye .bye__mail.rv:not(.in) b { clip-path: inset(-.1em 100% -.2em 0); }
+.bye .bye__mail b + b { transition-delay: 0s, 0s, .12s; }
+.dock__cta.here, .dock__cta.here:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 760px) { .bye { min-height: 0; padding-top: var(--sp-xl); padding-bottom: calc(56px + 28px); } .bye .bye__mail { margin-top: clamp(96px, 18vh, 160px); } }
+@media (prefers-reduced-motion: reduce) { .bye .bye__mail b { clip-path: none !important; transition: none; } }
