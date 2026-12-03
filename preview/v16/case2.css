@@ -536,3 +536,11 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .cml__it { font-size: var(--fs-h3); min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .cml__im { transition: none; } }
+
+/* ===== 라인 규칙 3종(12/03 예리 승인): 줄선은 dashed 하나, 줄 사이에만. 회색 실선 잔재 → 점선 ===== */
+.c3-side .c2-facts { border-top: 0; }
+.c3-side .c2-facts li { border-bottom: 0; border-top: var(--rule-d); }
+.cf-lab { border-bottom: var(--rule-d); }
+.cf-wc__h { border-bottom: var(--rule-d); }
+.cf-sam__d { width: 0; background: none; border-left: var(--rule-d); }
+.cml__list { border-bottom: 0; }   /* 라인업 목록도 닫는 선 없음 */

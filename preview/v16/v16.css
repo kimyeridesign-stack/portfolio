@@ -1273,3 +1273,16 @@ body.has-cover::before { content: ""; position: fixed; top: 0; left: 0; right: 0
 html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft); left: 16px; right: 16px; border-top: 1px solid var(--ink); z-index: 42; pointer-events: none; }
 @media (min-width: 761px) { .cv__strip { top: var(--ft); } }
 @media (max-width: 760px) { .cover.cv { padding-top: var(--ft); } }
+
+/* ===== 라인 규칙 3종(12/03 예리 승인 "이대로 전체 적용") =====
+   ① 틀선 1px 검정 실선: 화면 틀(좌우·맨 위), 표지 틀, 하단 메뉴
+   ② 여는 선 2px 검정 실선(--rule-b): 덩어리 시작에만. 닫는 선 없음
+   ③ 줄선 1px 점선(--rule-d, dashed 하나): 덩어리 안 줄 "사이"에만. 마지막 줄 아래는 비움(다음 선과 겹침 방지). dotted 폐기 */
+:root { --rule-f: 1px solid var(--ink); }
+.rows { border-top: 0; }
+.rows li, .rows li:last-child { border-bottom: 0; border-top: var(--rule-d); }
+.cv__g:last-child { border-bottom: 0; }
+.acc__pad ul { border-top: 0; }
+.acc__pad li { border-bottom: 0; border-top: var(--rule-d); }
+.dock { border-top: var(--rule-f); }
+.cv__rule { height: 2px; }
