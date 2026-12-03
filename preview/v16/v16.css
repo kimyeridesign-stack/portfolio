@@ -1251,22 +1251,19 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .acc__name, .bye__tel, .wk__t { font-size: var(--t-l); }
 .wk__y, .wk__k { font-size: var(--t-s); }
 .ab1__h { font-size: var(--t-xl); }
-/* ===== 하단 메뉴 다시 잡기(12/03 예리 "너무 못생겨졌어, 레퍼 보고 다시") ===== */
-/* B안: 편집 디자인의 하단 쪽번호 줄(L+L·Koto 레퍼). 떠 있는 검정 덩어리 대신 여백선 사이 전체 폭, 위에 굵은 검정 선 하나, 미색 바탕. 글자 14px로 작게, 이름 왼쪽·메뉴 가운데·CONTACT 오른쪽 끝 민트 칸 */
-.dock { left: var(--gut); right: var(--gut); bottom: 0; transform: none; max-width: none; height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; gap: 0; background: var(--bg); border-top: var(--rule-b); display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+/* ===== 하단 메뉴 다시 잡기(12/03 예리 "너무 못생겨졌어" → B 쪽번호 줄은 "너무 작아서 안 보여") ===== */
+/* D안: 여백선 사이 전체 폭 큰 표 줄. 높이 60px, 글자 20px, 칸마다 세로선, 지금 칸은 검정, CONTACT는 넓은 민트 칸 + 화살표. 모바일은 이름 빼고 Work/About/CONTACT만 크게 */
+.dock { left: var(--gut); right: var(--gut); bottom: 0; transform: none; max-width: none; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; gap: 0; background: var(--bg); border-top: var(--rule-b); display: grid; grid-template-columns: 1fr auto auto 30%; align-items: stretch; }
 .dock.dock--off { transform: translateY(100%); }
 .dock__p { background: none; box-shadow: none; padding: 0; color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
-.dock__logo { padding: 0 16px; font: 600 14px/1 var(--disp); letter-spacing: -0.02em; display: flex; align-items: center; }
-.dock__p a { padding: 0 14px; font: 500 14px/1 var(--disp); letter-spacing: -0.01em; }
-.dock__p a:hover { color: var(--ink); }
-.dock__p a::after { left: 14px; right: 14px; width: auto; height: 2px; margin: 0; bottom: 10px; border-radius: 0; background: var(--ink); opacity: 1; transform: scaleX(0); transform-origin: 0 50%; }
-.dock__p a.is-on::after, .dock__p a:hover::after { transform: none; }
-.dock__cta { justify-self: end; padding: 0 22px; border-radius: 0; font: 600 14px/1 var(--disp); letter-spacing: 0.04em; background: var(--accent); color: var(--ink); }
-.dock__cta:hover { background: var(--ink); color: var(--bg); }
-@media (max-width: 760px) { .dock { left: 16px; right: 16px; height: calc(48px + env(safe-area-inset-bottom)); } .dock__logo { padding: 0 4px; } .dock__p a { padding: 0 9px; } .dock__p a::after { left: 9px; right: 9px; } .dock__cta { padding: 0 14px; font-size: 13px; } }
-
-/* ── 소개 큰 글자 빈 공간(12/03 예리 "중간에 끊겨져있는 공간 초록으로 채워"): 줄 양끝은 그대로 맞추되, 남는 폭을 빈칸으로 두지 않고
-   키워드 민트가 다음 큰 글자 앞까지 곧게 이어진다(형광펜처럼). 키워드 글자는 왼쪽에 붙고 윤곽 따라가는 민트도 그대로 ── */
-.hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: flex-start; }
-.hi--k .hi__k { flex: 1 1 auto; justify-content: flex-start; }
-.hi--k .hi__k::before { inset: 0 0 0 -.05em; }
+.dock__logo { padding: 0 20px; font: 600 20px/1 var(--disp); letter-spacing: -0.03em; display: flex; align-items: center; }
+.dock > .dock__p:nth-child(2) { display: contents; }
+.dock__p a { padding: 0 36px; font: 500 20px/1 var(--disp); letter-spacing: -0.02em; border-left: 1px solid var(--ink); display: flex; align-items: center; transition: background .25s, color .25s; }
+.dock__p a::after { display: none; }
+.dock__p a:hover { color: var(--ink); background: var(--chip); }
+.dock__p a.is-on { background: var(--ink); color: var(--bg); }
+.dock__cta { justify-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; border-radius: 0; font: 600 20px/1 var(--disp); letter-spacing: 0.02em; background: var(--accent); color: var(--ink); }
+.dock__cta::after { content: "↗"; font-weight: 400; transition: transform .25s var(--ease); }
+.dock__cta:hover { background: var(--accent); color: var(--ink); }
+.dock__cta:hover::after { transform: translate(2px, -2px); }
+@media (max-width: 760px) { .dock { left: 16px; right: 16px; height: calc(56px + env(safe-area-inset-bottom)); grid-template-columns: auto auto 1fr; } .dock__logo { display: none; } .dock__p a { padding: 0 20px; font-size: 17px; } .dock__p a:first-child { border-left: 0; } .dock__cta { padding: 0 16px; font-size: 17px; } }
