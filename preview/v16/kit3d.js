@@ -233,7 +233,7 @@ function init() {
     tray.position.set(S * 0.5, T * 1.5, 0);
     plate.position.set(0, H - 0.03, 0);
     /* 카메라: 처음엔 낮은 3/4, 서랍이 빠지면 물러서고, 판이 들리면 위에서 내려다본다 */
-    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 15 : 9.2) + e1 * (mobile ? 12 : 4.6);
+    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 14.2 : 7.5) + e1 * (mobile ? 12.8 : 6.3) /* 12/03 예리: 닫힌 첫 상태는 화면을 크게 채우고, 열리며 물러나 끝 상태는 그대로 */;
     const ty = 0.35 + e2 * 0.25;
     cam.position.set(Math.sin(az) * Math.cos(el) * dist * FK, ty + Math.sin(el) * dist * FK, Math.cos(az) * Math.cos(el) * dist * FK);
     cam.lookAt(0, ty, 0);
