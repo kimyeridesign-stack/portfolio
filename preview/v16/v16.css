@@ -1158,7 +1158,7 @@ html.lenis { scroll-behavior: auto !important; }
 
 /* ── 소개 큰 글자 A+C (12/03 예리 확정): 줄마다 큰 글자 + 같은 높이 세리프 키워드, 민트가 글자 윤곽을 따라감 ── */
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSerif-Regular-latin.woff2") format("woff2"); }
-.hi--k { --kg: .2em; font-size: calc((100vw - var(--gut) * 2) * var(--hik, .0877)); line-height: 1; letter-spacing: -0.04em; }
+.hi--k { --kg: .2em; font-size: calc((100vw - var(--gut) * 2) * var(--hik, .0888)); line-height: 1; letter-spacing: -0.04em; }
 .hi--k .hi__l { display: flex; align-items: center; gap: var(--kg); width: 100%; white-space: nowrap; }
 .hi--k .hi__l + .hi__l { margin-top: .2em; }
 .hi--k .hi__t { flex: none; line-height: .8; padding: .04em 0; }
@@ -1173,3 +1173,6 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__l:nth-child(2) > * { transition-delay: .1s; } .hi--k .hi__l:nth-child(3) > * { transition-delay: .2s; }
 .hi--k .hi__k { transition-delay: .3s !important; } .hi--k .hi__l:nth-child(2) .hi__k { transition-delay: .4s !important; } .hi--k .hi__l:nth-child(3) .hi__k { transition-delay: .5s !important; }
 @media (prefers-reduced-motion: reduce) { .hi--k .hi__t, .hi--k .hi__k { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; } }
+/* (12/03 예리) 키워드 민트는 Brand Campaign처럼 글자에 딱 붙게, 왼쪽 정렬. 남는 폭은 줄 끝 큰 글자를 오른쪽 끝으로 */
+.hi--k .hi__k { flex: none; justify-content: flex-start; }
+.hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: auto; }
