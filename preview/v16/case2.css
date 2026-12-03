@@ -387,3 +387,5 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-toc li { display: flex; }
 .c3-toc a::before { content: none; }
 .c3-toc a.is-on { background: var(--accent); color: var(--ink); }
+/* 웰컴키트 3D: 무대(화면 높이) 가운데에 상자가 서서 글 아래 빈 띠가 생김(예리 12/03 "여백 고쳐줘") → 무대 윗부분 빈 자리만큼 끌어올림. 무대 바탕은 투명이라 글을 가리지 않음 */
+@media (min-width: 761px) { .cf-kit { margin-top: calc(max(48px, 4.78cqi) - 20vh); position: relative; } }

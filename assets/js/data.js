@@ -187,6 +187,7 @@ window.PROJECTS = [
   },
   {
     slug: "event-poster",
+    hidden: true,   // 12/03 예리 "이벤트 포스터 디자인은 일단 빼줘" → 목록·Next에서 숨김(파일은 그대로, true를 지우면 돌아옴)
     title: "Event Poster\nDesign",
     kor: "행사 포스터 디자인",
     row: { title: "Event Poster Design", cat: "포스터 · 그래픽", client: "한국성폭력상담소 외", period: "2025 – 2026" },
@@ -205,3 +206,5 @@ window.PROJECTS = [
     ]
   }
 ];
+/* 숨긴 프로젝트(hidden: true)는 사이트 어디에도 안 나온다 */
+window.PROJECTS = window.PROJECTS.filter(function (p) { return !p.hidden; });
