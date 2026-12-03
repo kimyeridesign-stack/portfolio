@@ -2,7 +2,7 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+[data-cv2] { display: block; --media-r: var(--r); --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -304,8 +304,8 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-wc { grid-template-columns: 1fr; row-gap: 32px; }
 }
 
-/* 이미지 모서리(12/03 예리 "전체적으로 다 굴려줘, 피그마랑 달라"): 피그마 오른쪽 단 1340에서 20px → 단 폭 비례(1.5cqi), 10~20px */
-[data-cv2] { --media-r: clamp(10px, 1.5cqi, 20px); }
+/* 이미지 모서리: 12/03 오후 예리 "둥근 사진 별로, 다 펴" → v16.css :root --r(0) 하나를 따름. 다시 굴리려면 --r만 바꾸면 됨 */
+[data-cv2] { --media-r: var(--r); }
 .c2-m, .cf-car, .c2-win { border-radius: var(--media-r); overflow: hidden; }
 .cf-car .c2-m { border-radius: 0; }
 
@@ -514,9 +514,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
 
 /* 체레미 WEB DESIGN 페이지 띠(12/03 A안): PC 1832×4096 · 모바일 715×3821 을 같은 높이로 */
-.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 12px; }
+.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
 .cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.2%; }
-.cf-wd__pc, .cf-wd__m { border-radius: 6px; overflow: hidden; }
+.cf-wd__pc, .cf-wd__m { border-radius: var(--r); overflow: hidden; }
 .cf-wd img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .cf-wd { flex-direction: column; align-items: center; gap: 24px; padding: 8% 6%; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 64%; } }
 
@@ -539,7 +539,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
 .nxc__k { display: block; margin-top: 18px; font-size: var(--t-m); }
-.nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, 8px); overflow: hidden; background: var(--line); }
+.nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
 @media (max-width: 760px) {
@@ -607,4 +607,43 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 큰 Next 판이 보이면 옆 단 Next 링크는 내려가며 사라짐(사이트 움직임 문법 16px·0.6초), 눌리지도 않게 */
 .nx--side { transition: transform .6s var(--ease-io, ease), opacity .6s var(--ease-io, ease), visibility 0s linear 0s; }
 .nx--side.is-away { transform: translateY(16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .6s var(--ease-io, ease), opacity .6s var(--ease-io, ease), visibility 0s linear .6s; }
+
+/* ── 체레미 BRAND GUIDE(12/03): 가이드 PDF 원문·벡터로 다시 짠 정체성 판(A안 v2, 레퍼 Koto Index Press) ── */
+.bg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: max(6px, .6cqi); margin-top: max(20px, 2.39cqi); }
+.bg-t { position: relative; overflow: hidden; border-radius: var(--media-r); background: var(--c, var(--paper)); color: var(--i, var(--ink)); display: flex; align-items: center; justify-content: center; }
+.bg-l { position: absolute; left: max(12px, 1.2cqi); top: max(10px, 1cqi); font-size: var(--t-xs); font-weight: 500; letter-spacing: .02em; opacity: .8; }
+.bg-t--hero { grid-column: 1 / -1; aspect-ratio: 6 / 2.4; }
+.bg-sig { width: 74%; height: auto; }
+.bg-t--emb { grid-column: span 2; aspect-ratio: 1; }
+.bg-emb { width: 44%; height: auto; }
+.bg-t--st { grid-column: span 4; align-items: flex-end; justify-content: stretch; padding: 0 max(14px, 1.6cqi) max(10px, 1.2cqi); }
+.bg-st { width: 100%; display: grid; grid-template-columns: 4.2em 1fr; margin: 0; font-size: max(15px, 1.7cqi); line-height: 1.35; letter-spacing: -0.01em; }
+.bg-st dt, .bg-st dd { margin: 0; padding: max(10px, 1.1cqi) 0; border-top: 1px dotted var(--line2); display: flex; align-items: center; }
+.bg-st dt { font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; }
+.bg-st dd { word-break: keep-all; }
+.bg-t--ty { grid-column: span 3; aspect-ratio: 3 / 1.75; }
+.bg-tyb { width: 68%; height: auto; margin-top: 4%; }
+.bg-col, .bg-col ul { list-style: none; margin: 0; padding: 0; display: flex; }
+.bg-col { grid-column: 1 / -1; height: max(300px, 33cqi); border-radius: var(--media-r); overflow: hidden; }
+.bg-sw { flex: var(--f) 1 0; background: var(--c); padding: max(10px, 1.1cqi) max(12px, 1.2cqi); display: flex; flex-direction: column; gap: 2px; font-size: var(--t-xs); line-height: 1.4; color: #2a2822; }
+.bg-sw[data-dk] { color: #eeecea; }
+.bg-sw b { font-weight: 500; }
+.bg-col__s { flex: 1 1 0; }
+.bg-col__s ul { flex-direction: column; height: 100%; }
+.bg-col__s .bg-sw { flex: 1 1 0; }
+.bg-t--pat { grid-column: span 2; aspect-ratio: 2 / 1.6; --c: #EEECEA; }
+.bg-t--pat .bg-l { z-index: 1; }
+.bg-patim { width: 44%; height: auto; display: block; }
+@media (max-width: 760px) {
+  .bg-t--hero { aspect-ratio: 6 / 3.4; } .bg-sig { width: 82%; }
+  .bg-t--emb { grid-column: 1 / -1; aspect-ratio: 6 / 3.4; } .bg-emb { width: 24%; }
+  .bg-t--st { grid-column: 1 / -1; padding-top: 40px; }
+  .bg-st { font-size: var(--t-m); }
+  .bg-t--ty { grid-column: 1 / -1; }
+  .bg-t--pat { aspect-ratio: 1; } .bg-patim { width: 62%; } .bg-t--pat .bg-l { white-space: nowrap; font-size: 11px; }
+  .bg-col { flex-wrap: wrap; height: auto; }
+  .bg-col > .bg-sw { flex: 0 0 50%; aspect-ratio: 1.6; }
+  .bg-col__s { flex: 0 0 100%; } .bg-col__s ul { flex-direction: row; } .bg-col__s .bg-sw { flex: 1 1 25%; min-width: 0; aspect-ratio: auto; min-height: 120px; padding: 10px 8px; font-size: 11px; overflow-wrap: anywhere; }
+  .bg-t--pat .bg-patim { margin-top: 14%; }
+}
 .chx-img img { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */

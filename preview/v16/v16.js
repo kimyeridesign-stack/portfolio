@@ -5,7 +5,8 @@
    CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on .cml__n, .c3-toc a.is-on, .rc__tot b span, .bye__mail b)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
 (function () {
   var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .rc__l--big i, .bye__mail > b";
-  var K = { sx: .07, sy: .055, t1: .03, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율. 12/03 예리 "양옆 뚱뚱해" → 가로 번짐 .11→.07로 얄상하게 */
+  /* 12/03 예리 "양옆 뚱뚱해" → 가로 번짐 .11→.07. "테두리 울퉁불퉁"·"글자 속 빵꾸" → 닫기(크게 번졌다 다시 깎기)로 구멍 메우고, 마지막 윤곽은 넓게 번져 부드러운 경사로 잘라 매끈하게 */
+  var K = { sx: .07, sy: .055, t1: .03, c: .07, s2: .07 };   /* 모두 글자 크기(em) 비율 */
   var defs = null, made = {};
   function filt(px) {
     var id = "hug" + px;
@@ -18,12 +19,15 @@
       svg.appendChild(defs); document.body.appendChild(svg);
     }
     var f = function (n) { return (px * n).toFixed(2); };
+    var cut = function (t, k, r) { return '<feComponentTransfer' + (r ? ' result="' + r + '"' : "") + '><feFuncA type="linear" slope="' + k + '" intercept="' + (-k * t).toFixed(3) + '"/></feComponentTransfer>'; };
+    var k2 = Math.max(3, Math.min(60, 3 * px * K.s2));   /* 마지막 경사: 경계 약 1px 안티에일리어싱 */
     var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.innerHTML = '<filter id="' + id + '" x="-25%" y="-60%" width="150%" height="220%" color-interpolation-filters="sRGB">' +
-      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(K.sx) + " " + f(K.sy) + '"/>' +
-      '<feComponentTransfer><feFuncA type="linear" slope="' + K.k + '" intercept="' + (-K.k * K.t1) + '"/></feComponentTransfer>' +
-      '<feGaussianBlur stdDeviation="' + f(K.s2) + '"/>' +
-      '<feComponentTransfer result="m"><feFuncA type="linear" slope="' + K.k + '" intercept="' + (-K.k * .5) + '"/></feComponentTransfer>' +
+      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + f(K.sx) + " " + f(K.sy) + '"/>' + cut(K.t1, 80, "m1") +
+      '<feGaussianBlur in="m1" stdDeviation="' + f(K.c) + '"/>' + cut(.12, 40, "d") +
+      '<feGaussianBlur in="d" stdDeviation="' + f(K.c) + '"/>' + cut(.88, 40, "e") +
+      '<feComposite in="m1" in2="e" operator="over"/>' +
+      '<feGaussianBlur stdDeviation="' + f(K.s2) + '"/>' + cut(.5, k2, "m") +
       '<feFlood style="flood-color: var(--accent, #00F5A1)"/><feComposite operator="in" in2="m" result="c"/>' +
       '<feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
     defs.appendChild(g.firstChild);
