@@ -1286,3 +1286,6 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .acc__pad li { border-bottom: 0; border-top: var(--rule-d); }
 .dock { border-top: var(--rule-f); }
 .cv__rule { height: 2px; }
+
+/* 예리 12/03 "대문자로 전체 한 건 없도록": CSS로 대문자 바꾸던 곳 모두 해제(글 자체는 titlecase.js가 첫 글자만 대문자로) */
+*, *::before, *::after { text-transform: none !important; }
