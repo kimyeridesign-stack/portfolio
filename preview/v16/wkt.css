@@ -23,9 +23,10 @@
 .wa__r:nth-child(2) .wa__t { transition-delay: .06s; } .wa__r:nth-child(3) .wa__t { transition-delay: .12s; } .wa__r:nth-child(4) .wa__t { transition-delay: .18s; } .wa__r:nth-child(5) .wa__t { transition-delay: .24s; }
 .wa__r.in .wa__t { transform: none; }
 .wa__r.in .wt-k { clip-path: inset(-.3em); } /* 다 펼친 뒤엔 자르지 않음: 양끝도 글자 윤곽 곡선 그대로(12/03 예리) */
-.wa__ph { display: inline-block; vertical-align: -.08em; height: .82em; width: 0; margin-left: 0; border-radius: .08em; overflow: hidden; transition: width .8s var(--ease-io), margin .8s var(--ease-io); }
-.wa__ph img { height: 100%; width: 1.6em; object-fit: cover; }
-.wa__r.on .wa__ph { width: 1.6em; margin-left: .24em; }
+/* 사진 칸(12/03 예리 "크기·세로 가운데 애매"): Inter 대문자 높이(.727em)와 똑같이, 바닥은 기준선 → 대문자 위·아래 선에 정확히 맞물림 */
+.wa__ph { --ph: .727em; display: inline-block; vertical-align: baseline; height: var(--ph); width: 0; margin-left: 0; border-radius: .06em; overflow: hidden; transition: width .8s var(--ease-io), margin .8s var(--ease-io); }
+.wa__ph img { height: 100%; width: calc(var(--ph) * 1.9); object-fit: cover; }
+.wa__r.on .wa__ph { width: calc(var(--ph) * 1.9); margin-left: .24em; }
 .wa__r.on .wa__ph--b { margin-left: 0; margin-right: .24em; } /* 키워드 앞에 들어갈 때는 오른쪽에 같은 간격 */
 @media (max-width: 760px) {
   .wt--a { --wfs: 9.2vw; }
