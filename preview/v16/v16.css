@@ -1297,12 +1297,9 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .bye .say { font-size: var(--fs-h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
 .bye .say i { display: block; font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; line-height: 1.15; margin-top: .12em; color: var(--ink); }
 .bye__row .bye__tel { font-size: var(--fs-h3); }
-.bye .bye__mail { margin-top: auto; align-self: stretch; background: none; padding: 0; border: 0; font-size: var(--mfs, calc((100vw - var(--gut) * 2) * 0.13)); font-weight: 500; line-height: .98; letter-spacing: -0.045em; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: .06em; }
-.bye .bye__mail b { font-weight: 500; background: var(--accent); padding: .02em .04em 0; margin-left: -.04em; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), clip-path .8s var(--ease-io); clip-path: inset(-.1em 0 -.2em 0); }
-.bye .bye__mail:hover b { background: var(--ink); color: var(--accent); }
-.bye .bye__mail.rv { opacity: 1; transform: none; }
-.bye .bye__mail.rv:not(.in) b { clip-path: inset(-.1em 100% -.2em 0); }
-.bye .bye__mail b + b { transition-delay: 0s, 0s, .12s; }
+.bye .bye__mail { margin-top: auto; align-self: stretch; gap: .1em; background: none; padding: 0; border: 0; font-size: var(--mfs, calc((100vw - var(--gut) * 2) * 0.13)); font-weight: 500; line-height: .98; letter-spacing: -0.045em; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: .06em; }
+.bye .bye__mail b { position: relative; font-weight: 500; padding: 0; color: var(--ink); background: linear-gradient(var(--accent), var(--accent)) 0 75% / 100% .86em no-repeat; paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); transition: color var(--dur) var(--ease); }
+.bye .bye__mail:hover b { color: var(--bg); }
+.bye .bye__mail b + b { margin-top: .04em; }
 .dock__cta.here, .dock__cta.here:hover { background: var(--ink); color: var(--bg); }
 @media (max-width: 760px) { .bye { min-height: 0; padding-top: var(--sp-xl); padding-bottom: calc(56px + 28px); } .bye .bye__mail { margin-top: clamp(96px, 18vh, 160px); } }
-@media (prefers-reduced-motion: reduce) { .bye .bye__mail b { clip-path: none !important; transition: none; } }
