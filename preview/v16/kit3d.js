@@ -71,7 +71,7 @@ function init() {
   box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
   /* 구성품(12/03 실물 사진 기준 재모델링): 간지 원본(kit-layer3, 1551×702)의 자리·크기를 그대로 재서 놓고, 높이는 실물 비율로 따로 준다.
      간지에서는 구성품 그림과 투명판 선을 지운 바닥(kit-floor), 구성품 윗면 인쇄는 원본에서 선만 지운 판(kit-items)을 위에서 비춰 입힌다 */
-  const IW = W - T * 2, ID = D - T * 2, FY = 0.07, IY = FY + 0.012;  /* 회색 간지는 트레이 바닥 가까이(실물 사진처럼 머그 옆면이 다 보이게) */
+  const IW = W - T * 2, ID = D - T * 2, FY = 0.49, IY = FY + 0.012;  /* 회색 간지(종이)는 트레이 중간 높이: 누운 머그가 간지 구멍에 반쯤 끼워진다(12/03 예리) */
   const PX = x => (x / 1551 - 0.5) * IW, PZ = y => (y / 702 - 0.5) * ID;
   const itemsT = tex("kit-items.webp"), itemM = std({ map: itemsT, roughness: 0.5 }), sideM = std({ color: 0xeeeeec, roughness: 0.55 });
   /* 위에서 비추는 UV: 지오메트리의 (x, z) → 간지 원본 좌표 */
@@ -118,8 +118,8 @@ function init() {
   mouse(238, 62, 305, 221);
   /* 머그: 흰 원통 스테인리스 캠핑 머그(간지 원본 비율 지름:길이 = 286:340), 오른쪽에 각진 D자 손잡이, 옆면 눈금 인쇄, 안쪽 스테인리스, 투명 뚜껑 */
   const MR = wpx(917, 1203) / 2, MH = dpx(233, 573), MW = 0.022, mug = new THREE.Group(); tray.add(mug);
-  /* 실물 사진처럼 옆으로 눕힘: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
-  mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + MR, PZ(573));
+  /* 실물 사진처럼 옆으로 눕혀 간지 구멍에 끼움: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
+  mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + 0.03, PZ(573)); /* 축이 간지 바로 위: 아래 반은 구멍 속, 손잡이는 간지 위에 납작하게 */
   const steel = new THREE.MeshStandardMaterial({ color: 0xaeb2b7, metalness: 0.9, roughness: 0.36, envMap: scene.environment, envMapIntensity: 1.6 });
   const mugTex = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 776; /* 둘레:길이 = π·286:340 */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -132,7 +132,7 @@ function init() {
   lathe([[MR - MW, MH - 0.004], ...arc(MR - MW - 0.03, 0.08, 0.03, 0, -Math.PI / 2).slice(0), [0, 0.05]], Object.assign(steel.clone(), { side: THREE.DoubleSide }));
   const mugRim = new THREE.Mesh(new THREE.TorusGeometry(MR - MW / 2, MW / 2, 10, 64).rotateX(Math.PI / 2), steel); mugRim.position.y = MH - 0.004; mug.add(mugRim);
   /* 손잡이: 옆에서 본 각진 D자(둥근 모서리 사각 고리)를 손잡이 두께만큼 밀어냄. 간지 원본의 손잡이 위치(몸통 위 15%~아래 20%) */
-  const hx0 = MR - 0.03, hx1 = MR + wpx(1203, 1297), hy0 = MH * 0.2, hy1 = MH * 0.84, hb = 0.05;
+  const hx0 = MR - 0.03, hx1 = MR + wpx(1203, 1297), hy0 = MH * 0.2, hy1 = MH * 0.84, hb = 0.034;
   const hs = rrect(new THREE.Shape(), hx0, hy0, hx1, hy1, 0.07), hh = rrect(new THREE.Path(), MR + 0.012, hy0 + hb, hx1 - hb, hy1 - hb, 0.035); hs.holes.push(hh);
   const hG = new THREE.ExtrudeGeometry(hs, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 4, curveSegments: 12 }).translate(0, 0, -0.025);
   const handle = new THREE.Mesh(hG, std({ color: 0xf4f4f2, roughness: 0.55 })); handle.castShadow = handle.receiveShadow = true; mug.add(handle);
@@ -141,8 +141,10 @@ function init() {
   lid.position.y = MH + 0.009; mug.add(lid);
   const lidRim = new THREE.Mesh(new THREE.TorusGeometry(MR + 0.004, 0.01, 8, 64).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xdfe3e6, roughness: 0.3, transparent: true, opacity: 0.55 }));
   lidRim.position.y = MH + 0.012; mug.add(lidRim);
-  /* 간지: 회색 판(구성품 그림을 지운 바닥 인쇄). 모든 구성품이 이 위에 놓인다 */
-  { const g = topUV(new THREE.ExtrudeGeometry(rrect(new THREE.Shape(), -IW / 2, -ID / 2, IW / 2, ID / 2, 0.004), { depth: 0.012, bevelEnabled: false }).rotateX(-Math.PI / 2));
+  /* 간지: 회색 종이판(구성품 그림을 지운 바닥 인쇄). 구성품이 이 위에 놓이고, 머그는 구멍에 끼워진다 */
+  { const sh = rrect(new THREE.Shape(), -IW / 2, -ID / 2, IW / 2, ID / 2, 0.004), mx = PX(1060), m0 = 0.012;
+    sh.holes.push(rrect(new THREE.Path(), mx - MR - m0, -(PZ(573) + m0), mx + MR + m0, -(PZ(233) - 0.03), 0.02)); /* 머그 몸통 자리 컷아웃(종이 두께가 구멍 가장자리로 보임) */
+    const g = topUV(new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false, curveSegments: 6 }).rotateX(-Math.PI / 2));
     const m = new THREE.Mesh(g, [floorM, inner]); m.position.y = FY; m.receiveShadow = true; tray.add(m); }
   /* USB·배터리: 세로로 누운 알루미늄 바(넓고 부드러운 반사만) + 위쪽 흰 케이블 끈 */
   const US = [1360, 226, 1480, 588];
@@ -161,23 +163,23 @@ function init() {
   const tab = new THREE.Mesh(tabG, std({ color: 0xd2312a, roughness: 0.68 }));
   tab.position.set(W / 2 - 0.01, H * 0.55, 0); tab.rotation.z = -0.12; tab.castShadow = true; tab.receiveShadow = true; tray.add(tab);
   /* 탭 윗면 "ABC" 음각(12/03 예리): 고리 윗면 곡선을 따라 휘는 얇은 띠에 글자 높이 지도(범프)로 얕게 판다. 글자 안만 그려 띠 경계가 안 보이게 */
-  { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const g = cv.getContext("2d");
-    const font = `700 150px "Clash Display", "Wanted Sans", Arial, sans-serif`;
-    const paint = (bg, fg, blur) => { g.clearRect(0, 0, 512, 256); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, 512, 256); } g.filter = blur ? `blur(${blur}px)` : "none"; g.fillStyle = fg; g.font = font; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ABC", 256, 136); g.filter = "none"; };
+  { const cv = document.createElement("canvas"); cv.width = 840; cv.height = 512; const g = cv.getContext("2d");
+    let fs = 470; const font = () => `700 ${fs}px "Clash Display", "Wanted Sans", Arial, sans-serif`;
+    const paint = (bg, fg, blur) => { g.clearRect(0, 0, 840, 512); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, 840, 512); } g.filter = blur ? `blur(${blur}px)` : "none"; g.fillStyle = fg; g.font = font(); const mw = g.measureText("ABC").width; if (mw > 820) { fs *= 820 / mw; g.font = font(); } g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ABC", 420, 270); g.filter = "none"; };
     const mk = () => { const t = new THREE.CanvasTexture(cv); t.anisotropy = 8; return t; };
     const draw = () => {
-      paint("#fff", "#000", 2.5); const bump = mk();                 /* 검을수록 낮음: 글자 안이 파인다 */
-      const c2 = document.createElement("canvas"); c2.width = 512; c2.height = 256; c2.getContext("2d").drawImage(cv, 0, 0);
+      paint("#fff", "#000", 5); const bump = mk();                 /* 검을수록 낮음: 글자 안이 파인다 */
+      const c2 = document.createElement("canvas"); c2.width = 840; c2.height = 512; c2.getContext("2d").drawImage(cv, 0, 0);
       paint(null, "#fff", 0); const alpha = mk();                    /* 글자 모양(+살짝 번짐)만 보이게 */
       const tc = new THREE.CanvasTexture(c2); tc.anisotropy = 8;
       abcM.bumpMap = tc; abcM.alphaMap = alpha; abcM.needsUpdate = true; dirty = true; };
     const abcM = new THREE.MeshStandardMaterial({ color: 0x9c1f19, roughness: 0.8, transparent: true, bumpScale: 2.2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
     /* 탭 윗면 바깥 곡선: (-0.03,0.05) → 제어점 (0.08,0.05) → (LX, LR) 베지어, 이어서 반지름 LR 호. 밀어낸 베벨(0.008)만큼 바깥으로 */
     const pts = [];
-    for (let i = 0; i <= 24; i++) { const t = 0.25 + 0.75 * i / 24, u = 1 - t; pts.push([u * u * -0.03 + 2 * u * t * 0.08 + t * t * LX, u * u * 0.05 + 2 * u * t * 0.05 + t * t * LR]); }
-    for (let i = 1; i <= 12; i++) { const a = Math.PI / 2 - (Math.PI / 2) * 0.55 * i / 12; pts.push([LX + Math.cos(a) * LR, Math.sin(a) * LR]); }
+    for (let i = 0; i <= 24; i++) { const t = 0.05 + 0.95 * i / 24, u = 1 - t; pts.push([u * u * -0.03 + 2 * u * t * 0.08 + t * t * LX, u * u * 0.05 + 2 * u * t * 0.05 + t * t * LR]); }
+    for (let i = 1; i <= 24; i++) { const a = Math.PI / 2 - (Math.PI / 2) * 1.5 * i / 24; pts.push([LX + Math.cos(a) * LR, Math.sin(a) * LR]); }
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    const ci = pts.findIndex(p => p[0] >= 0.2), L0 = len[ci] - 0.12, LT = 0.24, ZH = 0.12;  /* 글자 띠 길이 0.24, 폭 0.12(탭 폭 0.26 안) */
+    const ci = pts.findIndex(p => p[0] >= 0.06), L0 = len[ci], LT = 0.37, ZH = 0.225;  /* 12/03 예리: 크게 — 윗면 거의 꽉, 정면에선 A·B만 보이고 C는 둥근 끝 너머로 넘어간다 */
     const pos = [], uv = [], idx = [];
     pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], tx = q[0] - o[0], ty = q[1] - o[1], n = Math.hypot(tx, ty), nx = -ty / n, ny = tx / n, k = ny < 0 ? -1 : 1, off = 0.0085;
       [-ZH / 2, ZH / 2].forEach((z, j) => { pos.push(p[0] + nx * k * off, p[1] + ny * k * off, z); uv.push((len[i] - L0) / LT, j ? 0 : 1); }); });
