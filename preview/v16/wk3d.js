@@ -1,5 +1,5 @@
-/* 홈 WORK (예리 12/03): 표지와 같은 기하 문법. 민트 블록 위 큰 Work + 그 아래 가는 선(레일), 레일 밑에 세로 카드 6장이 윗선을 맞춰 한 줄.
-   PC: 세로 스크롤에 맞춰 카드 줄만 레일 아래에서 가로로 흐른다(제목 블록과 선은 고정). 올리면 제목 뒤에 민트 블록.
+/* 홈 WORK (예리 12/03): 민트 WORK 글자 카드(예리가 좋다고 한 것) + 세로 카드 6장이 윗선을 맞춰 한 줄.
+   PC: 세로 스크롤에 맞춰 카드 줄이 가로로 흐른다. 올리면 제목 뒤에 민트 블록.
    모바일: 옆으로 스와이프 + 얇은 진행 바. 움직임 줄이기: 옆 스크롤 띠 */
 (function () {
   var box = document.querySelector("[data-wk]");
@@ -19,11 +19,11 @@
   var list = P.filter(function (p) { return SHOTS[p.slug]; });
 
   box.innerHTML = '<div class="wk__pin"><div class="wk__in">' +
-    '<div class="wk__head"><h2 class="wk__ttl">Work</h2></div>' +
     '<div class="wk__rail"><div class="wk__track">' +
-    list.map(function (p) {
+    '<div class="wk__c wk__c--ty"><h2 class="wk__im wk__ttl" aria-label="Work"><span>Wo<br>rk</span></h2></div>' +
+    list.map(function (p, i) {
       var x = SHOTS[p.slug][0];
-      return '<a class="wk__c" href="case.html?p=' + p.slug + '">' +
+      return '<a class="wk__c" style="--i:' + (i + 1) + '" href="case.html?p=' + p.slug + '">' +
         '<span class="wk__im"><img loading="lazy" src="' + x[0] + '.webp" alt="' + esc(p.kor) + '" decoding="async"' + (x[1] ? ' style="object-position:' + x[1] + '"' : "") + "></span>" +
         '<span class="wk__cap"><span class="wk__t"><b>' + esc(p.row.title) + '</b></span><span class="wk__y">' + esc(p.row.period) + "</span></span>" +
         '<span class="wk__k">' + esc(p.row.cat) + "</span></a>";
@@ -34,6 +34,9 @@
   var M = matchMedia("(max-width: 760px)");
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   if (RM) box.classList.add("wk--still");
+  /* 등장: 섹션이 보이면 민트 카드가 왼쪽에서 닦이듯 열리고(표지 블록과 같은 움직임) 글자가 올라온 뒤, 카드가 왼쪽부터 차례로 선다 */
+  if (RM || !("IntersectionObserver" in window)) box.classList.add("in");
+  else { var eio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { box.classList.add("in"); eio.disconnect(); } }, { threshold: 0.3 }); eio.observe(box.querySelector(".wk__pin")); }
 
   /* PC: 띠가 화면보다 긴 만큼 섹션을 세로로 늘리고, 그 구간을 내려가는 동안 띠를 왼쪽으로 민다 */
   var over = 0, raf = 0;
