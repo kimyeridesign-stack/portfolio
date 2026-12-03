@@ -1,7 +1,7 @@
 /* 대문자만으로 쓴 영문을 첫 글자만 대문자로(예리 12/03 "대문자로 전체 한 건 없도록, Rebranding 이런 식으로 일괄 변경").
    원본 글(data.js·피그마 원문)은 그대로 두고 화면에 그릴 때만 바꾼다. 약어(KT, AI, SNS…)는 그대로 둔다 */
 (function () {
-  var KEEP = /^(KT|AI|SNS|USP|PC|ESG|VMD|UX|UI|CI|BI|BX|KV|OOH|FOOH|MD|TV|CJ|SKT|LG|PR|CEO|MZ|SK|GS|UV|NFT|QR|IP|VR|AR|BTL|ATL|PDP|CRM|SEO|LED|3D|2D|ABC|DM|CS|IT|OK|NY|US|UK|EU)$/;
+  var KEEP = /^(KT|AI|SNS|USP|PC|ESG|VMD|UX|UI|CI|BI|BX|KV|OOH|FOOH|MD|TV|CJ|SKT|LG|PR|CEO|MZ|SK|GS|UV|NFT|QR|IP|VR|AR|BTL|ATL|PDP|CRM|SEO|LED|3D|2D|ABC|DM|CS|IT|OK|NY|US|UK|EU|RRI)$/;
   var MAP = { ABBVIE: "AbbVie" };
   var RE = /\b[A-Z][A-Z0-9]*[A-Z][A-Z0-9]*\b/g;   // 대문자 2자 이상(숫자 섞여도)
   function fix(s) { return s.replace(RE, function (w) { if (KEEP.test(w)) return w; if (MAP[w]) return MAP[w]; return w.charAt(0) + w.slice(1).toLowerCase(); }); }
