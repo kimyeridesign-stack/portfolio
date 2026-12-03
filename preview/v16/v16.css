@@ -892,3 +892,26 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 
 /* 검수 1차 E(12/01): 웰컴키트 모바일 3D 박스 구간. 빈 회색이 길지 않게 패널을 짧게, 구간도 짧게(박스 크기는 kit3d.js가 가로 기준으로 맞춤) */
 @media (max-width: 760px) { .kit.is-3d { height: 150vh; } .kit__stage { height: min(72svh, 118vw); } }
+
+/* ===== 소개 첫 화면(12/03 예리 레퍼 "A( [사진] )NEW / DAWN"): 화면 폭 꽉 찬 두 줄 + 괄호 빈칸 속 사진 한 장, 오른쪽 아래 작은 글 블록 ===== */
+.about__photo { display: none; }
+.about > .say { display: none; }
+.about { padding-top: 0; }
+.ab1 { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--cg); padding: var(--sp-l) var(--gut) var(--sp-l); box-sizing: border-box; }
+.hi { grid-column: 1 / -1; margin: 0; font-family: var(--disp); font-weight: 500; text-transform: uppercase; font-size: 12vw; line-height: .86; letter-spacing: -0.03em; color: var(--ink); }
+.hi__l { display: block; white-space: nowrap; }
+.hi__l[data-fit] { display: inline-flex; align-items: baseline; }
+.hi__gap { display: inline-flex; justify-content: center; width: 2.1em; }
+.hi__pic { display: block; height: .68em; width: .68em; object-fit: cover; border-radius: 0; align-self: baseline; transform: translateY(0); }
+.ab1__txt { grid-column: 7 / span 6; align-self: end; padding-top: var(--sp-l); }
+.ab1__h { margin: 0; font-size: 18px; line-height: 1.6; font-weight: 700; letter-spacing: -0.01em; }
+.ab1__q { margin: 6px 0 0; font-size: 18px; line-height: 1.7; font-weight: 400; color: #d5d5d5; letter-spacing: -0.01em; }
+.about__grid { padding-top: var(--sp-l); }
+.about__bio { margin-top: 0; }
+@media (max-width: 760px) {
+  .ab1 { min-height: auto; display: block; padding-top: var(--sp-l); padding-bottom: 0; }
+  .ab1__txt { padding-top: 48px; }
+  .ab1__h, .ab1__q { font-size: 16px; }
+  .about__grid { padding-top: 0; }
+  .about__body { margin-top: 72px; }
+}
