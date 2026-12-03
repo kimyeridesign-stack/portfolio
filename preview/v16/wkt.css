@@ -1,0 +1,91 @@
+/* 홈 WORK 타이포 판 (wkt.js). 시안 A/B/C 공통: 위 굵은 선 · 줄 사이 점선 · 아래 굵은 선, 내용은 --gut 안쪽 */
+.wt { --rb: var(--rule-b, 2px solid var(--ink)); --rd: var(--rule-d, 1px dashed rgba(17,17,17,.45)); position: relative; padding: 0 var(--gut); }
+.wt img { display: block; }
+.wt a { color: var(--ink); text-decoration: none; }
+/* 키워드: Instrument Serif + 민트 블록 + 글자 윤곽을 따라가는 민트(소개 Brand Campaign과 같은 문법) */
+.wt-k { position: relative; font: 400 1.06em/1 "Instrument Serif", Georgia, serif; font-style: normal; letter-spacing: -0.015em; }
+.wt-k::before { content: ""; position: absolute; inset: .1em -.04em .06em; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--ease-io) .3s; }
+.wt-k span { position: relative; padding: 0 .03em; paint-order: stroke fill; -webkit-text-stroke: .2em transparent; transition: -webkit-text-stroke-color .3s ease .9s; }
+
+/* ── A: 큰 이름 줄 ── */
+.wt--a { padding-top: var(--sp-l, 120px); padding-bottom: var(--sp-l, 120px); }
+.wa { border-top: var(--rb); border-bottom: var(--rb); }
+.wa__r { display: grid; grid-template-columns: 22% 1fr; align-items: end; padding: 1.1vw 0 1.3vw; }
+.wa__r + .wa__r { border-top: var(--rd); }
+.wa__m { align-self: start; padding-top: .5vw; font: 500 12px/1.45 var(--sans); }
+.wa__m b { display: block; font: 500 12px/1.4 var(--disp); letter-spacing: .02em; }
+.wa__n { overflow: hidden; padding: .06em 0 .1em; }
+.wa__t { display: flex; align-items: center; gap: .18em; font: 500 calc(var(--fs) * 1vw)/.95 var(--disp); letter-spacing: -0.045em; white-space: nowrap; transform: translateY(110%); transition: transform .9s var(--ease-io); }
+.wa__r:nth-child(even) .wa__t { justify-content: flex-end; }
+.wa__r.in .wa__t { transform: none; }
+.wa__r.in .wt-k::before { transform: none; }
+.wa__r.in .wt-k span { -webkit-text-stroke-color: var(--accent); }
+.wa__ph { flex: none; display: inline-block; height: .8em; width: 0; border-radius: .1em; overflow: hidden; transition: width .8s var(--ease-io); }
+.wa__ph img { height: 100%; width: 1.7em; object-fit: cover; }
+.wa__r.on .wa__ph { width: 1.7em; }
+@media (max-width: 760px) {
+  .wa__r { grid-template-columns: 1fr; padding: 14px 0 16px; }
+  .wa__m { display: flex; justify-content: space-between; padding: 0 0 6px; }
+  .wa__m b { display: inline; }
+  .wa__t { font-size: calc(var(--fs) * 2.25vw); white-space: normal; flex-wrap: wrap; line-height: 1.02; }
+  .wa__r:nth-child(even) .wa__t { justify-content: flex-start; }
+  .wa__ph { height: .78em; }
+}
+
+/* B·C 공통: 섹션은 길고, 안쪽 판이 화면에 고정 */
+.wt__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; overflow: clip; }
+
+/* ── B: 접히는 줄 ── */
+.wb { border-top: var(--rb); border-bottom: var(--rb); }
+.wb__r { display: block; overflow: hidden; }
+.wb__r + .wb__r { border-top: var(--rd); }
+.wb__h { display: flex; align-items: flex-start; gap: .9vw; height: 5.4vw; transition: height .7s var(--ease-io); }
+.wb__t { font: 500 5.9vw/1 var(--disp); letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; margin-top: -.03em; transform-origin: 50% 0; transition: transform .7s var(--ease-io); }
+.wb__p { flex: none; margin-top: .8vw; padding: .22em .6em .26em; border-radius: 99px; background: var(--accent); font: 400 clamp(15px, 1.45vw, 24px)/1 "Instrument Serif", Georgia, serif; transition: opacity .3s; }
+.wb__k { margin-left: auto; padding-top: 1vw; font: 500 12px/1.4 var(--sans); text-align: right; transition: opacity .3s; }
+.wb__x { display: block; height: 0; overflow: hidden; transition: height .8s var(--ease-io); }
+.wb__xi { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--cg); height: 19vw; padding-bottom: 1.2vw; }
+.wb__xi img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); transform: translateY(30%); transition: transform .8s var(--ease-io); }
+.wb__xi img:nth-child(2) { transition-delay: .06s; } .wb__xi img:nth-child(3) { transition-delay: .12s; }
+.wb__r.on .wb__x { height: calc(19vw + 1.2vw); }
+.wb__r.on .wb__xi img { transform: none; }
+/* 지나간 줄은 납작하게 접힘 */
+.wb__r.past .wb__h { height: 1.1vw; }
+.wb__r.past .wb__t { transform: scaleY(.18); }
+.wb__r.past .wb__p, .wb__r.past .wb__k { opacity: 0; }
+@media (max-width: 760px) {
+  .wb__h { height: 9vw; gap: 8px; }
+  .wb__t { font-size: 9.4vw; }
+  .wb__p { margin-top: 1vw; font-size: 13px; }
+  .wb__k { display: none; }
+  .wb__xi { grid-template-columns: 1fr 1fr; gap: 10px; height: 52vw; padding-bottom: 10px; }
+  .wb__xi img:nth-child(3) { display: none; }
+  .wb__r.on .wb__x { height: calc(52vw + 10px); }
+  .wb__r.past .wb__h { height: 2.2vw; }
+}
+
+/* ── C: 이어지는 색인 ── */
+.wc { display: grid; grid-template-columns: 1fr 26%; gap: var(--cg); align-items: end; padding: 28px 0; border-top: var(--rb); border-bottom: var(--rb); }
+.wc__p { margin: 0; font: 500 4.5vw/1.14 var(--disp); letter-spacing: -0.035em; }
+.wc__a--s { font: 400 1.08em/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.015em; }
+.wc__a span { paint-order: stroke fill; -webkit-text-stroke: .16em transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(var(--accent), var(--accent)) 0 60% / 0% 78% no-repeat; transition: background-size .7s var(--ease-io), -webkit-text-stroke-color .2s ease .45s; }
+.wc__a.on span { background-size: 100% 78%; -webkit-text-stroke-color: var(--accent); }
+.wc__p i { font-style: normal; font-weight: 300; color: var(--mute); margin: 0 .18em; }
+.wc__p sup { font: 500 .26em/1 var(--disp); letter-spacing: 0; vertical-align: 1.9em; margin-left: .15em; }
+.wc__f { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: var(--card); }
+.wc__f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .75s var(--ease-io); }
+.wc__f img.past { clip-path: inset(0); }
+.wc__f img.on { clip-path: inset(0); z-index: 1; }
+@media (max-width: 760px) {
+  .wc { grid-template-columns: 1fr; gap: 18px; }
+  .wc__p { font-size: 8.4vw; line-height: 1.14; }
+  .wc__f { order: -1; width: 46%; margin-left: auto; }
+}
+
+/* 움직임 줄이기 */
+.wt--still *, .wt--still *::before { transition: none !important; }
+.wt--still .wa__t { transform: none; }
+.wt--still .wt-k::before { transform: none; }
+.wt--still .wt-k span { -webkit-text-stroke-color: var(--accent); }
+.wt--still .wt__pin { position: static; height: auto; padding: var(--sp-l, 120px) 0; }
+.wt--still .wc__a span { background-size: 100% 78%; }

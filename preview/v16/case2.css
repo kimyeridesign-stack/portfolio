@@ -2,7 +2,7 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: color-mix(in srgb, var(--ink) 45%, transparent); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -396,3 +396,33 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 섹션 목록 글자: 홈 키워드와 같은 Instrument Serif로 크게(예리 12/03 "타이포그래피가 돋보이게", 안 A) */
 .c3-toc a { font-family: "Instrument Serif", Georgia, serif; font-size: calc(24 * var(--tu)); line-height: 1.1; letter-spacing: 0; font-weight: 400; }
 .c3-toc a.is-on { -webkit-text-stroke: .22em var(--accent); }
+/* ── 12/03 비주얼 점검 반영(예리 "일단 다 먼저 돌려봐") ──
+   1) 제목: 표지처럼 줄마다 글자 뒤 민트 블록(직각), 한 단계 크게
+   2) Next: 알약 → 표지 같은 직각 바(민트 바탕·검정 글자·Inter), 정보표와 같은 폭
+   4) 섹션 제목 밑줄 2px 검정
+   7) 정보표·Next를 단 폭 끝까지(오른쪽 끝선 맞춤) */
+.c3-side .c2-title { font-size: 16.4cqi; line-height: .94; letter-spacing: -0.045em; }
+.c3-side .c2-title span { display: table; padding: .04em .06em 0 0; background: var(--accent); }
+.c3-side .c2-facts { width: 100%; }
+.c3-next { display: flex; width: 100%; gap: 0; align-items: center; justify-content: space-between; height: max(48px, 13.6cqi); padding: 0 4.46cqi 0 4.46cqi; background: var(--accent); color: var(--ink); border-radius: 0; flex-wrap: nowrap; }
+.c3-next__t, .c3-next__a { height: auto; width: auto; padding: 0; background: none; border-radius: 0; }
+.c3-next__t { font-family: var(--disp); font-size: max(18px, 6.7cqi); font-weight: 500; letter-spacing: -0.02em; }
+.c3-next__a { width: max(22px, 6.7cqi); height: max(22px, 6.7cqi); }
+.c3-next__a svg { width: 100%; height: 100%; }
+.c3-next--end { display: none; }
+.cf-h .c2-h { border-bottom: 2px solid var(--ink); }
+@media (max-width: 760px) {
+  .c3-side .c2-title { font-size: min(16.4cqi, 72px); }
+  .c3-next--side { display: none; }
+  .c3-next--end { display: flex; margin-top: var(--sp-l); }
+}
+.c3-side .c2-facts .nw { white-space: normal; }
+/* 글자 크기 8단계(v16.css :root --t-*): 12 라벨 / 14 작은 글 / 16 본문 / 20 부제 / 24 소제목 + 큰 표시 글자 */
+.c3-side .c2-facts li > span, .c3-sum .c2-lab, .cf-lab, .cf-wc__h, .cf-cv b { font-size: var(--t-xs); }
+.cf-t p, .cf-3 p, .cf-wc p, .cf-cv li > span:last-child { font-size: var(--t-s); }
+.c3-side .c2-facts li, .c3-sum p, .cf-desc, .cf-3__h { font-size: var(--t-m); }
+.c3-side .c2-kor { font-size: var(--t-l); }
+.cf-h .c2-h, .c3-toc a { font-size: var(--t-xl); }
+.c3-next__t { font-size: max(var(--t-xl), 6.2cqi); }
+.c3-side__in > .c3-next, .c3-side__in > .c3-toc:not([hidden]) + .c3-next { padding-top: 0; padding-bottom: 0; margin-top: auto; }
+.c3-side__in > .c3-toc { margin-bottom: max(24px, 5.36cqi); }
