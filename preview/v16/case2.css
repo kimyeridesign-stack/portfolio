@@ -2,7 +2,7 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; --media-r: 0; --ink2: color-mix(in srgb, var(--ink) 80%, var(--bg)); --line2: color-mix(in srgb, var(--ink) 45%, transparent); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: color-mix(in srgb, var(--ink) 45%, transparent); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -339,9 +339,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-sum { margin-top: 6.25cqi; }
 .c3-sum .c2-lab { margin: 0 0 2.23cqi; font-size: max(10px, 2.68cqi); font-weight: 700; letter-spacing: 0.06em; }
 .c3-sum p { font-size: max(13px, 3.35cqi); line-height: 1.6; color: var(--ink); }
-.c3-next { gap: 1.34cqi; color: var(--bg); }
-.c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--ink); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
-.c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--ink); }
+.c3-next { gap: 1.34cqi; color: var(--ink); }
+.c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
+.c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
 .c3-next__a svg { width: 55%; height: 55%; }
 /* 오른쪽 섹션 머리: 이름(28 Bold) → 9 → 실선 1px → 24 → 글(15, 폭 1006) */
 .cf-h .c2-h { padding: 0 0 max(8px, .67cqi); border-bottom: 1px solid var(--ink); font-size: max(20px, 2.09cqi); font-weight: 600; line-height: 1.29; }
