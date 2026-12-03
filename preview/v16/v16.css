@@ -1251,3 +1251,16 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .acc__name, .bye__tel, .wk__t { font-size: var(--t-l); }
 .wk__y, .wk__k { font-size: var(--t-s); }
 .ab1__h { font-size: var(--t-xl); }
+/* ===== 하단 메뉴 다시 잡기(12/03 예리 "너무 못생겨졌어, 레퍼 보고 다시") ===== */
+/* B안: 편집 디자인의 하단 쪽번호 줄(L+L·Koto 레퍼). 떠 있는 검정 덩어리 대신 여백선 사이 전체 폭, 위에 굵은 검정 선 하나, 미색 바탕. 글자 14px로 작게, 이름 왼쪽·메뉴 가운데·CONTACT 오른쪽 끝 민트 칸 */
+.dock { left: var(--gut); right: var(--gut); bottom: 0; transform: none; max-width: none; height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; gap: 0; background: var(--bg); border-top: var(--rule-b); display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+.dock.dock--off { transform: translateY(100%); }
+.dock__p { background: none; box-shadow: none; padding: 0; color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+.dock__logo { padding: 0 16px; font: 600 14px/1 var(--disp); letter-spacing: -0.02em; display: flex; align-items: center; }
+.dock__p a { padding: 0 14px; font: 500 14px/1 var(--disp); letter-spacing: -0.01em; }
+.dock__p a:hover { color: var(--ink); }
+.dock__p a::after { left: 14px; right: 14px; width: auto; height: 2px; margin: 0; bottom: 10px; border-radius: 0; background: var(--ink); opacity: 1; transform: scaleX(0); transform-origin: 0 50%; }
+.dock__p a.is-on::after, .dock__p a:hover::after { transform: none; }
+.dock__cta { justify-self: end; padding: 0 22px; border-radius: 0; font: 600 14px/1 var(--disp); letter-spacing: 0.04em; background: var(--accent); color: var(--ink); }
+.dock__cta:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 760px) { .dock { left: 16px; right: 16px; height: calc(48px + env(safe-area-inset-bottom)); } .dock__logo { padding: 0 4px; } .dock__p a { padding: 0 9px; } .dock__p a::after { left: 9px; right: 9px; } .dock__cta { padding: 0 14px; font-size: 13px; } }
