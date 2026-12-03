@@ -11,7 +11,7 @@
   --stage: #d9d9d5;    /* 3D 무대 바탕 */
   --accent: #00F5A1;   /* 민트: 글자색으로 쓰지 않고 글자 뒤 블록·버튼 바탕으로만 */
   --chev: #3a3a3a;
-  --gut: clamp(22px, 6.5vw, 132px);   /* 양옆 여백 넉넉하게(예리 12/03): 1440→94px, 1920→125px */
+  --gut: clamp(22px, 5.625vw, 132px);   /* 양옆 여백은 피그마 표지 비율(1920에 108px)에 맞춤(예리 12/03): 1440→81px, 1920→108px */
   --r: 14px;
   --cg: 24px;
   --lab: 124px;
@@ -672,10 +672,13 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .wk { --ch: clamp(300px, 50vh, 580px); --cw: calc(var(--ch) * 0.75); position: relative; }
 .wk__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: flex; align-items: center; }
 .wk__in { width: 100%; }
-.wk__head { margin: 0 var(--gut); border-bottom: 2px solid var(--ink); display: flex; }
-.wk__ttl { margin: 0 0 0 0; padding: 0 .12em 0 .04em; background: var(--accent); font-family: "Inter", var(--sans); font-weight: 400; font-size: clamp(84px, 11vw, 210px); line-height: .76; letter-spacing: -0.03em; height: .76em; display: flex; align-items: flex-end; }
-.wk__ttl { overflow: visible; }
-.wk__rail { overflow: hidden; overflow: clip; padding-top: clamp(18px, 2.6vh, 28px); }
+.wk__c--ty .wk__ttl { margin: 0; display: flex; align-items: flex-start; padding: 7% 8%; background: var(--accent); font-family: var(--disp); font-weight: 500; font-size: calc(var(--cw) * 0.43); line-height: .84; letter-spacing: -0.045em; text-transform: uppercase; color: var(--ink); clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease-io); }
+.wk__ttl span { display: block; opacity: 0; transform: translateY(18%); transition: opacity .5s ease .45s, transform .7s var(--ease-io) .45s; }
+a.wk__c { opacity: 0; transform: translateY(32px); transition: opacity .6s ease calc(.3s + var(--i) * .09s), transform .8s var(--ease-io) calc(.3s + var(--i) * .09s); }
+.wk.in .wk__ttl { clip-path: inset(0); }
+.wk.in .wk__ttl span, .wk.in a.wk__c { opacity: 1; transform: none; }
+.wk--still .wk__ttl, .wk--still .wk__ttl span, .wk--still a.wk__c { transition: none; }
+.wk__rail { overflow: hidden; overflow: clip; }
 .wk__track { display: flex; align-items: flex-start; gap: var(--cg); padding: 0 var(--gut) 8px; width: max-content; will-change: transform; }
 .wk__c { flex: none; display: block; width: var(--cw); color: var(--ink); }
 .wk__im { position: relative; display: block; height: var(--ch); overflow: hidden; background: var(--card); margin: 0; }
@@ -693,7 +696,6 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 760px) {
   .wk { --ch: 96vw; --cw: 72vw; padding: 88px 0 96px; }
   .wk__pin { position: static; height: auto; display: block; overflow: visible; }
-  .wk__ttl { font-size: 30vw; }
   .wk__rail { overflow: visible; }
   .wk__track { width: auto; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; overscroll-behavior-x: contain; }
   .wk__track::-webkit-scrollbar { display: none; }
