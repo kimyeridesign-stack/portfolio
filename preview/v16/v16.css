@@ -959,7 +959,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 /* 표지 */
 /* 표지 그리드(12/03): 바깥 좌우는 사이트 공통 여백(--gut)에 붙인다. 왼쪽 묶음(Design·소개 글)은 왼쪽 여백선, 오른쪽 묶음(Portfolio·이름·민트 칸·버튼)은 오른쪽 여백선 기준.
    --u = 피그마 1px. 폭이 모자라면 폭 기준(1709 = 본문 폭), 높이가 모자라면 높이 기준으로 줄고 가운데 계단 간격만 벌어진다 */
-.cover.cv { --cw: calc(100vw - var(--gut) * 2); --u: min(calc(var(--cw) / 1709), calc((100svh - 126px) / 840)); --p: 0; padding: 0; display: block; font-family: "Inter", var(--sans); color: var(--ink); }
+.cover.cv { --cw: calc(100vw - var(--gut) * 2); --u: min(calc(var(--cw) / 1709), calc((100svh - 210px) / 840)); --p: 0; padding: 0; display: block; font-family: "Inter", var(--sans); color: var(--ink); }
 .cv__frame { position: absolute; inset: 16px; border: 1px solid var(--ink); pointer-events: none; }
 .cv__strip { position: absolute; left: 16px; right: 16px; top: 16px; height: 46px; padding: 0 calc(var(--gut) - 16px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; z-index: 2; }
 .cv__strip span { display: flex; gap: clamp(18px, 2.4vw, 44px); }
@@ -1176,3 +1176,13 @@ html.lenis { scroll-behavior: auto !important; }
 /* (12/03 예리) 키워드 민트는 Brand Campaign처럼 글자에 딱 붙게, 왼쪽 정렬. 남는 폭은 줄 끝 큰 글자를 오른쪽 끝으로 */
 .hi--k .hi__k { flex: none; justify-content: flex-start; }
 .hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: auto; }
+/* (12/03 예리) 소개 전체 왼쪽 정렬: 단어 간격 같게 이어 붙이고 오른쪽 끝은 자연스럽게 */
+.hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: 0; }
+.hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: flex-start; }
+/* (12/03) 넓고 낮은 화면에서 표지 판이 화면 폭으로 늘어나 g·P가 겹치던 것: 판 폭을 --u 비율(1709u)로 묶고 가운데 */
+@media (min-width: 761px) { .cv__stage { right: auto; width: calc(1709 * var(--u)); left: 50%; transform: translateX(-50%); } }
+/* (12/03 예리 "여기 너무 커져서 버튼이 애매") 민트 세 줄 칸을 낮추고, 버튼과 사이를 더 띄워 버튼이 네 번째 줄처럼 안 보이게 */
+@media (min-width: 761px) {
+  .cv__lines li { height: calc(56 * var(--u)); font-size: max(12px, calc(21 * var(--u))); }
+  .cv__cta { top: calc(547 * var(--u) + 168 * var(--u) + 40 * var(--u)); height: calc(60 * var(--u)); }
+}
