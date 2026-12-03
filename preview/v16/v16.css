@@ -969,14 +969,14 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__blk { background: var(--accent); transform-origin: 0 50%; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(0); transition: transform 1s var(--ease-io); }
 .cv.is-in .cv__blk { transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(1); }
 .cv.is-set .cv__blk { transition: none; }
-.cv__blk--a { --dx: -220; left: 0; top: calc(8 * var(--u)); width: calc(1044 * var(--u)); height: calc(267 * var(--u)); }
-.cv__blk--b { --dx: 220; left: var(--lb); top: calc(275 * var(--u)); width: calc(1287 * var(--u)); height: calc(272 * var(--u)); transition-delay: .12s; }
+.cv__blk--a { --dx: 0; left: 0; top: calc(8 * var(--u)); width: calc(1044 * var(--u)); height: calc(267 * var(--u)); }
+.cv__blk--b { --dx: 0; left: var(--lb); top: calc(275 * var(--u)); width: calc(1287 * var(--u)); height: calc(272 * var(--u)); transition-delay: .12s; }
 .cv__rule { height: max(1px, calc(2 * var(--u))); background: var(--ink); right: 0; }
 .cv__rule--1 { left: 0; top: calc(274 * var(--u)); }
 .cv__rule--2 { left: var(--lb); top: calc(546 * var(--u)); }
 .cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
-.cv__w--1 { --dx: -220; left: calc(-40 * var(--u)); top: calc(-48 * var(--u)); }
-.cv__w--2 { --dx: 220; left: calc(var(--lb) - 40 * var(--u)); top: calc(224 * var(--u)); }
+.cv__w--1 { --dx: 0; left: calc(-40 * var(--u)); top: calc(-48 * var(--u)); }
+.cv__w--2 { --dx: 0; left: calc(var(--lb) - 40 * var(--u)); top: calc(224 * var(--u)); }
 .cv__name { left: var(--lc); top: 0; font-size: calc(56 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
 .cv__name span { display: block; width: calc(637 * var(--u)); padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed rgba(17, 17, 17, .45); }
 .cv__contact { left: var(--lc); top: calc(150 * var(--u)); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
