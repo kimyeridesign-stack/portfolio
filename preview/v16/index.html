@@ -8,13 +8,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
-<link rel="stylesheet" href="v16.css?v=103">
+<link rel="stylesheet" href="v16.css?v=104">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>Kim Yeri — Design Portfolio</title>
 </head>
 <body class="has-cover">
 <main id="top">
+  <div class="cvpin">
   <header class="cover cv">
+    <div class="cv__fill" aria-hidden="true"></div>
     <div class="cv__frame" aria-hidden="true"></div>
     <nav class="cv__strip"><a href="#top">DESIGNER&nbsp; /&nbsp; KIM YERI</a><span><a href="#work">WORKS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></span></nav>
     <div class="cv__stage">
@@ -32,13 +34,14 @@
       <a class="cv__cta" href="#work"><span>View Portfolio</span><i aria-hidden="true">↗</i></a>
     </div>
   </header>
+  </div>
 
     <section class="wk" id="work" data-wk></section>
 
 
   <section class="about" id="about">
     <div class="ab1">
-      <p class="hi rv"><span class="hi__l"><span>Hi</span><img class="hi__pic" src="img/about/hi.webp?v=2" width="510" height="510" alt="김예리 프로필 사진" loading="lazy"><span class="hi__w">I&rsquo;m Yeri.<span class="hi__tag hi__tag--a">Kim Yeri</span></span></span><span class="hi__l hi__l--r"><span>Digital &amp;</span></span><span class="hi__l hi__l--r"><span class="hi__w">Brand Designer<span class="hi__tag hi__tag--b">9년차</span></span></span></p>
+      <p class="hi rv" aria-label="Hi I&rsquo;m Yeri. Digital &amp; Brand Designer"><span class="hi__l"><span class="hi__t">Hi</span><i class="hi__s hi__s--o" aria-hidden="true"></i><span class="hi__t hi__w">I&rsquo;m Yeri.<span class="hi__tag hi__tag--a">Kim Yeri</span></span><i class="hi__s hi__s--d" aria-hidden="true"></i></span><span class="hi__l"><i class="hi__s hi__s--bar" aria-hidden="true"></i><span class="hi__t">Digital &amp;</span></span><span class="hi__l hi__l--r"><span class="hi__t hi__w">Brand Designer<span class="hi__tag hi__tag--b">9년차</span></span></span></p>
     </div>
     <div class="about__grid">
       <div class="ab1__txt rv">
@@ -93,10 +96,25 @@ function fit(){h.style.fontSize='';var w=h.clientWidth,lw=l.scrollWidth,f=parseF
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();
 </script>
 <script>
-/* 표지: 처음에 민트 블록이 열린다. 스크롤 미끄러짐은 뺐다(예리 12/03, --dx 0) */
-(function(){var c=document.querySelector('.cv');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var raf=0;function f(){raf=0;var p=Math.max(0,Math.min(1,scrollY/(c.offsetHeight||innerHeight)));c.style.setProperty('--p',p.toFixed(4));}
-addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},1400);})();
+/* 표지(예리 12/03 "민트 안"): 처음엔 민트 블록이 열리고, 스크롤하면 Portfolio 뒤 민트가 테두리 안쪽 끝까지 커져 한 장이 된 뒤 표지가 통째로 넘어간다. 글자는 안 움직인다 */
+(function(){var c=document.querySelector('.cover.cv'),w=document.querySelector('.cvpin'),f=c&&c.querySelector('.cv__fill'),bb=c&&c.querySelector('.cv__blk--b');if(!c)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search),M=matchMedia('(max-width: 760px)');
+if(RM){c.classList.add('is-in','is-set');return;}
+requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},1400);
+if(!w||!f||!bb)return;w.classList.add('cvpin--on');
+var r0=null,raf=0;
+function measure(){f.style.cssText='';if(M.matches){r0=null;return;}var C=c.getBoundingClientRect(),B=bb.getBoundingClientRect(),W=bb.offsetWidth,H=bb.offsetHeight;
+/* 블록은 처음에 scaleX(0)이라 놓인 자리(offset)로 잰다 */var s=c.querySelector('.cv__stage').getBoundingClientRect();
+r0={l:s.left-C.left+bb.offsetLeft,t:s.top-C.top+bb.offsetTop,w:W,h:H,cw:C.width,ch:C.height};frame();}
+function frame(){raf=0;if(!r0)return;var span=w.offsetHeight-c.offsetHeight,p=span>0?Math.max(0,Math.min(1,scrollY/span)):0;p=p*p*(3-2*p);
+var L=function(a,b){return a+(b-a)*p},l=L(r0.l,17),t=L(r0.t,63),wd=L(r0.w,r0.cw-34),ht=L(r0.h,r0.ch-80);
+f.style.opacity=p>0?1:0;f.style.transform='translate('+l.toFixed(1)+'px,'+t.toFixed(1)+'px)';f.style.width=wd.toFixed(1)+'px';f.style.height=ht.toFixed(1)+'px';}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{passive:true});addEventListener('resize',measure);addEventListener('load',measure);document.fonts&&document.fonts.ready.then(measure);measure();})();
+</script>
+<script>
+/* 소개 조형: 원이 스크롤에 맞춰 구른다 */
+(function(){var o=document.querySelector('.hi__s--o');if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search))return;var raf=0;
+addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;o.style.setProperty('--rot',((innerHeight-r.top)*0.28).toFixed(1)+'deg');});},{passive:true});})();
 </script>
 <script src="wk3d.js?v=18"></script>
 </body>

@@ -1098,3 +1098,39 @@ html.lenis { scroll-behavior: auto !important; }
 .cv__list .acc__q { padding-left: calc((100% - var(--cg) * 11) / 12 * 3 + var(--cg) * 3); }
 .cv__list .acc__pad { padding-left: calc((100% - var(--cg) * 11) / 12 * 3 + var(--cg) * 3); }
 @media (max-width: 760px) { .cv__h { min-height: 0; padding: 22px 0; } .cv__list .acc__q, .cv__list .acc__pad { padding-left: 0; } }
+
+/* ===== 표지 민트 채움(예리 12/03): PC에서만 표지를 잠깐 붙잡고(화면 0.55장) 민트 면이 틀 안을 채운다 ===== */
+.cv__fill { position: absolute; left: 0; top: 0; width: 0; height: 0; background: var(--accent); opacity: 0; pointer-events: none; will-change: transform, width, height; }
+@media (min-width: 761px) { .cvpin--on { height: calc(100svh + 55vh); min-height: calc(560px + 55vh); } .cvpin--on .cover.cv { position: sticky; top: 0; } }
+.cvpin ~ * { position: relative; z-index: 1; background: var(--bg); }
+
+/* ===== 소개 큰 글자에 조형(예리 12/03 "얼굴을 빼고 조형을 넣든 해서", "조금 더 화려하게 애니메이션"): 사진 대신 대문자 높이의 원·반원·민트 막대. 줄은 아래에서 올라오고, 막대는 표지 블록처럼 닦이며 열리고, 원은 스크롤에 맞춰 구른다 ===== */
+.hi__l { gap: .12em; align-items: baseline; }
+.hi__s { display: block; flex: none; height: .727em; align-self: baseline; }
+.hi__s--o { width: .727em; border-radius: 50%; background: conic-gradient(var(--ink) 0 25%, var(--accent) 0); transform: rotate(var(--rot, 0deg)); }
+.hi__s--d { width: .3635em; margin-left: auto; border-radius: 0 999px 999px 0; background: var(--ink); transform-origin: 0 50%; }
+.hi__s--bar { flex: 1; margin-right: .06em; background: var(--accent); transform-origin: 0 50%; }
+.hi.rv { opacity: 1; transition: none; }
+.hi__t, .hi__s--o, .hi__s--d { transition: transform .9s var(--ease-io), clip-path .9s var(--ease-io); }
+.hi__s--bar { transition: transform 1s var(--ease-io) .25s; }
+.hi__tag { transition: transform .5s cubic-bezier(.3, 1.5, .5, 1) .95s; }
+.hi__l:nth-child(2) .hi__t { transition-delay: .1s; } .hi__l:nth-child(3) .hi__t { transition-delay: .2s; }
+.hi__s--o { transition-delay: .15s; } .hi__s--d { transition-delay: .3s; }
+.hi.rv:not(.in) .hi__t { transform: translateY(.55em); clip-path: inset(0 0 100% 0); }
+.hi.rv .hi__t { clip-path: inset(-.3em -.3em -.3em -.3em); }
+.hi.rv:not(.in) .hi__s--o { transform: scale(0) rotate(-180deg); }
+.hi.rv:not(.in) .hi__s--d { transform: scaleX(0); }
+.hi.rv:not(.in) .hi__s--bar { transform: scaleX(0); }
+.hi.rv:not(.in) .hi__tag--a { transform: scale(0) rotate(-40deg); }
+.hi.rv:not(.in) .hi__tag--b { transform: scale(0) rotate(40deg); }
+@media (prefers-reduced-motion: reduce) { .hi__t, .hi__s, .hi__tag { transition: none !important; } .hi.rv:not(.in) .hi__t { transform: none; clip-path: none; } .hi.rv:not(.in) .hi__s, .hi.rv:not(.in) .hi__tag--a { transform: none; } .hi.rv:not(.in) .hi__tag--a { transform: rotate(-7deg); } .hi.rv:not(.in) .hi__tag--b { transform: rotate(6deg); } }
+
+/* ===== 표지 글자와 민트 면 맞춤(예리 12/03 "민트 그리드랑 글자 정렬이 안 맞아"): 잰 값 기준. 글자 잉크 왼쪽 끝 = 민트 왼쪽 끝, 오른쪽 끝 = 민트 오른쪽 끝, 대문자 윗선 = 민트 윗선, 기준선은 아래 선에서 11u 위 ===== */
+.cv__stage { --lb: calc(100% - 1277 * var(--u)); }
+.cv__w--1 { left: calc(-27.7 * var(--u)); top: calc(-43 * var(--u)); }
+.cv__w--2 { left: calc(var(--lb) - 27.7 * var(--u)); top: calc(229 * var(--u)); }
+.cv__blk--a { top: calc(3 * var(--u)); width: calc(1056.4 * var(--u)); height: calc(272 * var(--u)); }
+.cv__blk--b { width: calc(1277 * var(--u)); }
+@media (max-width: 760px) { .cv__w--1, .cv__w--2 { left: auto; top: auto; } }
+.hi.rv.in .hi__s--o { transition: transform .5s cubic-bezier(.2,.6,.2,1); }
+.hi__s--o { margin: 0 .03em; }
