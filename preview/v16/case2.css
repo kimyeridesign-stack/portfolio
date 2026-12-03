@@ -2,18 +2,18 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; --media-r: 0; } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: color-mix(in srgb, var(--ink) 45%, transparent); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
 /* 머리: 제목 1번 칸, 정보표는 About 정보표처럼 7번 칸에 */
 .c2-top { padding-top: var(--sp-l); grid-template-rows: auto auto; }
 .c2-title { grid-column: 1 / span 6; grid-row: 1; margin: 0; font-family: var(--disp); font-weight: 500; font-size: var(--fs-d2); line-height: 1; letter-spacing: -0.03em; }
-.c2-kor { grid-column: 1 / span 6; grid-row: 2; align-self: start; margin: var(--sp-s) 0 0; font-size: var(--fs-h3); line-height: 1.25; font-weight: 400; color: #bdbdbd; letter-spacing: -0.02em; }
+.c2-kor { grid-column: 1 / span 6; grid-row: 2; align-self: start; margin: var(--sp-s) 0 0; font-size: var(--fs-h3); line-height: 1.25; font-weight: 400; color: var(--ink2); letter-spacing: -0.02em; }
 .c2-facts { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: end; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .c2-facts li { display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid var(--line); font-size: var(--fs-b2); padding: 10px 0; }
 .c2-facts li > span { color: var(--mute); width: var(--lab); flex: 0 0 auto; font-size: var(--fs-m); letter-spacing: 0.04em; }
-.c2-facts b { font-weight: 500; line-height: 1.5; color: #f2f2f2; }
+.c2-facts b { font-weight: 500; line-height: 1.5; color: var(--ink2); }
 .c2-facts .nw { white-space: nowrap; }
 
 /* 대표 이미지 · 리드 */
@@ -21,14 +21,14 @@
 .c2-hero .c2-rows { margin-top: 0; }
 .c2-lead { margin-top: var(--sp-xl); }
 .c2-lead p { grid-column: 7 / -1; margin: 0; }
-.c2-lead__p { font-size: var(--fs-h3); line-height: 1.5; letter-spacing: -0.02em; font-weight: 500; color: #fff; }
-.c2-lead__r { margin-top: var(--sp-s) !important; font-size: var(--fs-b1); line-height: 1.7; color: #bdbdbd; }
+.c2-lead__p { font-size: var(--fs-h3); line-height: 1.5; letter-spacing: -0.02em; font-weight: 500; color: var(--ink); }
+.c2-lead__r { margin-top: var(--sp-s) !important; font-size: var(--fs-b1); line-height: 1.7; color: var(--ink2); }
 
 /* 섹션: 이름 1번 칸, 설명 7번 칸(윗선 맞춤) */
 .c2-sec { margin-top: var(--sp-xl); }
 .c2-sh { align-items: start; }
 .c2-h { grid-column: 1 / span 6; margin: 0; font-family: var(--disp); font-weight: 500; font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; }
-.c2-desc { grid-column: 7 / -1; margin: 0; max-width: 56ch; font-size: var(--fs-b2); line-height: 1.75; color: #d0d0d0; }
+.c2-desc { grid-column: 7 / -1; margin: 0; max-width: 56ch; font-size: var(--fs-b2); line-height: 1.75; color: var(--ink2); }
 
 /* 글 단: 7~9 / 10~12 */
 .c2-text { margin-top: var(--sp-l); }
@@ -36,9 +36,9 @@
 .c2-col--wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--cg); }
 .c2-col--wide .c2-lab { grid-column: 1 / -1; }
 .c2-lab { margin: 0 0 14px; font-size: var(--fs-m); font-weight: 500; letter-spacing: 0.04em; color: var(--mute); }
-.c2-col p { margin: 0 0 14px; font-size: var(--fs-b2); line-height: 1.75; color: #d0d0d0; }
-.c2-core { list-style: none; margin: 0; padding: 0; font-size: var(--fs-b2); line-height: 1.75; color: #d0d0d0; }
-.c2-core b { font-weight: 600; color: #fff; }
+.c2-col p { margin: 0 0 14px; font-size: var(--fs-b2); line-height: 1.75; color: var(--ink2); }
+.c2-core { list-style: none; margin: 0; padding: 0; font-size: var(--fs-b2); line-height: 1.75; color: var(--ink2); }
+.c2-core b { font-weight: 600; color: var(--ink); }
 .c2-display { margin: var(--sp-l) 0 0; padding: 0 var(--gut); font-family: var(--disp); font-weight: 500; font-size: var(--fs-d2); line-height: 1; letter-spacing: -0.03em; }
 
 /* 이미지 행: 전체 / 2 / 3 / 4, 간격은 --cg 한 값, 모서리 --r, 판·테두리 없음 */
@@ -92,7 +92,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 다음 프로젝트 카드(유지) */
 [data-cv2] .next { margin: var(--sp-xl) var(--gut) var(--sp-l); padding: 0; height: min(78vh, 760px); display: grid; place-items: center; border-top: 0; border-radius: var(--r); }
 [data-cv2] .next .say { font-family: var(--disp); font-weight: 500; font-size: var(--fs-d2); line-height: 1; }
-[data-cv2] .next .say i { font-family: var(--sans); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; margin-top: var(--sp-s); color: #e6e6e6; }
+[data-cv2] .next .say i { font-family: var(--sans); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; margin-top: var(--sp-s); color: var(--sec); }
 [data-cv2] .next__bg { clip-path: inset(0 round var(--r)); opacity: 1; transition: none; }
 [data-cv2] .next__bg img { filter: brightness(.42) saturate(.95); transform: scale(1.04); transition: transform var(--dur-l) var(--ease); }
 @media (hover: hover) { [data-cv2] .next:hover .next__bg { clip-path: inset(0 round var(--r)); } [data-cv2] .next:hover .next__bg img { transform: none; } }
@@ -143,8 +143,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-side .c2-facts li > span { width: 37%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
 .c3-side .c2-facts b { flex: 1 1 0; min-width: 0; font-weight: 400; line-height: 1.6; }
 .c3-sum { margin-top: clamp(18px, 1.8vw, 28px); }
-.c3-sum .c2-lab { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #fff; }
-.c3-sum p { margin: 0; font-size: 14px; line-height: 1.75; color: #cfcfcf; }
+.c3-sum .c2-lab { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.c3-sum p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink2); }
 
 /* Next project: 피그마 알약 + 동그란 화살표, 색은 v16 크림 */
 .c3-next { display: inline-flex; align-items: center; gap: 6px; color: #111; text-decoration: none; flex-wrap: wrap; }
@@ -211,15 +211,15 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-hero + .cf-sec { margin-top: max(48px, 5.07cqi); }
 .cf-sub { margin-top: max(72px, 11.94cqi); }
 .cf-h .c2-h { padding: 0 0 max(10px, .75cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-h3); }
-.cf-desc { width: 75.1%; margin: max(18px, 1.79cqi) 0 0; font-size: var(--fs-b2); line-height: 1.75; color: #d0d0d0; }
+.cf-desc { width: 75.1%; margin: max(18px, 1.79cqi) 0 0; font-size: var(--fs-b2); line-height: 1.75; color: var(--ink2); }
 .cf-h + .cf-rows, .cf-desc + .cf-rows, .cf-h + .cf-rb, .cf-h + .cf-mas { margin-top: max(20px, 2.39cqi); }
 .cf-rows { display: flex; flex-direction: column; gap: 0; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }
 
 /* 라벨 + 점선(피그마 label·dotted) */
-.cf-lab { margin: 0 0 max(14px, 1.5cqi); padding-bottom: max(8px, .67cqi); border-bottom: 1px dotted rgba(255,255,255,.4); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: #fff; }
-.cf-t p { margin: 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+.cf-lab { margin: 0 0 max(14px, 1.5cqi); padding-bottom: max(8px, .67cqi); border-bottom: 1px dotted var(--line2); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.cf-t p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
 
 /* REBRANDING: 434 | 45 | 412 | 36 | 412 */
 .cf-rb { display: grid; grid-template-columns: 32.43% 3.38% 30.75% 2.7% 30.75%; align-items: start; }
@@ -238,14 +238,14 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-cv { list-style: none; margin: 0; padding: 0 0 0 2.75%; display: flex; }
 .cf-cv li { flex: none; width: 35.17%; text-align: center; }
 .cf-cv li + li { margin-left: -5.5%; }
-.cf-cv__o { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-top: max(4px, .4cqi); border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
-.cf-cv b { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #fff; }
-.cf-cv li > span:last-child { display: block; margin-top: max(10px, 1.2cqi); font-size: 13px; color: #d0d0d0; }
+.cf-cv__o { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-top: max(4px, .4cqi); border: 1px solid var(--line2); border-radius: 50%; }
+.cf-cv b { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.cf-cv li > span:last-child { display: block; margin-top: max(10px, 1.2cqi); font-size: 13px; color: var(--ink2); }
 
 /* BRAND PHOTOGRAPHY: 글 세 칸(435, 간격 18) → 큰 문장 → 사진 4·4·3(간격 16) */
 .cf-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.34%; margin-top: max(18px, 1.79cqi); }
-.cf-3__h { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #fff; }
-.cf-3 p { margin: 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+.cf-3__h { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.cf-3 p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
 .cf-display { margin: max(56px, 7.16cqi) 0 max(28px, 4.18cqi); font-family: var(--disp); font-weight: 500; font-size: clamp(40px, 6.2cqi, 88px); line-height: 1; letter-spacing: -0.03em; }
 
 /* PRODUCT PAGE: 세 기둥(396, 간격 32) */
@@ -275,8 +275,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-h + .cf-split, .cf-desc + .cf-split, .cf-h + .cf-femi, .cf-desc + .cf-femi { margin-top: max(20px, 2.39cqi); }
 /* 웰컴키트: 글 두 칸(420 · 간격 60, 라벨 아래 실선) → 3D 서랍(피그마 구조 판 자리) → 사진 두 줄 */
 .cf-wc { display: grid; grid-template-columns: 31.34% 31.34%; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }
-.cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: #fff; }
-.cf-wc p { margin: max(12px, 1.2cqi) 0 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+.cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.cf-wc p { margin: max(12px, 1.2cqi) 0 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
 .cf-kit { margin-top: max(48px, 4.78cqi); }
 .cf-kit + .cf-rows { margin-top: 1.194cqi; }
 [data-cv2] .cf-kit .kit.is-3d { height: 170vh; }
@@ -311,7 +311,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 삼성: 662 | 세로선 | 662. 왼쪽 팁 캐러셀은 가운데 폰 크기(약 250), 오른쪽 기사는 335 폭 730 높이 창 */
 .cf-sam { display: flex; align-items: center; margin-top: max(20px, 2.39cqi); }
 .cf-sam__l, .cf-sam__r { flex: 1 1 0; display: flex; justify-content: center; }
-.cf-sam__l .cf-car { width: 38%; flex: none; }
+.cf-sam__l .cf-car { width: 57.1%; flex: none; }   /* 피그마: 왼쪽 폰과 오른쪽 폰 높이 같게 */
 .cf-sam__r .c2-m { width: 50.6%; flex: none; }
 .cf-sam__d { width: 1px; align-self: stretch; margin: 2.2cqi 0; background: var(--line); }
 
@@ -321,3 +321,37 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-sam__l .cf-car, .cf-sam__r .c2-m { width: 70%; }
   .cf-mas .c2-m { width: 100%; }
 }
+
+/* ── 피그마 프로토타입 비율 그대로(12/03 예리 "안 비슷해! 다시 해봐") ──
+   1920 프레임: 왼쪽 단 448 | 간격 44 | 오른쪽 단 1340. 왼쪽 글자·선은 단 폭 448 기준(1 피그마px = 0.2232cqi),
+   오른쪽은 1340 기준(1 피그마px = 0.0746cqi). 색은 공통 변수만 쓴다 */
+.c3 { grid-template-columns: 24.45% 73.15%; column-gap: 2.4%; }
+.c3-side, .c3-main { grid-column: auto; }
+.c3-side { padding-right: 0; }
+@media (min-width: 1800px) { .c3-side, .c3-main { grid-column: auto; } }
+@media (min-width: 761px) and (max-width: 1100px) { .c3 { grid-template-columns: 34% 63.6%; } .c3-side, .c3-main { grid-column: auto; } }
+.c3-side .c2-title { font-size: 15.2cqi; line-height: 1; letter-spacing: -0.02em; }
+.c3-side .c2-kor { margin-top: 5.36cqi; font-size: max(16px, 5.8cqi); line-height: 1.46; font-weight: 400; color: var(--ink); }
+.c3-side .c2-facts { width: 91.07%; margin-top: 6.25cqi; border-top: 1px dotted var(--line2); }
+.c3-side .c2-facts li { min-height: 9.82cqi; padding: max(6px, 1.2cqi) 0; border-bottom: 1px dotted var(--line2); font-size: max(13px, 3.57cqi); }
+.c3-side .c2-facts li > span { width: 37.25%; font-size: max(10px, 2.68cqi); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.c3-side .c2-facts b { font-weight: 400; line-height: 1.5; color: var(--ink); }
+.c3-sum { margin-top: 6.25cqi; }
+.c3-sum .c2-lab { margin: 0 0 2.23cqi; font-size: max(10px, 2.68cqi); font-weight: 700; letter-spacing: 0.06em; }
+.c3-sum p { font-size: max(13px, 3.35cqi); line-height: 1.6; color: var(--ink); }
+.c3-next { gap: 1.34cqi; color: var(--ink); }
+.c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
+.c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
+.c3-next__a svg { width: 55%; height: 55%; }
+/* 오른쪽 섹션 머리: 이름(28 Bold) → 9 → 실선 1px → 24 → 글(15, 폭 1006) */
+.cf-h .c2-h { padding: 0 0 max(8px, .67cqi); border-bottom: 1px solid var(--ink); font-size: max(20px, 2.09cqi); font-weight: 600; line-height: 1.29; }
+.cf-desc { margin-top: max(16px, 1.79cqi); font-size: max(14px, 1.12cqi); line-height: 1.6; color: var(--ink); }
+/* 위 여백: 피그마 1080 화면에서 오른쪽 단은 위 100에서 시작, 제목은 그보다 조금 아래, Next는 아래에서 70 */
+@media (min-width: 761px) {
+  .c3 { --top: clamp(28px, 9.26vh, 100px); }
+  .c3-side { --top: inherit; padding: calc(var(--top) + 1.3vw) 0 clamp(28px, 6.5vh, 70px); }
+  .c3-side__in { min-height: calc(100vh - var(--top) - 1.3vw - clamp(28px, 6.5vh, 70px)); min-height: calc(100svh - var(--top) - 1.3vw - clamp(28px, 6.5vh, 70px)); }
+  .c3-main { padding-top: var(--top); }
+}
+/* 한 장짜리 줄은 세로로 긴 그림도 단 폭을 꽉 채운다(KT 다이어리 일러스트 보드, 피그마 전체폭) */
+.cf-row > .c2-m:only-child { flex: 1 1 100% !important; }
