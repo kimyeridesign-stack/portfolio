@@ -162,10 +162,14 @@
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
-    var PH = [[CF("ph1-1-hi"), CF("ph2-1"), CF("ph1-2"), CF("ph1-4-hi")], [CF("ph1-3"), CF("ph2-3-hi"), CF("ph3-3"), CF("ph3-1")]].map(function (r) { return r.map(function (s) { return i(s, 434, 543); }); });
+    /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
+    var CLG = [["ph1-1-hi", 2, 4, 11, 0, 3, 30], ["ph1-2", 40, -6, 12, 36, -3, 24], ["ph1-4-hi", 5, 30, 17, 66, 10, 30], ["ph2-1", 70, 4, 12, 4, 62, 28],
+      ["ph1-3", 24, 70, 14, 36, 66, 30], ["ph2-3-hi", 88, 16, 12, 74, 82, 22], ["ph3-3", 53, 72, 13, 34, 22, 20], ["ph3-1", 78, 54, 14, 70, 58, 26]];
+    /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 판 한가운데 두고 사진이 둘레에 흩어짐. 제목은 사진 위에 얹힘 */
+    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c) { return media(i(CF(c[0]), 434, 543)).replace('style="', 'style="--x:' + c[1] + ";--y:" + c[2] + ";--w:" + c[3] + ";--mx:" + c[4] + ";--my:" + c[5] + ";--mw:" + c[6] + ";"); }).join("") + "</div>";
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
-      '<p class="cf-display">' + esc(dsp) + "</p>" + frows(PH, 16));
+      PH);
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k), 530, PP[k - 1][1])); }).join("") + "</div>"; };
@@ -210,6 +214,12 @@
   html += nextBtn("c3-next--end");
   html = '<div class="c3">' + side + '<div class="c3-main">' + html + "</div></div>";
   cs.innerHTML = html;
+  /* 12/03 예리 "넥스트 프로젝트 2개 겹치는 거": 페이지 끝 큰 판이 화면에 들어오면 옆 단 Next 링크는 16px 아래로 내려가며 사라지고, 위로 올리면 돌아온다 */
+  (function () {
+    var big = cs.querySelector(".nxc"), small = cs.querySelector(".nx--side");
+    if (!big || !small || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { small.classList.toggle("is-away", es[0].isIntersecting); }, { threshold: 0 }).observe(big);
+  })();
 
   /* 주소의 #브랜드로 바로 */
   var tgt = location.hash && document.getElementById(location.hash.slice(1));
