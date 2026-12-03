@@ -1073,3 +1073,28 @@ html.lenis { scroll-behavior: auto !important; }
 .hi__tag { align-self: center; margin: 0 .5em; padding: .5em .95em .45em; border: 1px solid var(--ink); border-radius: 999px; font-size: clamp(9px, .085em, 14px); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
 /* 표지는 고정하지 않고 통째로 올라간다(예리 12/03: 다음 화면이 표지를 덮으며 올라오는 게 어색). 예전 3D 글자 표지 때의 sticky를 끈다 */
 .cover.cv { position: relative; }
+
+/* ===== 소개 큰 글자(예리 12/03 "괄호가 글자에 올라타야"): 첫 줄은 왼쪽으로 붙이고 둘째 줄은 오른쪽, 셋째 줄은 폭 가득. 알약 라벨은 민트 바탕으로 글자 위에 걸터앉는다 ===== */
+.hi__l { gap: .14em; }
+.hi__pic { align-self: baseline; }
+.hi__w { position: relative; display: inline-block; }
+.hi__tag { position: absolute; margin: 0; background: var(--accent); border: 0; font-size: clamp(7px, .11em, 20px); padding: .55em 1em .5em; z-index: 1; }
+.hi__tag--a { left: 26%; top: 6%; transform: rotate(-7deg); }
+.hi__tag--b { left: 33.5%; top: 58%; transform: rotate(6deg); }
+
+/* ===== 경력·학력(예리 12/03): 왼쪽 빈 칸을 없애고, 묶음 제목 자체가 폭 가득한 접는 줄이 된다 ===== */
+.cv__g { display: block; }
+.cv__g + .cv__g { margin-top: 0; }
+.cv__g:last-child { border-bottom: 1px solid var(--line); }
+.cv__hh { margin: 0; font: inherit; }
+.cv__h { width: 100%; display: grid; grid-template-columns: 1fr 28px; align-items: center; min-height: 92px; padding: 20px 0; text-align: left; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); cursor: pointer; }
+.cv__h .acc__plus { width: 24px; height: 24px; }
+.cv__g.open > .cv__hh .acc__plus::after { transform: rotate(0); }
+.cv__fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-m, .4s) var(--ease); }
+.cv__g.open > .cv__fold { grid-template-rows: 1fr; }
+.cv__list { grid-column: auto; overflow: hidden; min-height: 0; }
+.cv__list .acc:first-child { border-top: 1px solid var(--line); }
+.cv__list .acc:last-child { border-bottom: 0; }
+.cv__list .acc__q { padding-left: calc((100% - var(--cg) * 11) / 12 * 3 + var(--cg) * 3); }
+.cv__list .acc__pad { padding-left: calc((100% - var(--cg) * 11) / 12 * 3 + var(--cg) * 3); }
+@media (max-width: 760px) { .cv__h { min-height: 0; padding: 22px 0; } .cv__list .acc__q, .cv__list .acc__pad { padding-left: 0; } }

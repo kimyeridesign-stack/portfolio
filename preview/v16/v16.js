@@ -458,6 +458,11 @@
     q.addEventListener("click", function () { var a = q.parentNode, o = a.classList.toggle("open"); q.setAttribute("aria-expanded", o); });
   });
 
+  /* 경력·학력 묶음 자체도 접고 편다(예리 12/03: 왼쪽 빈 칸을 없애고 접히는 구조로) */
+  document.querySelectorAll(".cv__g .cv__h").forEach(function (q) {
+    q.addEventListener("click", function () { var g = q.closest(".cv__g"), o = g.classList.toggle("open"); q.setAttribute("aria-expanded", o); if (window.__lenis && window.__lenis.resize) setTimeout(function () { window.__lenis.resize(); }, 450); });
+  });
+
   /* ═════ v15 인터랙션. 움직임 줄이기 설정이면 아무것도 붙이지 않는다(내용은 그냥 보인다) ═════ */
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
