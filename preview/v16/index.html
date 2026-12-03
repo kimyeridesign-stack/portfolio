@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
-<link rel="stylesheet" href="v16.css?v=104">
+<link rel="stylesheet" href="v16.css?v=107">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>Kim Yeri — Design Portfolio</title>
 </head>
@@ -102,13 +102,10 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(
 if(RM){c.classList.add('is-in','is-set');return;}
 requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},1400);
 if(!w||!f||!bb)return;w.classList.add('cvpin--on');
-var r0=null,raf=0;
-function measure(){f.style.cssText='';if(M.matches){r0=null;return;}var C=c.getBoundingClientRect(),B=bb.getBoundingClientRect(),W=bb.offsetWidth,H=bb.offsetHeight;
-/* 블록은 처음에 scaleX(0)이라 놓인 자리(offset)로 잰다 */var s=c.querySelector('.cv__stage').getBoundingClientRect();
-r0={l:s.left-C.left+bb.offsetLeft,t:s.top-C.top+bb.offsetTop,w:W,h:H,cw:C.width,ch:C.height};frame();}
-function frame(){raf=0;if(!r0)return;var span=w.offsetHeight-c.offsetHeight,p=span>0?Math.max(0,Math.min(1,scrollY/span)):0;p=p*p*(3-2*p);
-var L=function(a,b){return a+(b-a)*p},l=L(r0.l,17),t=L(r0.t,63),wd=L(r0.w,r0.cw-34),ht=L(r0.h,r0.ch-80);
-f.style.opacity=p>0?1:0;f.style.transform='translate('+l.toFixed(1)+'px,'+t.toFixed(1)+'px)';f.style.width=wd.toFixed(1)+'px';f.style.height=ht.toFixed(1)+'px';}
+var raf=0;
+/* 민트 면은 테두리 안쪽 전체 크기로 깔려 있고, 처음 블록이 열릴 때처럼 왼쪽에서 오른쪽으로 곧게 닦이며 찬다(네모가 커지는 방식은 어색해서 뺌, 예리 12/03) */
+function measure(){frame();}
+function frame(){raf=0;if(M.matches){f.style.transform='scaleX(0)';return;}var span=w.offsetHeight-c.offsetHeight,p=span>0?Math.max(0,Math.min(1,scrollY/span)):0;p=p*p*(3-2*p);f.style.transform='scaleX('+p.toFixed(4)+')';}
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{passive:true});addEventListener('resize',measure);addEventListener('load',measure);document.fonts&&document.fonts.ready.then(measure);measure();})();
 </script>
 <script>

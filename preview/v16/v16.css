@@ -1134,3 +1134,13 @@ html.lenis { scroll-behavior: auto !important; }
 @media (max-width: 760px) { .cv__w--1, .cv__w--2 { left: auto; top: auto; } }
 .hi.rv.in .hi__s--o { transition: transform .5s cubic-bezier(.2,.6,.2,1); }
 .hi__s--o { margin: 0 .03em; }
+.cv__fill { left: 17px; right: 17px; top: 63px; bottom: 17px; width: auto; height: auto; opacity: 1; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* ===== 표지 버튼(예리 12/03 "이것도 맞지 않는 장치"): 알약+원 대신 민트 칸 바로 아래에 같은 폭·같은 줄 높이의 검정 네모 줄. 표지의 네모 격자에 맞춘다 ===== */
+.cv__cta { left: var(--lc); right: 0; top: calc(757 * var(--u)); height: calc(70 * var(--u)); display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 calc(22 * var(--u)); background: var(--ink); color: var(--accent); font-size: max(13px, calc(26 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
+.cv__cta span { background: none; border-radius: 0; padding: 0; }
+.cv__cta i { background: none; border-radius: 0; width: auto; height: auto; font-weight: 400; font-size: 1.15em; }
+@media (max-width: 760px) { .cv__cta { order: 5; align-self: stretch; margin-top: 0; height: auto; padding: 14px; font-size: 16px; } .cv__lead { padding-top: 28px; } }
+/* 소개 조형 철회(예리 12/03 "의미가 하나도 없다"): 근거 없이 넣은 원·반원·막대는 뺀다. 글자와 알약, 등장 움직임만 남김 */
+.hi__s { display: none; }
+.hi__l:nth-child(2) { justify-content: flex-end; }
