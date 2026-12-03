@@ -975,31 +975,41 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__strip { position: absolute; left: 16px; right: 16px; top: 16px; height: 46px; padding: 0 calc(var(--gut) - 16px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); font-size: calc(12 * var(--tu)); font-weight: 500; letter-spacing: 0.05em; z-index: 2; }
 .cv__strip span { display: flex; gap: clamp(18px, 2.4vw, 44px); }
 .cv__strip a { transition: opacity .2s; } .cv__strip a:hover { opacity: .55; }
-.cv__stage { --lb: calc(100% - 1287 * var(--u)); --lc: calc(100% - 637 * var(--u)); position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 23px); height: calc(840 * var(--u)); margin-top: calc(-420 * var(--u)); }
+/* 표지 격자(12/03 예리 "딱딱 맞아야 되는데 안 맞아"): 모든 위치를 큰 글자 대문자 높이 C 하나로 계산한다.
+   Inter 대문자 높이 .727em · 줄높이 1일 때 대문자 윗선 = 글자 상자 위 + .137em (잰 값). 큰 글자 355u → C = 258.1u, 윗선 여유 48.6u
+   가로: 세로축 3개만 쓴다 — 0(왼쪽 여백선) / --lb(Portfolio 시작) / --lc(Design 민트 끝 = 오른쪽 단 시작)
+   세로: 0 = Design 대문자 윗선 = 민트 윗선 = Kim Yeri 대문자 윗선 / --b1 = Design 기준선 = 민트 아랫선 = 굵은 선 위
+         --t2 = 선 아래 = Portfolio 대문자 윗선 = 소개 글 첫 줄 윗선 / --b2 = Portfolio 기준선 = 둘째 굵은 선 위 / --t3 = 민트 줄 칸 시작 */
+.cv__stage { --C: calc(258.1 * var(--u)); --lb: calc(100% - 1277 * var(--u)); --lc: calc(1056.4 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + 2px); --b2: calc(var(--t2) + var(--C)); --t3: calc(var(--b2) + 2px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
+  position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--t3) + 3 * var(--row) + 40 * var(--u) + 60 * var(--u)); transform: translateY(-50%); }
 .cv__stage > * { position: absolute; margin: 0; }
 .cv__blk { background: var(--accent); transform-origin: 0 50%; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(0); transition: transform 1s var(--ease-io); }
 .cv.is-in .cv__blk { transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(1); }
 .cv.is-set .cv__blk { transition: none; }
-.cv__blk--a { --dx: 0; left: 0; top: calc(8 * var(--u)); width: calc(1044 * var(--u)); height: calc(267 * var(--u)); }
-.cv__blk--b { --dx: 0; left: var(--lb); top: calc(275 * var(--u)); width: calc(1287 * var(--u)); height: calc(265 * var(--u)); transition-delay: .12s; }
-.cv__rule { height: max(1px, calc(2 * var(--u))); background: var(--ink); right: 0; }
-.cv__rule--1 { left: 0; top: calc(274 * var(--u)); }
-.cv__rule--2 { left: var(--lb); top: calc(539 * var(--u)); }
+.cv__blk--a { --dx: 0; left: 0; top: 0; width: var(--lc); height: var(--b1); }
+.cv__blk--b { --dx: 0; left: var(--lb); right: 0; top: var(--t2); height: var(--C); transition-delay: .12s; }
+.cv__rule { height: 2px; background: var(--ink); right: 0; }
+.cv__rule--1 { left: 0; top: var(--b1); }
+.cv__rule--2 { left: var(--lb); top: var(--b2); }
 .cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
-.cv__w--1 { --dx: 0; left: calc(-40 * var(--u)); top: calc(-48 * var(--u)); }
-.cv__w--2 { --dx: 0; left: calc(var(--lb) - 40 * var(--u)); top: calc(224 * var(--u)); }
-.cv__name { left: var(--lc); top: 0; font-size: calc(56 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
-.cv__name span { display: block; width: calc(637 * var(--u)); padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
-.cv__contact { left: var(--lc); top: calc(150 * var(--u)); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
+.cv__w--1 { --dx: 0; left: calc(-27.7 * var(--u)); top: calc(-48.6 * var(--u)); }
+.cv__w--2 { --dx: 0; left: calc(var(--lb) - 27.7 * var(--u)); top: calc(var(--t2) - 48.6 * var(--u)); }
+/* 이름: 53u·줄 60u → 대문자 윗선이 상자 위에서 10.8u 아래. 그만큼 올려 Design 윗선(0)에 맞춤 */
+.cv__name { left: var(--lc); right: 0; top: calc(-10.8 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
+.cv__name span { display: block; padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
+/* 연락처: 전화 기준선 = 굵은 선에서 --in(22u) 위. 26u·줄 42u → 기준선이 줄 위에서 30.5u */
+.cv__contact { left: var(--lc); top: calc(var(--b1) - var(--in) - 30.5 * var(--u) - 42 * var(--u)); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
 .cv__contact a { display: block; line-height: calc(42 * var(--u)); min-height: 1.3em; }
-.cv__lead { left: 0; top: calc(387 * var(--u)); width: calc(360 * var(--u)); min-width: 250px; font-family: var(--sans); }
+/* 소개 글: 마지막 줄 기준선 = Portfolio 기준선(--b2). 큰 글자와 같은 선 위에 앉는다. 14u·줄 1.5 → 마지막 줄 기준선 아래로 .3945em */
+.cv__lead { left: 0; top: calc(var(--b2) + 0.3945 * max(12px, calc(14 * var(--u)))); transform: translateY(-100%); width: calc(360 * var(--u)); min-width: 250px; font-family: var(--sans); }
 .cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
 .cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
-.cv__fields { left: var(--lb); top: calc(626 * var(--u)); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: 1.56; }
-.cv__lines { left: var(--lc); top: calc(540 * var(--u)); width: calc(637 * var(--u)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
+/* 분야: 반 칸(28u) 줄높이로 1·3·5번째가 민트 줄 1·2·3칸 가운데에 걸린다 */
+.cv__fields { left: var(--lb); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
+.cv__lines { left: var(--lc); right: 0; top: var(--t3); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
 .cv.is-in .cv__lines { transform: none; }
-.cv__lines li { height: calc(70 * var(--u)); display: flex; align-items: center; padding-left: calc(22 * var(--u)); font-weight: 700; font-size: max(12px, calc(24 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
-.cv__cta { right: 0; top: calc(773 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
+.cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(21 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
+.cv__cta { left: var(--lc); right: 0; top: calc(var(--t3) + 3 * var(--row) + 40 * var(--u)); height: calc(60 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
 .cv__cta span { background: var(--ink); border-radius: 999px; padding: .22em .67em; }
 .cv__cta i { font-style: normal; font-weight: 300; background: var(--ink); border-radius: 50%; width: 1.7em; height: 1.7em; display: grid; place-items: center; transition: transform .25s ease; }
 .cv__cta:hover i { transform: rotate(45deg); }
@@ -1009,19 +1019,20 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__frame { inset: 16px; }
   .cv__strip { position: static; height: auto; padding: 12px; font-size: calc(10 * var(--tu)); margin: 0; }
   .cv__strip span { gap: 12px; }
-  .cv__stage { position: static; width: auto; height: auto; margin: 0; flex: 1; display: flex; flex-direction: column; padding: 0 12px 16px; }
+  .cv__stage { position: static; width: auto; height: auto; margin: 0; transform: none; flex: 1; display: flex; flex-direction: column; padding: 0 12px 16px; }
   .cv__stage > * { position: static; }
   .cv__blk, .cv__rule { display: none; }
-  .cv__w { font-size: 21.5vw; line-height: .95; letter-spacing: -0.035em; background: var(--accent); width: fit-content; padding-right: 4px; transform: none; }
-  .cv__w--1 { margin-top: 28px; }
-  .cv__w--2 { margin-left: auto; border-top: 2px solid var(--ink); }
+  /* 모바일도 데스크톱과 같은 규칙: 민트 = 대문자 높이 띠(줄높이 .727 → 윗선·기준선이 상자 위·아래와 일치), 글자 잉크 양 끝 = 민트 양 끝(왼쪽 여백 .078em 당김, 폭은 잰 잉크 폭) */
+  .cv__w { font-size: 21.5vw; line-height: .727; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.078em; transform: none; }
+  .cv__w--1 { margin-top: 40px; width: 2.951em; }
+  .cv__w--2 { margin-left: auto; width: 3.557em; border-top: 2px solid var(--ink); }
   .cv__name { margin-top: 24px; font-size: 30px; line-height: 1.2; }
   .cv__name span { width: auto; padding-bottom: 6px; margin-bottom: 6px; }
   .cv__contact { font-size: calc(16 * var(--tu)); } .cv__contact a { line-height: 1.7; }
   .cv__lines { order: 5; width: auto; margin-top: 24px; transform: none; }
   .cv__lines li { height: auto; padding: 12px 14px; font-size: calc(16 * var(--tu)); white-space: normal; }
   .cv__fields { display: none; }
-  .cv__lead { order: 6; width: auto; min-width: 0; margin-top: auto; padding-top: 24px; }
+  .cv__lead { order: 6; width: auto; min-width: 0; margin-top: auto; transform: none; padding-top: 24px; }
   .cv__lead strong { font-size: calc(16 * var(--tu)); margin-bottom: 8px; } .cv__lead p { font-size: calc(12 * var(--tu)); line-height: 1.6; }
   .cv__cta { order: 7; align-self: flex-end; margin-top: -44px; font-size: calc(20 * var(--tu)); gap: 4px; }
   .bye__mail { border-bottom-width: 1px; }
@@ -1137,18 +1148,13 @@ html.lenis { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { .hi__t, .hi__s, .hi__tag { transition: none !important; } .hi.rv:not(.in) .hi__t { transform: none; clip-path: none; } .hi.rv:not(.in) .hi__s, .hi.rv:not(.in) .hi__tag--a { transform: none; } .hi.rv:not(.in) .hi__tag--a { transform: rotate(-7deg); } .hi.rv:not(.in) .hi__tag--b { transform: rotate(6deg); } }
 
 /* ===== 표지 글자와 민트 면 맞춤(예리 12/03 "민트 그리드랑 글자 정렬이 안 맞아"): 잰 값 기준. 글자 잉크 왼쪽 끝 = 민트 왼쪽 끝, 오른쪽 끝 = 민트 오른쪽 끝, 대문자 윗선 = 민트 윗선, 기준선은 아래 선에서 11u 위 ===== */
-.cv__stage { --lb: calc(100% - 1277 * var(--u)); }
-.cv__w--1 { left: calc(-27.7 * var(--u)); top: calc(-43 * var(--u)); }
-.cv__w--2 { left: calc(var(--lb) - 27.7 * var(--u)); top: calc(229 * var(--u)); }
-.cv__blk--a { top: calc(3 * var(--u)); width: calc(1056.4 * var(--u)); height: calc(272 * var(--u)); }
-.cv__blk--b { width: calc(1277 * var(--u)); }
 @media (max-width: 760px) { .cv__w--1, .cv__w--2 { left: auto; top: auto; } }
 .hi.rv.in .hi__s--o { transition: transform .5s cubic-bezier(.2,.6,.2,1); }
 .hi__s--o { margin: 0 .03em; }
 .cv__fill { left: 17px; right: 17px; top: calc(var(--ft, 16px) + 47px); bottom: 17px; width: auto; height: auto; opacity: 1; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 
 /* ===== 표지 버튼(예리 12/03 "이것도 맞지 않는 장치"): 알약+원 대신 민트 칸 바로 아래에 같은 폭·같은 줄 높이의 검정 네모 줄. 표지의 네모 격자에 맞춘다 ===== */
-.cv__cta { left: var(--lc); right: 0; top: calc(750 * var(--u)); height: calc(70 * var(--u)); display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 calc(22 * var(--u)); background: var(--ink); color: var(--accent); font-size: max(13px, calc(26 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
+.cv__cta { display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 calc(22 * var(--u)); background: var(--ink); color: var(--accent); font-size: max(13px, calc(26 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
 .cv__cta span { background: none; border-radius: 0; padding: 0; }
 .cv__cta i { background: none; border-radius: 0; width: auto; height: auto; font-weight: 400; font-size: 1.15em; }
 @media (max-width: 760px) { .cv__cta { order: 5; align-self: stretch; margin-top: 0; height: auto; padding: 14px; font-size: calc(16 * var(--tu)); } .cv__lead { padding-top: 28px; } }
@@ -1163,14 +1169,13 @@ html.lenis { scroll-behavior: auto !important; }
 .cv__lines li:last-child { border-bottom: 0; }
 /* 표지 여백(예리 12/03 "덩어리들끼리 너무 붙어있다"): 오른쪽 글은 민트 줄 글자와 같은 22u 안쪽에서 시작, 버튼은 민트 줄과 한 칸 띄움 */
 .cv__name span, .cv__contact a { padding-left: calc(22 * var(--u)); white-space: nowrap; }
-.cv__name { font-size: calc(53 * var(--u)); }
-.cv__cta { top: calc(781 * var(--u)); }
 @media (max-width: 760px) { .cv__name { font-size: 30px; } .cv__name span, .cv__contact a { padding-left: 0; white-space: normal; } .cv__cta { margin-top: 12px; } }
 
 /* ── 소개 큰 글자 A+C (12/03 예리 확정): 줄마다 큰 글자 + 같은 높이 세리프 키워드, 민트가 글자 윤곽을 따라감 ── */
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSerif-Regular-latin.woff2") format("woff2"); }
 .ab1 { container-type: inline-size; }
-.hi--k { --kg: .2em; font-size: calc(100cqw * var(--hik, .0875)); line-height: 1; letter-spacing: -0.04em; }
+.hi--k { --kg: .2em; font-size: calc(100cqw * var(--hik, .072)); line-height: 1; letter-spacing: -0.04em; }   /* (12/03 예리 "밀도 빡빡") PC는 한 단계 줄임 .0875→.072, 모바일은 그대로 */
+@media (max-width: 760px) { .hi--k { --hik: .0875; } }
 .hi--k .hi__l { display: flex; align-items: center; gap: var(--kg); width: 100%; white-space: nowrap; }
 .hi--k .hi__l + .hi__l { margin-top: .2em; }
 .hi--k .hi__t { flex: none; line-height: .8; padding: .04em 0; }
@@ -1192,19 +1197,14 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: 0; }
 .hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: flex-start; }
 /* (12/03) 넓고 낮은 화면에서 표지 판이 화면 폭으로 늘어나 g·P가 겹치던 것: 판 폭을 --u 비율(1709u)로 묶고 가운데 */
-@media (min-width: 761px) { .cv__stage { right: auto; width: calc(1709 * var(--u)); left: 50%; transform: translateX(-50%); } }
-/* (12/03 예리 "여기 너무 커져서 버튼이 애매") 민트 세 줄 칸을 낮추고, 버튼과 사이를 더 띄워 버튼이 네 번째 줄처럼 안 보이게 */
-@media (min-width: 761px) {
-  .cv__lines li { height: calc(56 * var(--u)); font-size: max(12px, calc(21 * var(--u))); }
-  .cv__cta { top: calc(540 * var(--u) + 168 * var(--u) + 40 * var(--u)); height: calc(60 * var(--u)); }
-}
+@media (min-width: 761px) { .cv__stage { right: auto; width: calc(1709 * var(--u)); left: 50%; transform: translate(-50%, -50%); } }
 
 /* ── 홈 라인 통일 + 소개 위계·여백 (12/03 예리 "라인 요소가 계속 일관되게", "여백감이 너무 멀어") ──
    규칙: 표지 틀 세로선이 페이지 끝까지 / 큰 덩어리 아래·위는 굵은 검정 선 / 목록·정보 줄 사이는 점선 */
 :root { --rule-b: 2px solid var(--ink); --rule-d: 1px dashed var(--dot); }
 body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right: 16px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); pointer-events: none; z-index: 40; }
 /* 소개: 위 굵은 선, 왼쪽 굵은 한 문장(강) / 오른쪽 본문·정보표(약), 간격 한 단계로 */
-.about__grid { border-top: var(--rule-b); margin-top: var(--sp-l); padding-top: 28px; }
+.about__grid { border-top: var(--rule-b); margin-top: calc(var(--sp-l) * 1.5); padding-top: clamp(28px, 2.5vw, 40px); }   /* (12/03 밀도 풀기) 큰 글자→선 96→144, 선→글 28→40 */
 .ab1__h { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.38; letter-spacing: -0.025em; word-break: keep-all; text-wrap: balance; max-width: 15em; }
 .ab1__q { margin-top: 18px; max-width: 30em; word-break: keep-all; text-wrap: pretty; }
 .about__bio { word-break: keep-all; text-wrap: pretty; }
@@ -1212,7 +1212,7 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .rows li { border-bottom: var(--rule-d); min-height: 52px; }
 .rows li:last-child { border-bottom: var(--rule-b); }
 /* 경력: 위아래 굵은 선, 회사 줄 사이 점선, 간격 줄이고 줄바꿈 정리 */
-.cv { padding-top: var(--sp-l); }
+.cv { padding-top: var(--sp-xl); }   /* (12/03 밀도 풀기) 소개→경력 96→200, 섹션 사이 한 값 */
 .cv__g { border-top: var(--rule-b); }
 .cv__g:last-child { border-bottom: var(--rule-b); }
 .cv__list .acc:first-child { border-top: var(--rule-d); }
@@ -1221,6 +1221,8 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .acc__pad p, .acc__pad li { word-break: keep-all; text-wrap: pretty; }
 .acc__pad p { max-width: 30em; }
 @media (max-width: 760px) {
+  .about__grid { margin-top: var(--sp-l); }
+  .cv { padding-top: var(--sp-l); }
   .about__body { margin-top: 28px; }
   .ab1__h { font-size: 22px; }
   .about__grid { padding-top: 24px; }
@@ -1297,7 +1299,7 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 
 /* (12/03 예리 A안) 끝인사 = 미색 닫는 화면. 맨 끝 한 화면을 채우고, 이메일은 두 줄로 폭에 맞춰 크게 + 줄마다 글자 따라가는 민트.
    도크 CONTACT는 이 화면에서 검정으로 꺼져 이메일 민트와 겹치지 않게 */
-.bye { min-height: 100vh; min-height: 100svh; padding: clamp(48px, 7vh, 96px) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
+.bye { min-height: 100vh; min-height: 100svh; padding: var(--sp-xl) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
 .bye__row { margin-top: 0; border-bottom: var(--rule-b); padding-bottom: clamp(18px, 2.4vh, 28px); }
 .bye .say { font-size: var(--fs-h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
 .bye .say i { display: block; font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; line-height: 1.15; margin-top: .12em; color: var(--ink); }
