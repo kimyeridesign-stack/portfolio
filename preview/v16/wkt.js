@@ -30,7 +30,7 @@
       /* 사진은 이름 가운데에: 키워드 뒤가 기본, 키워드가 맨 끝 낱말이면(Digital Design) 키워드 앞 (12/03 예리) */
       var x = X[p.slug], t = kw(p.row.title, x[1]), ph = img(x[0][0]), end = /<\/em>$/.test(t);
       t = end ? t.replace('<em class="wt-k">', '<span class="wa__ph wa__ph--b">' + ph + '</span><em class="wt-k">') : t.replace("</em>", '</em><span class="wa__ph">' + ph + "</span>");
-      return '<a class="wa__r" href="' + href(p) + '"><span class="wa__m"><b>' + esc(p.row.period) + "</b>" + esc(p.row.cat) + '</span><span class="wa__n"><span class="wa__t">' + t + "</span></span></a>";
+      return '<a class="wa__r" href="' + href(p) + '"><span class="wa__n"><span class="wa__t">' + t + "</span></span></a>";
     }).join("") + "</div>";
     var rows = [].slice.call(box.querySelectorAll(".wa__r"));
     if (RM || !("IntersectionObserver" in window)) rows.forEach(function (r) { r.classList.add("in"); });

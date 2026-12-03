@@ -11,15 +11,13 @@
 
 /* ── A: 큰 이름 줄 (12/03 예리 "크기가 제각각" → 정리 규칙) ──
    1) 모든 작업명 한 크기(--wfs): 가장 긴 이름 + 열린 사진이 오른쪽 칸에 꼭 맞는 값
-   2) 왼쪽 선 하나: 작업명은 틀 왼쪽 선에 붙여 왼쪽 정렬, 연도·분야는 오른쪽 끝(12/03 예리)
-   3) 줄 높이 같음: 위아래 여백 고정, 정보(연도·분야)는 작업명 첫 줄 기준선에 맞춤
+   2) 왼쪽 선 하나: 작업명만 틀 왼쪽 선에 붙여 왼쪽 정렬(연도·분야는 뺌, 12/03 예리)
+   3) 줄 높이 같음: 위아래 여백 고정
    4) 키워드 민트·사진 간격은 낱말 사이 띄어쓰기 하나로 통일 */
 .wt--a { --wfs: 4.3vw; padding-top: var(--sp-l, 120px); padding-bottom: var(--sp-l, 120px); }
 .wa { border-top: var(--rb); border-bottom: var(--rb); }
-.wa__r { display: grid; grid-template-columns: 1fr auto; gap: var(--cg); align-items: baseline; padding: 1.5vw 0 1.6vw; } /* 12/03 예리: 작업명이 맨 왼쪽 1번, 연도·분야는 맨 오른쪽 */
+.wa__r { display: block; padding: 1.5vw 0 1.6vw; } /* 12/03 예리: 작업명만. 연도·분야는 "애매해"로 뺌(상세페이지에 있음) */
 .wa__r + .wa__r { border-top: var(--rd); }
-.wa__m { order: 2; text-align: right; font: 500 12px/1.45 var(--sans); }
-.wa__m b { display: block; font: 500 12px/1.4 var(--disp); letter-spacing: .02em; }
 .wa__n { overflow: hidden; font-size: var(--wfs); padding: .3em 0 .34em; margin: -.3em 0 -.34em; } /* 민트 꼬리(g 아래)가 잘리지 않게 넉넉히 */
 .wa__t { display: block; font: 500 var(--wfs)/1 var(--disp); letter-spacing: -0.04em; white-space: nowrap; transform: translateY(115%); transition: transform .9s var(--ease-io); }
 .wa__r:nth-child(2) .wa__t { transition-delay: .06s; } .wa__r:nth-child(3) .wa__t { transition-delay: .12s; } .wa__r:nth-child(4) .wa__t { transition-delay: .18s; } .wa__r:nth-child(5) .wa__t { transition-delay: .24s; }
@@ -31,9 +29,7 @@
 .wa__r.on .wa__ph--b { margin-left: 0; margin-right: .24em; } /* 키워드 앞에 들어갈 때는 오른쪽에 같은 간격 */
 @media (max-width: 760px) {
   .wt--a { --wfs: 9.2vw; }
-  .wa__r { grid-template-columns: 1fr; padding: 14px 0 18px; }
-  .wa__m { display: flex; justify-content: space-between; padding-bottom: 8px; }
-  .wa__m b { display: inline; }
+  .wa__r { padding: 14px 0 18px; }
   .wa__t { white-space: normal; line-height: 1.06; }
 }
 
