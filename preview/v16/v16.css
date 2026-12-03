@@ -758,6 +758,9 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 :root {
   /* 글자 크기 단위(12/03 예리 "폰트 전반적으로 키워야"): 1280 이하 1px(그대로) → 1920에서 1.2px. 작은 글자는 전부 N × --tu */
   --tu: clamp(1px, calc(0.6px + 0.03125vw), 1.2px);
+  /* 한글 본문 행간·여백(12/03 예리 "좀 더 풀어줘"): 본문 1.95, 큰 글자 1.85, 짧은 캡션 1.75. 점선→본문 2em(≈1줄), 문단 사이 1줄, 덩어리 사이 본문 4줄 */
+  --lh-ko: 1.95; --lh-ko-l: 1.85; --lh-ko-s: 1.75;
+  --gap-rule: 12px; --gap-t: calc(var(--t-s) * 2); --gap-p: calc(var(--t-s) * var(--lh-ko)); --gap-blk: calc(var(--t-s) * var(--lh-ko) * 4);
   --fs-d1: clamp(60px, 11.1vw, 160px);  /* 표지·큰 섹션 제목 */
   --fs-d2: clamp(42px, 6.67vw, 96px);   /* 상세 제목, Next, 슬로건 */
   --fs-h1: clamp(28px, 3.33vw, 48px);   /* 큰 문장 */
@@ -772,6 +775,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   --ease-io: cubic-bezier(.65, 0, .2, 1); /* 3D·장면 전환 */
   --dur-s: .2s; --dur-m: .8s; --dur-l: 1.6s;
 }
+@media (max-width: 760px) { :root { --lh-ko: 1.9; } }   /* 모바일은 단이 넓어 한 단계만 덜 풂 */
 [data-case] { --dur: var(--dur-s); }
 /* 글자 */
 [data-case] .ctitle.say { font-size: var(--fs-d2); line-height: 1; }
