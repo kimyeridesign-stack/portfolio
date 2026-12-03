@@ -95,11 +95,11 @@
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
     var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
     var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
-    return '<div class="rc rc--n"><div class="rc__p">' +
-      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '">' + keep(cl[1]) + "</p>" : "") +
+    return '<div class="rc rc--n rc--' + ((location.search.match(/[?&]rc=([ab])/) || [])[1] || "a") + '"><div class="rc__p">' +
+      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
       '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
       '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
-      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), esc(cm ? cm[1] : co[1])) + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
+      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), "<i>" + esc(cm ? cm[1] : co[1]) + "</i>") + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
       (parts.length ? '<ul class="rc__l rc__l--sec">' + row(cap(ro[0]), "") + parts.map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") +
       '<div class="rc__note">' + [["Summary", sum], ["Result", res]].filter(function (r) { return r[1]; }).map(function (r) { return "<p><b>" + r[0] + "</b> " + flat(r[1]) + "</p>"; }).join("") + "</div>" +
       "</div></div>";
