@@ -1240,3 +1240,4 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: space-between; }
 /* 8. 모바일: 세로 프레임선과 글자 사이 6px → 16px */
 @media (max-width: 760px) { :root { --gut: 32px; } .cv__stage { padding-left: 16px; padding-right: 16px; } .cv__strip { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 760px) { .cv__name { font-size: 27px; } }
