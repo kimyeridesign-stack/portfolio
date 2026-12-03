@@ -153,34 +153,23 @@
         flab("CORE VALUE", '<ul class="cf-cv">' + d.core.map(function (c) { return '<li><span class="cf-cv__o"><b>' + esc(c[0]) + "</b></span><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>", "cf-rb__r cf-rb__2") +
         flab("BRAND STORY", '<div class="cf-two">' + d.story.map(P).join("") + "</div>", "cf-rb__s") + "</div>");
     /* BRAND GUIDE(12/03 예리 승인 "브랜드를 처음부터 끝까지"): 글·숫자는 CHEREMIMAKA_Brand guide.pdf(2022) 원문 그대로, 로고·엠블럼·패턴은 가이드 PDF 벡터를 그대로 뽑은 SVG(img/cmg) */
-    var BGV = (location.search.match(/[?&]bs=(\w)/) || [])[1] || "a";
     var G = function (n) { return "img/cmg/" + n; };
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
-    if (BGV === "a") {
-      /* A안(레퍼 Koto Index Press 정체성 판): 문장표 → 로고 판 → 컬러 판 → 서체·패턴 판 */
+    {
+      /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
       var ST = [["WHY", "더 나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
-      var COL = [["Primary Color", "Pantone 5463 C", "#02262D", 1, 2], ["", "Pantone 7614 C", "#98705B", 1, 2], ["Accent Color", "Pantone 2436 C", "#A45140", 1, 1], ["", "Pantone Black C", "#2A2822", 1, 1], ["Essential Color", "Pantone 434 C", "#D3C7C2", 0, 1], ["Sub Color", "Pantone 482 C 40%", "#F0E8E1", 0, 1], ["", "Pantone warm gray 1 C 40%", "#EEECEA", 0, 1], ["", "White", "#FFFFFF", 0, 1]];
-      var sw = function (c) { return '<li class="bg-sw" style="--c:' + c[2] + ";--f:" + c[4] + '"' + (c[3] ? ' data-dk' : "") + "><b>" + esc(c[1]) + "</b><span>" + c[2] + "</span></li>"; };
-      body += fsec("brand-guide", fhead("BRAND GUIDE") +
-        '<dl class="bg-st">' + ST.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
-        '<div class="bg-grid">' +
-          '<div class="bg-t bg-t--logo bg-t--w2">' + GI("logo-stack.svg", 173, 59) + "</div>" +
-          '<div class="bg-t bg-t--emb" style="--c:#02262D">' + GI("emblem-br.svg", 77, 76) + "</div>" +
-          '<div class="bg-t bg-t--sig bg-t--w3">' + GI("logo-sig.svg", 303, 20) + "</div>" +
-        "</div>" +
-        '<div class="bg-colh">' + flab("COLOR SCHEME", "") + "</div>" +
+      var COL = [["Pantone 5463 C", "#02262D", 1, 2], ["Pantone 7614 C", "#98705B", 1, 2], ["Pantone 2436 C", "#A45140", 1, 1], ["Pantone Black C", "#2A2822", 1, 1], ["Pantone 434 C", "#D3C7C2", 0, 1], ["Pantone 482 C 40%", "#F0E8E1", 0, 1], ["Pantone warm gray 1 C 40%", "#EEECEA", 0, 1], ["White", "#FFFFFF", 0, 1]];
+      var sw = function (c) { return '<li class="bg-sw" style="--c:' + c[1] + ";--f:" + c[3] + '"' + (c[2] ? " data-dk" : "") + "><b>" + esc(c[0]) + "</b><span>" + c[1] + "</span></li>"; };
+      var T = function (cls, st, lab, inner) { return '<div class="bg-t ' + cls + '"' + (st ? ' style="' + st + '"' : "") + ">" + (lab ? '<span class="bg-l">' + esc(lab) + "</span>" : "") + inner + "</div>"; };
+      body += fsec("brand-guide", fhead("BRAND GUIDE") + '<div class="bg-grid">' +
+        T("bg-t--hero", "--c:#02262D;--i:#EEECEA", "Logo + Tagline", GI("logo-sig-lt.svg", 303, 20, "bg-sig")) +
+        T("bg-t--emb", "--c:#98705B;--i:#F0E8E1", "Emblem", GI("emblem-lt.svg", 77, 76, "bg-emb")) +
+        T("bg-t--st", "", "Brand statement", '<dl class="bg-st">' + ST.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>") +
+        T("bg-t--ty", "--c:#FFFFFF", "Korean · 윤고딕 705", GI("type-ko-big.webp", 1245, 485, "bg-tyb")) +
+        T("bg-t--ty", "--c:#FFFFFF", "English · Gilroy", GI("type-en-big.webp", 1210, 405, "bg-tyb")) +
         '<ul class="bg-col" data-keepcase>' + COL.slice(0, 4).map(sw).join("") + '<li class="bg-col__s"><ul>' + COL.slice(4).map(sw).join("") + "</ul></li></ul>" +
-        '<div class="bg-colh">' + flab("TYPOGRAPHY", "") + "</div>" +
-        '<div class="bg-grid bg-grid--b">' +
-          '<div class="bg-t bg-t--type">' + GI("type-ko.webp", 2521, 508, "bg-ty") + "</div>" +
-          '<div class="bg-t bg-t--type">' + GI("type-en.webp", 2521, 354, "bg-ty") + "</div>" +
-        "</div>" +
-        '<div class="bg-colh">' + flab("PATTERN SYSTEM", "") + "</div>" +
-        '<div class="bg-grid bg-grid--b">' + ["A", "B", "C"].map(function (k) { return '<div class="bg-t bg-t--pat">' + GI("pattern-" + k + ".svg", 93, 93) + "</div>"; }).join("") + '<p class="bg-pt">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙에 준수하여 적용합니다.</p></div>');
-    } else {
-      /* B안(레퍼 Lundgren+Lindqvist Elvine·Uniscent: 종이 그대로 보여주기): 가이드 실제 페이지를 한 장씩 넘겨보기 */
-      var PG = ["p01", "p05", "p14", "p19", "p22", "p23", "p27", "p32", "p33"];
-      body += fsec("brand-guide", fhead("BRAND GUIDE") + '<div class="bg-book">' + car(PG.map(function (n) { return i(G(n + ".webp"), 2222, 1571); }), 2222, 1571) + "</div>");
+        ["A", "B", "C"].map(function (k, n) { return T("bg-t--pat", "", n ? "" : "Pattern system", GI("pattern-" + k + ".svg", 93, 93, "bg-patim")); }).join("") +
+        "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
     var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 휴대용 콘돔", "0.045–0.050mm · 3pcs"], ["original", "ORIGINAL", "오리지널 콘돔 RRI", "0.045–0.049mm"], ["real", "REAL 0.035", "리얼 0.035 콘돔", "0.035–0.039mm"], ["fingerdom", "FINGERDOM", "핑거돔", "윤활제량 200–300mg"], ["aloe", "ALOE", "MD젤 케어 알로에", "3등급 의료기기 · 개인용 윤활제"], ["lavender", "LAVENDER", "MD젤 케어 라벤더", "3등급 의료기기 · 개인용 윤활제"], ["silicone", "SILICONE", "MD젤 케어 실리콘", "3등급 의료기기 · 개인용 윤활제"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["sterilizer", "STERILIZING CUP", "소독컵", "100% 무독성 실리콘"]];

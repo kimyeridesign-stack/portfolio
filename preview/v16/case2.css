@@ -596,44 +596,41 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nx--side { transition: transform .6s var(--ease-io, ease), opacity .6s var(--ease-io, ease), visibility 0s linear 0s; }
 .nx--side.is-away { transform: translateY(16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .6s var(--ease-io, ease), opacity .6s var(--ease-io, ease), visibility 0s linear .6s; }
 
-/* ── 체레미 BRAND GUIDE(12/03): 가이드 PDF 원문·벡터로 다시 짠 정체성 판(A안) / 가이드 실제 페이지 넘겨보기(B안) ── */
-.bg-st { display: grid; grid-template-columns: 7.5em 1fr; margin: max(20px, 2.39cqi) 0 0; font-size: var(--t-l); line-height: 1.5; }
-.bg-st dt, .bg-st dd { margin: 0; padding: max(14px, 1.2cqi) 0; border-bottom: 1px dotted var(--line2, var(--dot)); }
-.bg-st dt { font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; align-self: stretch; display: flex; align-items: center; }
-.bg-st dd { color: var(--ink); word-break: keep-all; display: flex; align-items: center; }
-.bg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: max(10px, 1.2cqi); margin-top: max(28px, 3.6cqi); }
-.bg-t { position: relative; border-radius: var(--media-r); background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.bg-t--logo { grid-column: span 4; aspect-ratio: 4 / 2.2; }
-.bg-t--logo img { width: 38%; height: auto; }
-.bg-t--emb { grid-column: span 2; aspect-ratio: 2 / 2.2; background: var(--c); }
-.bg-t--emb img { width: 40%; height: auto; }
-.bg-t--sig { grid-column: span 6; aspect-ratio: 6 / 1.25; }
-.bg-t--sig img { width: 52%; height: auto; }
-.bg-grid--b { margin-top: 0; }
-.bg-t--type { grid-column: span 6; display: block; padding: max(14px, 1.8cqi) max(16px, 2.4cqi); background: #fff; }
-.bg-t--pat { grid-column: span 1; aspect-ratio: 1; background: transparent; }
-.bg-pt { grid-column: 5 / span 2; margin: 0; align-self: end; font-size: var(--t-s); line-height: var(--lh-ko-s); color: var(--ink2); word-break: keep-all; }
-.bg-t--pat img { width: 100%; height: 100%; display: block; }
-.bg-ty { display: block; width: 100%; height: auto; }
-.bg-colh { margin-top: max(48px, 5.4cqi); }
-.bg-colh .cf-lab { margin-bottom: max(12px, 1.4cqi); }
+/* ── 체레미 BRAND GUIDE(12/03): 가이드 PDF 원문·벡터로 다시 짠 정체성 판(A안 v2, 레퍼 Koto Index Press) ── */
+.bg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: max(6px, .6cqi); margin-top: max(20px, 2.39cqi); }
+.bg-t { position: relative; overflow: hidden; border-radius: var(--media-r); background: var(--c, var(--paper)); color: var(--i, var(--ink)); display: flex; align-items: center; justify-content: center; }
+.bg-l { position: absolute; left: max(12px, 1.2cqi); top: max(10px, 1cqi); font-size: var(--t-xs); font-weight: 500; letter-spacing: .02em; opacity: .8; }
+.bg-t--hero { grid-column: 1 / -1; aspect-ratio: 6 / 2.4; }
+.bg-sig { width: 74%; height: auto; }
+.bg-t--emb { grid-column: span 2; aspect-ratio: 1; }
+.bg-emb { width: 44%; height: auto; }
+.bg-t--st { grid-column: span 4; align-items: flex-end; justify-content: stretch; padding: 0 max(14px, 1.6cqi) max(10px, 1.2cqi); }
+.bg-st { width: 100%; display: grid; grid-template-columns: 4.2em 1fr; margin: 0; font-size: max(15px, 1.7cqi); line-height: 1.35; letter-spacing: -0.01em; }
+.bg-st dt, .bg-st dd { margin: 0; padding: max(10px, 1.1cqi) 0; border-top: 1px dotted var(--line2); display: flex; align-items: center; }
+.bg-st dt { font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; }
+.bg-st dd { word-break: keep-all; }
+.bg-t--ty { grid-column: span 3; aspect-ratio: 3 / 1.75; }
+.bg-tyb { width: 68%; height: auto; margin-top: 4%; }
 .bg-col, .bg-col ul { list-style: none; margin: 0; padding: 0; display: flex; }
-.bg-col { height: max(260px, 30cqi); border-radius: var(--media-r); overflow: hidden; }
-.bg-sw { flex: var(--f) 1 0; background: var(--c); padding: max(10px, 1.1cqi); display: flex; flex-direction: column; gap: 2px; font-size: var(--t-xs); line-height: 1.4; color: #2a2822; }
+.bg-col { grid-column: 1 / -1; height: max(300px, 33cqi); border-radius: var(--media-r); overflow: hidden; }
+.bg-sw { flex: var(--f) 1 0; background: var(--c); padding: max(10px, 1.1cqi) max(12px, 1.2cqi); display: flex; flex-direction: column; gap: 2px; font-size: var(--t-xs); line-height: 1.4; color: #2a2822; }
 .bg-sw[data-dk] { color: #eeecea; }
 .bg-sw b { font-weight: 500; }
 .bg-col__s { flex: 1 1 0; }
 .bg-col__s ul { flex-direction: column; height: 100%; }
 .bg-col__s .bg-sw { flex: 1 1 0; }
-.bg-book { margin-top: max(20px, 2.39cqi); }
-.bg-book .cf-car { box-shadow: 0 0 0 1px var(--line); }
+.bg-t--pat { grid-column: span 2; aspect-ratio: 2 / 1.6; --c: #EEECEA; }
+.bg-t--pat .bg-l { z-index: 1; }
+.bg-patim { width: 44%; height: auto; display: block; }
 @media (max-width: 760px) {
-  .bg-st { grid-template-columns: 4.6em 1fr; font-size: var(--t-m); }
-  .bg-t--logo, .bg-t--emb { grid-column: span 3; aspect-ratio: 1; }
-  .bg-t--logo img { width: 66%; } .bg-t--sig img { width: 82%; }
-  .bg-t--sig { aspect-ratio: 6 / 2; }
-  .bg-t--pat { grid-column: span 2; } .bg-pt { grid-column: 1 / -1; }
+  .bg-t--hero { aspect-ratio: 6 / 3.4; } .bg-sig { width: 82%; }
+  .bg-t--emb { grid-column: 1 / -1; aspect-ratio: 6 / 3.4; } .bg-emb { width: 24%; }
+  .bg-t--st { grid-column: 1 / -1; padding-top: 40px; }
+  .bg-st { font-size: var(--t-m); }
+  .bg-t--ty { grid-column: 1 / -1; }
+  .bg-t--pat { aspect-ratio: 1; } .bg-patim { width: 62%; } .bg-t--pat .bg-l { white-space: nowrap; font-size: 11px; }
   .bg-col { flex-wrap: wrap; height: auto; }
   .bg-col > .bg-sw { flex: 0 0 50%; aspect-ratio: 1.6; }
-  .bg-col__s { flex: 0 0 100%; } .bg-col__s ul { flex-direction: row; } .bg-col__s .bg-sw { aspect-ratio: 1; }
+  .bg-col__s { flex: 0 0 100%; } .bg-col__s ul { flex-direction: row; } .bg-col__s .bg-sw { flex: 1 1 25%; min-width: 0; aspect-ratio: auto; min-height: 120px; padding: 10px 8px; font-size: 11px; overflow-wrap: anywhere; }
+  .bg-t--pat .bg-patim { margin-top: 14%; }
 }
