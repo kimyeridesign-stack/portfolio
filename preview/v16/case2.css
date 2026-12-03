@@ -381,6 +381,12 @@ img.c2-fi.c2-ld { opacity: 1; }
 .rc--n .rc__t, .rc--n .rc__sub, .rc--n .rc__l, .rc--n .rc__note { margin-left: 0 !important; margin-right: 0 !important; }
 .rc--n .rc__t { padding-top: 0; }
 .rc--n .rc__note { padding-bottom: 0; }
+/* 12/03 예리 "깔끔한데 재미가 빠졌어": 면·틀 없이 깜찍한 한 점만(사이트 공통 민트 곡선 --hug + Instrument Serif). 눈 가는 곳은 한 군데
+   a = 기여도 숫자, b = 클라이언트 제목 */
+.rc__l--big i { font-style: normal; }
+.rc--a .rc__l--big li { align-items: center; }
+.rc--a .rc__l--big i { display: inline-block; padding: 0 .06em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: max(56px, 19cqi); line-height: .95; letter-spacing: -0.02em; filter: var(--hug, none); }
+.rc--b .rc__t span { padding: 0 .04em; filter: var(--hug, none); }
 @media (max-width: 760px) { .rc { margin: 28px 0 40px; } }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
