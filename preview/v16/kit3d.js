@@ -19,7 +19,7 @@ function init() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap; /* 12/03 비교 루프: 실물 사진은 소프트박스 촬영이라 그림자가 짧고 아주 부드럽다 → 반경을 줄 수 있는 VSM */
 
   const stage = kit.querySelector(".kit__stage");
   kit.classList.add("is-3d");
@@ -33,8 +33,8 @@ function init() {
   scene.environmentIntensity = 0.32;
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
   scene.add(new THREE.HemisphereLight(0xfffaf2, 0x0a0a0a, 0.18));
-  const key = new THREE.DirectionalLight(0xfff6ec, 3.1); key.position.set(-4, 9, 4); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
+  const key = new THREE.DirectionalLight(0xffffff, 3.1); key.position.set(-2.2, 10, 2.4); /* 거의 머리 위: 윗면이 가장 밝고 그림자는 바닥에 짧게(사진 기준) */ key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.01;
   const fill = new THREE.DirectionalLight(0xeef2ff, 0.22); fill.position.set(7, 2, 5); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xffffff, 1.3); rim.position.set(3, 6, -8); scene.add(rim);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); scene.add(key);
@@ -51,7 +51,7 @@ function init() {
   const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), im = g.createImageData(256, 256);
     for (let i = 0; i < im.data.length; i += 4) { const n = 118 + Math.random() * 20; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; }
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14); return t; })();
-  const white = std({ color: 0xf3f2ee, roughness: 0.62, bumpMap: grain, bumpScale: 0.35 }), inner = std({ color: 0xdfdedb, roughness: 0.75, bumpMap: grain, bumpScale: 0.25 });
+  const white = std({ color: 0xf7f7f6, roughness: 0.62, bumpMap: grain, bumpScale: 0.35 }), inner = std({ color: 0xdfdedb, roughness: 0.75, bumpMap: grain, bumpScale: 0.25 });
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
@@ -62,7 +62,7 @@ function init() {
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, -SD / 2 + T / 2, white);
   /* 트레이(서랍): 흰 벽 + 회색 바닥(구성품) + 빨간 탭 */
   const tray = new THREE.Group(); scene.add(tray);
-  const floorT = tex("kit-floor.webp"), floorM = std({ map: floorT, roughness: 0.75 });
+  const floorT = tex("kit-floor.webp"), floorM = std({ map: floorT, color: 0xcfd0d2, roughness: 0.75 }); /* 12/03 비교 루프: 실물 간지는 한 톤 더 짙은 회색이라 흰 구성품이 또렷하게 뜬다 */
   box(tray, W, T, D, 0, T / 2, 0, inner);
   /* 간지(회색 판)는 구성품 치수를 잰 뒤 아래에서 만든다 */
   box(tray, W, H, T, 0, H / 2, D / 2 - T / 2, white);
@@ -204,7 +204,7 @@ function init() {
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
-    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.42 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.7 : 0.9); fill.intensity = lt ? 0.75 : 0.22; /* 미색 바탕(#e7e7e4)에서 흰 상자 앞면이 바탕에 묻히지 않게 보조광을 올린다 */
+    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.42 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.7 : 0.9); fill.intensity = lt ? 0.45 : 0.22; /* 미색 바탕(#e7e7e4)에서 흰 상자 앞면이 바탕에 묻히지 않게 보조광을 올린다 */
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 2 * Math.atan(Math.max(Math.tan(13 * Math.PI / 180), 0.4 / cam.aspect)) * 180 / Math.PI;   /* 데스크톱: 무대가 좁아도(12/03 상세 좌우 단, 오른쪽 단 폭) 가로 화각을 넓은 무대 때만큼 지켜, 서랍이 다 열려도 양끝이 안 잘린다 */   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.updateProjectionMatrix();
   }
