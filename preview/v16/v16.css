@@ -758,9 +758,9 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 :root {
   /* 글자 크기 단위(12/03 예리 "폰트 전반적으로 키워야"): 1280 이하 1px(그대로) → 1920에서 1.2px. 작은 글자는 전부 N × --tu */
   --tu: clamp(1px, calc(0.6px + 0.03125vw), 1.2px);
-  /* 한글 본문 행간·여백(12/03 예리 "좀 더 풀어줘"): 본문 1.95, 큰 글자 1.85, 짧은 캡션 1.75. 점선→본문 2em(≈1줄), 문단 사이 1줄, 덩어리 사이 본문 4줄 */
+  /* 한글 본문 행간·여백(12/03 예리 "좀 더 풀어줘"): 본문 1.95, 큰 글자 1.85, 짧은 캡션 1.75. 점선→본문 2em(≈1줄), 문단 사이 1줄, 덩어리 사이 본문 6줄(13:20 예리 "더 넓혀줘") */
   --lh-ko: 1.95; --lh-ko-l: 1.85; --lh-ko-s: 1.75;
-  --gap-rule: 12px; --gap-t: calc(var(--t-s) * 2); --gap-p: calc(var(--t-s) * var(--lh-ko)); --gap-blk: calc(var(--t-s) * var(--lh-ko) * 4);
+  --gap-rule: 12px; --gap-t: calc(var(--t-s) * 2); --gap-p: calc(var(--t-s) * var(--lh-ko)); --gap-blk: calc(var(--t-s) * var(--lh-ko) * 6);
   --fs-d1: clamp(60px, 11.1vw, 160px);  /* 표지·큰 섹션 제목 */
   --fs-d2: clamp(42px, 6.67vw, 96px);   /* 상세 제목, Next, 슬로건 */
   --fs-h1: clamp(28px, 3.33vw, 48px);   /* 큰 문장 */
@@ -1174,7 +1174,8 @@ html.lenis { scroll-behavior: auto !important; }
 /* ── 소개 큰 글자 A+C (12/03 예리 확정): 줄마다 큰 글자 + 같은 높이 세리프 키워드, 민트가 글자 윤곽을 따라감 ── */
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSerif-Regular-latin.woff2") format("woff2"); }
 .ab1 { container-type: inline-size; }
-.hi--k { --kg: .2em; font-size: calc(100cqw * var(--hik, .0875)); line-height: 1; letter-spacing: -0.04em; }
+.hi--k { --kg: .2em; font-size: calc(100cqw * var(--hik, .072)); line-height: 1; letter-spacing: -0.04em; }   /* (12/03 예리 "밀도 빡빡") PC는 한 단계 줄임 .0875→.072, 모바일은 그대로 */
+@media (max-width: 760px) { .hi--k { --hik: .0875; } }
 .hi--k .hi__l { display: flex; align-items: center; gap: var(--kg); width: 100%; white-space: nowrap; }
 .hi--k .hi__l + .hi__l { margin-top: .2em; }
 .hi--k .hi__t { flex: none; line-height: .8; padding: .04em 0; }
@@ -1203,7 +1204,7 @@ html.lenis { scroll-behavior: auto !important; }
 :root { --rule-b: 2px solid var(--ink); --rule-d: 1px dashed var(--dot); }
 body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right: 16px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); pointer-events: none; z-index: 40; }
 /* 소개: 위 굵은 선, 왼쪽 굵은 한 문장(강) / 오른쪽 본문·정보표(약), 간격 한 단계로 */
-.about__grid { border-top: var(--rule-b); margin-top: var(--sp-l); padding-top: 28px; }
+.about__grid { border-top: var(--rule-b); margin-top: calc(var(--sp-l) * 1.5); padding-top: clamp(28px, 2.5vw, 40px); }   /* (12/03 밀도 풀기) 큰 글자→선 96→144, 선→글 28→40 */
 .ab1__h { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.38; letter-spacing: -0.025em; word-break: keep-all; text-wrap: balance; max-width: 15em; }
 .ab1__q { margin-top: 18px; max-width: 30em; word-break: keep-all; text-wrap: pretty; }
 .about__bio { word-break: keep-all; text-wrap: pretty; }
@@ -1211,7 +1212,7 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .rows li { border-bottom: var(--rule-d); min-height: 52px; }
 .rows li:last-child { border-bottom: var(--rule-b); }
 /* 경력: 위아래 굵은 선, 회사 줄 사이 점선, 간격 줄이고 줄바꿈 정리 */
-.cv { padding-top: var(--sp-l); }
+.cv { padding-top: var(--sp-xl); }   /* (12/03 밀도 풀기) 소개→경력 96→200, 섹션 사이 한 값 */
 .cv__g { border-top: var(--rule-b); }
 .cv__g:last-child { border-bottom: var(--rule-b); }
 .cv__list .acc:first-child { border-top: var(--rule-d); }
@@ -1220,6 +1221,8 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .acc__pad p, .acc__pad li { word-break: keep-all; text-wrap: pretty; }
 .acc__pad p { max-width: 30em; }
 @media (max-width: 760px) {
+  .about__grid { margin-top: var(--sp-l); }
+  .cv { padding-top: var(--sp-l); }
   .about__body { margin-top: 28px; }
   .ab1__h { font-size: 22px; }
   .about__grid { padding-top: 24px; }
@@ -1296,7 +1299,7 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 
 /* (12/03 예리 A안) 끝인사 = 미색 닫는 화면. 맨 끝 한 화면을 채우고, 이메일은 두 줄로 폭에 맞춰 크게 + 줄마다 글자 따라가는 민트.
    도크 CONTACT는 이 화면에서 검정으로 꺼져 이메일 민트와 겹치지 않게 */
-.bye { min-height: 100vh; min-height: 100svh; padding: clamp(48px, 7vh, 96px) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
+.bye { min-height: 100vh; min-height: 100svh; padding: var(--sp-xl) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
 .bye__row { margin-top: 0; border-bottom: var(--rule-b); padding-bottom: clamp(18px, 2.4vh, 28px); }
 .bye .say { font-size: var(--fs-h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
 .bye .say i { display: block; font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; line-height: 1.15; margin-top: .12em; color: var(--ink); }
@@ -1310,3 +1313,17 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 /* (12/03 예리 "커도 너무 크다") 끝인사 이메일 크기: PC는 첫 줄이 여백선 안쪽 폭의 75%. 모바일은 폭 그대로 */
 .bye .bye__mail { --mail-fill: .75; }
 @media (max-width: 760px) { .bye .bye__mail { --mail-fill: 1; } }
+
+/* ── Inter + Instrument Serif 키워드 시각 보정 (12/03 예리 "높이값이 다르게 보여, 시각 보정") ──
+   실측(1000px 캔버스): Inter 대문자 .734 / x .547, Instrument Serif 대문자 .734 / x .516.
+   → 대문자는 같고 세리프 소문자가 6% 작음. 크기 1.03배 = 대문자 +3%, 소문자 -3%로 반씩 나눠 눈으로 같은 높이.
+   기준선은 가운데 맞춤·내림(translateY) 없이 Inter와 같은 기준선에 정확히 놓는다. 소개·홈 WORK 공통 값 --serk */
+:root { --serk: 1.03; }
+.hi--k .hi__l { align-items: baseline; }
+.hi--k .hi__k { height: auto; align-items: baseline; font-size: calc(var(--serk) * 1em); line-height: .8; padding: .04em 0; } /* 줄 간격은 그대로: Inter 줄(.hi__t)과 같은 행간 */
+.hi--k .hi__k span { transform: none; }
+
+/* (12/03 예리 "좀 더 작아져도", "아래 패딩 더") 이메일 PC 60%, 이메일과 도크 사이 여백 넓힘 */
+.bye .bye__mail { --mail-fill: .6; }
+.bye { padding-bottom: calc(60px + clamp(72px, 11vh, 140px)); }
+@media (max-width: 760px) { .bye .bye__mail { --mail-fill: 1; } .bye { padding-bottom: calc(56px + 56px); } }
