@@ -1063,3 +1063,13 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ===== 소개 큰 글자(예리 12/03, 레퍼 핀 590816044913577516 "HI … I'M MIA! / CREATIVE / DIRECTOR"를 그대로): 굵은 대문자 세 줄, 줄마다 양끝 정렬, 틈에 사진(대문자 높이)과 작은 알약 라벨 ===== */
+.hi { font-family: "Inter", var(--sans); font-weight: 700; font-size: calc((100vw - var(--gut) * 2) * 0.108); line-height: .92; letter-spacing: -0.045em; text-transform: uppercase; }
+.hi__l, .hi__l[data-fit] { display: flex; justify-content: flex-start; align-items: baseline; width: 100%; white-space: nowrap; }
+.hi__l--r { justify-content: flex-end; }
+.hi__gap { display: block; flex: 1; width: auto; padding-left: .12em; }
+.hi__pic { height: .727em; width: 1.05em; object-fit: cover; object-position: 50% 30%; border-radius: .05em; }
+.hi__tag { align-self: center; margin: 0 .5em; padding: .5em .95em .45em; border: 1px solid var(--ink); border-radius: 999px; font-size: clamp(9px, .085em, 14px); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+/* 표지는 고정하지 않고 통째로 올라간다(예리 12/03: 다음 화면이 표지를 덮으며 올라오는 게 어색). 예전 3D 글자 표지 때의 sticky를 끈다 */
+.cover.cv { position: relative; }
