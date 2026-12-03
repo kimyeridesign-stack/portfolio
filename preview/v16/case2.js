@@ -85,8 +85,22 @@
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
+  /* 정보표 = 영수증 한 장(12/03 예리 A안 "진짜 그래픽처럼"): 맨 위 클라이언트(글자에 붙은 민트, 영수증 상호 자리) + 기간(날짜 자리),
+     가운데 항목 줄(이름 왼쪽·값 오른쪽 끝), 합계 줄 = 기여도 큰 숫자. 종이(--paper) 위아래 톱니. 요약·결과는 영수증 밖 */
+  var rcpt = function (L) {
+    var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
+    var cl = g("CLIENT"), pe = g("PERIOD"), co = g("CONTRIBUTION");
+    var it = L.filter(function (r) { return r !== cl && r !== pe && r !== co; });
+    var cm = co ? String(co[1]).match(/^(\d+%)\s*\((.*)\)$/) : null;
+    return '<div class="rc"><div class="rc__p">' +
+      (cl ? '<p class="rc__head' + (String(cl[1]).length > 20 ? " rc__head--long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
+      (pe ? '<p class="rc__date">' + esc(pe[1]) + "</p>" : "") +
+      (it.length ? '<ul class="rc__items">' + it.map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" : "") +
+      (co ? '<div class="rc__tot"><span>' + esc(co[0]) + '</span><b><span>' + esc(cm ? cm[1] : co[1]) + "</span></b>" + (cm ? "<small>" + esc(cm[2]) + "</small>" : "") + "</div>" : "") +
+      "</div></div>";
+  };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
-    '<ul class="c2-facts">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" +
+    rcpt(p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); })) +
     '<div class="c3-sum"><h2 class="c2-lab">SUMMARY</h2><p>' + flat(p.summary) + "</p></div>" +
     (p.result ? '<div class="c3-sum"><h2 class="c2-lab">RESULT</h2><p>' + flat(p.result) + "</p></div>" : "") +
     nextBtn("c3-next--side") + "</div></aside>";
