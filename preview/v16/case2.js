@@ -28,13 +28,22 @@
 
   var media = function (m, first) {
     var ar = m.w + " / " + m.h + ";--a:" + (m.w / m.h).toFixed(4), lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
+    if (m.t === "sp") return '<div class="c2-m c2-sp" style="aspect-ratio:' + ar + '" aria-hidden="true"></div>';
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
     return '<figure class="c2-m c2-win" style="aspect-ratio:' + ar + '"><div class="c2-win__col" style="--t:' + m.sec + 's">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></figure>";
   };
   var row = function (items, first) { return '<div class="c2-row c2-row--' + items.length + '">' + items.map(function (m, k) { return media(m, first && !k); }).join("") + "</div>"; };
-  var rows = function (list, first) { return '<div class="c2-rows">' + list.map(function (r, k) { return row(r, first && !k); }).join("") + "</div>"; };
+  /* 오른쪽 단은 좁으니(12/03 페이블 상담) 3·4장 행은 세로형(9:16)일 때만, 나머지는 2장씩, 남는 1장 옆은 같은 비율의 빈칸 */
+  var tall = function (m) { return m.h / m.w >= 1.7; };
+  var split = function (r) {
+    if (r.length <= 2 || r.every(tall)) return [r];
+    var out = []; for (var k = 0; k < r.length; k += 2) out.push(r.slice(k, k + 2));
+    var last = out[out.length - 1]; if (last.length === 1) last.push({ t: "sp", w: last[0].w, h: last[0].h });
+    return out;
+  };
+  var rows = function (list, first) { var L = []; list.forEach(function (r) { L = L.concat(split(r)); }); return '<div class="c2-rows">' + L.map(function (r, k) { return row(r, first && !k); }).join("") + "</div>"; };
   /* 12단 칸 배치 행(체레미마카 구성안): [재료, "grid-column 값;추가 css"] 목록. 이미지는 칸 폭에 비율대로 → 잘림 없음 */
   var G = function (cells) { return '<div class="c2-g">' + cells.map(function (c) { return media(c[0]).replace('style="', 'style="grid-column:' + c[1] + ";"); }).join("") + "</div>"; };
 
@@ -47,10 +56,16 @@
   var secBy = function (h) { return p.sections.filter(function (s) { return s.h === h; })[0] || {}; };
 
   /* ── 머리 ── */
-  var html = '<header class="c2-top c2-grid"><h1 class="c2-title">' + p.title.split("\n").map(esc).join("<br>") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
-    '<ul class="c2-facts">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul></header>";
+  /* 12/03 예리 "피그마 포폴의 디테일 페이지로": 왼쪽 단(제목·부제·정보표·SUMMARY·RESULT·Next project)은 고정, 오른쪽 단(이미지·영상·3D)만 흐른다 */
+  var nextBtn = function (cls) { return '<a class="c3-next ' + cls + '" href="case.html?p=' + next.slug + '"><span class="c3-next__t">Next project</span><span class="c3-next__a" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="c3-next__n">' + esc(next.row.title) + "</span></a>"; };
+  var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(esc).join("<br>") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
+    '<ul class="c2-facts">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" +
+    '<div class="c3-sum"><h2 class="c2-lab">SUMMARY</h2><p>' + flat(p.summary) + "</p></div>" +
+    (p.result ? '<div class="c3-sum"><h2 class="c2-lab">RESULT</h2><p>' + flat(p.result) + "</p></div>" : "") +
+    nextBtn("c3-next--side") + "</div></aside>";
+  var html = "";
   var hero = function (src, w, h) { var hm = MOB && /\/hero$/.test(src) ? src + "-m" : src; return '<div class="c2-hero">' + rows([[i(V12(hm), w, h)]], true) + "</div>"; };
-  var lead = '<div class="c2-lead c2-grid"><p class="c2-lead__p">' + flat(p.summary) + "</p>" + (p.result ? '<p class="c2-lead__r">' + flat(p.result) + "</p>" : "") + "</div>";
+  var lead = "";   /* 요약·결과는 왼쪽 단으로 옮김 */
 
   /* ── 프로젝트별 구성 ── */
   var body = "";
@@ -87,8 +102,6 @@
     /* 구성안 기준선 v2(refs/case-pinterest/cheremimaka-plan.jpg, 기준 레퍼 BYOMA·GBGT Rigid Boxes·Index Press).
        칸 위치는 12단 그리드에 직접 꽂고, 이미지는 비율 그대로(잘림 없음) */
     /* 3단 정보 머리: 라벨 1~2 / 정보 3~6 / 요약 7~12 (GBGT식). 제목 줄은 정보표를 빼고 제목·부제만 */
-    var facts = html.slice(html.indexOf('<ul class="c2-facts">'), html.indexOf("</ul></header>") + 5);
-    html = html.replace(facts, "") + '<div class="c2-info c2-grid">' + facts + '<div class="c2-info__lead"><p class="c2-lead__p">' + flat(p.summary) + "</p>" + (p.result ? '<p class="c2-lead__r">' + flat(p.result) + "</p>" : "") + "</div></div>";
     html += hero("cheremimaka/hero", 1800, 852);
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var lab = function (h, b) { return '<div class="c2-col"><h3 class="c2-lab">' + esc(h) + "</h3>" + b + "</div>"; };
@@ -148,9 +161,9 @@
   }
   html += body;
 
-  /* ── 다음 프로젝트 ── */
-  var NEXT = { "digital-design": "../../../assets/img/social-content/crocs-3", "cheremimaka": "strip/ph15", "kt-jinro": "../../v16/img/crop/w08", "welcome-kit": "welcome-kit/hero", "kt-diary": "kt-diary/hero", "event-poster": "../../v16/img/crop/event-poster-femi-1" };
-  html += '<a class="next" href="case.html?p=' + next.slug + '"><span class="next__bg" aria-hidden="true"><img src="' + IMG + NEXT[next.slug] + '.webp" alt="" loading="lazy" decoding="async"></span><p class="say">Next<i>' + esc(next.row.title) + "</i></p></a>";
+  /* ── 다음 프로젝트: 모바일은 왼쪽 단이 위로 올라가므로 끝에 한 번 더 ── */
+  html += nextBtn("c3-next--end");
+  html = '<div class="c3">' + side + '<div class="c3-main">' + html + "</div></div>";
   cs.innerHTML = html;
 
   /* 주소의 #브랜드로 바로 */
@@ -158,6 +171,13 @@
   if (tgt) { var jump = function () { scrollTo({ top: tgt.getBoundingClientRect().top + scrollY - 24, behavior: "instant" }); }; requestAnimationFrame(jump); addEventListener("load", function () { setTimeout(jump, 60); }); }
 
   /* ── 동작 ── */
+  /* 왼쪽 단 고정: 화면보다 길면(작은 노트북 등) 끝까지 내려간 뒤 아래쪽에 붙는다 */
+  var sd = cs.querySelector(".c3-side");
+  var fitSide = function () {
+    if (!sd) return;
+    sd.style.top = Math.min(0, innerHeight - sd.offsetHeight) + "px";
+  };
+  fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
   var io = "IntersectionObserver" in window;
   /* 영상: 화면 근처에서 받고, 화면 안에서만 재생 */
   var vids = [].slice.call(cs.querySelectorAll("video[data-src]"));

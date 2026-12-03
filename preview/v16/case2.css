@@ -122,3 +122,84 @@ img.c2-fi.c2-ld { opacity: 1; }
   [data-cv2] .next { height: 64svh; }
 }
 @media (prefers-reduced-motion: reduce) { .c2-win.is-run .c2-win__col { animation: none; } img.c2-fi { opacity: 1; transition: none; } }
+
+/* ── 좌우 고정 레이아웃(12/03 예리 "피그마 포폴의 디테일 페이지로, 왼쪽은 고정") ──
+   피그마 07 Cheremi Maka(26:169): 왼쪽 단 = 제목·부제·점선 정보표·SUMMARY·RESULT·Next project 버튼(고정),
+   오른쪽 단 = 대표 이미지와 섹션(이름 + 가로선 → 글 → 이미지)이 흐른다. 12단 그리드 위에 왼쪽 4칸(넓은 화면 3칸) / 오른쪽 나머지 */
+.c3 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); align-items: start; }
+.c3-side { --top: clamp(28px, 4vh, 56px); grid-column: 1 / span 4; position: sticky; top: 0; padding: var(--top) var(--cg) var(--top) 0; container-type: inline-size; }
+/* 제목은 위, Next는 단 바닥, 사이는 비움(한 화면 안에) */
+.c3-side__in { display: flex; flex-direction: column; align-items: flex-start; min-height: calc(100vh - var(--top) * 2); min-height: calc(100svh - var(--top) * 2); }
+.c3-side__in > * { align-self: stretch; }
+.c3-side__in > .c3-next { align-self: flex-start; margin-top: auto; padding-top: clamp(24px, 2.4vw, 40px); }
+.c3-main { grid-column: 5 / -1; min-width: 0; padding-top: clamp(28px, 4vh, 56px); container-type: inline-size; }
+@media (min-width: 1800px) { .c3-side { grid-column: 1 / span 3; } .c3-main { grid-column: 4 / -1; } }
+
+/* 왼쪽 단 */
+.c3-side .c2-title { font-size: min(14.8cqi, 84px); line-height: 1.02; }   /* 6개 모두 같은 크기: 제일 긴 단어 Cheremimaka(6.57em)가 단 폭에 들어가는 값 */
+.c3-side .c2-kor { margin-top: clamp(12px, 1.3vw, 20px); font-size: var(--fs-b1); line-height: 1.4; }
+.c3-side .c2-facts { margin-top: clamp(22px, 2.2vw, 36px); border-top: 1px solid var(--line); }
+.c3-side .c2-facts li { min-height: 38px; padding: 7px 0; align-items: center; border-bottom: 1px solid var(--line); font-size: 14px; }
+.c3-side .c2-facts li > span { width: 37%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.c3-side .c2-facts b { flex: 1 1 0; min-width: 0; font-weight: 400; line-height: 1.6; }
+.c3-sum { margin-top: clamp(18px, 1.8vw, 28px); }
+.c3-sum .c2-lab { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #fff; }
+.c3-sum p { margin: 0; font-size: 14px; line-height: 1.75; color: #cfcfcf; }
+
+/* Next project: 피그마 알약 + 동그란 화살표, 색은 v16 크림 */
+.c3-next { display: inline-flex; align-items: center; gap: 6px; color: #111; text-decoration: none; flex-wrap: wrap; }
+.c3-next__t { background: var(--accent); border-radius: 999px; padding: 0 22px; height: 52px; display: inline-flex; align-items: center; font-family: var(--disp); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; }
+.c3-next__a { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transition: transform var(--dur-m, .4s) var(--ease, ease); }
+.c3-next__n { flex: 1 0 100%; margin-top: 10px; font-size: 12px; color: var(--mute); letter-spacing: 0.02em; }
+@media (hover: hover) { .c3-next:hover .c3-next__a { transform: rotate(45deg); } }
+.c3-next--end { display: none; }
+
+/* 오른쪽 단: 그리드 여백은 바깥(.c3)이 이미 가졌으므로 안쪽 여백을 0으로 */
+.c3-main .c2-grid, .c3-main .c2-rows, .c3-main .c2-g, .c3-main .c2-display { padding-left: 0; padding-right: 0; }
+.c3-main .c2-hero { margin-top: 0; }
+.c3-main .c2-sec { margin-top: clamp(80px, 7vw, 128px); }
+/* 체레미마카 로고 판: 오른쪽 단 폭에 맞춰 핵심 가치 글자 줄이고, 이브 로고 4칸 + 글 8칸 */
+.c3-main .c2-cv b { font-size: clamp(30px, 6.4cqi, 72px); }
+.c3-main .c2-cv span { text-align: right; }
+.c3-main .c2-g--txt > .c2-m { grid-column: 1 / span 4 !important; }
+.c3-main .c2-g--txt > .c2-cols { grid-column: 5 / -1 !important; }
+/* 오른쪽 단이 좁아(1440에서 약 830px) 작은 칸이 300px 밑으로 가는 배치는 넓힌다 */
+.c3-main #brand-photography .c2-g:not(:last-child) > :first-child { grid-column: 1 / span 7 !important; }
+.c3-main #brand-photography .c2-g:not(:last-child) > :last-child { grid-column: 8 / -1 !important; }
+.c3-main #brand-photography .c2-g:last-child > .c2-row { grid-column: 4 / -1 !important; }
+/* 2장씩 나눈 행의 남는 칸은 일부러 비움 */
+.c2-sp { visibility: hidden; }
+.c3-main > .c2-sec:first-child { margin-top: 0; }
+/* 섹션 머리: 이름 + 전체 가로선, 아래에 설명(피그마 section-rule) */
+.c3-main .c2-h { grid-column: 1 / -1; border-top: 0 !important; padding: 0 0 14px !important; border-bottom: 1px solid var(--line); font-size: var(--fs-h3); }
+.c3-main .c2-desc { grid-column: 1 / span 9; margin-top: 24px; border-top: 0 !important; padding-top: 0 !important; max-width: none; }
+.c3-main .c2-sh > .c2-cols { grid-column: 1 / -1; margin-top: 24px; }
+.c3-main .c2-cols { grid-column: 1 / -1; }
+.c3-main .c2-text { margin-top: 24px; }
+.c3-main .c2-sh + .c2-rows, .c3-main .c2-sh + .c2-g { margin-top: 32px; }
+.c3-main .c2-text + .c2-rows { margin-top: 32px; }
+/* 글 단 라벨: 피그마처럼 라벨 아래 점선 */
+.c3-main .c2-lab { padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.c3-main .c2-display { font-size: clamp(40px, 5vw, 84px); }
+/* 3D 무대: 오른쪽 단 폭 기준(cqi) */
+.c3-main .c2-poster .pst { padding: clamp(16px, 2.6vh, 28px) 0; --h: min(78vh, calc((100cqi - var(--cg) * 2 - 24px) / 2.207)); }
+.c3-main .kit__stage { width: 100%; }
+[data-cv2] .c3 + * { margin-top: 0; }
+.c3-main::after { content: ""; display: block; height: clamp(120px, 14vh, 200px); }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .c3-side { grid-column: 1 / span 5; } .c3-main { grid-column: 6 / -1; }
+}
+/* 모바일: 고정 풀고 위아래로 쌓기(왼쪽 단 → 작업물 → Next) */
+@media (max-width: 760px) {
+  .c3 { display: block; }
+  .c3-side { position: static; padding: 28px 0 0; top: auto !important; }
+  .c3-side__in { min-height: 0; }
+  .c2-sp { display: none; }
+  .c3-side .c2-title { font-size: min(14.8cqi, 64px); }
+  .c3-next--side { display: none; }
+  .c3-next--end { display: inline-flex; margin-top: var(--sp-l); }
+  .c3-main { padding-top: var(--sp-l); }
+  .c3-main .c2-desc { grid-column: 1 / -1; }
+  .c3-main .c2-poster .pst { --h: auto; }
+}
