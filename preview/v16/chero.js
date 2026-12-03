@@ -2,7 +2,7 @@
    PC만. 진짜 레이아웃(.c3)은 그대로 두고, 들어오는 동안만 제자리에 붙여 둔 채(transform) 그 위에서 이미지·제목 복제본이 움직인다. 끝나는 순간 진짜와 같은 자리라 이음매가 없다.
    움직임 문법: 곧게(흐림·튕김 없음), 스크롤에 붙음 */
 (function () {
-  var ON = ["cheremimaka"];   /* 먼저 체레미마카만, 예리 확인 뒤 전체로 */
+  var ON = ["cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
   var cs = document.querySelector("[data-cv2]"); if (!cs) return;
   var slug = new URLSearchParams(location.search).get("p");
   if (ON.indexOf(slug) < 0) return;
@@ -21,9 +21,22 @@
   var ttl = h1.cloneNode(true); ttl.className = "chx-t"; lay.insertBefore(ttl, box);
   var ttl2 = h1.cloneNode(true); ttl2.className = "chx-t chx-t--in"; box.appendChild(ttl2);
   document.body.appendChild(lay);
+  /* 세로로 긴 표지(KT 다이어리 보드처럼 아래에 글이 박힌 것)는 화면 가득일 때 위쪽을 보여준다 */
+  if (img.naturalHeight / img.naturalWidth > .8 || (+img.getAttribute("height")) / (+img.getAttribute("width")) > .8) bimg.style.objectPosition = "50% 0";
+  /* 표지가 밝으면(KT 진로·다이어리) 이미지 안 제목도 검정으로: 제목이 놓이는 왼쪽 아래 밝기를 잰다 */
+  var tone = function () {
+    try {
+      var c = document.createElement("canvas"); c.width = 40; c.height = 24; var x = c.getContext("2d");
+      x.drawImage(bimg, 0, bimg.naturalHeight * .35, bimg.naturalWidth * .5, bimg.naturalHeight * .5, 0, 0, 40, 24);
+      var d = x.getImageData(0, 0, 40, 24).data, L = 0;
+      for (var k = 0; k < d.length; k += 4) L += .2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2];
+      lay.classList.toggle("chx--lt", L / (d.length / 4) / 255 > .62);
+    } catch (e) {}
+  };
+  if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener("load", tone, { once: true });
   document.documentElement.classList.add("chx-on");
 
-  var D = 0, R = null, T = null, s0 = 1, tx0 = 0, ty0 = 0, rad = 0;
+  var D = 0, F = null, R = null, T = null, s0 = 1, tx0 = 0, ty0 = 0, rad = 0;
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };   /* 곧게 가속·감속 */
   var lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -38,6 +51,9 @@
     var off = r.top + y - top, toff = t.top + y - top;
     R = { l: r.left, t: off, w: r.width, h: r.height };
     T = { l: t.left, t: toff, w: t.width, h: t.height };
+    /* 시작 칸 = 상세 틀선 안쪽(양옆 세로선 16px + 1px, 윗선 --ft + 1px ~ 화면 바닥) */
+    var ft = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ft")) || 16;
+    F = { l: 17, t: ft + 1, w: innerWidth - 34, h: innerHeight - ft - 1 };
     rad = parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0;
     var fs = getComputedStyle(h1);
     var tf = "width:" + T.w + "px;font-size:" + fs.fontSize + ";line-height:" + fs.lineHeight + ";letter-spacing:" + fs.letterSpacing;
@@ -62,9 +78,9 @@
     document.documentElement.classList.add("chx-mid");
     c3.style.transform = "translate3d(0," + (y - D) + "px,0)";   /* 들어오는 동안 진짜 레이아웃은 제자리 */
     /* 이미지: 0~0.85 구간에서 화면 가득 → 오른쪽 칸 */
-    var e = ease(seg(p, 0, .85)), bl = lerp(0, R.l, e), bt = lerp(0, R.t, e);
+    var e = ease(seg(p, 0, .85)), bl = lerp(F.l, R.l, e), bt = lerp(F.t, R.t, e);
     box.style.left = bl + "px"; box.style.top = bt + "px";
-    box.style.width = lerp(innerWidth, R.w, e) + "px"; box.style.height = lerp(innerHeight, R.h, e) + "px";
+    box.style.width = lerp(F.w, R.w, e) + "px"; box.style.height = lerp(F.h, R.h, e) + "px";
     box.style.borderRadius = lerp(0, rad, e) + "px";
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
     var f = ease(seg(p, .1, 1)), s = lerp(s0, 1, f);
