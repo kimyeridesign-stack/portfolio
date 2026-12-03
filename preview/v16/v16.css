@@ -971,54 +971,58 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 /* 표지 */
 /* 표지 그리드(12/03): 바깥 좌우는 사이트 공통 여백(--gut)에 붙인다. 왼쪽 묶음(Design·소개 글)은 왼쪽 여백선, 오른쪽 묶음(Portfolio·이름·민트 칸·버튼)은 오른쪽 여백선 기준.
    --u = 피그마 1px. 폭이 모자라면 폭 기준(1709 = 본문 폭), 높이가 모자라면 높이 기준으로 줄고 가운데 계단 간격만 벌어진다 */
-.cover.cv { --cw: calc(100vw - var(--gut) * 2); --u: min(calc(var(--cw) / 1709), calc((100svh - 210px) / 840)); --p: 0; padding: 0; display: block; font-family: "Inter", var(--sans); color: var(--ink); }
+.cover.cv { --cw: calc(100vw - var(--gut) * 2); --u: min(calc(var(--cw) / 1709), calc((100svh - 210px) / 860)); --p: 0; padding: 0; display: block; font-family: "Inter", var(--sans); color: var(--ink); }
 .cv__frame { position: absolute; inset: 16px; border: 1px solid var(--ink); pointer-events: none; }
 .cv__strip { position: absolute; left: 16px; right: 16px; top: 16px; height: 46px; padding: 0 calc(var(--gut) - 16px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); font-size: calc(12 * var(--tu)); font-weight: 500; letter-spacing: 0.05em; z-index: 2; }
 .cv__strip span { display: flex; gap: clamp(18px, 2.4vw, 44px); }
 .cv__strip a { transition: opacity .2s; } .cv__strip a:hover { opacity: .55; }
-/* 표지 A안 "줄바꿈"(12/03 예리 선택): 표지 문장 "브랜드의 톤을 일관되게 이어갑니다"를 구조로 — 제목이 줄 끝에서 끊겨(Design Portfo-) 다음 줄(lio)로 이어지고, 민트 띠도 한 가닥으로 이어지다 lio 끝에서 멈춘다.
-   격자는 큰 글자 대문자 높이 C 하나로 계산(12/03 "딱딱 맞아야"). Inter 잰 값: 대문자 .727em, 줄높이 1일 때 대문자 윗선 = 상자 위 + .137em.
-   1줄 "Design Portfo-" 잉크 폭 6.3507em = 판 폭 1709u → 글자 269.1u, C = 195.6u, 윗선 여유 36.9u, 왼쪽 잉크 여유 .0781em = 21u. "lio" 잉크 폭 .9244em = 248.8u(왼쪽 여유 .0625em = 16.8u)
-   가로 세로축: 0 / --le(lio 민트 끝 = 분야 시작) / --lc(오른쪽 단 = 1709u - 652.6u) / 끝
-   세로: 0 = 1줄 대문자 윗선 = 민트 윗선 / --b1 기준선 = 굵은 선 위 / --t2 = 2줄 윗선 / --b2 = 2줄 기준선 = 굵은 선 위 / --t3 = 아래 다섯 줄 표 시작 */
-.cv__stage { --F: calc(269.1 * var(--u)); --C: calc(195.6 * var(--u)); --le: calc(248.8 * var(--u)); --lc: calc(1056.4 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + 2px); --b2: calc(var(--t2) + var(--C)); --t3: calc(var(--b2) + 2px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
-  position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--t3) + 5 * var(--row) + 40 * var(--u) + 60 * var(--u)); transform: translateY(-50%); }
+/* 표지 한끗 "획 끝에서 선이 자람"(12/03 예리 선택, A안 줄바꿈 위에).
+   산세리프 = 세리프를 잘라낸 글자. 잘린 가로 획 끝(하이픈)에서만 선이 자란다: 하이픈이 같은 두께 그대로 늘어나 → 판 끝 → ↓ 한 줄 → ← 돌아와 lio에 닿는다(줄바꿈 = 캐리지 리턴의 길).
+   표지에 장식 선 없음. 굵은 선 2개(.cv__rule)는 지움 — 표지의 실선은 이 길 하나뿐이고, 그 두께는 하이픈 획 두께(.081em).
+   민트 = 글자를 '선택'한 띠: 1줄 잉크 끝(= 하이픈 끝)까지, 다음 줄 lio 끝까지. 두 줄이 붙어 있어 선택 영역처럼 이어진다.
+   Inter 잰 값: 대문자 .727em, 줄높이 1일 때 대문자 윗선 = 상자 위 + .137em, 하이픈 = 기준선 위 .270~.351em, "Design Portfo-" 잉크 폭 6.3499em, "Design " 진행 폭 3.350em, "lio" 잉크 폭 .9244em
+   글자 236.22u → 1줄 잉크 1500u, C 171.73u, 하이픈 윗면 = 대문자 윗선 + 88.8u, 두께 19.13u, P 잉크 시작 = 791.3u, lio 끝 = 218.36u */
+.cv__stage { --F: calc(236.22 * var(--u)); --C: calc(171.73 * var(--u)); --te: calc(1500 * var(--u)); --le: calc(218.36 * var(--u)); --lp: calc(791.3 * var(--u)); --lc: calc(1056.4 * var(--u));
+  --hy: calc(88.8 * var(--u)); --hh: calc(19.13 * var(--u)); --t2: var(--C); --b2: calc(2 * var(--C)); --t3: calc(var(--b2) + 48 * var(--u)); --R: calc(var(--t3) + 136 * var(--u)); --row: calc(46 * var(--u)); --in: calc(22 * var(--u));
+  position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--R) + 5 * var(--row) + 32 * var(--u) + 56 * var(--u)); transform: translateY(-50%); }
 .cv__stage > * { position: absolute; margin: 0; }
-/* 민트 띠: 처음 열릴 때 1줄이 왼쪽→오른쪽 끝까지 닦인 뒤, 이어서 2줄이 닦인다(한 가닥이 줄을 바꿔 이어지는 순서) */
+/* 등장 순서 = 글 쓰는 순서: 1줄 민트(.7초) → 하이픈에서 선이 자라 → ↓ ← (1초) → 선이 닿은 lio 민트가 이어서 ← (.3초) → 아래 표 */
 .cv__blk { background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform .7s cubic-bezier(.65,0,.35,1); }
 .cv.is-in .cv__blk { transform: scaleX(1); }
-.cv.is-set .cv__blk { transition: none; }
-.cv__blk--a { left: 0; right: 0; top: 0; height: var(--b1); }
-.cv__blk--b { left: 0; top: var(--t2); width: var(--le); height: var(--C); transition-delay: .7s; transition-duration: .3s; transition-timing-function: cubic-bezier(.2,.6,.35,1); }
-.cv__rule { height: 2px; background: var(--ink); left: 0; right: 0; }
-.cv__rule--1 { top: var(--b1); }
-.cv__rule--2 { top: var(--b2); }
+.cv.is-set .cv__blk, .cv.is-set .cv__path i, .cv.is-set .cv__lines { transition: none; }
+.cv__blk--a { left: 0; top: 0; width: var(--te); height: var(--C); }
+.cv__blk--b { left: 0; top: var(--t2); width: var(--le); height: var(--C); transform-origin: 100% 50%; transition-delay: 1.7s; transition-duration: .3s; transition-timing-function: cubic-bezier(.2,.6,.35,1); }
+.cv__path { left: 0; top: 0; right: 0; height: 0; }
+.cv__path i { position: absolute; background: var(--ink); transition: transform .25s linear .7s; }
+.cv__path i:nth-child(1) { left: var(--te); right: 0; top: var(--hy); height: var(--hh); transform-origin: 0 50%; transform: scaleX(0); }
+.cv__path i:nth-child(2) { right: 0; width: var(--hh); top: var(--hy); height: calc(var(--C) + var(--hh)); transform-origin: 50% 0; transform: scaleY(0); transition-delay: .95s; transition-duration: .2s; }
+.cv__path i:nth-child(3) { left: var(--le); right: 0; top: calc(var(--C) + var(--hy)); height: var(--hh); transform-origin: 100% 50%; transform: scaleX(0); transition-delay: 1.15s; transition-duration: .55s; transition-timing-function: cubic-bezier(.3,0,.2,1); }
+.cv.is-in .cv__path i { transform: none; }
 .cv__w { font-weight: 400; font-size: var(--F); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-.cv__w--1 { left: calc(-21 * var(--u)); top: calc(-36.9 * var(--u)); }
-.cv__w--2 { left: calc(-16.8 * var(--u)); top: calc(var(--t2) - 36.9 * var(--u)); }
+.cv__w--1 { left: calc(-18.45 * var(--u)); top: calc(-32.36 * var(--u)); }
+.cv__w--2 { left: calc(-14.76 * var(--u)); top: calc(var(--t2) - 32.36 * var(--u)); }
 .cv__m { display: none; }
-/* 이름: lio와 같은 줄 안, 오른쪽 단. 마지막 줄 기준선 = 둘째 굵은 선 위 22u(53u·줄 60u → 기준선이 줄 위에서 49.3u) */
-.cv__name { left: var(--lc); right: 0; top: calc(var(--b2) - var(--in) - 68 * var(--u) - 1px - 49.3 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
+/* 아래 덩어리: 세로축 3개 = 0(왼쪽) / --lp(1줄 P 잉크 시작) / --lc(오른쪽 단). 맨 윗선(--t3) = 이름 대문자 윗선 = 소개 글 첫 줄 윗선 */
+.cv__name { left: var(--lc); right: 0; top: calc(var(--t3) - 10.8 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
 .cv__name span { display: block; padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
 .cv__name span:last-child { border-bottom: 0; }
-/* 오른쪽 단 아래 = 다섯 줄 표: 이메일·전화(미색) + 인사 세 줄(민트). 분야 다섯 개가 한 줄씩 맞물림 */
-.cv__contact { left: var(--lc); right: 0; top: var(--t3); font-size: max(13px, calc(26 * var(--u))); letter-spacing: -0.02em; }
+/* 오른쪽 단 다섯 줄 표: 이메일·전화(미색) + 인사 세 줄(민트). 분야 다섯 개가 한 줄씩 맞물림 */
+.cv__contact { left: var(--lc); right: 0; top: var(--R); font-size: max(13px, calc(24 * var(--u))); letter-spacing: -0.02em; border-top: 1px dashed var(--dot); }
 .cv__contact a { display: flex; align-items: center; height: var(--row); padding-left: var(--in); }
 .cv__contact a + a { border-top: 1px dashed var(--dot); }
-.cv__lines { left: var(--lc); right: 0; top: calc(var(--t3) + 2 * var(--row)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .9s; }
+.cv__lines { left: var(--lc); right: 0; top: calc(var(--R) + 2 * var(--row)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .6s var(--ease-io) 2s; }
 .cv.is-in .cv__lines { transform: none; }
-.cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(21 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
-.cv__fields { left: calc(var(--le) + var(--in)); top: var(--t3); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); }
+.cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(20 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
+.cv__fields { left: var(--lp); top: var(--R); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); }
 .cv__fields li { height: var(--row); display: flex; align-items: center; }
-/* 소개 글: 첫 줄이 표 첫 칸 가운데에(22u·줄 1.45) */
-.cv__lead { left: 0; top: calc(var(--t3) + var(--row) / 2 - 0.725 * max(14px, calc(22 * var(--u)))); width: max(250px, calc(var(--le) - var(--in))); font-family: var(--sans); }
+.cv__lead { left: 0; top: calc(var(--t3) - 0.336 * max(14px, calc(22 * var(--u)))); width: calc(var(--lp) - var(--in)); max-width: 420px; font-family: var(--sans); }
 .cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
 .cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
-.cv__cta { left: var(--lc); right: 0; top: calc(var(--t3) + 5 * var(--row) + 40 * var(--u)); height: calc(60 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
+.cv__cta { left: var(--lc); right: 0; top: calc(var(--R) + 5 * var(--row) + 32 * var(--u)); height: calc(56 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
 .cv__cta span { background: var(--ink); border-radius: 999px; padding: .22em .67em; }
 .cv__cta i { font-style: normal; font-weight: 300; background: var(--ink); border-radius: 50%; width: 1.7em; height: 1.7em; display: grid; place-items: center; transition: transform .25s ease; }
 .cv__cta:hover i { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .cv__blk, .cv__lines { transform: none !important; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cv__blk, .cv__lines, .cv__path i { transform: none !important; transition: none; } }
 @media (max-width: 760px) {
   .cover.cv { height: auto; min-height: 100svh; padding: 16px; display: flex; flex-direction: column; }
   .cv__frame { inset: 16px; }
@@ -1028,13 +1032,19 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__stage > * { position: static; }
   .cv__blk, .cv__rule { display: none; }
   /* 모바일도 데스크톱과 같은 규칙: 민트 = 대문자 높이 띠(줄높이 .727 → 윗선·기준선이 상자 위·아래와 일치), 글자 잉크 양 끝 = 민트 양 끝(왼쪽 여백 .078em 당김, 폭은 잰 잉크 폭) */
-  /* 모바일 A안: Design / Portfo- / lio 세 줄, 같은 크기("Portfo-" 잉크 폭 2.9707em = 칸 폭). 줄마다 민트 = 대문자 띠(줄높이 .727), 아래 굵은 선은 칸 폭 전체, 민트는 그 줄 잉크 끝까지 */
+  /* 모바일: Design / Portfo- / lio 세 줄, 붙은 민트 = 선택 띠. 하이픈 선은 → 칸 끝 → ↓ → ← lio. 모두 em(글자 크기) 기준: 줄 .727em, 하이픈 윗면 = 줄 위 .376em, 두께 .081em */
+  .cv__m { display: block; position: relative; margin-top: 40px; font-size: calc((100vw - 64px) / 3.32); line-height: .727; letter-spacing: -0.035em; font-weight: 400; }
+  .cv__m span { display: block; text-indent: -0.078em; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 2.951em 100% no-repeat; }
+  .cv__m span:nth-child(2) { background-size: 2.97em 100%; }
+  .cv__m span:nth-child(3) { text-indent: -0.0625em; background-size: .9144em 100%; }
+  .cv__mp i { position: absolute; background: var(--ink); }
+  .cv__mp i:nth-child(1) { left: 2.97em; right: 0; top: 1.103em; height: .081em; }
+  .cv__mp i:nth-child(2) { right: 0; width: .081em; top: 1.103em; height: .808em; }
+  .cv__mp i:nth-child(3) { left: .9144em; right: 0; top: 1.83em; height: .081em; }
+  .cv__path { display: none; }
   .cv__w--2 { display: none; }
   .cv__w--1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .cv__m { display: block; margin-top: 40px; font-size: calc((100vw - 64px) / 2.9707); line-height: .727; letter-spacing: -0.035em; font-weight: 400; }
-  .cv__m span { display: block; width: 100%; border-bottom: 2px solid var(--ink); text-indent: -0.078em; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 2.951em 100% no-repeat; }
-  .cv__m span:nth-child(2) { background-size: 2.9707em 100%; }
-  .cv__m span:nth-child(3) { text-indent: -0.0625em; background-size: .9144em 100%; }
+  .cv__contact { border-top: 0; }
   .cv__contact a { display: block; height: auto; padding-left: 0; } .cv__contact a + a { border-top: 0; }
   .cv__name span:last-child { border-bottom: var(--rule-d); }
   .cv__name { margin-top: 24px; font-size: 30px; line-height: 1.2; }
