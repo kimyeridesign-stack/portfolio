@@ -5,7 +5,7 @@
    CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on .cml__n, .c3-toc a.is-on, .rc__tot b span, .bye__mail b)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
 (function () {
   var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .bye__mail > b";
-  var K = { sx: .11, sy: .055, t1: .035, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율 */
+  var K = { sx: .065, sy: .075, t1: .03, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율 */
   var defs = null, made = {};
   function filt(px) {
     var id = "hug" + px;
