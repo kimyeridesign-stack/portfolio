@@ -160,10 +160,11 @@
       CML +
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
-    var PH = function (r, n) { var a = []; for (var k = 1; k <= n; k++) a.push(i(CF("ph" + r + "-" + k), r < 3 ? 434 : 586, 543)); return a; };
+    /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
+    var PH = [[CF("ph1-1-hi"), CF("ph2-1"), CF("ph1-2"), CF("ph1-4-hi")], [CF("ph1-3"), CF("ph2-3-hi"), CF("ph3-3"), CF("ph3-1")]].map(function (r) { return r.map(function (s) { return i(s, 434, 543); }); });
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
-      '<p class="cf-display">' + esc(dsp) + "</p>" + frows([PH(1, 4), PH(2, 4), PH(3, 3)], 16));
+      '<p class="cf-display">' + esc(dsp) + "</p>" + frows(PH, 16));
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k), 530, PP[k - 1][1])); }).join("") + "</div>"; };
