@@ -139,18 +139,18 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-side .c2-title { font-size: min(14.8cqi, 84px); line-height: 1.02; }   /* 6개 모두 같은 크기: 제일 긴 단어 Cheremimaka(6.57em)가 단 폭에 들어가는 값 */
 .c3-side .c2-kor { margin-top: clamp(12px, 1.3vw, 20px); font-size: var(--fs-b1); line-height: 1.4; }
 .c3-side .c2-facts { margin-top: clamp(22px, 2.2vw, 36px); border-top: 1px solid var(--line); }
-.c3-side .c2-facts li { min-height: 38px; padding: 7px 0; align-items: center; border-bottom: 1px solid var(--line); font-size: 14px; }
-.c3-side .c2-facts li > span { width: 37%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.c3-side .c2-facts li { min-height: 38px; padding: 7px 0; align-items: center; border-bottom: 1px solid var(--line); font-size: calc(14 * var(--tu)); }
+.c3-side .c2-facts li > span { width: 37%; font-size: calc(11 * var(--tu)); font-weight: 600; letter-spacing: 0.06em; }
 .c3-side .c2-facts b { flex: 1 1 0; min-width: 0; font-weight: 400; line-height: 1.6; }
 .c3-sum { margin-top: clamp(18px, 1.8vw, 28px); }
-.c3-sum .c2-lab { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
-.c3-sum p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink2); }
+.c3-sum .c2-lab { margin: 0 0 10px; font-size: calc(11 * var(--tu)); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.c3-sum p { margin: 0; font-size: calc(14 * var(--tu)); line-height: 1.75; color: var(--ink2); }
 
 /* Next project: 피그마 알약 + 동그란 화살표, 색은 v16 크림 */
 .c3-next { display: inline-flex; align-items: center; gap: 6px; color: #111; text-decoration: none; flex-wrap: wrap; }
 .c3-next__t { background: var(--accent); border-radius: 999px; padding: 0 22px; height: 52px; display: inline-flex; align-items: center; font-family: var(--disp); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; }
 .c3-next__a { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transition: transform var(--dur-m, .4s) var(--ease, ease); }
-.c3-next__n { flex: 1 0 100%; margin-top: 10px; font-size: 12px; color: var(--mute); letter-spacing: 0.02em; }
+.c3-next__n { flex: 1 0 100%; margin-top: 10px; font-size: calc(12 * var(--tu)); color: var(--mute); letter-spacing: 0.02em; }
 @media (hover: hover) { .c3-next:hover .c3-next__a { transform: rotate(45deg); } }
 .c3-next--end { display: none; }
 
@@ -219,7 +219,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 
 /* 라벨 + 점선(피그마 label·dotted) */
 .cf-lab { margin: 0 0 max(14px, 1.5cqi); padding-bottom: max(8px, .67cqi); border-bottom: 1px dotted var(--line2); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
-.cf-t p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
+.cf-t p { margin: 0; font-size: calc(14 * var(--tu)); line-height: 1.7; color: var(--ink2); }
 
 /* REBRANDING: 434 | 45 | 412 | 36 | 412 */
 .cf-rb { display: grid; grid-template-columns: 32.43% 3.38% 30.75% 2.7% 30.75%; align-items: start; }
@@ -239,13 +239,13 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-cv li { flex: none; width: 35.17%; text-align: center; }
 .cf-cv li + li { margin-left: -5.5%; }
 .cf-cv__o { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-top: max(4px, .4cqi); border: 1px solid var(--line2); border-radius: 50%; }
-.cf-cv b { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
-.cf-cv li > span:last-child { display: block; margin-top: max(10px, 1.2cqi); font-size: 13px; color: var(--ink2); }
+.cf-cv b { font-size: calc(10 * var(--tu)); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+.cf-cv li > span:last-child { display: block; margin-top: max(10px, 1.2cqi); font-size: calc(13 * var(--tu)); color: var(--ink2); }
 
 /* BRAND PHOTOGRAPHY: 글 세 칸(435, 간격 18) → 큰 문장 → 사진 4·4·3(간격 16) */
 .cf-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.34%; margin-top: max(18px, 1.79cqi); }
-.cf-3__h { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
-.cf-3 p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
+.cf-3__h { margin: 0 0 8px; font-size: calc(15 * var(--tu)); font-weight: 600; color: var(--ink); }
+.cf-3 p { margin: 0; font-size: calc(14 * var(--tu)); line-height: 1.7; color: var(--ink2); }
 .cf-display { margin: max(56px, 7.16cqi) 0 max(28px, 4.18cqi); font-family: var(--disp); font-weight: 500; font-size: clamp(40px, 6.2cqi, 88px); line-height: 1; letter-spacing: -0.03em; }
 
 /* PRODUCT PAGE: 세 기둥(396, 간격 32) */
@@ -276,7 +276,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 웰컴키트: 글 두 칸(420 · 간격 60, 라벨 아래 실선) → 3D 서랍(피그마 구조 판 자리) → 사진 두 줄 */
 .cf-wc { display: grid; grid-template-columns: 31.34% 31.34%; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }
 .cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
-.cf-wc p { margin: max(12px, 1.2cqi) 0 0; font-size: 14px; line-height: 1.7; color: var(--ink2); }
+.cf-wc p { margin: max(12px, 1.2cqi) 0 0; font-size: calc(14 * var(--tu)); line-height: 1.7; color: var(--ink2); }
 .cf-kit { margin-top: max(48px, 4.78cqi); }
 .cf-kit + .cf-rows { margin-top: 1.194cqi; }
 [data-cv2] .cf-kit .kit.is-3d { height: 170vh; }
@@ -331,21 +331,21 @@ img.c2-fi.c2-ld { opacity: 1; }
 @media (min-width: 1800px) { .c3-side, .c3-main { grid-column: auto; } }
 @media (min-width: 761px) and (max-width: 1100px) { .c3 { grid-template-columns: 34% 63.6%; } .c3-side, .c3-main { grid-column: auto; } }
 .c3-side .c2-title { font-size: 15.2cqi; line-height: 1; letter-spacing: -0.02em; font-weight: 400; }   /* 피그마: Inter Regular 71 */
-.c3-side .c2-kor { margin-top: 5.36cqi; font-size: max(16px, 5.8cqi); line-height: 1.46; font-weight: 400; color: var(--ink); }
+.c3-side .c2-kor { margin-top: 5.36cqi; font-size: max(calc(20 * var(--tu)), 5.8cqi); line-height: 1.46; font-weight: 400; color: var(--ink); }
 .c3-side .c2-facts { width: 91.07%; margin-top: 6.25cqi; border-top: 1px dotted var(--line2); }
-.c3-side .c2-facts li { min-height: 9.82cqi; padding: max(6px, 1.2cqi) 0; border-bottom: 1px dotted var(--line2); font-size: max(13px, 3.57cqi); }
-.c3-side .c2-facts li > span { width: 37.25%; font-size: max(10px, 2.68cqi); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.c3-side .c2-facts li { min-height: 9.82cqi; padding: max(6px, 1.2cqi) 0; border-bottom: 1px dotted var(--line2); font-size: calc(16 * var(--tu)); }
+.c3-side .c2-facts li > span { width: 37.25%; font-size: calc(12 * var(--tu)); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
 .c3-side .c2-facts b { font-weight: 400; line-height: 1.5; color: var(--ink); }
 .c3-sum { margin-top: 6.25cqi; }
-.c3-sum .c2-lab { margin: 0 0 2.23cqi; font-size: max(10px, 2.68cqi); font-weight: 700; letter-spacing: 0.06em; }
-.c3-sum p { font-size: max(13px, 3.35cqi); line-height: 1.6; color: var(--ink); }
+.c3-sum .c2-lab { margin: 0 0 2.23cqi; font-size: calc(12 * var(--tu)); font-weight: 700; letter-spacing: 0.06em; }
+.c3-sum p { font-size: calc(15 * var(--tu)); line-height: 1.6; color: var(--ink); }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
 .c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
 .c3-next__a svg { width: 55%; height: 55%; }
 /* 오른쪽 섹션 머리: 이름(28 Bold) → 9 → 실선 1px → 24 → 글(15, 폭 1006) */
 .cf-h .c2-h { padding: 0 0 max(8px, .67cqi); border-bottom: 1px solid var(--ink); font-size: max(20px, 2.09cqi); font-weight: 700; line-height: 1.29; }
-.cf-desc { margin-top: max(16px, 1.79cqi); font-size: max(14px, 1.12cqi); line-height: 1.6; color: var(--ink); }
+.cf-desc { margin-top: max(16px, 1.79cqi); font-size: calc(16 * var(--tu)); line-height: 1.6; color: var(--ink); }
 /* 위 여백: 피그마 1080 화면에서 오른쪽 단은 위 100에서 시작, 제목은 그보다 조금 아래, Next는 아래에서 70 */
 @media (min-width: 761px) {
   .c3 { --top: clamp(28px, 9.26vh, 100px); }
@@ -358,7 +358,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 섹션 목록(Koto Index Press식): 작은 글자, 지금 섹션만 --ink + 왼쪽 점, 나머지 --mute, 0.2초 */
 .c3-toc { list-style: none; margin: max(16px, 4.5cqi) 0 0; padding: 0; }
 .c3-toc[hidden] { display: none; }
-.c3-toc a { display: flex; align-items: center; gap: 8px; padding: 0; font-size: clamp(12px, 2.9cqi, 13px); line-height: 1.55; letter-spacing: 0.02em; color: var(--mute); text-decoration: none; transition: color .2s var(--ease); }
+.c3-toc a { display: flex; align-items: center; gap: 8px; padding: 0; font-size: calc(13 * var(--tu)); line-height: 1.55; letter-spacing: 0.02em; color: var(--mute); text-decoration: none; transition: color .2s var(--ease); }
 .c3-toc a::before { content: ""; flex: none; width: 5px; height: 5px; margin-left: -13px; border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(.4); transition: opacity .2s var(--ease), transform .2s var(--ease); }
 .c3-toc a.is-on { color: var(--ink); }
 .c3-toc a.is-on::before { opacity: 1; transform: none; }
@@ -389,3 +389,10 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-toc a.is-on { background: var(--accent); color: var(--ink); }
 /* 웰컴키트 3D: 무대(화면 높이) 가운데에 상자가 서서 글 아래 빈 띠가 생김(예리 12/03 "여백 고쳐줘") → 무대 윗부분 빈 자리만큼 끌어올림. 무대 바탕은 투명이라 글을 가리지 않음 */
 @media (min-width: 761px) { .cf-kit { margin-top: calc(max(48px, 4.78cqi) - 20vh); position: relative; } }
+/* 지금 섹션: 네모 대신 홈 소개 키워드처럼 민트가 글자 윤곽을 따라감(예리 12/03) */
+.c3-toc a.is-on { background: none; color: var(--ink); paint-order: stroke fill; -webkit-text-stroke: .32em var(--accent); }
+/* 설명 글 → 작업물 사이 숨통(세타필 등 설명 바로 밑에 그림이 붙던 것) */
+.cf-sec > .cf-desc + * { margin-top: max(28px, 2.39cqi); }
+/* 섹션 목록 글자: 홈 키워드와 같은 Instrument Serif로 크게(예리 12/03 "타이포그래피가 돋보이게", 안 A) */
+.c3-toc a { font-family: "Instrument Serif", Georgia, serif; font-size: calc(24 * var(--tu)); line-height: 1.1; letter-spacing: 0; font-weight: 400; }
+.c3-toc a.is-on { -webkit-text-stroke: .22em var(--accent); }

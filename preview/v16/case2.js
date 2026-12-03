@@ -207,7 +207,7 @@
   }
   var fitSide = function () {
     if (!sd) return;
-    if (toc) { toc.hidden = false; if (sd.offsetHeight > innerHeight + 1) toc.hidden = true; }   /* 목록까지 넣으면 화면을 넘는 낮은 화면은 목록을 뺀다 */
+    /* 목록은 늘 보인다(예리가 좋아함). 왼쪽 칸이 화면보다 길면 아래 top 계산대로 끝까지 내려간 뒤 붙는다 */
     sd.style.top = Math.min(0, innerHeight - sd.offsetHeight) + "px";
   };
   fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
