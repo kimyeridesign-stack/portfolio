@@ -74,7 +74,7 @@
   /* 12/03 예리 "피그마 포폴의 디테일 페이지로": 왼쪽 단(제목·부제·정보표·SUMMARY·RESULT·Next project)은 고정, 오른쪽 단(이미지·영상·3D)만 흐른다 */
   var LAST = idx === P.length - 1; /* 피그마: 마지막 작업은 Back to works */
   var nextBtn = function (cls) { return '<a class="c3-next ' + cls + '" href="' + (LAST ? 'index.html#work' : 'case.html?p=' + next.slug) + '"><span class="c3-next__t">' + (LAST ? 'Back to works' : 'Next project') + '</span><span class="c3-next__a" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>'; };
-  var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(esc).join("<br>") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
+  var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
     '<ul class="c2-facts">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" +
     '<div class="c3-sum"><h2 class="c2-lab">SUMMARY</h2><p>' + flat(p.summary) + "</p></div>" +
     (p.result ? '<div class="c3-sum"><h2 class="c2-lab">RESULT</h2><p>' + flat(p.result) + "</p></div>" : "") +
