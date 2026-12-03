@@ -976,10 +976,10 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv.is-in .cv__blk { transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(1); }
 .cv.is-set .cv__blk { transition: none; }
 .cv__blk--a { --dx: 0; left: 0; top: calc(8 * var(--u)); width: calc(1044 * var(--u)); height: calc(267 * var(--u)); }
-.cv__blk--b { --dx: 0; left: var(--lb); top: calc(275 * var(--u)); width: calc(1287 * var(--u)); height: calc(272 * var(--u)); transition-delay: .12s; }
+.cv__blk--b { --dx: 0; left: var(--lb); top: calc(275 * var(--u)); width: calc(1287 * var(--u)); height: calc(265 * var(--u)); transition-delay: .12s; }
 .cv__rule { height: max(1px, calc(2 * var(--u))); background: var(--ink); right: 0; }
 .cv__rule--1 { left: 0; top: calc(274 * var(--u)); }
-.cv__rule--2 { left: var(--lb); top: calc(546 * var(--u)); }
+.cv__rule--2 { left: var(--lb); top: calc(539 * var(--u)); }
 .cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
 .cv__w--1 { --dx: 0; left: calc(-40 * var(--u)); top: calc(-48 * var(--u)); }
 .cv__w--2 { --dx: 0; left: calc(var(--lb) - 40 * var(--u)); top: calc(224 * var(--u)); }
@@ -991,7 +991,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
 .cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
 .cv__fields { left: var(--lb); top: calc(626 * var(--u)); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: 1.56; }
-.cv__lines { left: var(--lc); top: calc(547 * var(--u)); width: calc(637 * var(--u)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
+.cv__lines { left: var(--lc); top: calc(540 * var(--u)); width: calc(637 * var(--u)); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
 .cv.is-in .cv__lines { transform: none; }
 .cv__lines li { height: calc(70 * var(--u)); display: flex; align-items: center; padding-left: calc(22 * var(--u)); font-weight: 700; font-size: max(12px, calc(24 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
 .cv__cta { right: 0; top: calc(773 * var(--u)); display: inline-flex; align-items: center; gap: calc(6 * var(--u)); color: var(--accent); font-size: calc(36 * var(--u)); line-height: 1; white-space: nowrap; }
@@ -1140,10 +1140,10 @@ html.lenis { scroll-behavior: auto !important; }
 @media (max-width: 760px) { .cv__w--1, .cv__w--2 { left: auto; top: auto; } }
 .hi.rv.in .hi__s--o { transition: transform .5s cubic-bezier(.2,.6,.2,1); }
 .hi__s--o { margin: 0 .03em; }
-.cv__fill { left: 17px; right: 17px; top: 63px; bottom: 17px; width: auto; height: auto; opacity: 1; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+.cv__fill { left: 17px; right: 17px; top: calc(var(--ft, 16px) + 47px); bottom: 17px; width: auto; height: auto; opacity: 1; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 
 /* ===== 표지 버튼(예리 12/03 "이것도 맞지 않는 장치"): 알약+원 대신 민트 칸 바로 아래에 같은 폭·같은 줄 높이의 검정 네모 줄. 표지의 네모 격자에 맞춘다 ===== */
-.cv__cta { left: var(--lc); right: 0; top: calc(757 * var(--u)); height: calc(70 * var(--u)); display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 calc(22 * var(--u)); background: var(--ink); color: var(--accent); font-size: max(13px, calc(26 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
+.cv__cta { left: var(--lc); right: 0; top: calc(750 * var(--u)); height: calc(70 * var(--u)); display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 calc(22 * var(--u)); background: var(--ink); color: var(--accent); font-size: max(13px, calc(26 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
 .cv__cta span { background: none; border-radius: 0; padding: 0; }
 .cv__cta i { background: none; border-radius: 0; width: auto; height: auto; font-weight: 400; font-size: 1.15em; }
 @media (max-width: 760px) { .cv__cta { order: 5; align-self: stretch; margin-top: 0; height: auto; padding: 14px; font-size: calc(16 * var(--tu)); } .cv__lead { padding-top: 28px; } }
@@ -1191,7 +1191,7 @@ html.lenis { scroll-behavior: auto !important; }
 /* (12/03 예리 "여기 너무 커져서 버튼이 애매") 민트 세 줄 칸을 낮추고, 버튼과 사이를 더 띄워 버튼이 네 번째 줄처럼 안 보이게 */
 @media (min-width: 761px) {
   .cv__lines li { height: calc(56 * var(--u)); font-size: max(12px, calc(21 * var(--u))); }
-  .cv__cta { top: calc(547 * var(--u) + 168 * var(--u) + 40 * var(--u)); height: calc(60 * var(--u)); }
+  .cv__cta { top: calc(540 * var(--u) + 168 * var(--u) + 40 * var(--u)); height: calc(60 * var(--u)); }
 }
 
 /* ── 홈 라인 통일 + 소개 위계·여백 (12/03 예리 "라인 요소가 계속 일관되게", "여백감이 너무 멀어") ──
