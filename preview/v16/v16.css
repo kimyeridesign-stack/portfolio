@@ -1015,3 +1015,15 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__cta { order: 7; align-self: flex-end; margin-top: -44px; font-size: 20px; gap: 4px; }
   .bye__mail { border-bottom-width: 1px; }
 }
+
+/* ===== 움직임 정리(예리 12/03): 문법은 하나, "곧은 방향으로 닦이거나 올라온다". 흐림·기울기·끌림·확대는 뺀다 ===== */
+.rv, [data-case] .rv { transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.rv.in, [data-case] .rv.in { transform: none; }
+.wr.rv, .wr.rv.in { transform: none; }
+.wr .w { filter: none; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: 0s; }
+.wr.in .w { filter: none; transform: none; }
+.wl__t.wr .w { transition-delay: .15s; }
+.phone--3d.rv { transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.phone--3d.rv.in { transform: none; }
+.arrow:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv, [data-case] .rv, .wr .w, .phone--3d.rv { transform: none; transition: none; opacity: 1; } }
