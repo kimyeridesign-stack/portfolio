@@ -87,8 +87,7 @@
   };
   /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
      레퍼 문법: 굵은 산세리프 제목(클라이언트) → 굵은 검정 띠로 덩어리 구획 → 라벨 왼쪽 굵게 · 값 오른쪽 끝, 줄 사이 가는 실선
-     → 기여도는 영양표 "Calories 30"처럼 굵은 큰 줄 → 역할은 들여쓴 하위 줄 → 요약·결과는 표 아래 각주 글. 종이는 한 색(--label) */
-  var RCC = /[?&]rc=m(&|$)/.test(location.search) ? " rc--m" : "";
+     → 기여도는 영양표 "Calories 30"처럼 굵은 큰 줄 → 역할은 들여쓴 하위 줄 → 요약·결과는 표 아래 각주 글. 종이는 연노랑 한 색(--label, 예리 12/03 선택) */
   var rcpt = function (L, sum, res) {
     var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
     var cl = g("CLIENT"), ty = g("TYPE"), pe = g("PERIOD"), co = g("CONTRIBUTION"), ro = g("ROLE");
@@ -96,7 +95,7 @@
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
     var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
     var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
-    return '<div class="rc' + RCC + '"><div class="rc__p">' +
+    return '<div class="rc"><div class="rc__p">' +
       (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '">' + keep(cl[1]) + "</p>" : "") +
       '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
       '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
