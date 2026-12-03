@@ -186,6 +186,10 @@
     var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
+    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 같은 2장·3장 행 문법 */
+    var c3 = secBy("COLLABORATION 3"), c4 = secBy("COLLABORATION 4");
+    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
+    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + frows([[FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16).replace('class="c2-row cf-row"', 'class="c2-row cf-row cf-row--3"'));
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };

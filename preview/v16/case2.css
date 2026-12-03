@@ -270,6 +270,7 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-row + .cf-row { margin-top: 8px; }
   .cf-row > .c2-m { flex: none !important; width: calc(50% - 4px) !important; }
   .cf-row > .c2-m:only-child { width: 100% !important; }
+  .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-clg { aspect-ratio: 3 / 5; }
   .cf-clg__t.cf-display { font-size: 13.5vw; }
   .cf-clg > .c2-m { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%) !important; }
