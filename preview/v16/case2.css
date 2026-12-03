@@ -83,7 +83,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 
 /* 3D 무대: 판 없이 전체폭, 페이지 바탕색 */
 [data-cv2] .kit.is-3d { height: 170vh; margin: 0; }
-[data-cv2] .kit__stage { border-radius: var(--media-r); background: var(--bg); height: 100svh; }
+[data-cv2] .kit__stage { border-radius: var(--media-r); background: transparent; height: 100svh; }
 [data-cv2] .kit.is-3d + .kit-fb { display: none; }
 [data-cv2] .pst__in { border-radius: var(--media-r); }
 /* 이벤트 포스터 무대: 1~12 전체폭, 세 장 높이를 폭에 맞춰 키우고 좌우 끝을 그리드 여백에 */

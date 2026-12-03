@@ -14,7 +14,7 @@ const kit = document.querySelector("[data-kit]");
 function init() {
   if (!kit || RM) return;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch (e) { return; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   if (!renderer.getContext()) return;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -26,7 +26,9 @@ function init() {
   stage.prepend(renderer.domElement); renderer.domElement.setAttribute("aria-hidden", "true");
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor || "#0f0f0f");
+  /* 배경 투명(12/03): 무대는 페이지 배경을 그대로 비춘다(밝은 톤 전환). 그림자 진하기만 페이지 밝기에 맞춘다 */
+  renderer.setClearColor(0x000000, 0);
+  const pageLum = () => { for (let el = stage; el; el = el.parentElement) { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; } return 1; };
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   scene.environmentIntensity = 0.32;
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
@@ -60,26 +62,36 @@ function init() {
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, -SD / 2 + T / 2, white);
   /* 트레이(서랍): 흰 벽 + 회색 바닥(구성품) + 빨간 탭 */
   const tray = new THREE.Group(); scene.add(tray);
-  const floorM = [inner, inner, std({ map: tex("kit-layer3.webp"), roughness: 0.75 }), inner, inner, inner];
+  const floorT = tex("kit-floor.webp"), floorM = std({ map: floorT, roughness: 0.75 });
   box(tray, W, T, D, 0, T / 2, 0, inner);
-  box(tray, W - T * 2, 0.012, D - T * 2, 0, H * 0.7, 0, floorM); /* 간지: 구성품이 놓인 회색 판 */
+  /* 간지(회색 판)는 구성품 치수를 잰 뒤 아래에서 만든다 */
   box(tray, W, H, T, 0, H / 2, D / 2 - T / 2, white);
   box(tray, W, H, T, 0, H / 2, -D / 2 + T / 2, white);
   box(tray, T, H, D, W / 2 - T / 2, H / 2, 0, white);
   box(tray, T, H, D, -W / 2 + T / 2, H / 2, 0, white);
-  /* 구성품: 간지 그림을 위에서 그대로 입힌 볼록한 덩어리(사원증·카드 상자·틴 케이스·마우스·머그·허브) */
-  const IW = W - T * 2, ID = D - T * 2, IY = H * 0.7 + 0.006, itemM = std({ map: floorM[2].map, roughness: 0.5 }), sideM = std({ color: 0xe8e8e6, roughness: 0.55 });
-  const item = (geo, x0, y0, x1, y1, h) => {
-    const w = (x1 - x0) / 554 * IW, d = (y1 - y0) / 251 * ID, cx = ((x0 + x1) / 2 / 554 - 0.5) * IW, cz = ((y0 + y1) / 2 / 251 - 0.5) * ID;
-    const m = new THREE.Mesh(geo, geo.groups.length === 6 ? [sideM, sideM, itemM, sideM, sideM, sideM] : itemM); m.scale.set(w, h, d); m.position.set(cx, IY, cz); m.castShadow = true; m.receiveShadow = true; tray.add(m);
-    const pos = geo.attributes.position, uv = geo.attributes.uv;
-    for (let i = 0; i < pos.count; i++) uv.setXY(i, (cx + pos.getX(i) * w) / IW + 0.5, 1 - ((cz + pos.getZ(i) * d) / ID + 0.5));
-    uv.needsUpdate = true; return m;
-  };
-  const slabG = () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  item(slabG(), 25, 68, 73, 165, 0.03);
-  item(slabG(), 95, 69, 216, 137, 0.11);
-  item(slabG(), 100, 152, 212, 230, 0.09);
+  /* 구성품(12/03 실물 사진 기준 재모델링): 간지 원본(kit-layer3, 1551×702)의 자리·크기를 그대로 재서 놓고, 높이는 실물 비율로 따로 준다.
+     간지에서는 구성품 그림과 투명판 선을 지운 바닥(kit-floor), 구성품 윗면 인쇄는 원본에서 선만 지운 판(kit-items)을 위에서 비춰 입힌다 */
+  const IW = W - T * 2, ID = D - T * 2, FY = 0.49, IY = FY + 0.012;  /* 회색 간지(종이)는 트레이 중간 높이: 누운 머그가 간지 구멍에 반쯤 끼워진다(12/03 예리) */
+  const PX = x => (x / 1551 - 0.5) * IW, PZ = y => (y / 702 - 0.5) * ID;
+  const itemsT = tex("kit-items.webp"), itemM = std({ map: itemsT, roughness: 0.5 }), sideM = std({ color: 0xeeeeec, roughness: 0.55 });
+  /* 위에서 비추는 UV: 지오메트리의 (x, z) → 간지 원본 좌표 */
+  const topUV = (g, ox = 0, oz = 0) => { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (ox + p.getX(i)) / IW + 0.5, 1 - ((oz + p.getZ(i)) / ID + 0.5)); uv.needsUpdate = true; return g; };
+  /* 둥근 모서리 판: 위에서 본 둥근 사각형을 밀어 올리고 모든 모서리를 1mm 급으로 굴림(칼같은 모서리가 코드 모델 티의 대부분) */
+  const rrect = (s, x0, y0, x1, y1, r) => { s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r); s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1); s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0); return s; };
+  const slab = (w, d, h, r, bv = 0.006) => { const b = Math.min(bv, h * 0.3), g = new THREE.ExtrudeGeometry(rrect(new THREE.Shape(), -w / 2 + b, -d / 2 + b, w / 2 - b, d / 2 - b, Math.max(0.001, r - b)), { depth: h - b * 2, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 8 }); g.rotateX(-Math.PI / 2).translate(0, b, 0); return g; };
+  const put = (g, mats, x0, y0, x1, y1, y = IY) => { const cx = PX((x0 + x1) / 2), cz = PZ((y0 + y1) / 2); topUV(g, cx, cz); const m = new THREE.Mesh(g, mats); m.position.set(cx, y, cz); m.castShadow = m.receiveShadow = true; tray.add(m); return m; };
+  const wpx = (x0, x1) => (x1 - x0) / 1551 * IW, dpx = (y0, y1) => (y1 - y0) / 702 * ID;
+  const prt = [itemM, sideM]; /* Extrude: 0번 그룹 = 윗면·밑면, 1번 = 옆면 */
+  /* 사원증: 얇은 카드(원본 앞면 인쇄) + 위쪽 투명 홀더 띠 + 줄 고리 핀 두 개 */
+  put(slab(wpx(70, 205), dpx(190, 458), 0.018, 0.018, 0.004), prt, 70, 190, 205, 458);
+  [[110, 118], [157, 165]].forEach(([a, b]) => put(slab(wpx(a, b), dpx(174, 194), 0.012, 0.004, 0.003), sideM, a, 174, b, 194, IY + 0.004));
+  /* 명함 상자: 흰 몸통 + 살짝 큰 뚜껑(이음선이 보이게), 윗면 원본 문구 */
+  const CB = [268, 193, 604, 372], cbH = 0.15, lidH = 0.055;
+  put(slab(wpx(CB[0], CB[2]) - 0.012, dpx(CB[1], CB[3]) - 0.012, cbH - lidH + 0.004, 0.012, 0.004), sideM, ...CB);
+  put(slab(wpx(CB[0], CB[2]), dpx(CB[1], CB[3]), lidH, 0.014, 0.005), prt, ...CB, IY + cbH - lidH);
+  /* 충전기 판(QUEST CARD 런너): 둥근 모서리 반투명 회색 플라스틱 판 + 틀 테두리 */
+  const RN = [275, 418, 598, 645];
+  put(slab(wpx(RN[0], RN[2]), dpx(RN[1], RN[3]), 0.04, 0.075, 0.008), [std({ map: itemsT, roughness: 0.42 }), std({ color: 0xbfc1c3, roughness: 0.4 })], ...RN);
   /* 마우스: 원본 사진(goods/wk-mouse) 그대로 납작한 아크 마우스 — 위에서 보면 둥근 알약 모양, 길이 방향으로 살짝 휜 낮은 몸통 + 밑에 짙은 회색 밑판 */
   const mouse = (x0, y0, x1, y1) => {
     const w = (x1 - x0) / 554 * IW, d = (y1 - y0) / 251 * ID, cx = ((x0 + x1) / 2 / 554 - 0.5) * IW, cz = ((y0 + y1) / 2 / 251 - 0.5) * ID;
@@ -104,8 +116,41 @@ function init() {
     [body, base].forEach(m => { m.castShadow = true; m.receiveShadow = true; tray.add(m); });
   };
   mouse(238, 62, 305, 221);
-  item(slabG(), 330, 86, 431, 204, 0.16); /* 머그: 그림이 옆모습이라 볼록한 원통 대신 반듯한 덩어리로(원통에 감으면 그림이 접혀 깨져 보였다) */
-  item(slabG(), 486, 70, 530, 210, 0.13);
+  /* 머그: 흰 원통 스테인리스 캠핑 머그(간지 원본 비율 지름:길이 = 286:340), 오른쪽에 각진 D자 손잡이, 옆면 눈금 인쇄, 안쪽 스테인리스, 투명 뚜껑 */
+  const MR = wpx(917, 1203) / 2, MH = dpx(233, 573), MW = 0.022, mug = new THREE.Group(); tray.add(mug);
+  /* 실물 사진처럼 옆으로 눕혀 간지 구멍에 끼움: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
+  mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + 0.03, PZ(573)); /* 축이 간지 바로 위: 아래 반은 구멍 속, 손잡이는 간지 위에 납작하게 */
+  const steel = new THREE.MeshStandardMaterial({ color: 0xaeb2b7, metalness: 0.9, roughness: 0.36, envMap: scene.environment, envMapIntensity: 1.6 });
+  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 776; /* 둘레:길이 = π·286:340 */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const im = new Image(); im.onload = () => { const h = c.height * 0.715, w = h * im.width / im.height; g.drawImage(im, c.width * 0.88 - w / 2, c.height * 0.144, w, h); t.needsUpdate = true; dirty = true; };
+    im.src = new URL("img/kit-mugprint.png", import.meta.url).href; return t; })();
+  const lathe = (pts, mat, seg = 64) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg); const p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setY(i, p.getY(i) / MH); uv.needsUpdate = true; const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; mug.add(m); return m; };
+  const arc = (cx, cy, r, a0, a1, n = 5) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+  lathe([[0, 0], ...arc(MR - 0.03, 0.03, 0.03, -Math.PI / 2, 0), [MR, MH - 0.004]], std({ map: mugTex, roughness: 0.55 }));
+  lathe([[MR - MW, MH - 0.004], ...arc(MR - MW - 0.03, 0.08, 0.03, 0, -Math.PI / 2).slice(0), [0, 0.05]], Object.assign(steel.clone(), { side: THREE.DoubleSide }));
+  const mugRim = new THREE.Mesh(new THREE.TorusGeometry(MR - MW / 2, MW / 2, 10, 64).rotateX(Math.PI / 2), steel); mugRim.position.y = MH - 0.004; mug.add(mugRim);
+  /* 손잡이: 옆에서 본 각진 D자(둥근 모서리 사각 고리)를 손잡이 두께만큼 밀어냄. 간지 원본의 손잡이 위치(몸통 위 15%~아래 20%) */
+  const hx0 = MR - 0.03, hx1 = MR + wpx(1203, 1297), hy0 = MH * 0.2, hy1 = MH * 0.84, hb = 0.024;
+  const hs = rrect(new THREE.Shape(), hx0, hy0, hx1, hy1, 0.07), hh = rrect(new THREE.Path(), MR + 0.012, hy0 + hb, hx1 - hb, hy1 - hb, 0.035); hs.holes.push(hh);
+  const hG = new THREE.ExtrudeGeometry(hs, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 4, curveSegments: 12 }).translate(0, 0, -0.025);
+  const handle = new THREE.Mesh(hG, std({ color: 0xd8d9da, roughness: 0.5 })); /* 실물 사진: 가는 연회색 손잡이 */ handle.castShadow = handle.receiveShadow = true; mug.add(handle);
+  /* 투명 뚜껑: 굴절 없이 낮은 불투명도 + 가장자리 테두리만 또렷하게 */
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(MR + 0.008, MR + 0.008, 0.018, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, transparent: true, opacity: 0.08, depthWrite: false }));
+  lid.position.y = MH + 0.009; mug.add(lid);
+  const lidRim = new THREE.Mesh(new THREE.TorusGeometry(MR + 0.004, 0.01, 8, 64).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xdfe3e6, roughness: 0.3, transparent: true, opacity: 0.55 }));
+  lidRim.position.y = MH + 0.012; mug.add(lidRim);
+  /* 간지: 회색 종이판(구성품 그림을 지운 바닥 인쇄). 구성품이 이 위에 놓이고, 머그는 구멍에 끼워진다 */
+  { const sh = rrect(new THREE.Shape(), -IW / 2, -ID / 2, IW / 2, ID / 2, 0.004), mx = PX(1060), m0 = 0.012;
+    sh.holes.push(rrect(new THREE.Path(), mx - MR - m0, -(PZ(573) + m0), mx + MR + m0, -(PZ(233) - 0.03), 0.02)); /* 머그 몸통 자리 컷아웃(종이 두께가 구멍 가장자리로 보임) */
+    const g = topUV(new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false, curveSegments: 6 }).rotateX(-Math.PI / 2));
+    const m = new THREE.Mesh(g, [floorM, inner]); m.position.y = FY; m.receiveShadow = true; tray.add(m); }
+  /* USB·배터리: 세로로 누운 알루미늄 바(넓고 부드러운 반사만) + 위쪽 흰 케이블 끈 */
+  const US = [1360, 226, 1480, 588];
+  const alu = new THREE.MeshStandardMaterial({ map: itemsT, metalness: 0.45, roughness: 0.38, envMap: scene.environment, envMapIntensity: 1.3 });
+  put(slab(wpx(US[0], US[2]), dpx(US[1], US[3]), 0.15, 0.06, 0.012), [alu, new THREE.MeshStandardMaterial({ color: 0xd4d6d9, metalness: 0.6, roughness: 0.4, envMap: scene.environment, envMapIntensity: 1.3 })], ...US);
+  put(slab(wpx(1408, 1432), dpx(160, 232), 0.012, 0.006, 0.003), sideM, 1408, 160, 1432, 232, IY + 0.07);
   /* 빨간 당김 손잡이(레퍼 사진대로): 무광 실리콘 띠를 반으로 접은 고리. 띠 두 끝은 벽 안에 박히고, 바깥으로 통통한 물방울(D자) 고리가 나온다.
      옆에서 보면 고리 안쪽이 비어 있어 손가락을 걸 수 있다. 옆모습을 그려서 띠 폭만큼 밀어낸 덩어리 */
   const LR = 0.1, LX = 0.26, th = 0.03;
@@ -117,6 +162,31 @@ function init() {
   const TW = 0.26, tabG = new THREE.ExtrudeGeometry(loopS, { depth: TW - 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.008, bevelSegments: 6, curveSegments: 48 }).translate(0, 0, -(TW - 0.03) / 2);
   const tab = new THREE.Mesh(tabG, std({ color: 0xd2312a, roughness: 0.68 }));
   tab.position.set(W / 2 - 0.01, H * 0.55, 0); tab.rotation.z = -0.12; tab.castShadow = true; tab.receiveShadow = true; tray.add(tab);
+  /* 탭 윗면 "ABC" 음각(12/03 예리): 고리 윗면 곡선을 따라 휘는 얇은 띠에 글자 높이 지도(범프)로 얕게 판다. 글자 안만 그려 띠 경계가 안 보이게 */
+  { const cv = document.createElement("canvas"); cv.width = 840; cv.height = 512; const g = cv.getContext("2d");
+    let fs = 470; const font = () => `700 ${fs}px "Clash Display", "Wanted Sans", Arial, sans-serif`;
+    const paint = (bg, fg, blur) => { g.clearRect(0, 0, 840, 512); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, 840, 512); } g.filter = blur ? `blur(${blur}px)` : "none"; g.fillStyle = fg; g.font = font(); const mw = g.measureText("ABC").width; if (mw > 820) { fs *= 820 / mw; g.font = font(); } g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ABC", 420, 270); g.filter = "none"; };
+    const mk = () => { const t = new THREE.CanvasTexture(cv); t.anisotropy = 8; return t; };
+    const draw = () => {
+      paint("#fff", "#000", 5); const bump = mk();                 /* 검을수록 낮음: 글자 안이 파인다 */
+      const c2 = document.createElement("canvas"); c2.width = 840; c2.height = 512; c2.getContext("2d").drawImage(cv, 0, 0);
+      paint(null, "#fff", 0); const alpha = mk();                    /* 글자 모양(+살짝 번짐)만 보이게 */
+      const tc = new THREE.CanvasTexture(c2); tc.anisotropy = 8;
+      abcM.bumpMap = tc; abcM.alphaMap = alpha; abcM.needsUpdate = true; dirty = true; };
+    const abcM = new THREE.MeshStandardMaterial({ color: 0x9c1f19, roughness: 0.8, transparent: true, bumpScale: 2.2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
+    /* 탭 윗면 바깥 곡선: (-0.03,0.05) → 제어점 (0.08,0.05) → (LX, LR) 베지어, 이어서 반지름 LR 호. 밀어낸 베벨(0.008)만큼 바깥으로 */
+    const pts = [];
+    for (let i = 0; i <= 24; i++) { const t = 0.05 + 0.95 * i / 24, u = 1 - t; pts.push([u * u * -0.03 + 2 * u * t * 0.08 + t * t * LX, u * u * 0.05 + 2 * u * t * 0.05 + t * t * LR]); }
+    for (let i = 1; i <= 24; i++) { const a = Math.PI / 2 - (Math.PI / 2) * 1.5 * i / 24; pts.push([LX + Math.cos(a) * LR, Math.sin(a) * LR]); }
+    const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const ci = pts.findIndex(p => p[0] >= 0.06), L0 = len[ci], LT = 0.37, ZH = 0.225;  /* 12/03 예리: 크게 — 윗면 거의 꽉, 정면에선 A·B만 보이고 C는 둥근 끝 너머로 넘어간다 */
+    const pos = [], uv = [], idx = [];
+    pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], tx = q[0] - o[0], ty = q[1] - o[1], n = Math.hypot(tx, ty), nx = -ty / n, ny = tx / n, k = ny < 0 ? -1 : 1, off = 0.0085;
+      [-ZH / 2, ZH / 2].forEach((z, j) => { pos.push(p[0] + nx * k * off, p[1] + ny * k * off, z); uv.push((len[i] - L0) / LT, j ? 0 : 1); }); });
+    for (let i = 0; i < pts.length - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
+    const decal = new THREE.Mesh(gg, abcM); decal.renderOrder = 2; tab.add(decal);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw); window.__abc = decal; }
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
@@ -129,11 +199,12 @@ function init() {
   const aoT = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const g = c.getContext("2d");
     for (let i = 0; i < 24; i++) { const k = i / 24; g.fillStyle = `rgba(0,0,0,${0.06})`; const r = 10 + k * 44; g.beginPath(); g.roundRect(r * 1.2, r * 0.6, 256 - r * 2.4, 128 - r * 1.2, 50); g.fill(); }
     return new THREE.CanvasTexture(c); })();
-  const ao = (parent, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, opacity: 0.9 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.003; m.renderOrder = -1; parent.add(m); };
+  const aoMs = [], ao = (parent, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, opacity: 0.9 })); aoMs.push(m.material); m.rotation.x = -Math.PI / 2; m.position.y = 0.003; m.renderOrder = -1; parent.add(m); };
   ao(sleeve, SW_ + 0.5, SD + 0.45); ao(tray, W + 0.45, D + 0.4);
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
+    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.3 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.45 : 0.9);
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 2 * Math.atan(Math.max(Math.tan(13 * Math.PI / 180), 0.4 / cam.aspect)) * 180 / Math.PI;   /* 데스크톱: 무대가 좁아도(12/03 상세 좌우 단, 오른쪽 단 폭) 가로 화각을 넓은 무대 때만큼 지켜, 서랍이 다 열려도 양끝이 안 잘린다 */   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.updateProjectionMatrix();
   }
@@ -167,6 +238,6 @@ function init() {
     cur = STILL ? p : cur + d * 0.12; dirty = false;
     draw(cur);
   })();
-  window.__kit3d = { draw, prog };
+  window.__kit3d = { draw, prog, cam, scene, renderer, tray };
 }
 init();
