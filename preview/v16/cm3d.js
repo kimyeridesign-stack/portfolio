@@ -1,13 +1,14 @@
-// 체레미마카 리얼 0.035 콘돔 패키지 3D(v16 상세, PRODUCT PACKAGE 섹션 머리). 12/03 2차: 모든 면 + 여는 구조.
-// 면: 모든 면을 실물 문구 그대로 다시 조판(Pretendard, 벡터 선, 바코드·데이터매트릭스 재생성). 사진은 글자를 읽는 데만 씀. 손 그림·인증 마크는 사진 선을 따서 깨끗하게 다시 그림.
+// 체레미마카 리얼 0.035 콘돔 패키지 3D(v16 상세, PRODUCT PACKAGE 섹션 머리). 12/03 3차: 감도 끌어올리기 + 스크롤 연출.
+// 면: 모든 면을 실물 문구 그대로 다시 조판. 정면·윗면 로고는 공식 벡터 로고(img/cm-logo-cm.svg)를 한 줄로 앉힘, 남색·브라운·빨강은 실물 인쇄색으로.
 // 실물 구조(사진 확인): 뒷면·양옆·바닥은 고정. 윗면+앞판이 한 장으로 뒤쪽 윗모서리를 축으로 들려 뒤로 넘어가고(앞판 안쪽에 사용목적·사용방법 인쇄),
-//   앞판 아래 끝에 이어진 곡선 날개(바코드 인쇄, 가운데 반원 탭)가 바닥으로 접혀 들어가 뒷면 쪽에 스티커로 봉인된다.
-//   속에는 위가 곡선으로 파인 안쪽 앞벽이 있고, 반으로 접힌 2장 연결 포일이 세로로 서 있다.
-// 비율 가로:세로:깊이 = 1 : 0.527 : 0.2 (약 11.5 × 6.1 × 2.3cm로 추정, 홈페이지에 치수 없음). 판지는 비닐 코팅 없는 매트.
-// 움직임: 화면에 들어오면 뒷면에서 반 바퀴 돌아 쉬는 자세로 → 날개 펴짐 → 앞판 젖혀짐 → 포일 살짝 올라옴, 한 번만(전부 ease-in-out, 튕김 없음).
-// 드래그로 360도 돌려보기(5px 넘게 움직이면 드래그), 놓으면 쉬는 자세로. 그냥 누르면 열기/닫기. 움직임 줄이기 설정이면 열린 상태로 정지.
+//   앞판 아래 끝에 이어진 곡선 날개(바코드 인쇄, 가운데 반원 탭)가 바닥으로 접혀 들어가 뒷면 쪽에 붙는다.
+//   속에는 두 겹으로 접힌 안쪽 앞벽(오른쪽이 높고 왼쪽으로 완만하게 파여 내려감)이 있고, 반으로 접힌 포일 5묶음이 왼쪽으로 기대 부채꼴로 꽂혀 있다.
+// 비율 가로:세로:깊이 = 1 : 0.527 : 0.2 (약 11.5 × 6.1 × 2.3cm). 판지는 비닐 코팅 없는 매트, 접힌 모서리는 둥글게.
+// 연출(12/03 3차): 무대가 화면에 고정된 채 스크롤만큼 진행. 닫힌 정면(제품 사진 구도) → 탭이 떨어지고 날개 펴짐 → 뚜껑이 뒤로 넘어감 + 카메라가 위로 올라가 속을 내려다봄
+//   → 포일이 앞에서부터 하나씩 올라와 부채꼴로 펼쳐짐 → 정지. 튕김 없이 ease-in-out. 드래그로 돌려보고 놓으면 제자리. 움직임 줄이기 설정이면 열린 정지 화면.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const Q = new URLSearchParams(location.search);
@@ -21,74 +22,89 @@ function init() {
   if (!renderer.getContext()) return;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x000000, 0);
-  const cv = renderer.domElement; cv.setAttribute("aria-label", "체레미마카 리얼 0.035 패키지 3D. 끌어서 돌려보고, 누르면 열고 닫을 수 있음"); cv.setAttribute("role", "img");
-  host.prepend(cv); host.classList.add("is-3d");
+  const cv = renderer.domElement; cv.setAttribute("aria-label", "체레미마카 리얼 0.035 패키지 3D. 스크롤하면 열리고, 끌어서 돌려볼 수 있음"); cv.setAttribute("role", "img");
+  /* 무대: 스크롤 길이(host) 안에서 화면에 붙어 있는 stage. 정지 모드(움직임 줄이기·검수)는 고정 비율 한 칸 */
+  const pinned = !(RM || STILL);
+  const stage = document.createElement("div"); stage.className = "cf-cm3d__stage"; stage.appendChild(cv);
+  host.prepend(stage); host.classList.add("is-3d"); if (pinned) host.classList.add("is-pin");
 
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.36;
-  scene.add(new THREE.HemisphereLight(0xfaf8f4, 0x2e2c28, 0.26));
-  const key = new THREE.DirectionalLight(0xfffcf6, 1.75); key.position.set(-3, 9, 6); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.008;
+  scene.environmentIntensity = 0.3;
+  RectAreaLightUniformsLib.init();
+  /* 스튜디오: 왼쪽 위 앞 큰 소프트박스(면에 은은한 명암 흐름) + 그림자용 키 + 오른쪽 약한 반사판. 오른쪽 옆면은 한 톤 어둡게 */
+  const soft = new THREE.RectAreaLight(0xffffff, 2.7, 7, 5); soft.position.set(-4.5, 6.5, 5.5); soft.lookAt(0, 0.4, 0); scene.add(soft);
+  const top = new THREE.RectAreaLight(0xffffff, 1.2, 6, 6); top.position.set(0, 8, 1); top.lookAt(0, 0, 0); scene.add(top);
+  scene.add(new THREE.HemisphereLight(0xf6f7f8, 0x3a3a38, 0.22));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(-4, 9, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 30 }); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xf7f5f1, 0.55); fill.position.set(7, 2, 6); scene.add(fill);
-  const back = new THREE.DirectionalLight(0xf7f5f1, 0.55); back.position.set(-5, 3, -7); scene.add(back); /* 뒷면을 돌려 봤을 때 너무 어둡지 않게 */
-  const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(3, 6, -8); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xf3f2ef, 0.28); fill.position.set(7, 2, 5); scene.add(fill);
+  const back = new THREE.DirectionalLight(0xf7f5f1, 0.45); back.position.set(-5, 3, -7); scene.add(back); /* 뒷면을 돌려 봤을 때 너무 어둡지 않게 */
 
   const loader = new THREE.TextureLoader();
   let dirty = true;
-  const tex = (f, rot = 0) => { if (WHITE) return null; const t = loader.load(new URL("img/cm3d/" + f, import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
+  const tex = (f, rot = 0) => { if (WHITE) return null; const t = loader.load(new URL("img/cm3d/" + f + "?v=3", import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
   const grain = (() => { const N = 512, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), im = g.createImageData(N, N);
     const f = new Float32Array(N * N); for (let i = 0; i < f.length; i++) f[i] = Math.random();
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, v = (f[i] * 2 + f[y * N + (x + 1) % N] + f[y * N + (x + 2) % N]) / 4, n = 122 + v * 12, o = i * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = n; im.data[o + 3] = 255; }
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 8); return t; })();
-  const paper = o => new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 0.84, metalness: 0, bumpMap: grain, bumpScale: 0.1, roughnessMap: grain }, o));
-  const plain = paper({ color: 0xf1f0ec }), inside = paper({ color: 0xeae9e4 }), edge = paper({ color: 0xe5e3de }) /* 살짝 미색 판지(예리 12/03) */;
+  const paper = o => new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 0.86, metalness: 0, bumpMap: grain, bumpScale: 0.08, roughnessMap: grain }, o));
+  const plain = paper({ color: 0xf1f0ec }), inside = paper({ color: 0xe9e8e3 }), edge = paper({ color: 0xe3e1db }) /* 살짝 미색 판지(예리 12/03) */;
 
-  /* 치수(장면 단위, 가로 2 = 11.5cm). 판지 두께 T */
-  const W = 2, H = W * 0.527, D = W * 0.2, T = 0.008;
+  /* 치수(장면 단위, 가로 2 = 11.5cm). 판지 두께 T, 접힌 모서리 반지름 R */
+  const W = 2, H = W * 0.527, D = W * 0.2, T = 0.008, R = T * 1.6;
   const rig = new THREE.Group(); scene.add(rig);
   const box = new THREE.Group(); box.position.y = T * 0.6; rig.add(box); /* 바닥 밑에 접혀 들어간 날개 두께만큼 띄움 */
   /* 판 하나: BoxGeometry 면 순서 +x, -x, +y, -y, +z, -z */
   const slab = (parent, w, h, d, x, y, z, mats) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
   const six = (o = {}) => ["px", "nx", "py", "ny", "pz", "nz"].map(k => o[k] || edge);
-  /* 고정 몸통: 윗면·뒷면·양옆·바닥(바닥 겉은 날개가 덮는 자리 말고는 무지) */
-  slab(box, W, H - T, T, 0, (H - T) / 2, -D / 2 + T / 2, six({ nz: paper({ map: tex("back.webp") }), pz: inside }));
+  /* 접힌 모서리: 가로(x) 방향 1/4 원통. (y, z)는 둥근 모서리의 중심, a0는 시작 각(라디안, +z에서 +y 쪽으로) */
+  const fold = (parent, y, z, a0) => { const g = new THREE.CylinderGeometry(R, R, W, 10, 1, true, a0, Math.PI / 2); g.rotateZ(Math.PI / 2);
+    const m = new THREE.Mesh(g, plain); m.position.set(0, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  /* 고정 몸통: 뒷면·양옆·바닥 */
+  slab(box, W, H - R, T, 0, (H - R) / 2, -D / 2 + T / 2, six({ nz: paper({ map: tex("back.webp") }), pz: inside }));
   slab(box, T, H - T, D, W / 2 - T / 2, (H - T) / 2, 0, six({ px: paper({ map: tex("side-right.webp") }), nx: inside }));
   slab(box, T, H - T, D, -W / 2 + T / 2, (H - T) / 2, 0, six({ nx: paper({ map: tex("side-left.webp") }), px: inside }));
   slab(box, W - 2 * T, T, D - T, 0, T / 2, -T / 2, six({ ny: plain, py: inside }));
-  /* 안쪽 앞벽: 위쪽이 왼쪽은 낮고 오른쪽으로 곡선을 그리며 올라간다(실물 사진) */
-  { const s = new THREE.Shape(), x0 = -W / 2 + T, x1 = W / 2 - T, lo = H * 0.56, hi = H * 0.95, c0 = x0 + (x1 - x0) * 0.52, c1 = x0 + (x1 - x0) * 0.8;
-    s.moveTo(x0, 0); s.lineTo(x1, 0); s.lineTo(x1, hi); s.lineTo(c1, hi); s.bezierCurveTo(c1 - (c1 - c0) * 0.55, hi, c0 + (c1 - c0) * 0.45, lo, c0, lo); s.lineTo(x0, lo); s.lineTo(x0, 0);
-    const g = new THREE.ExtrudeGeometry(s, { depth: T * 0.8, bevelEnabled: false, curveSegments: 24 });
-    /* 겉면 UV를 벽 전체(가로 x0~x1, 세로 0~H)에 맞추고, 실물 문구를 실제 서체로 인쇄 */
+  /* 안쪽 앞벽(실물 열린 사진): 두 겹으로 접힌 판이라 윗선이 두툼하고 둥글다. 오른쪽 약 1/3은 거의 상자 높이, 가운데서 완만한 S곡선으로
+     내려와 왼쪽은 높이의 43% 정도. 앞면 가운데 아래쪽에 비닐코팅 안내 한 줄 */
+  { const x0 = -W / 2 + T * 1.6, x1 = W / 2 - T * 1.6, lo = H * 0.43, hi = H * 0.93, c0 = x0 + (x1 - x0) * 0.34, c1 = x0 + (x1 - x0) * 0.68, tw = T * 1.1;
+    const s = new THREE.Shape(); s.moveTo(x0, 0); s.lineTo(x1, 0); s.lineTo(x1, hi - tw);
+    s.lineTo(c1, hi - tw); s.bezierCurveTo(c1 - (c1 - c0) * 0.5, hi - tw, c0 + (c1 - c0) * 0.5, lo - tw, c0, lo - tw); s.lineTo(x0, lo - tw); s.lineTo(x0, 0);
+    const g = new THREE.ExtrudeGeometry(s, { depth: T * 0.4, bevelEnabled: true, bevelThickness: tw, bevelSize: tw, bevelSegments: 4, curveSegments: 40 });
     const uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < ps.count; i++) uv.setXY(i, (ps.getX(i) - x0) / (x1 - x0), ps.getY(i) / H);
     const wc = document.createElement("canvas"); wc.width = 2048; wc.height = Math.round(2048 * H / (x1 - x0));
     const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const paint = () => { const c = wc.getContext("2d"); c.fillStyle = "#f1f0ec"; c.fillRect(0, 0, wc.width, wc.height);
-      if (!WHITE) { c.fillStyle = "#3d4046"; c.font = "500 30px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-        c.fillText("패키지의 재활용률을 높이기 위해 비닐코팅을 하지 않았습니다.", wc.width * 0.5, wc.height * 0.62); } /* 사진 25: 앞벽 가운데 아래쪽 */
+      if (!WHITE) { c.fillStyle = "#44474c"; c.font = "500 31px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText("패키지의 재활용률을 높이기 위해 비닐코팅을 하지 않았습니다.", wc.width * 0.47, wc.height * 0.7); } /* 실물: 앞벽 가운데 왼쪽, 아래쪽 */
       wt.needsUpdate = true; dirty = true; };
-    paint(); if (document.fonts) document.fonts.load("500 30px 'Wanted Sans Variable'").then(paint, () => {});
-    const m = new THREE.Mesh(g, [paper({ map: wt }), edge]); m.position.z = D / 2 - T * 2.2; m.castShadow = m.receiveShadow = true; box.add(m); }
-  /* 포일: 2장 연결 포일을 반으로 접은 묶음 5개(10개입). 접혀서 양쪽 겉면 모두 인쇄면, 가장자리는 톱니(사진 23·25) */
-  const FS = W * 5.6 / 11.5, foilT = tex("foil-u.webp"), foilM = new THREE.MeshStandardMaterial({ map: foilT, color: WHITE ? 0xf2f4f7 : 0xffffff, roughness: 0.5, metalness: 0.08, alphaTest: 0.5, side: THREE.DoubleSide });
+    paint(); if (document.fonts) document.fonts.load("500 31px 'Wanted Sans Variable'").then(paint, () => {});
+    const m = new THREE.Mesh(g, [paper({ map: wt }), paper({ color: 0xf0efea })]); m.position.set(0, T, D / 2 - T * 3.2); m.castShadow = m.receiveShadow = true; box.add(m); }
+  /* 포일: 2장 연결 포일을 반으로 접은 묶음 5개(10개입). 양쪽 겉면 모두 인쇄면, 가장자리는 톱니 */
+  const FS = W * 5.6 / 11.5, foilT = tex("foil-u.webp"), foilM = new THREE.MeshStandardMaterial({ map: foilT, color: WHITE ? 0xf2f4f7 : 0xffffff, roughness: 0.42, metalness: 0.12, envMapIntensity: 1.4, alphaTest: 0.5, side: THREE.DoubleSide });
   const foils = [], fg = new THREE.PlaneGeometry(FS, FS); fg.translate(0, FS / 2, 0);
+  const IN0 = -W / 2 + T * 2, IN1 = W / 2 - T * 2, zF = D / 2 - T * 6.5, zB = -D / 2 + T * 4;
   for (let k = 0; k < 5; k++) {
     const g = new THREE.Group(), m1 = new THREE.Mesh(fg, foilM), m2 = new THREE.Mesh(fg, foilM);
-    m2.position.z = -0.004; m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
-    /* 앞(왼쪽)에서 뒤(오른쪽)로 비스듬히 엇갈려 꽂힘 */
-    const x = -W / 2 + T + FS / 2 + 0.03 + k * (W - 2 * T - FS - 0.06) / 4, z = D / 2 - T * 5 - 0.03 - k * (D - T * 12 - 0.05) / 4;
-    g.position.set(x, T * 1.5, z); box.add(g); foils.push({ g, k, x, z });
+    m2.position.z = -0.0035; m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
+    /* 닫힘: 바닥에 똑바로 서서 앞(0)→뒤(4)로 간격 두고. 열림(실물 사진): 앞 묶음일수록 높이 올라오고 왼쪽으로 더 기울며,
+       왼쪽 가장자리가 왼쪽 벽 윗선에 기대고, 뒤 묶음일수록 오른쪽으로 비켜 부채꼴 */
+    const z = zF - k * (zF - zB) / 4, x0 = IN0 + FS / 2 + 0.02 + k * (IN1 - IN0 - FS - 0.04) / 4;
+    const th = 0.36 - k * 0.03, by = T * 1.5 + H * (0.42 - k * 0.035);
+    const bx = IN0 + 0.012 + Math.max(0, H - by) * Math.tan(th) + k * 0.2; /* 벽 윗선 높이에서 왼쪽 벽 안쪽에 닿도록 */
+    const ox = bx + FS / 2 * Math.cos(th), oy = by + FS / 2 * Math.sin(th);
+    box.add(g); foils.push({ g, k, x0, z, th, ox, oy });
   }
-  /* 앞판(뚜껑): 앞쪽 윗모서리에 경첩. 겉은 원본 정면, 안쪽은 사용목적·사용방법 */
-  /* 뚜껑 = 윗면 + 앞판 + 곡선 날개 한 장. 뒤쪽 윗모서리가 경첩이라 위로 들려 뒤로 넘어간다(사진 19·25: 윗면 안쪽 저장방법, 앞판 안쪽 사용방법) */
+  /* 뚜껑 = 윗면 + 앞판 + 곡선 날개 한 장. 뒤쪽 윗모서리가 경첩이라 위로 들려 뒤로 넘어간다. 앞·뒤 윗모서리는 접힌 자리라 둥글게 */
   const lid = new THREE.Group(); lid.position.set(0, H, -D / 2); box.add(lid);
-  slab(lid, W, T, D, 0, -T / 2, D / 2, six({ py: paper({ map: tex("top.webp") }), ny: inside }));
-  slab(lid, W, H, T, 0, -H / 2, D - T / 2, six({ pz: paper({ map: tex("front.webp") }), nz: paper({ map: tex("lid-inner.webp", Math.PI), color: 0xe6e5e1 }) /* 위를 보는 면이라 빛을 많이 받아 글자가 날아가지 않게 살짝 낮춤 */ }));
+  { const topM = slab(lid, W, T, D - 2 * R, 0, -T / 2, D / 2, six({ py: paper({ map: tex("top.webp") }), ny: inside }));
+    slab(lid, W, H - R, T, 0, -(H + R) / 2, D - T / 2, six({ pz: paper({ map: tex("front.webp") }), nz: paper({ map: tex("lid-inner.webp", Math.PI), color: 0xe4e3df }) }));
+    fold(lid, -R, D - R, 0); fold(lid, -R, R, Math.PI / 2); topM.userData.k = 1; }
   /* 곡선 날개: 앞판 아래 끝에 경첩, 닫히면 바닥 밑으로 접힘. 겉 인쇄(제조번호·바코드)는 바닥 사진에서 그대로 */
   const flap = new THREE.Group(); flap.position.set(0, -H, D - T / 2); lid.add(flap);
   { const prof = u => { const a = Math.min(u, 1 - u); /* 옆 끝에서 가운데로: 0.24D → 1.0D (바닥 사진의 곡선을 잰 값) */
@@ -111,7 +127,7 @@ function init() {
     flap.add(fl); flap.userData.tab = tab; }
 
   /* 바닥: 부드러운 그림자 + 접촉 그림자 */
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.12, color: 0x47463f }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.1, color: 0x47463f }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const aoTex = (w, d, m) => { const cw = 256, ch = Math.max(24, Math.round(cw * (d + 2 * m) / (w + 2 * m))), c = document.createElement("canvas"); c.width = cw; c.height = ch;
     const g = c.getContext("2d"), im = g.createImageData(cw, ch), sx = (w + 2 * m) / cw, sz = (d + 2 * m) / ch;
@@ -122,73 +138,67 @@ function init() {
     mm.rotation.x = -Math.PI / 2; mm.position.y = y; mm.renderOrder = -1; rig.add(mm); return mm; };
   aoPlane(W, D, 0.0035, 0.72, 0.016); aoPlane(W, D, 0.003, 0.26, 0.09); aoPlane(W, D, 0.002, 0.1, 0.4);
 
-  /* 카메라: 망원. 열릴수록 조금 더 위에서 내려다봐 속이 보이게 */
-  const cam = new THREE.PerspectiveCamera(16, 1, 0.1, 100);
-  if (STILL && Q.get("fov")) cam.fov = +Q.get("fov"); /* 사진 대조용 화각(50mm ≈ 세로 27도) */
+
+  /* 카메라: 망원(제품 사진). 닫힘은 거의 정면 눈높이, 열릴수록 위로 올라가 속을 내려다봄(실물 열린 사진 구도) */
+  const cam = new THREE.PerspectiveCamera(15, 1, 0.1, 100);
+  if (STILL && Q.get("fov")) cam.fov = +Q.get("fov"); /* 사진 대조용 화각 */
   let mobile = false, dist = 10;
   function fit() {
-    const w = host.clientWidth, h = host.clientHeight; mobile = w < 700;
+    const w = stage.clientWidth, h = stage.clientHeight; mobile = w < 700;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const target = mobile ? 0.74 : 0.46, tanH = Math.tan(cam.fov * Math.PI / 360);
-    dist = Math.max(W * 1.05 / (target * 2 * tanH * cam.aspect), H * 2.5 / (2 * tanH));
+    const tanH = Math.tan(cam.fov * Math.PI / 360), fw = mobile ? 0.86 : 0.7, fh = mobile ? 0.46 : 0.52;
+    dist = Math.max(W * 1.06 / (fw * 2 * tanH * cam.aspect), H * 1.15 / (fh * 2 * tanH));
+    if (!pinned) dist *= 1.12; /* 정지 화면은 열린 모습 전체가 들어오게 */
     dirty = true;
   }
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
-  const ease = k => { if (k <= 0) return 0; if (k >= 1) return 1; let lo = 0, hi = 1, t = k; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; const x = 3 * (1 - t) * (1 - t) * t * 0.65 + 3 * (1 - t) * t * t * 0.2 + t * t * t; if (x < k) lo = t; else hi = t; } return 3 * (1 - t) * t * t + t * t * t; };
-  const REST = -0.45;
-  /* open: 0 닫힘 → 1 열림. 날개(0~0.3) → 앞판(0.25~0.75) → 포일(0.65~1) */
-  function pose(open) {
-    const fo = ease(seg(open, 0, 0.32)), lo = ease(seg(open, 0.25, 0.78)), po = ease(seg(open, 0.62, 1));
-    flap.rotation.x = (1 - fo) * Math.PI / 2 + fo * 0.62; /* 다 열려도 날개는 접힘 자국대로 안쪽으로 굽어 있음(사진 19) */
-    flap.userData.tab.rotation.x = -(1 - ease(seg(open, 0, 0.14))) * Math.PI / 2 - ease(seg(open, 0, 0.14)) * 0.5; /* 탭이 먼저 떨어지고 날개가 펴진다 */      /* 닫힘: 바닥 밑으로 90도 접힘(겉면이 아래를 향함) */
-    lid.rotation.x = -lo * THREE.MathUtils.degToRad(210); /* 수직을 지나 30도 뒤로 기대 누움(사진 19·25): 앞판 안쪽 사용방법이 위·앞을 본다 */
-    /* 사진 25: 묶음들이 살짝 들려 윗부분이 왼쪽으로 기운 부채꼴 */
-    foils.forEach(f => { const up = 0.36 - f.k * 0.05; f.g.position.y = T * 1.5 + po * H * up; f.g.position.x = f.x + po * (0.16 - 0.01 * f.k); f.g.rotation.z = po * (0.3 + f.k * 0.05); f.g.rotation.x = po * (0.04 + 0.03 * f.k); /* 위가 뒤로 기댐(앞벽을 뚫지 않게) */ });
-    const el = THREE.MathUtils.degToRad(9 + 17 * lo), dd = dist * (1 + 0.3 * lo);
-    const ty = H * (0.42 + 0.46 * lo);
+  const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; /* ease-in-out, 튕김 없음 */
+  const REST = -0.42;
+  /* p: 0 닫힌 정면 → 1 다 열림. 탭(0.1~0.2) → 날개(0.12~0.32) → 뚜껑(0.24~0.62) + 카메라(0.22~0.7) → 포일 하나씩(0.5~0.9) */
+  function pose(p) {
+    const fo = ease(seg(p, 0.1, 0.27)), to = ease(seg(p, 0.08, 0.17)), lo = ease(seg(p, 0.24, 0.62)), co = ease(seg(p, 0.2, 0.7));
+    flap.rotation.x = (1 - fo) * Math.PI / 2 + fo * 0.62; /* 다 열려도 날개는 접힘 자국대로 안쪽으로 굽어 있음 */
+    flap.userData.tab.rotation.x = -(1 - to) * Math.PI / 2 - to * 0.5;
+    lid.rotation.x = -lo * THREE.MathUtils.degToRad(210); /* 수직을 지나 30도 뒤로 기대 누움 */
+    foils.forEach(f => { const e = ease(seg(p, 0.5 + f.k * 0.07, 0.72 + f.k * 0.045));
+      f.g.position.set(f.x0 + (f.ox - f.x0) * e, T * 1.5 + (f.oy - T * 1.5) * e, f.z); f.g.rotation.set(-e * Math.max(0.03, 0.3 - 0.065 * f.k), 0, e * f.th) /* 실물: 위가 뚜껑 쪽으로 젖혀져 위에서 얼굴이 보임 */; });
+    const el = THREE.MathUtils.degToRad(7 + 39 * co), dd = dist * (1 + (mobile ? 0.8 : 0.5) * co), ty = H * (0.48 + 0.36 * co);
     cam.position.set(0, ty + Math.sin(el) * dd, Math.cos(el) * dd); cam.lookAt(0, ty, 0);
     const ov = STILL && window.__cmCam; if (ov) { cam.position.set(...ov.p); cam.lookAt(...ov.t); } /* 검수용 카메라(?still 때만) */
   }
 
   const qy = Q.get("yaw"), qo = Q.get("open");
-  let yaw = qy !== null ? +qy : REST + Math.PI, open = qo !== null ? +qo : 0;
-  let seq = null, back2 = null, drag = null, isOpen = open > 0.5;
-  if (RM || STILL || qy !== null) { if (qy === null) yaw = REST; if (RM && qo === null) open = 1; seq = "done"; }
+  let yaw = qy !== null ? +qy : REST, prog = qo !== null ? +qo : (pinned ? 0 : 1), back2 = null, drag = null, dyaw = 0;
+  /* 스크롤 진행: host 위끝이 화면 위에 닿을 때 0, stage가 host 아래끝에 닿을 때 1 */
+  const readScroll = () => { if (!pinned) return; const r = host.getBoundingClientRect(), span = r.height - stage.clientHeight; const p = span > 0 ? clamp(-r.top / span, 0, 1) : 1; if (Math.abs(p - prog) > 1e-4) { prog = p; dirty = true; } };
 
   cv.style.touchAction = "pan-y"; cv.style.cursor = "grab";
   cv.addEventListener("pointerdown", e => { if (e.button > 0) return; drag = { x0: e.clientX, y0: e.clientY, x: e.clientX, id: e.pointerId, mouse: e.pointerType !== "touch", moved: false }; if (drag.mouse) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
   cv.addEventListener("pointermove", e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-    if (!drag.moved) { if (Math.hypot(dx, dy) < 5) return; if (!drag.mouse && Math.abs(dx) <= Math.abs(dy)) { drag = null; return; } drag.moved = true; if (!drag.mouse) cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; back2 = null; if (seq && seq !== "done") seq = "done"; }
-    yaw += (e.clientX - drag.x) * 0.009; drag.x = e.clientX; dirty = true;
+    if (!drag.moved) { if (Math.hypot(dx, dy) < 5) return; if (!drag.mouse && Math.abs(dx) <= Math.abs(dy)) { drag = null; return; } drag.moved = true; if (!drag.mouse) cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; back2 = null; }
+    dyaw += (e.clientX - drag.x) * 0.009; drag.x = e.clientX; dirty = true;
   });
-  const up = e => {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    const wasDrag = drag.moved; drag = null; cv.style.cursor = "grab";
-    if (wasDrag) { const tgt = REST + Math.round((yaw - REST) / (2 * Math.PI)) * 2 * Math.PI; back2 = { from: yaw, to: tgt, t: performance.now() }; }
-    else if (e && e.type === "pointerup") { isOpen = !isOpen; seq = { kind: "toggle", from: open, to: isOpen ? 1 : 0, t: performance.now() }; } /* 누르기 = 열기/닫기 */
-  };
+  const up = e => { if (!drag || (e && e.pointerId !== drag.id)) return; const was = drag.moved; drag = null; cv.style.cursor = "grab";
+    if (was) { const tgt = Math.round(dyaw / (2 * Math.PI)) * 2 * Math.PI; back2 = { from: dyaw, to: tgt, t: performance.now() }; } };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 
-  function draw() { rig.rotation.y = yaw; pose(open); renderer.render(scene, cam); }
-  fit(); draw();
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fit, 120); });
+  /* 닫힌 정면에서 열리는 동안 상자가 아주 조금 돌아 옆면 두께가 드러남 */
+  function draw() { rig.rotation.y = yaw + dyaw + (pinned ? 0.16 * (1 - ease(seg(prog, 0, 0.5))) : 0); pose(prog); renderer.render(scene, cam); }
+  fit(); readScroll(); draw();
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); readScroll(); }, 120); });
   let vis = false;
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && seq === null) { seq = { kind: "intro", t: performance.now() + 200 }; isOpen = true; } dirty = true; }, { threshold: 0.4 }).observe(host);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; dirty = true; }, { rootMargin: "100px 0px" }).observe(host);
   (function loop(now) {
     requestAnimationFrame(loop);
     if (!vis || document.hidden) return;
-    if (seq && seq.kind === "intro") {
-      /* 반 바퀴(뒷면 → 쉬는 자세) 1.5초, 0.35초 쉬고, 열림 2.2초 */
-      const k = (now - seq.t) / 1000;
-      if (k >= 0) { yaw = REST + Math.PI * (1 - ease(seg(k, 0, 1.5))); open = seg(k, 1.85, 4.05); dirty = true; if (k >= 4.05) seq = "done"; }
-    } else if (seq && seq.kind === "toggle") { const k = (now - seq.t) / 1600; open = seq.from + (seq.to - seq.from) * clamp(k, 0, 1); dirty = true; if (k >= 1) seq = "done"; }
-    if (back2) { const k = (now - back2.t) / 700; yaw = back2.from + (back2.to - back2.from) * ease(k); dirty = true; if (k >= 1) { yaw = REST; back2 = null; } }
+    readScroll();
+    if (back2) { const k = (now - back2.t) / 700; dyaw = back2.from + (back2.to - back2.from) * ease(clamp(k, 0, 1)); dirty = true; if (k >= 1) { dyaw = 0; back2 = null; } }
     if (!dirty) return; dirty = false; draw();
   })(performance.now());
-  window.__cm3d = { draw, cam, scene, rig, set: (y, o) => { if (y != null) yaw = y; if (o != null) open = o; seq = "done"; dirty = true; } };
+  window.__cm3d = { draw, cam, scene, rig, set: (y, o) => { if (y != null) yaw = y; if (o != null) prog = o; dirty = true; } };
 }
 init();
