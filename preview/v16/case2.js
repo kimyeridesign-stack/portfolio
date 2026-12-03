@@ -77,13 +77,16 @@
   var NX_HREF = LAST ? "index.html#work" : "case.html?p=" + next.slug;
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : V12(next.slug + "/hero"));
+  /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"] };
+  var NX_H = !LAST && HERO[next.slug];
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
     var t = LAST ? "<span>Back to works</span>" : next.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
-      (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
+      (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '"' + (NX_H ? ' style="object-position:' + NX_H[1] + '"' : "") + ' alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
   /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
      레퍼 문법: 굵은 산세리프 제목(클라이언트) → 굵은 검정 띠로 덩어리 구획 → 라벨 왼쪽 굵게 · 값 오른쪽 끝, 줄 사이 가는 실선
@@ -182,7 +185,7 @@
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
-    html += '<div class="cf-hero">' + frow([i(V12(MOB ? "kt-jinro/hero-m" : "kt-jinro/hero"), 1800, 1367)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
@@ -193,7 +196,7 @@
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
-    html += '<div class="cf-hero">' + frow([i(V12("welcome-kit/hero"), 1800, 1013)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-m.webp" : "img/hero/welcome-kit.webp", 2400, 1351)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div><div class="kit-fb">' + frow([i(V12("welcome-kit/structure"), 1800, 577)], 0) + "</div></div>" +
