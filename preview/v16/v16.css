@@ -17,7 +17,7 @@
   --accent: #00F5A1;   /* 민트: 글자색으로 쓰지 않고 글자 뒤 블록·버튼 바탕으로만 */
   --chev: #3a3a3a;
   --gut: clamp(22px, 5.625vw, 132px);   /* 양옆 여백은 피그마 표지 비율(1920에 108px)에 맞춤(예리 12/03): 1440→81px, 1920→108px */
-  --r: 14px;
+  --r: 0px;   /* 이미지·영상·3D 무대 모서리 하나로 관리. 12/03 예리 "둥근 사진 별로, 다 펴" → 직각(0). 기기 목업 화면(.phone__scr)·버튼·화살표 원은 따로 */
   --cg: 24px;
   --lab: 124px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -551,7 +551,7 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .pst__p:nth-child(1) { --by: 11deg; --bz: -1.4deg; }
 .pst__p:nth-child(2) { --by: 0deg; --bz: 0.7deg; }
 .pst__p:nth-child(3) { --by: -11deg; --bz: 1.6deg; }
-.pst__in { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; background: #111;
+.pst__in { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: var(--r); background: #111;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 70px -28px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 255, 255, 0.035); }
 .pst__in img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 /* 휘어진 종이 음영: 가장자리가 살짝 말리고 가운데가 부푼 결 */
@@ -729,17 +729,17 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .wkg { margin: 10px 0; }
 .wkg__row { display: flex; flex-direction: column; gap: 10px; }
 .wkg__it { margin: 0; }
-.wkg__it img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.wkg__it img { display: block; width: 100%; height: auto; border-radius: var(--r); }
 .wkg.is-on { height: 420vh; }
 .wkg.is-on .wkg__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
 .wkg.is-on .wkg__row { flex-direction: row; align-items: flex-end; gap: 12px; width: max-content; will-change: transform; }
 .wkg.is-on .wkg__it { flex: none; aspect-ratio: 3 / 2; height: var(--h, 14vh); }
-.wkg.is-on .wkg__it img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.wkg.is-on .wkg__it img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); }
 
 /* 상세페이지 챕터(12/01): 세로 롤링 프레임 + 4:5 확대 컷 두 장을 같은 높이로 한 줄에. 모바일은 롤링 위, 컷 두 장 아래 2단 */
 .dpc { --g: clamp(16px, 1.6vw, 28px); --h: min(84vh, (100vw - var(--gut) * 2 - var(--g) * 2) / 2.1625); display: flex; justify-content: center; gap: var(--g); padding: 0 var(--gut); }
 [data-case] .sec__head + .dpc { margin-top: clamp(60px, 9vh, 110px); }
-.dpc__roll, .dpc__cut { height: var(--h); border-radius: 14px; overflow: hidden; margin: 0; background: #f4f4f4; flex: none; }
+.dpc__roll, .dpc__cut { height: var(--h); border-radius: var(--r); overflow: hidden; margin: 0; background: #f4f4f4; flex: none; }
 .dpc__roll { width: calc(var(--h) * 9 / 16); }
 .dpc__cut { width: calc(var(--h) * 4 / 5); }
 .dpc__cut img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1092,7 +1092,7 @@ html.lenis { scroll-behavior: auto !important; }
 .hi__l, .hi__l[data-fit] { display: flex; justify-content: flex-start; align-items: baseline; width: 100%; white-space: nowrap; }
 .hi__l--r { justify-content: flex-end; }
 .hi__gap { display: block; flex: 1; width: auto; padding-left: .12em; }
-.hi__pic { height: .727em; width: 1.05em; object-fit: cover; object-position: 50% 30%; border-radius: .05em; }
+.hi__pic { height: .727em; width: 1.05em; object-fit: cover; object-position: 50% 30%; border-radius: var(--r); }
 .hi__tag { align-self: center; margin: 0 .5em; padding: .5em .95em .45em; border: 1px solid var(--ink); border-radius: 999px; font-size: clamp(9px, .085em, 14px); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
 /* 표지는 고정하지 않고 통째로 올라간다(예리 12/03: 다음 화면이 표지를 덮으며 올라오는 게 어색). 예전 3D 글자 표지 때의 sticky를 끈다 */
 .cover.cv { position: relative; }
