@@ -328,14 +328,14 @@ function paintText(cv, dpr, R) {
 /* 자리: x, y는 표지 가로·세로 비율, h는 글자 높이(표지 높이 비율), z 깊이, r 기본 기울기, k 스크롤 때 흩어지는 빠르기.
    큰 글자 자리를 비워 두고 하늘 곳곳(위 띠, 양옆, 아래)에 크기를 달리해 흩어 놓는다. 혹시 겹치면 fit()이 글자 밖으로 밀어낸다 */
 const LETTERS = [["K", "lime"], ["I", "foil"], ["M", "sponge"], ["Y", "fur"], ["E", "quilt"], ["R", "checker"], ["I", "rib"]];
-const LAYOUT_D = [
-  { x: 0.095, y: 0.35, h: 0.18, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
-  { x: 0.255, y: 0.19, h: 0.13, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
-  { x: 0.865, y: 0.24, h: 0.15, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
-  { x: 0.665, y: 0.88, h: 0.11, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
-  { x: 0.9, y: 0.62, h: 0.12, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
-  { x: 0.83, y: 0.88, h: 0.105, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
-  { x: 0.52, y: 0.885, h: 0.09, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }   // 흰 골지 I는 아래로(은박 I와 같은 높이라 겹쳐 보여서, 예리 12/01)
+const LAYOUT_D = [   // 12/03: 제목이 왼쪽 아래로 커져서, 글자는 위 하늘에 흩어지고 둘(E·I)은 DESIGN 오른쪽 빈 턱에 앉는다
+  { x: 0.115, y: 0.25, h: 0.135, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
+  { x: 0.3, y: 0.17, h: 0.1, z: -0.4, r: [0.06, -0.5, 0.22], k: 1.8 },
+  { x: 0.875, y: 0.26, h: 0.13, z: 0.6, r: [0.12, -0.38, 0.1], k: 1.0 },
+  { x: 0.455, y: 0.285, h: 0.105, z: 1.0, r: [-0.1, 0.3, 0.12], k: 1.5 },
+  { x: 0.8, y: 0.6, h: 0.105, z: -0.2, r: [0.16, -0.34, -0.16], k: 2.1 },
+  { x: 0.635, y: 0.175, h: 0.1, z: 0.4, r: [-0.12, -0.32, -0.08], k: 1.3 },
+  { x: 0.68, y: 0.615, h: 0.085, z: -0.7, r: [0.1, 0.55, -0.26], k: 1.9 }
 ];
 const LAYOUT_M = [
   { x: 0.17, y: 0.18, h: 0.085, z: 0.8, r: [0.1, 0.42, -0.14], k: 1.2 },
@@ -392,11 +392,15 @@ function initCover(font) {
     for (const sel of TXT) { const e = cover.querySelector(sel); if (e) for (const ln of lines(e)) boxes.push([ln.l - R.left - pad, ln.top - R.top - pad * 0.5, ln.r - R.left + pad, ln.top - R.top + ln.h + pad * 0.5]); }
     const ds = cover.querySelector(".cover__ds"); if (ds) { const b = ds.getBoundingClientRect(); boxes.push([b.left - R.left - pad, b.top - R.top - pad, b.right - R.left + pad, b.bottom - R.top + pad]); }
     const LAY = mobile ? LAYOUT_M : LAYOUT_D;   // 글자 크기는 자리표의 1.7배(모바일 1.45배): 예리 12/01 "너무 작다"
+    /* 낮은 화면(노트북)에서는 메뉴와 글자 줄 사이 하늘이 얕다: 위쪽 글자들이 클라이언트 줄을 덮지 않게 그 높이에 맞춰 전체를 줄이고 하늘 안에 넣는다(12/03) */
+    const sky = mobile ? 0 : Math.min(...boxes.map(b => b[1]), H) - top;
+    const kf = mobile ? 1 : Math.min(1, sky * 0.78 / (Math.max(...LAY.map(s => s.h)) * H * 1.7));
     L.forEach((o, i) => {
-      o.s = LAY[i]; o.hp = o.s.h * H * (mobile ? 1.45 : 1.7); o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
+      o.s = LAY[i]; o.hp = o.s.h * H * (mobile ? 1.45 : 1.7) * kf; o.hw = 0.5 * o.hp * o.ga; o.rp = 0.5 * o.hp * Math.max(1, o.ga);
       let hx = o.s.x * W, hy = o.s.y * H;
       for (let it = 0; it < 6; it++) { const p = outOf(hx, hy, o.hw * 0.8, o.hp * (o.s.y > 0.7 ? 0.62 : 0.5)); if (!p) break; hx = p[0]; hy = p[1]; }
       hx = Math.max(o.hw * 1.15 + 6, Math.min(W - o.hw * 1.15 - 6, hx)); hy = Math.max(top + o.hp * 0.6, Math.min(H - o.hp * 0.62, hy));   // 화면 안에 온전히
+      if (!mobile && o.s.y < 0.45) hy = Math.max(top + o.hp * 0.52, Math.min(top + sky - o.hp * 0.68, hy));
       o.home = [hx, hy];
       if (o.born && !o.drag) { o.pos = o.home.slice(); }
     });

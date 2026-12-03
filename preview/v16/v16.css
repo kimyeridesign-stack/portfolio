@@ -666,41 +666,37 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 }
 
 /* 홈 WORK(예리 12/01): 흩뿌린 대표 컷 → 스크롤하면 글자만 있는 표로 정렬(wk3d.js). 표에 썸네일 없음, PC는 행에 마우스 올리면 오른쪽에 대표 컷. 프로젝트별 띠 섹션 대신 */
-.wk { --rh: clamp(84px, 11.2vh, 130px); --pvw: calc((100% - var(--gut) * 2 - var(--cg) * 11) / 12 * 4 + var(--cg) * 3); height: 320vh; position: relative; }
-.wk__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
-.wk__stage { position: absolute; inset: 0; }
-.wk__ttl { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); font-family: var(--disp); font-weight: 500; font-size: clamp(120px, 23vw, 440px); line-height: .8; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; color: var(--ink); pointer-events: none; }
-.wk__tbl { position: absolute; left: var(--gut); width: calc(100% - var(--gut) * 2 - var(--pvw) - 48px); bottom: 104px; }   /* 아래 떠 있는 메뉴보다 24px 이상 위에서 끝나게 */
-.wk__row { display: grid; grid-template-columns: 52% minmax(0, 1fr) 96px; column-gap: var(--cg); align-items: center; height: var(--rh); border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; transition: border-color .6s var(--ease), color var(--dur) var(--ease); }
-.wk__row:first-child { border-top: 1px solid var(--line); }
-.wk__tbl:not(.is-on) .wk__row { border-color: transparent; }
-.wk__t { grid-column: 1; white-space: nowrap; font-family: var(--disp); font-size: clamp(22px, 1.85vw, 32px); font-weight: 500; line-height: 1.16; letter-spacing: -0.005em; }
-.wk__t .lt { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; transition: color var(--dur) var(--ease); }
-.wk__k { grid-column: 2; font-size: 15px; }
-.wk__cl .nw { white-space: nowrap; }
-.wk__cl { display: block; color: #bdbdbd; transition: color var(--dur) var(--ease); }
-.wk__y { grid-column: 3; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible), .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .lt, .wk__tbl.is-pv .wk__row:not(:hover):not(:focus-visible) .wk__cl { color: #4d4d4d; }
-.wk__row:focus-visible { outline: none; }
-.wk__pv { position: absolute; right: var(--gut); bottom: 104px; width: var(--pvw); height: calc(var(--rh) * 6); pointer-events: none; }
-.wk__pv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease); }
-.wk__pv img.on { opacity: 1; }
-.wk__cards { position: absolute; inset: 0; pointer-events: none; }
-.wk__c { position: absolute; left: 0; top: 0; display: block; height: 40vh; aspect-ratio: var(--a); overflow: hidden; background: var(--card); will-change: transform, opacity; backface-visibility: hidden; pointer-events: auto; }
-.wk__c img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wk { --ch: clamp(320px, 52vh, 600px); --cw: calc(var(--ch) * 0.75); position: relative; }
+.wk__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: flex; align-items: center; }
+.wk__track { display: flex; align-items: flex-start; gap: clamp(14px, 1.4vw, 24px); padding: 0 var(--gut) 24px; width: max-content; will-change: transform; }
+.wk__c { flex: none; display: block; width: var(--cw); margin-top: calc(var(--ch) * var(--o, 0)); color: var(--ink); }
+.wk__im { position: relative; display: block; height: var(--ch); overflow: hidden; background: var(--card); margin: 0; }
+.wk__im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+.wk__im img.on { opacity: 1; }
+.wk__pill { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; height: 28px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #fff; background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; }
+.wk__cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-top: 16px; }
+.wk__t { font-family: var(--disp); font-size: clamp(19px, 1.55vw, 26px); font-weight: 500; line-height: 1.16; letter-spacing: -0.005em; }
+.wk__t .lt { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.4; }
+.wk__y { flex: none; padding-top: .32em; font-size: 14px; color: #bdbdbd; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wk__c--ty .wk__im { background: var(--accent); color: #0a0a0a; }
+.wk__ttl { font-family: var(--disp); font-weight: 500; text-transform: uppercase; font-size: calc(var(--cw) * 0.5); line-height: .8; letter-spacing: -0.04em; padding: calc(var(--cw) * 0.07) calc(var(--cw) * 0.055); }
+.wk__ttl span { display: block; }
+.wk__bar { display: none; }
+@media (hover: hover) { a.wk__c:hover .wk__im img { transform: scale(1.03); } }
+a.wk__c:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+.wk--still .wk__pin { position: static; height: auto; padding: var(--sp-xl) 0; }
+.wk--still .wk__track { width: auto; overflow-x: auto; scrollbar-width: none; }
 @media (max-width: 760px) {
-  .wk { height: auto; padding: 96px var(--gut) 120px; }
-  .wk__pin, .wk__stage { position: static; height: auto; overflow: visible; }
-  .wk__ttl { position: static; transform: none; font-size: 31vw; line-height: .8; margin-bottom: 40px; }
-  .wk__tbl { position: static; width: auto; }
-  .wk__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; height: auto; padding: 20px 0; }
-  .wk__tbl:not(.is-on) .wk__row { border-color: var(--line); }
-  .wk__t { grid-column: 1; white-space: normal; font-size: 21px; line-height: 1.2; }
-  .wk__t .lt { font-size: 13.5px; margin-top: 6px; }
-  .wk__k { grid-column: 1; grid-row: 2; margin-top: 10px; font-size: 13px; color: var(--mute); }
-  .wk__cl { display: block; margin-top: 2px; color: var(--mute); }
-  .wk__y { grid-column: 2; grid-row: 1; font-size: 13px; padding-top: 4px; }
-  .wk__pv, .wk__cards { display: none; }
+  .wk { --ch: 100vw; --cw: 75vw; padding: 96px 0 104px; }
+  .wk__pin { position: static; height: auto; display: block; overflow: visible; }
+  .wk__track { width: auto; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 8px; }
+  .wk__track::-webkit-scrollbar { display: none; }
+  .wk__c { scroll-snap-align: start; margin-top: calc(var(--ch) * var(--o, 0) * 0.5); }
+  .wk__t { font-size: 20px; }
+  .wk__t .lt { font-size: 13.5px; }
+  .wk__y { font-size: 13px; }
+  .wk__bar { display: block; height: 2px; margin: 28px var(--gut) 0; background: var(--line); }
+  .wk__bar i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(.18); }
 }
 /* 삼성 아티클 폰: 긴 원본 자동 스크롤 */
 .card--art .art__im { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; will-change: transform; animation: artScroll 50s linear infinite; }
@@ -915,3 +911,30 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .about__grid { padding-top: 0; }
   .about__body { margin-top: 72px; }
 }
+
+/* ===== 홈 임팩트(12/03 예리 선택): 가운데 정렬 중간 글자 반복을 깨고, 화면마다 큰 것 하나가 끝까지 닿게 ===== */
+/* 표지: 제목을 화면 폭 끝까지 키워 왼쪽 아래에 붙이고, 클라이언트 줄은 그 위에 작게. 3D 글자는 위 하늘과 DESIGN 오른쪽 빈 턱에 앉는다 */
+.cover__mid { align-items: flex-start; justify-content: flex-end; text-align: left; padding-bottom: clamp(26px, 4.6vh, 52px); }
+.cover__ttl { font-size: min(16vw, 28.5vh); line-height: .88; letter-spacing: -0.02em; margin-left: -0.045em; }
+.cover__cl { order: -1; margin: 0 0 clamp(16px, 2.6vh, 30px); max-width: min(46%, 640px); font-size: clamp(15px, 1.45vw, 24px); line-height: 1.28; letter-spacing: 0.005em; }
+/* 인사 문장: 왼쪽 정렬 큰 한글 두 줄 */
+.intro { padding: var(--sp-xl) var(--gut) var(--sp-l); }
+.intro .say { text-align: left; font-size: clamp(32px, 5.2vw, 88px); line-height: 1.16; letter-spacing: -0.035em; text-wrap: initial; }
+.intro .say i { display: block; margin-top: .5em; font-size: .42em; line-height: 1.3; letter-spacing: -0.02em; }
+/* 끝인사: 이메일 주소가 화면 폭을 가득 채우는 큰 글자(크림), 문장은 위에 작게, 전화는 아래 오른쪽 */
+.bye { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: var(--sp-xl) var(--gut) 150px; text-align: left; }
+.bye .say { text-align: left; font-size: var(--fs-h3); line-height: 1.4; }
+.bye .say i { font-size: 1em; }
+.bye__mail { display: block; margin-top: auto; padding-top: var(--sp-l); font-family: var(--disp); font-weight: 500; font-size: calc((100vw - var(--gut) * 2) * 0.0812); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; color: var(--accent); transition: color var(--dur) var(--ease); }
+.bye__mail:hover { color: var(--ink); }
+.bye__tel { align-self: flex-end; margin-top: clamp(14px, 2vh, 24px); font-size: var(--fs-b1); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .cover__mid { justify-content: center; padding-bottom: 16vh; }
+  .cover__ttl { font-size: 15.8vw; }
+  .cover__cl { order: 0; margin: 2.4vh 0 0; max-width: 100%; font-size: 3.7vw; }
+  .intro { padding: 120px var(--gut) 40px; }
+  .bye { min-height: 86svh; padding-bottom: 130px; }
+}
+
+/* 12/03 예리 "전체적으로 다 굴려줘 이미지들을, 피그마랑 달라": 홈 WORK 대표 컷·소셜 카드도 공통 모서리 --r */
+.wk__im, .soc__c { border-radius: var(--r); }

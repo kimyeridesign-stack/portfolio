@@ -203,3 +203,121 @@ img.c2-fi.c2-ld { opacity: 1; }
   .c3-main .c2-desc { grid-column: 1 / -1; }
   .c3-main .c2-poster .pst { --h: auto; }
 }
+
+/* ── 피그마 그대로 배치(12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬") ──
+   기준: 피그마 디테일 페이지 오른쪽 단 1340px. 폭·간격은 그 비율(1cqi = 피그마 13.4px, %는 단 폭 기준), 글자 크기만 사이트 토큰 */
+.cf-hero .cf-row { margin: 0; }
+.cf-sec { margin-top: max(72px, 11.94cqi); }
+.cf-hero + .cf-sec { margin-top: max(48px, 5.07cqi); }
+.cf-sub { margin-top: max(72px, 11.94cqi); }
+.cf-h .c2-h { padding: 0 0 max(10px, .75cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-h3); }
+.cf-desc { width: 75.1%; margin: max(18px, 1.79cqi) 0 0; font-size: var(--fs-b2); line-height: 1.75; color: #d0d0d0; }
+.cf-h + .cf-rows, .cf-desc + .cf-rows, .cf-h + .cf-rb, .cf-h + .cf-mas { margin-top: max(20px, 2.39cqi); }
+.cf-rows { display: flex; flex-direction: column; gap: 0; }
+.cf-row { gap: var(--fg, 0); }
+.cf-row + .cf-row { margin-top: var(--fg, 0); }
+
+/* 라벨 + 점선(피그마 label·dotted) */
+.cf-lab { margin: 0 0 max(14px, 1.5cqi); padding-bottom: max(8px, .67cqi); border-bottom: 1px dotted rgba(255,255,255,.4); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: #fff; }
+.cf-t p { margin: 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+
+/* REBRANDING: 434 | 45 | 412 | 36 | 412 */
+.cf-rb { display: grid; grid-template-columns: 32.43% 3.38% 30.75% 2.7% 30.75%; align-items: start; }
+.cf-rb__logos { grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 1.64cqi; }
+.cf-rb__logos .c2-m { flex: none; width: 100%; }
+.cf-rb__m { grid-column: 3; } .cf-rb__r { grid-column: 5; }
+.cf-rb__2 { margin-top: max(48px, 7.1cqi); }
+.cf-rb__s { grid-column: 3 / 6; margin-top: max(32px, 3.4cqi); }
+.cf-two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.2%; }
+.cf-lc { display: grid; grid-template-columns: 46.7% 46.7%; justify-content: space-between; text-align: center; }
+.cf-lc > div { display: flex; flex-direction: column; align-items: center; }
+.cf-lc > div::before { content: none; }
+.cf-lc__g, .cf-lc__a { display: block; height: auto; margin: max(4px, .4cqi) auto max(24px, 2.5cqi); }
+.cf-lc__g { width: 65.9%; }
+.cf-lc__a { width: 71.6%; margin-top: calc(max(4px, .4cqi) + 30%); margin-bottom: calc(max(24px, 2.5cqi) + 30%); }
+.cf-cv { list-style: none; margin: 0; padding: 0 0 0 2.75%; display: flex; }
+.cf-cv li { flex: none; width: 35.17%; text-align: center; }
+.cf-cv li + li { margin-left: -5.5%; }
+.cf-cv__o { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-top: max(4px, .4cqi); border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+.cf-cv b { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #fff; }
+.cf-cv li > span:last-child { display: block; margin-top: max(10px, 1.2cqi); font-size: 13px; color: #d0d0d0; }
+
+/* BRAND PHOTOGRAPHY: 글 세 칸(435, 간격 18) → 큰 문장 → 사진 4·4·3(간격 16) */
+.cf-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.34%; margin-top: max(18px, 1.79cqi); }
+.cf-3__h { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #fff; }
+.cf-3 p { margin: 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+.cf-display { margin: max(56px, 7.16cqi) 0 max(28px, 4.18cqi); font-family: var(--disp); font-weight: 500; font-size: clamp(40px, 6.2cqi, 88px); line-height: 1; letter-spacing: -0.03em; }
+
+/* PRODUCT PAGE: 세 기둥(396, 간격 32) */
+.cf-mas { display: flex; gap: 2.56%; align-items: flex-start; }
+.cf-mas__c { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2.39cqi; }
+.cf-mas .c2-m { flex: none; width: 100%; }
+
+@media (max-width: 760px) {
+  .cf-rb { display: block; }
+  .cf-rb__logos { flex-direction: row; gap: 12px; margin-bottom: 36px; }
+  .cf-rb__logos .c2-m { width: calc(50% - 6px); }
+  .cf-rb > .cf-t + .cf-t { margin-top: 40px; }
+  .cf-two, .cf-3 { grid-template-columns: 1fr; row-gap: 24px; }
+  .cf-desc { width: auto; }
+  .cf-row { flex-direction: row !important; flex-wrap: wrap; gap: 8px; }
+  .cf-row + .cf-row { margin-top: 8px; }
+  .cf-row > .c2-m { flex: none !important; width: calc(50% - 4px) !important; }
+  .cf-row > .c2-m:only-child { width: 100% !important; }
+  .cf-mas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .cf-mas__c { display: contents; }
+}
+
+/* KT×진로: 662 | 16 | 662, 오른쪽은 두 장 쌓기 */
+.cf-split { display: flex; gap: 1.194%; align-items: flex-start; }
+.cf-split__c { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1.194cqi; }
+.cf-split .c2-m, .cf-femi .c2-m { flex: none; width: 100%; }
+.cf-h + .cf-split, .cf-desc + .cf-split, .cf-h + .cf-femi, .cf-desc + .cf-femi { margin-top: max(20px, 2.39cqi); }
+/* 웰컴키트: 글 두 칸(420 · 간격 60, 라벨 아래 실선) → 3D 서랍(피그마 구조 판 자리) → 사진 두 줄 */
+.cf-wc { display: grid; grid-template-columns: 31.34% 31.34%; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }
+.cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: #fff; }
+.cf-wc p { margin: max(12px, 1.2cqi) 0 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+.cf-kit { margin-top: max(48px, 4.78cqi); }
+.cf-kit + .cf-rows { margin-top: 1.194cqi; }
+[data-cv2] .cf-kit .kit.is-3d { height: 170vh; }
+/* 이벤트 포스터 페미와락: 묶음 폭 1165 = 포스터 535.6 + 106 + 상품권 523(위에서 85, 간격 24) */
+.cf-femi { width: 86.94%; display: flex; justify-content: space-between; align-items: flex-start; }
+.cf-femi__p { width: 45.98%; }
+.cf-femi__t { width: 44.89%; margin-top: 7.3%; display: flex; flex-direction: column; gap: 1.79cqi; }
+.c2-poster + .cf-sec { margin-top: max(48px, 5.07cqi); }
+
+@media (max-width: 760px) {
+  .cf-split, .cf-femi { flex-direction: column; width: 100%; gap: 8px; }
+  .cf-split__c { gap: 8px; width: 100%; }
+  .cf-femi__p, .cf-femi__t { width: 100%; margin-top: 0; }
+  .cf-femi__t { gap: 8px; }
+  .cf-wc { grid-template-columns: 1fr; row-gap: 32px; }
+}
+
+/* 이미지 모서리(12/03 예리 "전체적으로 다 굴려줘, 피그마랑 달라"): 피그마 오른쪽 단 1340에서 20px → 단 폭 비례(1.5cqi), 10~20px */
+[data-cv2] { --media-r: clamp(10px, 1.5cqi, 20px); }
+.c2-m, .cf-car, .c2-win { border-radius: var(--media-r); overflow: hidden; }
+.cf-car .c2-m { border-radius: 0; }
+
+/* 애브비·테라플루: 머리 → 48 → 행 */
+.cf-h + .cf-gap48, .cf-desc + .cf-gap48 { margin-top: max(28px, 3.58cqi); }
+.cf-h + .cf-rows, .cf-desc + .cf-rows { margin-top: max(20px, 2.39cqi); }
+/* 캐러셀: 흰 원 + 가는 짙은 회색 꺾쇠(홈 .arrow 그대로), 단 안쪽에 */
+.cf-car { position: relative; }
+.cf-car__t { display: flex; height: 100%; transition: transform .6s var(--ease, ease); }
+.cf-car__t > .c2-m { flex: 0 0 100% !important; width: 100% !important; height: 100%; }
+.cf-car .arrow { width: 40px; height: 40px; margin-top: -20px; }
+.cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; }
+/* 삼성: 662 | 세로선 | 662. 왼쪽 팁 캐러셀은 가운데 폰 크기(약 250), 오른쪽 기사는 335 폭 730 높이 창 */
+.cf-sam { display: flex; align-items: center; margin-top: max(20px, 2.39cqi); }
+.cf-sam__l, .cf-sam__r { flex: 1 1 0; display: flex; justify-content: center; }
+.cf-sam__l .cf-car { width: 38%; flex: none; }
+.cf-sam__r .c2-m { width: 50.6%; flex: none; }
+.cf-sam__d { width: 1px; align-self: stretch; margin: 2.2cqi 0; background: var(--line); }
+
+@media (max-width: 760px) {
+  .cf-sam { flex-direction: column; gap: 24px; }
+  .cf-sam__d { display: none; }
+  .cf-sam__l .cf-car, .cf-sam__r .c2-m { width: 70%; }
+  .cf-mas .c2-m { width: 100%; }
+}
