@@ -1,6 +1,5 @@
-/* 홈 WORK (예리 12/03, 레퍼: 세로 카드가 가로로 흐르는 띠):
-   크림 글자 카드(WORK) + 프로젝트 세로 카드 6장이 높이를 엇갈려 한 줄로 선다.
-   PC: 세로 스크롤에 맞춰 띠가 가로로 흐른다(드래그 없음, 예리 12/01). 카드에 마우스를 올리면 그 프로젝트 컷이 천천히 다음 장으로 바뀐다.
+/* 홈 WORK (예리 12/03): 표지와 같은 기하 문법. 민트 블록 위 큰 Work + 그 아래 가는 선(레일), 레일 밑에 세로 카드 6장이 윗선을 맞춰 한 줄.
+   PC: 세로 스크롤에 맞춰 카드 줄만 레일 아래에서 가로로 흐른다(제목 블록과 선은 고정). 올리면 제목 뒤에 민트 블록.
    모바일: 옆으로 스와이프 + 얇은 진행 바. 움직임 줄이기: 옆 스크롤 띠 */
 (function () {
   var box = document.querySelector("[data-wk]");
@@ -17,41 +16,24 @@
     "kt-diary": [[V12 + "kt-diary/hero", "50% 50%"], [V12 + "kt-diary/calendar"], [V12 + "kt-diary/pages"]],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1"], [V16 + "posters/femi"], [V16 + "posters/tikitaka-1"], [V16 + "posters/tikitaka-2"]]
   };
-  /* 카드 윗선 엇갈림(카드 높이 대비). 첫 값은 글자 카드 */
-  var STEP = [0.08, 0, 0.145, 0.045, 0.11, 0.02, 0.125];
   var list = P.filter(function (p) { return SHOTS[p.slug]; });
 
-  box.innerHTML = '<div class="wk__pin"><div class="wk__track">' +
-    '<div class="wk__c wk__c--ty" style="--o:' + STEP[0] + '"><h2 class="wk__im wk__ttl" aria-label="Work"><span aria-hidden="true">Wo<br>rk</span></h2></div>' +
-    list.map(function (p, i) {
-      var sh = SHOTS[p.slug];
-      return '<a class="wk__c" href="case.html?p=' + p.slug + '" style="--o:' + STEP[(i + 1) % STEP.length] + '">' +
-        '<span class="wk__im">' + sh.map(function (x, j) {
-          return "<img " + (j ? "data-src" : 'loading="lazy" src') + '="' + x[0] + '.webp" alt="' + (j ? "" : esc(p.kor)) + '" decoding="async"' + (j ? "" : ' class="on"') + (x[1] ? ' style="object-position:' + x[1] + '"' : "") + ">";
-        }).join("") + '<span class="wk__pill">' + esc(p.row.cat) + "</span></span>" +
-        '<span class="wk__cap"><span class="wk__t">' + esc(p.row.title) + '<span class="lt">' + esc(p.kor) + '</span></span><span class="wk__y">' + esc(p.row.period) + "</span></span></a>";
-    }).join("") + '</div><div class="wk__bar" aria-hidden="true"><i></i></div></div>';
+  box.innerHTML = '<div class="wk__pin"><div class="wk__in">' +
+    '<div class="wk__head"><h2 class="wk__ttl">Work</h2></div>' +
+    '<div class="wk__rail"><div class="wk__track">' +
+    list.map(function (p) {
+      var x = SHOTS[p.slug][0];
+      return '<a class="wk__c" href="case.html?p=' + p.slug + '">' +
+        '<span class="wk__im"><img loading="lazy" src="' + x[0] + '.webp" alt="' + esc(p.kor) + '" decoding="async"' + (x[1] ? ' style="object-position:' + x[1] + '"' : "") + "></span>" +
+        '<span class="wk__cap"><span class="wk__t"><b>' + esc(p.row.title) + '</b></span><span class="wk__y">' + esc(p.row.period) + "</span></span>" +
+        '<span class="wk__k">' + esc(p.row.cat) + "</span></a>";
+    }).join("") + '</div></div><div class="wk__bar" aria-hidden="true"><i></i></div></div></div>';
 
-  var pin = box.querySelector(".wk__pin"), track = box.querySelector(".wk__track"), bar = box.querySelector(".wk__bar i");
-  var cards = [].slice.call(box.querySelectorAll("a.wk__c"));
+  var pin = box.querySelector(".wk__rail"), track = box.querySelector(".wk__track"), bar = box.querySelector(".wk__bar i");
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
   var M = matchMedia("(max-width: 760px)");
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   if (RM) box.classList.add("wk--still");
-
-  /* 카드에 마우스를 올려 둔 동안 같은 프로젝트 컷이 천천히 다음 장으로. 나머지 컷은 올렸을 때 받는다 */
-  if (matchMedia("(hover: hover)").matches && !RM) {
-    cards.forEach(function (c) {
-      var ims = [].slice.call(c.querySelectorAll("img")), n = 0, t = 0;
-      var show = function (k) { n = k; ims.forEach(function (im, j) { im.classList.toggle("on", j === n); }); };
-      c.addEventListener("mouseenter", function () {
-        ims.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); } });
-        clearInterval(t);
-        t = setInterval(function () { var k = (n + 1) % ims.length; if (ims[k].complete && ims[k].naturalWidth) show(k); }, 1500);
-      });
-      c.addEventListener("mouseleave", function () { clearInterval(t); show(0); });
-    });
-  }
 
   /* PC: 띠가 화면보다 긴 만큼 섹션을 세로로 늘리고, 그 구간을 내려가는 동안 띠를 왼쪽으로 민다 */
   var over = 0, raf = 0;
