@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
-<link rel="stylesheet" href="v16.css?v=98">
+<link rel="stylesheet" href="v16.css?v=99">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>Kim Yeri — Design Portfolio</title>
 </head>
@@ -24,6 +24,7 @@
       <p class="cv__w cv__w--2" aria-hidden="true">Portfolio</p>
       <div class="cv__rule cv__rule--1" aria-hidden="true"></div>
       <div class="cv__rule cv__rule--2" aria-hidden="true"></div>
+      <div class="cv__rule cv__rule--3" aria-hidden="true"></div>
       <p class="cv__name"><span>Kim Yeri</span><span>Digital &amp; Brand Designer</span></p>
       <div class="cv__contact"><a href="mailto:kimyeri.design@gmail.com">Kimyeri.design@gmail.com</a><a href="tel:01042242261">010 4224 2261</a></div>
       <div class="cv__lead"><strong>브랜드의 톤을<br>일관되게 이어갑니다.</strong><p>9년차 디지털·브랜드 디자이너.<br>글로벌 브랜드 캠페인부터 패키지,<br>SNS 콘텐츠, 영상 제작까지<br>다양한 작업을 해왔습니다.</p></div>
@@ -38,7 +39,7 @@
 
   <section class="about" id="about">
     <div class="ab1">
-      <p class="hi rv"><span class="hi__l" data-fit><span>Hi(</span><span class="hi__gap"><img class="hi__pic" src="img/about/hi.webp?v=2" width="510" height="510" alt="김예리 프로필 사진" loading="lazy"></span><span>)I&rsquo;m</span></span><span class="hi__l">Yeri.</span></p>
+      <p class="hi rv"><span class="hi__l"><span>Hi</span><span class="hi__gap"><img class="hi__pic" src="img/about/hi.webp?v=2" width="510" height="510" alt="김예리 프로필 사진" loading="lazy"></span><span>I&rsquo;m</span></span><span class="hi__l hi__l--r">Yeri.</span></p>
     </div>
     <div class="about__grid">
       <div class="ab1__txt rv">
@@ -93,7 +94,7 @@ function fit(){h.style.fontSize='';var w=h.clientWidth,lw=l.scrollWidth,f=parseF
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();
 </script>
 <script>
-/* 표지: 스크롤하면 민트 블록과 큰 글자가 좌우로 엇갈려 미끄러진다(3D 없이 웹 스크롤 효과만) */
+/* 표지: 처음에 민트 블록이 열린다. 스크롤 미끄러짐은 뺐다(예리 12/03, --dx 0) */
 (function(){var c=document.querySelector('.cv');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var raf=0;function f(){raf=0;var p=Math.max(0,Math.min(1,scrollY/(c.offsetHeight||innerHeight)));c.style.setProperty('--p',p.toFixed(4));}
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},1400);})();

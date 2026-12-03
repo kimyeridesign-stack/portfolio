@@ -1063,3 +1063,23 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ===== 표지 g·P 겹침 없애기(예리 12/03 승인): Portfolio 줄을 g 꼬리 길이(80u)만큼 내리고 선을 하나 더. 꼬리는 두 선 사이 빈 띠에 떨어진다 ===== */
+@media (min-width: 761px) {
+  .cover.cv { --u: min(calc(var(--cw) / 1709), calc((100svh - 126px) / 920)); }
+  .cv__stage { height: calc(920 * var(--u)); margin-top: calc(-460 * var(--u)); }
+  .cv__rule--3 { left: var(--lb); top: calc(354 * var(--u)); }
+  .cv__blk--b { top: calc(355 * var(--u)); }
+  .cv__w--2 { top: calc(304 * var(--u)); }
+  .cv__rule--2 { top: calc(626 * var(--u)); }
+  .cv__lines { top: calc(627 * var(--u)); }
+  .cv__lead { top: calc(467 * var(--u)); }
+  .cv__fields { top: calc(706 * var(--u)); }
+  .cv__cta { top: calc(853 * var(--u)); }
+}
+/* ===== 소개 큰 글자(예리 12/03 승인, 레퍼: 핀 590816044913577516 "HI … I'M MIA!"): 괄호 없이 줄마다 양끝 정렬. HI+사진은 왼쪽 선, I'M·YERI.는 오른쪽 선. 사진은 대문자 높이로 글자 밑선에 앉는다 ===== */
+.hi { font-size: calc((100vw - var(--gut) * 2) * 0.15); line-height: .88; letter-spacing: -0.035em; }
+.hi__l, .hi__l[data-fit] { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.hi__l--r { justify-content: flex-end; }
+.hi__gap { display: block; flex: 1; width: auto; padding-left: .1em; }
+.hi__pic { height: .715em; width: .715em; }
