@@ -1246,6 +1246,10 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .cv__cta { background: var(--accent); color: var(--ink); }
 /* 4. 소개 위 회색 1px 선(프레임 밖까지 뻗음) 삭제, 아래 2px 검정 선만. 점선 농도 하나로 */
 .about { border-top: 0; }
+/* (12/03 예리 A안) WORK↔소개 구분: 소개 섹션 전체가 한 톤 밝은 종이 면(--paper), 틀선 안쪽 꽉. 레퍼 Collins 섹션 면 전환 */
+.about { position: relative; isolation: isolate; margin-top: var(--sp-l); padding-bottom: var(--sp-l); }
+.about::before { content: ""; position: absolute; top: 0; bottom: 0; left: 17px; right: 17px; background: var(--paper); z-index: -1; pointer-events: none; }
+.about .ab1 { padding-top: var(--sp-l); }
 .cv__name span { border-bottom: var(--rule-d); }
 .cv__lines li { border-bottom: var(--rule-d); }
 /* 6. (철회 12/03 예리) 소개 큰 글자는 양끝정렬 하지 않는다: 왼쪽 정렬·단어 간격 같게·오른쪽 끝은 자연스럽게. 글자 크기는 화면폭(100vw, 스크롤바 포함) 대신 실제 글 칸 폭(cqw) 기준이라 오른쪽이 잘리지 않음 */
