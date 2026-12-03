@@ -750,7 +750,7 @@
   sc.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js";
   sc.onload = function () {
     if (!window.Lenis) return;
-    var l = new window.Lenis({ lerp: 0.11, anchors: true });
+    var l = new window.Lenis({ lerp: 0.22, wheelMultiplier: 1.15, anchors: true });
     window.__lenis = l;
     (function raf(t) { l.raf(t); requestAnimationFrame(raf); })(performance.now());
   };
