@@ -344,8 +344,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 정보 영수증(12/03 예리 A안 "진짜 그래픽처럼, 덧붙여지게"): 바탕 위에 얹힌 종이 한 장. 위아래 톱니, 옅은 그림자, 살짝 기울기 */
 /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼: 책 정보 라벨·영양성분표·HANNI 영수증). 얹힌 종이 한 장, 1px 틀 안에
    굵은 제목 → 굵은 검정 띠(8px)로 덩어리 구획 → 라벨·값 양끝, 줄 사이 1px 실선 → 기여도 큰 굵은 줄 → 들여쓴 하위 줄 → 각주 글. 글자는 Wanted Sans/Inter 굵기 대비로만 */
-.rc { --label: #f1ebc2; margin-top: 6.25cqi; padding: 0 2cqi; filter: drop-shadow(0 1px 1px rgba(17, 17, 17, .10)) drop-shadow(0 12px 20px rgba(17, 17, 17, .13)); }
-.rc--m { --label: color-mix(in srgb, var(--accent) 34%, var(--paper)); }
+.rc { margin-top: 6.25cqi; padding: 0 2cqi; filter: drop-shadow(0 1px 1px rgba(17, 17, 17, .10)) drop-shadow(0 12px 20px rgba(17, 17, 17, .13)); }
 .rc__p { padding: 10px; background: var(--label); color: var(--ink); transform: rotate(-1.2deg); font-variant-numeric: tabular-nums; }
 .rc__p > * { margin: 0; }
 .rc__p { outline: 1px solid var(--ink); outline-offset: -10px; }
