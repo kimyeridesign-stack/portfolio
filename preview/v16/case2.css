@@ -217,7 +217,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }
 /* 12/03 예리 "한 판에 정리"(콜라주 레퍼): 체레미 Naked with Nature 8장을 종이 한 판 위에 크기 제각각으로 흩어 놓음. 판 끝에 걸친 사진은 잘림, 사진은 각진 모서리, 캡션 없음 */
-.cf-clg { position: relative; aspect-ratio: 1340 / 820; margin-top: max(56px, 7.16cqi); background: var(--paper); border-radius: var(--media-r); overflow: hidden; isolation: isolate; }
+.cf-clg { position: relative; aspect-ratio: 1340 / 1000; margin-top: max(56px, 7.16cqi); isolation: isolate; }   /* 12/03 예리: 따로 판 없이 사이트 바탕 위에 바로, 크기 대비 크게 */
 .cf-clg > .c2-m { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: auto; border-radius: 0; }
 .cf-clg__t.cf-display { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center; font-size: clamp(44px, 8.6cqi, 124px); pointer-events: none; }
 
@@ -270,7 +270,7 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-row + .cf-row { margin-top: 8px; }
   .cf-row > .c2-m { flex: none !important; width: calc(50% - 4px) !important; }
   .cf-row > .c2-m:only-child { width: 100% !important; }
-  .cf-clg { aspect-ratio: 3 / 4; }
+  .cf-clg { aspect-ratio: 3 / 5; }
   .cf-clg__t.cf-display { font-size: 13.5vw; }
   .cf-clg > .c2-m { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%) !important; }
   .cf-mas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
