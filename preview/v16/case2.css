@@ -372,3 +372,20 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-cm3d canvas { display: block; width: 100%; height: 100%; }
 .cf-cm3d.is-3d + .cf-rows { margin-top: max(20px, 2.39cqi); }
 @media (max-width: 760px) { .cf-cm3d.is-3d { aspect-ratio: 4 / 3; } }
+/* 삼성: 팁 캐러셀·기사 모두 같은 갤럭시 폰 틀 안에(피그마), 두 폰 같은 크기 */
+.cf-ph { position: relative; width: 52%; aspect-ratio: 664 / 1380; flex: none; }
+.cf-ph__s { position: absolute; left: 3.163%; top: 6.449%; width: 93.072%; height: 86.232%; overflow: hidden; background: var(--ink); }
+.cf-ph__s > .c2-m { position: absolute; inset: 0; width: 100% !important; height: 100%; aspect-ratio: auto !important; border-radius: 0; }
+.cf-ph__s .c2-win__col img { width: 100%; }
+.cf-ph__f { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.cf-sam__l .cf-ph .cf-car { width: 100%; }
+.cf-ph .cf-car .arrow { width: 32px; height: 32px; margin-top: -16px; }
+.cf-ph .cf-car .cf-car__b--p { left: 8px; } .cf-ph .cf-car .cf-car__b--n { right: 8px; }
+@media (max-width: 760px) { .cf-sam__l, .cf-sam__r { flex: none; width: 100%; } .cf-ph { width: 70%; } }
+/* 섹션 목록 지금 섹션: 점 대신 민트 블록(예리 12/03 "점 없이 초록색으로"). 민트는 글자 뒤 바탕으로만 */
+.c3-toc a { display: inline-flex; padding: 0 5px; margin-left: -5px; border-radius: 3px; transition: color .2s var(--ease), background-color .2s var(--ease); }
+.c3-toc li { display: flex; }
+.c3-toc a::before { content: none; }
+.c3-toc a.is-on { background: var(--accent); color: var(--ink); }
+/* 웰컴키트 3D: 무대(화면 높이) 가운데에 상자가 서서 글 아래 빈 띠가 생김(예리 12/03 "여백 고쳐줘") → 무대 윗부분 빈 자리만큼 끌어올림. 무대 바탕은 투명이라 글을 가리지 않음 */
+@media (min-width: 761px) { .cf-kit { margin-top: calc(max(48px, 4.78cqi) - 20vh); position: relative; } }

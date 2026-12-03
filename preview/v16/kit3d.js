@@ -30,7 +30,7 @@ function init() {
   renderer.setClearColor(0x000000, 0);
   const pageLum = () => { for (let el = stage; el; el = el.parentElement) { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; } return 1; };
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
-  scene.environmentIntensity = 0.34; /* 환경광(방 안 소프트박스들) 비중을 올려 면마다 은은한 명암 차 */
+  scene.environmentIntensity = 0.5; /* 12/03 사진 비교 루프: 실물은 옆면도 거의 흰색(연회색 그늘 정도) → 0.34는 옆면이 회색 상자처럼 보였다 */ /* 환경광(방 안 소프트박스들) 비중을 올려 면마다 은은한 명암 차 */
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
   scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x262b33, 0.22));
   const key = new THREE.DirectionalLight(0xfbfdff, 2.2); key.position.set(-0.35, 10, 0.7); /* 위에서 내려오는 큰 소프트박스: 그림자가 짧고 아래로 붙는다 */ key.castShadow = true;
@@ -221,7 +221,7 @@ function init() {
 
   let SW = 1, SH = 1, mobile = false, fov0 = 26, FK = 1;
   function fit() {
-    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.16 : 0.45; aoMs.forEach(m => m.opacity = m.userData.op * (lt ? 0.8 : 1)); fill.intensity = lt ? 0.16 : 0.22; /* 미색 바탕(#e7e7e4)에서 흰 상자 앞면이 바탕에 묻히지 않게 보조광을 올린다 */
+    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.16 : 0.45; aoMs.forEach(m => m.opacity = m.userData.op * (lt ? 0.8 : 1)); fill.intensity = lt ? 0.42 : 0.22; /* 미색 바탕(#e7e7e4)에서 흰 상자 앞면이 바탕에 묻히지 않게 보조광을 올린다 */
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; fov0 = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 2 * Math.atan(Math.max(Math.tan(13 * Math.PI / 180), 0.4 / cam.aspect)) * 180 / Math.PI;   /* 데스크톱: 무대가 좁아도(12/03 상세 좌우 단, 오른쪽 단 폭) 가로 화각을 넓은 무대 때만큼 지켜, 서랍이 다 열려도 양끝이 안 잘린다 */   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.fov = fov0 * 0.6; FK = Math.tan(fov0 * Math.PI / 360) / Math.tan(cam.fov * Math.PI / 360); cam.updateProjectionMatrix(); /* 12/03: 화각을 좁혀(망원) 원근 왜곡을 줄이고, 거리는 FK배로 물려 같은 구도 유지 */
   }
