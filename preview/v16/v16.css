@@ -1148,3 +1148,5 @@ html.lenis { scroll-behavior: auto !important; }
 .cv__list .acc__q { grid-template-columns: 1fr auto; cursor: default; pointer-events: none; }
 .cv__list .acc__plus { display: none; }
 .cv__list .acc .acc__a { grid-template-rows: 1fr; }
+/* 표지 민트 칸 마지막 줄 아래 점선 뺌(예리 12/03: 버튼이 바로 붙으니 필요 없음) */
+.cv__lines li:last-child { border-bottom: 0; }
