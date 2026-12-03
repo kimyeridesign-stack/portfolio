@@ -1047,3 +1047,11 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .about__grid { display: block; padding-top: 28px; }
   .about__body { margin-top: var(--sp-l); }
 }
+
+/* ===== 끝인사 정렬(예리 12/03): 문장·전화가 한 선 위에 걸리고, 그 선 바로 아래 이메일 민트 블록(표지의 선+블록 짜임) ===== */
+.bye__row { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: clamp(14px, 2vh, 22px); border-bottom: 2px solid var(--ink); }
+.bye__row .say { margin: 0; }
+.bye__row .bye__tel { align-self: flex-end; margin: 0; }
+.bye .bye__mail { align-self: stretch; margin: 0; padding: .1em 0 .06em; border-bottom: 0; }
+.bye__tel { white-space: nowrap; }
+@media (max-width: 760px) { .bye__row { border-bottom-width: 1px; flex-direction: column; align-items: flex-start; gap: 10px; } .bye__row .bye__tel { align-self: flex-start; } }
