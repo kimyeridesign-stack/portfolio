@@ -1267,3 +1267,9 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .dock__cta:hover { background: var(--accent); color: var(--ink); }
 .dock__cta:hover::after { transform: translate(2px, -2px); }
 @media (max-width: 760px) { .dock { left: 16px; right: 16px; height: calc(56px + env(safe-area-inset-bottom)); grid-template-columns: auto auto 1fr; } .dock__logo { display: none; } .dock__p a { padding: 0 20px; font-size: 17px; } .dock__p a:first-child { border-left: 0; } .dock__cta { padding: 0 16px; font-size: 17px; } }
+/* 홈 틀 위쪽 닫기(예리 12/03 "여기 위에 ㅡㅡㅡ 생겨야해"): 상세와 같은 자리·두께. 28px 위는 바탕색으로 가리고, 세로 틀선(1px, 16px 안쪽)과 모서리 맞물림 */
+html:has(body.has-cover) { --ft: 28px; }
+body.has-cover::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--ft); background: var(--bg); z-index: 41; pointer-events: none; }
+html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft); left: 16px; right: 16px; border-top: 1px solid var(--ink); z-index: 42; pointer-events: none; }
+@media (min-width: 761px) { .cv__strip { top: var(--ft); } }
+@media (max-width: 760px) { .cover.cv { padding-top: var(--ft); } }
