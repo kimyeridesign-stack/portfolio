@@ -1150,3 +1150,8 @@ html.lenis { scroll-behavior: auto !important; }
 .cv__list .acc .acc__a { grid-template-rows: 1fr; }
 /* 표지 민트 칸 마지막 줄 아래 점선 뺌(예리 12/03: 버튼이 바로 붙으니 필요 없음) */
 .cv__lines li:last-child { border-bottom: 0; }
+/* 표지 여백(예리 12/03 "덩어리들끼리 너무 붙어있다"): 오른쪽 글은 민트 줄 글자와 같은 22u 안쪽에서 시작, 버튼은 민트 줄과 한 칸 띄움 */
+.cv__name span, .cv__contact a { padding-left: calc(22 * var(--u)); white-space: nowrap; }
+.cv__name { font-size: calc(53 * var(--u)); }
+.cv__cta { top: calc(781 * var(--u)); }
+@media (max-width: 760px) { .cv__name { font-size: 30px; } .cv__name span, .cv__contact a { padding-left: 0; white-space: normal; } .cv__cta { margin-top: 12px; } }
