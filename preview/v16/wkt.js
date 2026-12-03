@@ -35,7 +35,8 @@
     var rows = [].slice.call(box.querySelectorAll(".wa__r"));
     if (RM || !("IntersectionObserver" in window)) rows.forEach(function (r) { r.classList.add("in"); });
     else {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.35 });
+      /* 한 번에 들어온 줄끼리 위에서부터 0.08초 간격(늦게 들어온 줄이 혼자 기다리지 않게) */
+      var io = new IntersectionObserver(function (es) { var k = 0; es.filter(function (e) { return e.isIntersecting; }).sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; }).forEach(function (e) { e.target.style.setProperty("--d", (k++ * 0.08) + "s"); e.target.classList.add("in"); io.unobserve(e.target); }); }, { threshold: 0.35 });
       rows.forEach(function (r) { io.observe(r); });
     }
     /* 화면 가운데 줄이 '지금 줄': 이름 사이에 사진이 열린다. PC는 마우스를 올린 줄이 우선 */
