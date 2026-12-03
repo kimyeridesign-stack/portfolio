@@ -4,8 +4,8 @@
    결과는 글자 바깥 약 .1em을 따라가는 곡선 덩어리라 양끝도 글자 곡선대로 끝난다. px 단위라 글자 크기마다 필터를 만든다.
    CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on .cml__n, .c3-toc a.is-on, .rc__tot b span, .bye__mail b)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
 (function () {
-  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .bye__mail > b";
-  var K = { sx: .11, sy: .055, t1: .035, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율 */
+  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .rc__l--big i, .rc__t > span, .bye__mail > b";
+  var K = { sx: .07, sy: .055, t1: .03, s2: .05, k: 80 };   /* 모두 글자 크기(em) 비율. 12/03 예리 "양옆 뚱뚱해" → 가로 번짐 .11→.07로 얄상하게 */
   var defs = null, made = {};
   function filt(px) {
     var id = "hug" + px;
@@ -669,7 +669,7 @@
   }
   /* 아래 메뉴: 지금 보고 있는 구역(Work / About)에 표시 */
   if (dock) {
-    var dl = [].slice.call(dock.querySelectorAll('.dock__p a[href^="#"]')).map(function (a) { return [a, document.querySelector(a.getAttribute("href"))]; }).filter(function (x) { return x[1]; });
+    var dl = [].slice.call(dock.querySelectorAll('.dock__p a[href^="#"]')).map(function (a) { return [a, document.querySelector(a.getAttribute("data-sec") || a.getAttribute("href"))]; }).filter(function (x) { return x[1]; });
     if (dl.length) tasks.push(function () {
       var mid = innerHeight * 0.5, on = null;
       dl.forEach(function (x) { var r = x[1].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = x[0]; });

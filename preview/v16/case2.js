@@ -85,19 +85,23 @@
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
-  /* 정보표 = 레시피 카드 한 장(12/03 예리 레퍼: 지면 위에 얹힌 레시피 카드). 레퍼 줄 구성 그대로:
-     맨 위 두 줄 선 사이 칸 머리줄(Client | Type / Period | Contribution, 칸 사이 세로선) → 가운데 소제목(Role) + 줄 그은 품목(역할을 · 로 나눠 한 줄씩)
-     → 왼쪽 라벨 칸 + 세로선 + 글 칸의 표(Summary·Result, 줄마다 선). 종이 --paper, 오른쪽 가장자리 구멍 두 개(민트·회색) */
+  /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
+     레퍼 문법: 굵은 산세리프 제목(클라이언트) → 굵은 검정 띠로 덩어리 구획 → 라벨 왼쪽 굵게 · 값 오른쪽 끝, 줄 사이 가는 실선
+     → 기여도는 영양표 "Calories 30"처럼 굵은 큰 줄 → 역할은 들여쓴 하위 줄 → 요약·결과는 표 아래 각주 글. 종이는 연노랑 한 색(--label, 예리 12/03 선택) */
   var rcpt = function (L, sum, res) {
     var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
-    var ro = g("ROLE");
-    var bar = ["CLIENT", "TYPE", "PERIOD", "CONTRIBUTION"].map(g).filter(Boolean);
+    var cl = g("CLIENT"), ty = g("TYPE"), pe = g("PERIOD"), co = g("CONTRIBUTION"), ro = g("ROLE");
+    var cm = co ? String(co[1]).match(/^(\d+%)\s*\((.*)\)$/) : null;
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
-    var steps = [["SUMMARY", sum], ["RESULT", res]].filter(function (r) { return r[1]; });
-    return '<div class="rc"><div class="rc__p">' +
-      '<div class="rc__bar' + (bar.length % 2 ? " rc__bar--odd" : "") + '">' + bar.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></div>"; }).join("") + "</div>" +
-      (parts.length ? '<h2 class="rc__h">' + esc(ro[0]) + '</h2><ul class="rc__ing">' + parts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-      '<ul class="rc__prep">' + steps.map(function (r) { return "<li><span>" + r[0] + "</span><p>" + flat(r[1]) + "</p></li>"; }).join("") + "</ul>" +
+    var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
+    var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
+    return '<div class="rc rc--n rc--' + ((location.search.match(/[?&]rc=([ab])/) || [])[1] || "a") + '"><div class="rc__p">' +
+      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
+      '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
+      '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
+      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), "<i>" + esc(cm ? cm[1] : co[1]) + "</i>") + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
+      (parts.length ? '<ul class="rc__l rc__l--sec">' + row(cap(ro[0]), "") + parts.map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") +
+      '<div class="rc__note">' + [["Summary", sum], ["Result", res]].filter(function (r) { return r[1]; }).map(function (r) { return "<p><b>" + r[0] + "</b> " + flat(r[1]) + "</p>"; }).join("") + "</div>" +
       "</div></div>";
   };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
@@ -158,10 +162,14 @@
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
-    var PH = [[CF("ph1-1-hi"), CF("ph2-1"), CF("ph1-2"), CF("ph1-4-hi")], [CF("ph1-3"), CF("ph2-3-hi"), CF("ph3-3"), CF("ph3-1")]].map(function (r) { return r.map(function (s) { return i(s, 434, 543); }); });
+    /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
+    var CLG = [["ph1-4-hi", 2, 6, 33, 0, 0, 52], ["ph3-1", 66, 56, 26, 50, 58, 50], ["ph1-1-hi", 36, 0, 14, 60, 4, 26], ["ph1-2", 58, 6, 8, 80, 26, 14],
+      ["ph2-1", 80, 10, 15, 0, 58, 30], ["ph2-3-hi", 8, 70, 9, 60, 28, 13], ["ph1-3", 30, 68, 13, 14, 83, 20], ["ph3-3", 52, 74, 9, 36, 84, 12]];
+    /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 가운데 두고 사진이 둘레에 흩어짐(아주 큰 것 둘 + 작은 것들). 제목은 사진 위에 얹힘 */
+    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c) { return media(i(CF(c[0]), 434, 543)).replace('style="', 'style="--x:' + c[1] + ";--y:" + c[2] + ";--w:" + c[3] + ";--mx:" + c[4] + ";--my:" + c[5] + ";--mw:" + c[6] + ";"); }).join("") + "</div>";
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
-      '<p class="cf-display">' + esc(dsp) + "</p>" + frows(PH, 16));
+      PH);
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k), 530, PP[k - 1][1])); }).join("") + "</div>"; };
@@ -178,6 +186,10 @@
     var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
+    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 같은 2장·3장 행 문법 */
+    var c3 = secBy("COLLABORATION 3"), c4 = secBy("COLLABORATION 4");
+    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
+    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + frows([[FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16).replace('class="c2-row cf-row"', 'class="c2-row cf-row cf-row--3"'));
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
@@ -206,6 +218,12 @@
   html += nextBtn("c3-next--end");
   html = '<div class="c3">' + side + '<div class="c3-main">' + html + "</div></div>";
   cs.innerHTML = html;
+  /* 12/03 예리 "넥스트 프로젝트 2개 겹치는 거": 페이지 끝 큰 판이 화면에 들어오면 옆 단 Next 링크는 16px 아래로 내려가며 사라지고, 위로 올리면 돌아온다 */
+  (function () {
+    var big = cs.querySelector(".nxc"), small = cs.querySelector(".nx--side");
+    if (!big || !small || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { small.classList.toggle("is-away", es[0].isIntersecting); }, { threshold: 0 }).observe(big);
+  })();
 
   /* 주소의 #브랜드로 바로 */
   var tgt = location.hash && document.getElementById(location.hash.slice(1));

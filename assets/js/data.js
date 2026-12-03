@@ -134,7 +134,9 @@ window.PROJECTS = [
     sections: [
       { blocks: [{ img: "kt-jinro/hero", w: 1800, h: 1367 }] },
       { h: "COLLABORATION 1", desc: "KT의 AI 스피커 ‘기가지니’와 진로 두꺼비 캐릭터의 콜라보레이션 여름 프로모션 패키지를 기획하고 디자인했습니다. 에코백, 소주병 라벨, 폰케이스, 볼펜 등 다양한 굿즈\n아이템을 하나의 통일된 콘셉트로 묶었습니다.", blocks: [{ img: "kt-jinro/collab1", w: 1800, h: 900 }] },
-      { h: "COLLABORATION 2", desc: "진로 캐릭터를 활용한 추석 선물세트를 기획하고 디자인했습니다. 전통적인 추석 선물의 품격을 유지하면서도 진로 캐릭터를 통해 친근한 감성을 담아냈습니다.", blocks: [{ img: "kt-jinro/collab2", w: 1800, h: 813 }] }
+      { h: "COLLABORATION 2", desc: "진로 캐릭터를 활용한 추석 선물세트를 기획하고 디자인했습니다. 전통적인 추석 선물의 품격을 유지하면서도 진로 캐릭터를 통해 친근한 감성을 담아냈습니다.", blocks: [{ img: "kt-jinro/collab2", w: 1800, h: 813 }] },
+      { h: "COLLABORATION 3", desc: "기가지니는 계절마다 콜라보레이션을 진행합니다. 봄에는 꽃을 담았습니다.", blocks: [] },
+      { h: "COLLABORATION 4", desc: "기가지니 X 키티버니포니 크리스마스 패키지", blocks: [] }
     ]
   },
   {
