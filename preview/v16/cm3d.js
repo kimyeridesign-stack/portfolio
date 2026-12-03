@@ -11,7 +11,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const Q = new URLSearchParams(location.search);
-const STILL = Q.has("still");
+const STILL = Q.has("still"), WHITE = Q.has("white"); /* ?white: 그래픽 없는 흰 상자(구조 검수용) */
 const host = document.querySelector("[data-cm3d]");
 
 function init() {
@@ -40,7 +40,7 @@ function init() {
 
   const loader = new THREE.TextureLoader();
   let dirty = true;
-  const tex = (f, rot = 0) => { const t = loader.load(new URL("img/cm3d/" + f, import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
+  const tex = (f, rot = 0) => { if (WHITE) return null; const t = loader.load(new URL("img/cm3d/" + f, import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
   const grain = (() => { const N = 512, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), im = g.createImageData(N, N);
     const f = new Float32Array(N * N); for (let i = 0; i < f.length; i++) f[i] = Math.random();
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, v = (f[i] * 2 + f[y * N + (x + 1) % N] + f[y * N + (x + 2) % N]) / 4, n = 122 + v * 12, o = i * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = n; im.data[o + 3] = 255; }
@@ -64,15 +64,26 @@ function init() {
   { const s = new THREE.Shape(), x0 = -W / 2 + T, x1 = W / 2 - T, lo = H * 0.56, hi = H * 0.95, c0 = x0 + (x1 - x0) * 0.52, c1 = x0 + (x1 - x0) * 0.8;
     s.moveTo(x0, 0); s.lineTo(x1, 0); s.lineTo(x1, hi); s.lineTo(c1, hi); s.bezierCurveTo(c1 - (c1 - c0) * 0.55, hi, c0 + (c1 - c0) * 0.45, lo, c0, lo); s.lineTo(x0, lo); s.lineTo(x0, 0);
     const g = new THREE.ExtrudeGeometry(s, { depth: T * 0.8, bevelEnabled: false, curveSegments: 24 });
-    const m = new THREE.Mesh(g, [plain, edge]); m.position.z = D / 2 - T * 2.2; m.castShadow = m.receiveShadow = true; box.add(m); }
-  /* 포일: 2장 연결을 반으로 접은 묶음 5개(10개입), 앞에서 보이는 면은 실물 포일 인쇄 */
-  const FS = W * 5.2 / 11.5, foilM = new THREE.MeshStandardMaterial({ map: tex("foil-f.webp"), roughness: 0.42, metalness: 0.12 }), foilB = new THREE.MeshStandardMaterial({ map: tex("foil-b.webp"), roughness: 0.38, metalness: 0.2 });
-  const foils = [];
-  [[-1, 3], [1, 2]].forEach(([side, n]) => { for (let k = 0; k < n; k++) {
-    const g = new THREE.Group(), z = D / 2 - T * 4 - 0.035 - k * 0.07;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(FS, FS, 0.006), [edge, edge, edge, edge, foilM, foilB]); m.position.y = FS / 2; m.castShadow = m.receiveShadow = true; g.add(m);
-    g.position.set(side * (W / 2 - T - FS / 2 - 0.02), T, z); box.add(g); foils.push({ g, k, side, z });
-  } });
+    /* 겉면 UV를 벽 전체(가로 x0~x1, 세로 0~H)에 맞추고, 실물 문구를 실제 서체로 인쇄 */
+    const uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < ps.count; i++) uv.setXY(i, (ps.getX(i) - x0) / (x1 - x0), ps.getY(i) / H);
+    const wc = document.createElement("canvas"); wc.width = 2048; wc.height = Math.round(2048 * H / (x1 - x0));
+    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const paint = () => { const c = wc.getContext("2d"); c.fillStyle = "#f6f8fb"; c.fillRect(0, 0, wc.width, wc.height);
+      if (!WHITE) { c.fillStyle = "#3d4046"; c.font = "500 30px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText("패키지의 재활용률을 높이기 위해 비닐코팅을 하지 않았습니다.", wc.width * 0.5, wc.height * 0.62); } /* 사진 25: 앞벽 가운데 아래쪽 */
+      wt.needsUpdate = true; dirty = true; };
+    paint(); if (document.fonts) document.fonts.load("500 30px 'Wanted Sans Variable'").then(paint, () => {});
+    const m = new THREE.Mesh(g, [paper({ map: wt }), edge]); m.position.z = D / 2 - T * 2.2; m.castShadow = m.receiveShadow = true; box.add(m); }
+  /* 포일: 2장 연결 포일을 반으로 접은 묶음 5개(10개입). 접혀서 양쪽 겉면 모두 인쇄면, 가장자리는 톱니(사진 23·25) */
+  const FS = W * 5.6 / 11.5, foilT = tex("foil-u.webp"), foilM = new THREE.MeshStandardMaterial({ map: foilT, color: WHITE ? 0xf2f4f7 : 0xffffff, roughness: 0.5, metalness: 0.08, alphaTest: 0.5, side: THREE.DoubleSide });
+  const foils = [], fg = new THREE.PlaneGeometry(FS, FS); fg.translate(0, FS / 2, 0);
+  for (let k = 0; k < 5; k++) {
+    const g = new THREE.Group(), m1 = new THREE.Mesh(fg, foilM), m2 = new THREE.Mesh(fg, foilM);
+    m2.position.z = -0.004; m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
+    /* 앞(왼쪽)에서 뒤(오른쪽)로 비스듬히 엇갈려 꽂힘 */
+    const x = -W / 2 + T + FS / 2 + 0.03 + k * (W - 2 * T - FS - 0.06) / 4, z = D / 2 - T * 4 - 0.02 - k * (D - T * 9 - 0.04) / 4;
+    g.position.set(x, T * 1.5, z); box.add(g); foils.push({ g, k, x, z });
+  }
   /* 앞판(뚜껑): 앞쪽 윗모서리에 경첩. 겉은 원본 정면, 안쪽은 사용목적·사용방법 */
   /* 뚜껑 = 윗면 + 앞판 + 곡선 날개 한 장. 뒤쪽 윗모서리가 경첩이라 위로 들려 뒤로 넘어간다(사진 19·25: 윗면 안쪽 저장방법, 앞판 안쪽 사용방법) */
   const lid = new THREE.Group(); lid.position.set(0, H, -D / 2); box.add(lid);
@@ -113,6 +124,7 @@ function init() {
 
   /* 카메라: 망원. 열릴수록 조금 더 위에서 내려다봐 속이 보이게 */
   const cam = new THREE.PerspectiveCamera(16, 1, 0.1, 100);
+  if (STILL && Q.get("fov")) cam.fov = +Q.get("fov"); /* 사진 대조용 화각(50mm ≈ 세로 27도) */
   let mobile = false, dist = 10;
   function fit() {
     const w = host.clientWidth, h = host.clientHeight; mobile = w < 700;
@@ -129,10 +141,11 @@ function init() {
   /* open: 0 닫힘 → 1 열림. 날개(0~0.3) → 앞판(0.25~0.75) → 포일(0.65~1) */
   function pose(open) {
     const fo = ease(seg(open, 0, 0.32)), lo = ease(seg(open, 0.25, 0.78)), po = ease(seg(open, 0.62, 1));
-    flap.rotation.x = (1 - fo) * Math.PI / 2;
-    flap.userData.tab.rotation.x = -(1 - ease(seg(open, 0, 0.14))) * Math.PI / 2; /* 탭이 먼저 떨어지고 날개가 펴진다 */      /* 닫힘: 바닥 밑으로 90도 접힘(겉면이 아래를 향함) */
-    lid.rotation.x = -lo * THREE.MathUtils.degToRad(172); /* 뒤로 넘어가 거의 수직으로 섬: 앞판 안쪽 사용방법이 앞을 본다 */
-    foils.forEach(f => { const up = [0.36, 0.22, 0.1][f.k] || 0; f.g.position.y = T + po * H * up; f.g.rotation.x = po * (0.12 - f.k * 0.05); f.g.rotation.z = -f.side * po * 0.05 * (f.k + 1); });
+    flap.rotation.x = (1 - fo) * Math.PI / 2 + fo * 0.62; /* 다 열려도 날개는 접힘 자국대로 안쪽으로 굽어 있음(사진 19) */
+    flap.userData.tab.rotation.x = -(1 - ease(seg(open, 0, 0.14))) * Math.PI / 2 - ease(seg(open, 0, 0.14)) * 0.5; /* 탭이 먼저 떨어지고 날개가 펴진다 */      /* 닫힘: 바닥 밑으로 90도 접힘(겉면이 아래를 향함) */
+    lid.rotation.x = -lo * THREE.MathUtils.degToRad(200); /* 수직을 지나 20도 뒤로 기대 누움(사진 19·25): 앞판 안쪽 사용방법이 위·앞을 본다 */
+    /* 사진 25: 묶음들이 살짝 들려 윗부분이 왼쪽으로 기운 부채꼴 */
+    foils.forEach(f => { const up = 0.36 - f.k * 0.05; f.g.position.y = T * 1.5 + po * H * up; f.g.position.x = f.x + po * (0.16 - 0.01 * f.k); f.g.rotation.z = po * (0.3 + f.k * 0.05); f.g.rotation.x = -po * (0.06 + 0.03 * f.k); });
     const el = THREE.MathUtils.degToRad(9 + 17 * lo), dd = dist * (1 + 0.3 * lo);
     const ty = H * (0.42 + 0.46 * lo);
     cam.position.set(0, ty + Math.sin(el) * dd, Math.cos(el) * dd); cam.lookAt(0, ty, 0);
