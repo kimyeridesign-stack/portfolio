@@ -123,7 +123,7 @@
         flab("CORE VALUE", '<ul class="cf-cv">' + d.core.map(function (c) { return '<li><span class="cf-cv__o"><b>' + esc(c[0]) + "</b></span><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>", "cf-rb__r cf-rb__2") +
         flab("BRAND STORY", '<div class="cf-two">' + d.story.map(P).join("") + "</div>", "cf-rb__s") + "</div>");
     var pk = secBy("PRODUCT PACKAGE");
-    body += fsec("product-package", fhead(pk.h, pk.desc) + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
+    body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i(V12("cheremimaka/application"), 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     var PH = function (r, n) { var a = []; for (var k = 1; k <= n; k++) a.push(i(CF("ph" + r + "-" + k), r < 3 ? 434 : 586, 543)); return a; };
