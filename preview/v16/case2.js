@@ -73,7 +73,18 @@
   /* ── 머리 ── */
   /* 12/03 예리 "피그마 포폴의 디테일 페이지로": 왼쪽 단(제목·부제·정보표·SUMMARY·RESULT·Next project)은 고정, 오른쪽 단(이미지·영상·3D)만 흐른다 */
   var LAST = idx === P.length - 1; /* 피그마: 마지막 작업은 Back to works */
-  var nextBtn = function (cls) { return '<a class="c3-next ' + cls + '" href="' + (LAST ? 'index.html#work' : 'case.html?p=' + next.slug) + '"><span class="c3-next__t">' + (LAST ? 'Back to works' : 'Next project') + '</span><span class="c3-next__a" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>'; };
+  /* 12/03 예리 C안(레퍼 Koto "Next up" + L+L 2px 선): 옆 단 = 2px 선 + NEXT PROJECT 줄 + 다음 작업 이름(세리프, 글자에 붙은 민트), 페이지 끝 = 같은 문법의 큰 판(제목·부제·대표 사진) */
+  var NX_HREF = LAST ? "index.html#work" : "case.html?p=" + next.slug;
+  var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
+  var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : V12(next.slug + "/hero"));
+  var nextBtn = function (cls) {
+    var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
+    if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
+    var t = LAST ? "<span>Back to works</span>" : next.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
+    return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
+      (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
+  };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
     '<ul class="c2-facts">' + p.info.filter(function (r) { return !/^\d{1,2}$/.test(r[1]); }).map(function (r) { return "<li><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></li>"; }).join("") + "</ul>" +
     '<div class="c3-sum"><h2 class="c2-lab">SUMMARY</h2><p>' + flat(p.summary) + "</p></div>" +
