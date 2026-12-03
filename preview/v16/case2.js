@@ -95,7 +95,7 @@
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
     var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
     var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
-    return '<div class="rc rc--n rc--' + ((location.search.match(/[?&]rc=([ab])/) || [])[1] || "a") + '"><div class="rc__p">' +
+    return '<div class="rc rc--n rc--a"><div class="rc__p">' +
       (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
       '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
       '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +

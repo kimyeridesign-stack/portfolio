@@ -17,11 +17,12 @@
 /* 오른쪽 위: 인용 문장(+사진) */
 .abx__q { grid-column: 6 / span 4; grid-row: 1; }
 .abx__q p { font-size: var(--t-l); line-height: 1.65; font-weight: 400; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all; text-wrap: pretty; }
-.abx__ph { grid-column: 10 / span 3; grid-row: 1; align-self: end; }
+.abx__ph { grid-column: 10 / span 3; grid-row: 1; align-self: end; position: relative; z-index: 1; margin-top: var(--sp-l); margin-bottom: calc(var(--t-xl) * -1.2 - 16px); }   /* (12/03 예리 "사진이랑 라인 붙여줘") 사진 밑변 = Career 표 여는 선. 제목 줄 높이만큼 아래로 내려 선 위에 바로 앉힘 */
 .abx__ph img { width: 100%; height: auto; }
 
 /* 오른쪽 아래: 커리어·학력 표. 기간(6~7칸) / 직책(8~9칸) / 회사(10~12칸, 사진과 같은 세로선) */
 .abx__cv { grid-column: 6 / span 7; grid-row: 2; margin-top: var(--sp-l); }
+@media (min-width: 761px) { .abx__cv { margin-top: 0; } .abx__q { padding-bottom: var(--sp-l); } }
 .abx__t + .abx__t { margin-top: var(--sp-l); }
 .abx__th { display: flex; align-items: center; width: 100%; padding: 0 0 16px; text-align: left; cursor: default; font-family: var(--disp); font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
 .abx__tb { border-top: var(--rule-b); }
@@ -43,7 +44,9 @@
   .abx__l { display: contents; position: static; }
   .abx__h { order: 1; font-size: 22px; }
   .abx__q { order: 2; margin-top: 20px; }
-  .abx__q p,   .abx__ph { order: 3; width: 58%; margin: 28px 0 0 auto; }
+  .abx__q p { font-size: var(--t-m); line-height: 1.75; color: var(--sec); }
+  .abx__q { padding-bottom: 0; }
+  .abx__ph { order: 3; width: 58%; margin: 28px 0 0 auto; }
   .abx__rows { order: 4; margin-top: 36px; }
   .abx__bio { order: 5; margin-top: 28px; }
   .abx__cv { order: 6; margin-top: var(--sp-l); }
