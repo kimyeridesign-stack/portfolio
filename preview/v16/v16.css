@@ -892,3 +892,16 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 
 /* 검수 1차 E(12/01): 웰컴키트 모바일 3D 박스 구간. 빈 회색이 길지 않게 패널을 짧게, 구간도 짧게(박스 크기는 kit3d.js가 가로 기준으로 맞춤) */
 @media (max-width: 760px) { .kit.is-3d { height: 150vh; } .kit__stage { height: min(72svh, 118vw); } }
+
+/* ===== 소개 머리(12/03 예리): 3D 캐릭터 대신 큰 문장 한 줄에 실제 사진 한 장만 끼운다(레퍼 "NO NEED TO BE [사진] SHY.") ===== */
+.about__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.about__photo { display: none; }
+.hi { margin: 0 var(--gut) var(--sp-l); font-family: var(--disp); font-weight: 500; text-transform: uppercase; text-align: center; font-size: clamp(46px, 9.6vw, 230px); line-height: .96; letter-spacing: -0.035em; word-spacing: .08em; color: var(--ink); }
+.hi__l { display: block; white-space: nowrap; }
+.hi__pic { display: inline-block; height: .68em; width: auto; aspect-ratio: 1; vertical-align: baseline; margin: 0 .04em; border-radius: calc(var(--r) * .6); object-fit: cover; background: #fff; }
+.about > .say { margin-top: 0; }
+@media (max-width: 760px) {
+  .hi { font-size: clamp(36px, 12.2vw, 64px); line-height: 1; }
+  .hi__l { white-space: normal; }
+  .hi__w { white-space: nowrap; }
+}
