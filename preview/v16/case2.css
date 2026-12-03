@@ -580,3 +580,4 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   background: linear-gradient(var(--ink), var(--ink)) 16px 0 / calc(100% - 32px) 1px no-repeat, var(--bg); }
 @media (max-width: 760px) { [data-cv2]::after { display: none; } }
 .chx-pan { position: fixed; inset: 0; background: var(--bg); }
+.chx-img img { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
