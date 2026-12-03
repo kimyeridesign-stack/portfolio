@@ -1216,3 +1216,9 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
   .ab1__h { font-size: 22px; }
   .about__grid { padding-top: 24px; }
 }
+/* 표지 Portfolio 아래 선(12/03 예리): 민트 세 줄 칸이 선 아래쪽 절반을 덮어 오른쪽만 얇아 보이던 것 → 선을 위로 올려 한 굵기·한 높이로 */
+.cv__rule { z-index: 2; }
+/* 표지 맨 위(12/03 예리 "이 위에는 좀 그래"): 틀 위 16px 빈 띠와 그 위로 삐져나온 세로선 정리 → 머리줄을 맨 위에 붙이고 아래 선 하나만 */
+.cv__frame { top: 0; border-top: 0; }
+@media (min-width: 761px) { .cv__strip { top: 0; } }
+@media (max-width: 760px) { .cover.cv { padding-top: 0; } }
