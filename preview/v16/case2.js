@@ -8,7 +8,7 @@
   var P = window.PROJECTS || [], IMG = "../v12/img/";
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var flat = function (s) { return esc(s).replace(/\s*\n\s*/g, " "); };
-  var keep = function (v) { var a = flat(v).split(" · "); return a.map(function (t, i) { return '<span class="nw">' + t + (i < a.length - 1 ? " ·" : "") + "</span>"; }).join(" "); };
+  var keep = function (v) { var a = flat(v).split(" · "); return a.map(function (t, i) { return '<span class="nw">' + t + (i < a.length - 1 ? "\u00a0·" : "") + "</span>"; }).join(" "); };
   var slugify = function (h) { return String(h).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var MOB = matchMedia("(max-width: 760px)").matches;
 
