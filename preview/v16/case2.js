@@ -136,8 +136,7 @@
         flab("CORE VALUE", '<ul class="cf-cv">' + d.core.map(function (c) { return '<li><span class="cf-cv__o"><b>' + esc(c[0]) + "</b></span><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>", "cf-rb__r cf-rb__2") +
         flab("BRAND STORY", '<div class="cf-two">' + d.story.map(P).join("") + "</div>", "cf-rb__s") + "</div>");
     var pk = secBy("PRODUCT PACKAGE");
-    /* 12/03 예리 C안: 라인업 단체컷은 피그마 원본(1900×950)이 최대라 키우지 않고, 아래에 원본에서 그대로 자른 디테일 4컷(패드·박스·대형 박스·바틀)을 붙여 선명하게 보여준다 */
-    body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)], [1, 2, 3, 4].map(function (k) { return i("img/cm/lu" + k + ".webp", [460, 460, 380, 420][k - 1], [575, 575, 475, 525][k - 1]); })], 16) +
+    body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i(V12("cheremimaka/application"), 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     var PH = function (r, n) { var a = []; for (var k = 1; k <= n; k++) a.push(i(CF("ph" + r + "-" + k), r < 3 ? 434 : 586, 543)); return a; };
