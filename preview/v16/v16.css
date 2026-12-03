@@ -1308,3 +1308,6 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .bye .bye__mail b + b { margin-top: .04em; }
 .dock__cta.here, .dock__cta.here:hover { background: var(--ink); color: var(--bg); }
 @media (max-width: 760px) { .bye { min-height: 0; padding-top: var(--sp-xl); padding-bottom: calc(56px + 28px); } .bye .bye__mail { margin-top: clamp(96px, 18vh, 160px); } }
+/* (12/03 예리 "커도 너무 크다") 끝인사 이메일 크기: PC는 첫 줄이 여백선 안쪽 폭의 75%. 모바일은 폭 그대로 */
+.bye .bye__mail { --mail-fill: .75; }
+@media (max-width: 760px) { .bye .bye__mail { --mail-fill: 1; } }
