@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>표지 시안 2라운드 — Kim Yeri</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* 표지 시안 2라운드(예리 12/03 "실험적인 웹 표지 레퍼 찾아서 공식 파악하고 내 거 대입"). ?v=a|b|c
+   A 견본 띠  ← Commercial Type 홈: 가로 전폭 색 띠 1개 = 단어 1개 = 서체 1개, 단어 아래 작은 사실 라벨, 셋째 띠는 화면 아래에서 잘림
+   B 글자 속 방 ← Spin 홈: 글자 하나를 화면만큼 키워 도형으로 씀, 두 색 평면
+   C 칸 문단  ← Zak Group 홈: 맨 위 같은 폭 3칸 탭(첫 칸만 색), 큰 본문 문단 = 주인공, 오른쪽 칸 = 연락처, 아래 전폭 사진 + 가운데 라벨 한 줄
+   색·서체·움직임은 v16과 같음(민트는 글자 뒤 바탕으로만, 움직임 = 곧게 닦임 / 16px 올라옴) */
+@font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular-latin.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #e7e7e4; --ink: #111; --dot: rgba(17,17,17,.45); --accent: #00F5A1; --gut: clamp(22px, 5.625vw, 132px);
+  --ease: cubic-bezier(.2,.7,.2,1); --sans: "Wanted Sans Variable", "Wanted Sans", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: "Inter", var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+p, h1 { margin: 0; font-weight: inherit; }
+.ko { font-family: var(--sans); }
+.abs { position: absolute; margin: 0; }
+.w { position: absolute; white-space: nowrap; line-height: 1; margin: 0; }
+[data-v] { display: none; }
+body[data-show="a"] [data-v="a"], body[data-show="b"] [data-v="b"], body[data-show="c"] [data-v="c"] { display: block; }
+
+/* 등장: 띠는 왼쪽에서 곧게 닦이고, 글자는 16px 올라온다 */
+.wipe { transform: scaleX(0); transform-origin: 0 50%; }
+.rise { opacity: 0; transform: translateY(16px); }
+.go .wipe { transform: none; transition: transform .9s var(--ease); }
+.go .rise { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease); }
+
+/* ───── A 견본 띠 ───── */
+.sa { position: relative; }
+.sa__band { position: relative; overflow: hidden; }
+.sa__band > i { position: absolute; inset: 0; }
+.sa__lab { position: absolute; left: 0; right: 0; text-align: center; font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.sa__nav { position: absolute; top: 12px; left: var(--gut); right: var(--gut); display: flex; justify-content: space-between; align-items: center; z-index: 3; font-size: 15px; font-weight: 500; }
+.sa__nav span { display: flex; gap: 2px; }
+.sa__nav a { display: block; padding: 7px 10px 6px; background: var(--ink); color: var(--bg); line-height: 1; }
+.sa__nav a.me { background: var(--bg); color: var(--ink); }
+.sa__nav a.go2 { background: var(--ink); }
+.sa__more { padding: 56px var(--gut) 72px; }
+.sa__lead { word-break: keep-all; text-wrap: pretty; text-align: center; font-size: 16px; line-height: 1.75; font-weight: 500; }
+.sa__lead strong { display: block; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.sa__cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 2px solid var(--ink); }
+.sa__cols > * { padding: 22px 20px; border-left: 1px solid var(--ink); font-weight: 700; font-size: 17px; text-align: center; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.sa__cols > *:first-child { border-left: 0; }
+.sa__cols a { background: var(--accent); font-family: "Inter", var(--sans); font-weight: 500; font-size: 20px; gap: 12px; }
+@media (max-width: 760px) { .sa__cols { grid-template-columns: 1fr; } .sa__cols > * { border-left: 0; border-top: 1px dashed var(--dot); min-height: 64px; } .sa__lab { font-size: 12px; padding: 0 16px; white-space: normal; } .sa__nav { font-size: 12px; left: 16px; right: 16px; } .sa__nav a { padding: 6px 7px 5px; } .sa__nav span { display: none; } }
+@media (max-width: 760px) { .strip { font-size: 11px; letter-spacing: .02em; padding: 0 16px; } .strip span { gap: 10px; } .sc__lab { font-size: 30px; } #broom ul { display: none; } }
+.sb__mo { display: none; } @media (max-width: 760px) { .sb__mo { display: block; margin-bottom: 28px; } .sb__mo li { border-top: 1px dashed var(--dot); height: 40px; display: flex; align-items: center; font-family: Inter; font-size: 15px; } .sb__mo li:first-child { border-top: 2px solid #111; } }
+
+/* ───── B 글자 속 방 ───── */
+.sb { position: relative; height: 100svh; min-height: 640px; }
+.frame::before { content: ""; position: absolute; left: 16px; right: 16px; top: 0; bottom: 16px; border: 1px solid var(--ink); border-top: 0; pointer-events: none; z-index: 3; }
+.strip { position: absolute; left: 16px; right: 16px; top: 28px; height: 46px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 0 calc(var(--gut) - 16px); display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; letter-spacing: .05em; z-index: 4; background: var(--bg); }
+.strip span { display: flex; gap: clamp(14px, 2.4vw, 44px); }
+.sb canvas { position: absolute; left: 0; top: 0; }
+.sb__room { position: absolute; }
+.sb__room .t { font-weight: 400; letter-spacing: -.03em; line-height: .95; }
+.sb__room ul li { border-top: 1px dashed var(--dot); display: flex; align-items: center; letter-spacing: -.01em; }
+.sb__side { position: absolute; }
+.sb__side .lead strong { display: block; font-weight: 700; line-height: 1.45; }
+.sb__side .lead p { font-weight: 500; line-height: 1.6; margin-top: 14px; }
+.sb__side .fl li { line-height: 2; font-weight: 500; }
+.sb__lines li { display: flex; align-items: center; font-weight: 700; border-top: 1px dashed var(--dot); white-space: nowrap; }
+.sb__cta { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--bg); font-weight: 500; }
+
+/* ───── C 칸 문단 ───── */
+.sc__tabs { display: grid; grid-template-columns: repeat(3, 1fr); height: 48px; font-size: 19px; font-weight: 500; }
+.sc__tabs a { display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--bg); }
+.sc__tabs a:first-child { background: var(--accent); color: var(--ink); }
+.sc__top { display: grid; grid-template-columns: 2fr 1fr; padding: 14px 0 34px; }
+.sc { height: 100svh; min-height: 640px; flex-direction: column; }
+body[data-show="c"] .sc { display: flex; }
+.sc__p { word-break: keep-all; text-wrap: pretty; padding: 0 var(--gut) 0 14px; font-size: clamp(22px, 2.15vw, 40px); line-height: 1.42; font-weight: 500; letter-spacing: -.02em; }
+.sc__p strong { font-weight: 700; }
+.sc__p u { text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.sc__info { padding: 4px 14px 0; font-size: clamp(16px, 1.3vw, 24px); line-height: 1.45; letter-spacing: -.01em; }
+.sc__info .gap { height: .9em; }
+.sc__btn { display: flex; margin-top: 22px; border: 1px solid var(--ink); height: 52px; align-items: stretch; }
+.sc__btn span { flex: 1; display: flex; align-items: center; padding: 0 12px; font-weight: 600; }
+.sc__btn i { width: 52px; display: flex; align-items: center; justify-content: center; background: var(--accent); font-style: normal; border-left: 1px solid var(--ink); }
+.sc__ph { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.sc__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.sc__lab { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 62%; background: var(--accent); padding: .12em .32em .16em; font-size: clamp(34px, 3.4vw, 64px); font-weight: 600; letter-spacing: -.03em; white-space: nowrap; line-height: 1.1; }
+@media (max-width: 760px) { .sc__tabs { font-size: 14px; height: 42px; } .sc__top { grid-template-columns: 1fr; } .sc__info { padding: 22px 14px 0; } .sc__ph { flex: none; height: 62svh; } .sc { height: auto; } }
+@media (max-width: 760px) { .sb .strip { font-size: 11px; letter-spacing: .02em; padding: 0 16px; } .sb .strip span { gap: 10px; } .sc .sc__lab { font-size: 30px; } }
+</style>
+</head>
+<body>
+
+<!-- A -->
+<section class="sa" data-v="a" id="A">
+  <nav class="sa__nav"><a class="me" href="#">Designer / Kim Yeri</a><span><a href="#">Works</a><a href="#">About</a><a href="#">Contact</a></span><a class="go2" href="#">View Portfolio ↗</a></nav>
+  <div class="sa__band" id="a1"><i class="wipe" style="background:var(--accent)"></i><h1 class="w rise" style="font-family:Inter;font-weight:400">Design</h1><p class="sa__lab rise">Kim Yeri — Digital &amp; Brand Designer</p></div>
+  <div class="sa__band" id="a2"><i class="wipe" style="background:var(--ink)"></i><p class="w rise" style="font-family:'Instrument Serif';color:var(--bg)">Portfolio</p><p class="sa__lab rise" style="color:var(--bg)">Brand Campaign, Digital Content, Package &amp; Goods, SNS Contents, AI Film</p></div>
+  <div class="sa__band" id="a3"><p class="w rise ko" style="font-weight:700">김예리</p><p class="sa__lab rise"><a href="#">Kimyeri.design@gmail.com</a> &nbsp;·&nbsp; <a href="#">010 4224 2261</a></p></div>
+  <div class="sa__more ko">
+    <p class="sa__lead"><strong>브랜드의 톤을 일관되게 이어갑니다.</strong>9년차 디지털·브랜드 디자이너.<br>글로벌 브랜드 캠페인부터 패키지, SNS 콘텐츠, 영상 제작까지 다양한 작업을 해왔습니다.</p>
+    <div class="sa__cols"><p>반갑습니다. 저는 디자이너 김예리입니다</p><p>당신의 크루가 되고 싶습니다</p><a href="#">View Portfolio <span>↗</span></a></div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="sb frame" data-v="b" id="B">
+  <nav class="strip"><a href="#">DESIGNER&nbsp; /&nbsp; KIM YERI</a><span><a href="#">WORKS</a><a href="#">ABOUT</a><a href="#">CONTACT</a></span></nav>
+  <canvas id="bc"></canvas>
+  <div class="sb__room" id="broom">
+    <h1 class="t rise">Design<br>Portfolio</h1>
+    <ul class="rise"><li>Kim Yeri</li><li>Digital &amp; Brand Designer</li><li><a href="#">Kimyeri.design@gmail.com</a></li><li><a href="#">010 4224 2261</a></li></ul>
+  </div>
+  <div class="sb__side ko" id="bside">
+    <ul class="sb__mo rise"><li>Kim Yeri</li><li>Digital &amp; Brand Designer</li><li><a href="#">Kimyeri.design@gmail.com</a></li><li><a href="#">010 4224 2261</a></li></ul>
+    <div class="lead rise"><strong>브랜드의 톤을<br>일관되게 이어갑니다.</strong><p>9년차 디지털·브랜드 디자이너.<br>글로벌 브랜드 캠페인부터 패키지,<br>SNS 콘텐츠, 영상 제작까지<br>다양한 작업을 해왔습니다.</p></div>
+    <ul class="fl rise" style="font-family:Inter"><li>Brand Campaign</li><li>Digital Content</li><li>Package &amp; Goods</li><li>SNS Contents</li><li>AI Film</li></ul>
+    <ul class="sb__lines rise"><li>반갑습니다. 저는 디자이너 김예리입니다</li><li>당신의 크루가 되고 싶습니다</li><li>지금, 포트폴리오를 보러 갈까요?</li></ul>
+    <a class="sb__cta rise" href="#" style="font-family:Inter"><span>View Portfolio</span><i style="font-style:normal">↗</i></a>
+  </div>
+</section>
+
+<!-- C -->
+<section class="sc" data-v="c" id="C">
+  <nav class="sc__tabs"><a href="#">Kim Yeri</a><a href="#">Works</a><a href="#">About</a></nav>
+  <div class="sc__top">
+    <p class="sc__p ko rise"><strong>브랜드의 톤을 일관되게 이어갑니다.</strong> 9년차 디지털·브랜드 디자이너. 글로벌 <u>브랜드 캠페인</u>부터 <u>패키지</u>, <u>SNS 콘텐츠</u>, <u>영상</u> 제작까지 다양한 작업을 해왔습니다.</p>
+    <div class="sc__info rise">
+      <p>Digital &amp; Brand Designer</p><p><a href="#">Kimyeri.design@gmail.com</a></p><p><a href="#">010 4224 2261</a></p>
+      <div class="gap"></div>
+      <p class="ko">반갑습니다. 저는 디자이너 김예리입니다<br>당신의 크루가 되고 싶습니다</p>
+      <a class="sc__btn ko" href="#"><span>지금, 포트폴리오를 보러 갈까요?</span><i>→</i></a>
+    </div>
+  </div>
+  <div class="sc__ph"><img src="img/wk-photos/3.webp" alt=""><h1 class="sc__lab rise">Design Portfolio</h1></div>
+</section>
+
+<script>
+var V = (location.search.match(/[?&]v=([abc])/) || [0, 'a'])[1];
+document.body.dataset.show = V;
+var cx = document.createElement('canvas').getContext('2d');
+function ink(t, font) { cx.font = font; var m = cx.measureText(t); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent }; }
+function px(n) { return n + 'px'; }
+
+/* A: 단어 잉크 폭 = 8/12칸(모바일은 전폭) 하나로 고정 → 글자 수가 크기를 정한다. 띠 높이 = 40svh, 셋째 띠는 화면 아래에서 잘림 */
+function layoutA() {
+  var W = innerWidth, H = innerHeight, mob = W <= 760, g = mob ? 16 : W * .05625, CW = W - 2 * g;
+  var tw = mob ? CW : CW * 8 / 12, bh = Math.max(mob ? 260 : 300, H * .4);
+  var R = [['a1', '400 100px Inter', 'Design', -0.03], ['a2', '400 100px "Instrument Serif"', 'Portfolio', -0.01], ['a3', '700 100px "Wanted Sans Variable"', '김예리', -0.04]];
+  /* 세 단어 잉크 폭을 하나로: 각 띠 높이에 들어가는 최대 폭 중 가장 작은 값 */
+  R.forEach(function (r, i) { cx.letterSpacing = (r[3] * 100) + 'px'; var k = ink(r[2], r[1]); cx.letterSpacing = '0px';
+    var hAvail = bh - 44 - (i === 0 ? 52 : 0); var maxW = hAvail * .9 / ((k.a + k.d) / 100) * ((k.r - k.l) / 100); if (maxW < tw) tw = maxW; });
+  [['a1', '400 100px Inter', 'Design', -0.03], ['a2', '400 100px "Instrument Serif"', 'Portfolio', -0.01], ['a3', '700 100px "Wanted Sans Variable"', '김예리', -0.04]].forEach(function (r, i) {
+    var b = document.getElementById(r[0]), w = b.querySelector('.w'), lab = b.querySelector('.sa__lab');
+    cx.letterSpacing = (r[3] * 100) + 'px';
+    var k = ink(r[2], r[1]); cx.letterSpacing = '0px';
+    var fs = 100 * tw / (k.r - k.l);
+    var labH = 44, topPad = i === 0 ? 52 : 0;
+    var hAvail = bh - labH - topPad, inkH = (k.a + k.d) / 100 * fs;
+    
+    var iw = (k.r - k.l) / 100 * fs, ia = k.a / 100 * fs, id = k.d / 100 * fs;
+    b.style.height = px(bh);
+    w.style.fontSize = px(fs); w.style.letterSpacing = r[3] + 'em';
+    w.style.left = px((W - iw) / 2 - k.l / 100 * fs);
+    var cy = topPad + (hAvail - (ia + id)) / 2;                   /* 잉크 상자 위아래 같은 여백 */
+    /* line-height 1: 기준선 = 상자 위 + (fs + (a0-d0))/2 근사 대신, 잉크 윗선이 cy가 되게 실측 보정 */
+    w.style.top = '0px';
+    var base = baselineOf(w);
+    w.style.top = px(cy + ia - base);
+    lab.style.bottom = px(mob ? 16 : 26);
+  });
+}
+function baselineOf(el) { var s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(s); var y = s.getBoundingClientRect().top - el.getBoundingClientRect().top; s.remove(); return y; }
+
+/* B: Design의 D 한 글자 = 대문자 높이가 판 높이. 기둥 왼끝 = 왼쪽 여백선, 속공간 = 민트(캔버스에서 실제 글자 속을 채움), 정보는 그 속 안 */
+function layoutB() {
+  var sec = document.getElementById('B'), cv = document.getElementById('bc'), room = document.getElementById('broom'), side = document.getElementById('bside');
+  var W = innerWidth, H = sec.clientHeight, mob = W <= 760, g = mob ? 32 : W * .05625;
+  var top = 74 + (mob ? 24 : 40), bot = H - 16 - (mob ? 24 : 40);
+  var k0 = ink('D', '400 1000px Inter'); k0 = { l: k0.l / 10, r: k0.r / 10, a: k0.a / 10, d: k0.d / 10 }; var cap = k0.a / 100;           /* em당 대문자 높이 */
+  var dw0 = (k0.r - k0.l) / 100;
+  var fs = mob ? (W - 2 * g) * .78 / dw0 : (bot - top) / cap;
+  if (!mob && fs * dw0 > (W - 2 * g) * .56) fs = (W - 2 * g) * .56 / dw0;
+  var dpr = Math.min(2, devicePixelRatio || 1);
+  var x0 = g, yb = mob ? top + cap * fs : bot;                      /* 기준선 */
+  var dW = dw0 * fs, dH = cap * fs;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = px(W); cv.style.height = px(H);
+  var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  c.font = '400 ' + fs + 'px Inter'; c.fillStyle = '#111';
+  c.fillText('D', x0 - k0.l / 100 * fs, yb);
+  /* 속공간 찾기: 가운데 높이에서 기둥을 지나 처음 만나는 빈 칸부터 채움 */
+  var im = c.getImageData(0, 0, cv.width, cv.height), d = im.data, Wp = cv.width, Hp = cv.height;
+  var my = Math.round((yb - dH / 2) * dpr), x = Math.round(x0 * dpr) + 2, st = 0;
+  function dark(i) { return d[i * 4 + 3] > 128; }
+  while (x < Wp && !dark(my * Wp + x)) x++;
+  while (x < Wp && dark(my * Wp + x)) x++;
+  var seed = my * Wp + x, q = [seed], seen = new Uint8Array(Wp * Hp), minx = 1e9, maxx = 0, miny = 1e9, maxy = 0;
+  seen[seed] = 1;
+  while (q.length) { var p = q.pop(), px_ = p % Wp, py = (p - px_) / Wp;
+    d[p * 4] = 0; d[p * 4 + 1] = 245; d[p * 4 + 2] = 161;
+    var aa = d[p * 4 + 3]; d[p * 4 + 3] = 255;
+    if (px_ < minx) minx = px_; if (px_ > maxx) maxx = px_; if (py < miny) miny = py; if (py > maxy) maxy = py;
+    [p - 1, p + 1, p - Wp, p + Wp].forEach(function (n) { if (n >= 0 && n < Wp * Hp && !seen[n] && d[n * 4 + 3] < 128) { seen[n] = 1; q.push(n); } });
+  }
+  /* 가장자리 안티에일리어스 칸: 검정 반투명 → 민트와 섞어 테두리 깨끗하게 */
+  for (var yy = miny - 2; yy <= maxy + 2; yy++) for (var xx = minx - 2; xx <= maxx + 2; xx++) { var i = yy * Wp + xx; if (!seen[i] && d[i * 4 + 3] > 0 && d[i * 4 + 3] < 255) { var t = d[i * 4 + 3] / 255; if ((seen[i - 1] || seen[i + 1] || seen[i - Wp] || seen[i + Wp])) { d[i * 4] = Math.round(17 * t); d[i * 4 + 1] = Math.round(17 * t + 245 * (1 - t)); d[i * 4 + 2] = Math.round(17 * t + 161 * (1 - t)); d[i * 4 + 3] = 255; } } }
+  c.putImageData(im, 0, 0);
+  var rx = minx / dpr, ry = miny / dpr, rw = (maxx - minx) / dpr, rh = (maxy - miny) / dpr;
+  /* 방 안: 곡선이 시작하기 전 평평한 위·아래 구간 폭(속공간 너비의 ~.62)만 씀 */
+  var pad = Math.max(14, rw * .07), iw = rw * .64;
+  var t = room.querySelector('.t'), ul = room.querySelector('ul');
+  room.style.left = px(rx + pad); room.style.top = px(ry + pad); room.style.width = px(iw);
+  var kt = ink('Portfolio', '400 100px Inter'); t.style.fontSize = px(Math.min(iw / ((kt.r - kt.l) / 100) * 1.0, rh * .2));
+  var row = Math.max(34, rh * .085), fsI = Math.max(13, row * .4);
+  [].forEach.call(ul.children, function (li) { li.style.height = px(row); li.style.fontSize = px(fsI); });
+  ul.style.position = 'absolute'; ul.style.left = '0'; ul.style.width = px(iw); ul.style.top = px(rh - 2 * pad - 4 * row);
+  ul.firstChild.style.borderTop = '2px solid #111';
+  /* 오른쪽: D 오른끝 ~ 오른쪽 여백선. 위 = 소개(대문자 윗선에 맞춤), 아래 = 인사 세 줄 + 버튼(기준선에 맞춤) */
+  var sx = mob ? g : x0 + dW + Math.max(40, W * .04), sw = mob ? W - 2 * g : W - g - sx;
+  side.style.left = px(sx); side.style.width = px(sw);
+  var u = Math.max(.75, Math.min(1.25, W / 1440));
+  side.querySelector('.lead strong').style.fontSize = px(22 * u); side.querySelector('.lead p').style.fontSize = px(14 * u);
+  var fl = side.querySelector('.fl'); fl.style.fontSize = px(16 * u); fl.style.marginTop = px(28 * u);
+  var ln = side.querySelector('.sb__lines'), cta = side.querySelector('.sb__cta'), RW = Math.max(42, 52 * u);
+  [].forEach.call(ln.children, function (li) { li.style.height = px(RW); li.style.fontSize = px(17 * u); li.style.paddingLeft = px(16 * u); });
+  cta.style.height = px(RW); cta.style.padding = '0 ' + px(16 * u); cta.style.fontSize = px(20 * u);
+  if (!mob) {
+    side.style.top = px(yb - dH);
+    var tot = 3 * RW + RW + 20 * u;
+    ln.style.position = cta.style.position = 'absolute'; ln.style.left = cta.style.left = '0'; ln.style.width = cta.style.width = px(sw);
+    ln.style.top = px(dH - tot); cta.style.top = px(dH - RW); ln.firstChild.style.borderTop = '2px solid #111';
+    side.style.height = px(dH); sec.style.height = '';
+  } else {
+    side.style.top = px(yb + 28); ln.style.marginTop = px(28); cta.style.marginTop = px(16); ln.firstChild.style.borderTop = '2px solid #111';
+    sec.style.height = px(yb + 28 + side.offsetHeight + 56);
+  }
+}
+
+function run() { if (V === 'a') layoutA(); if (V === 'b') layoutB(); }
+document.fonts.ready.then(function () {
+  Promise.all([document.fonts.load('400 100px Inter'), document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('700 100px "Wanted Sans Variable"', '김예리')]).then(function () {
+    run(); requestAnimationFrame(function () { document.body.classList.add('go'); });
+    /* 띠 → 글자 순서 */
+    [].forEach.call(document.querySelectorAll('.rise'), function (e, i) { e.style.transitionDelay = (.35 + i * .08) + 's'; });
+    [].forEach.call(document.querySelectorAll('.wipe'), function (e, i) { e.style.transitionDelay = (i * .12) + 's'; });
+  });
+});
+var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(run, 120); });
+</script>
+</body>
+</html>
