@@ -48,6 +48,8 @@
   var frows = function (list, gap, first) { return '<div class="cf-rows" style="--fg:' + (gap / 13.4).toFixed(3) + '%">' + list.map(function (r, k) { return frow(r, gap, first && !k); }).join("") + "</div>"; };
   /* 캐러셀(피그마 carousel 인스턴스): 흰 원 + 가는 짙은 회색 꺾쇠, 첫 장은 다음만·마지막 장은 이전만·중간은 둘 다 */
   var chev = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 L5 8 L10 13" : "M6 3 L11 8 L6 13") + '"/></svg>'; };
+  /* 갤럭시 폰 틀(예리 12/03 "피그마는 폰 프레임이 있는데 여긴 없어", 예전에 만든 SVG 틀): 화면 자리 21,89 ~ 639,1279 / 664×1380 */
+  var PH = function (inner) { return '<div class="cf-ph"><div class="cf-ph__s">' + inner + '</div><img class="cf-ph__f" src="img/samsung/galaxy-frame.svg" width="664" height="1380" alt="" aria-hidden="true"></div>'; };
   var car = function (items, w, h) {
     return '<figure class="c2-m cf-car" style="aspect-ratio:' + w + " / " + h + ";--a:" + (w / h).toFixed(4) + '"><div class="cf-car__t">' + items.map(function (m) { return media(m); }).join("") + "</div>" +
       '<button class="arrow cf-car__b cf-car__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-car__b cf-car__b--n" type="button" aria-label="다음">' + chev(1) + "</button></figure>";
@@ -93,8 +95,8 @@
         B = '<div class="cf-gap48">' + frows([[i(S("abbvie-reel-1"), 1080, 1920), v(IMG + "video/abbvie-reel-2.mp4", IMG + "video/abbvie-reel-2-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-3.mp4", IMG + "video/abbvie-reel-3-poster.webp", 720, 1280)]], 16) + "</div>" +
           '<div class="cf-row c2-row" style="--fg:1.194%;margin-top:1.194%">' + [1, 2, 3].map(function (k) { return car([i(S("abbvie-c" + k + "-1"), 1080, 1440), i(S("abbvie-c" + k + "-2"), 1080, 1440)], 1080, 1440); }).join("") + "</div>";
       else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
-        B = '<div class="cf-sam"><div class="cf-sam__l">' + car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389) +
-          '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90)) + "</div></div>";
+        B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
+          '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90))) + "</div></div>";
       else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16 */
         B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
           [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), i(S("crocs-7"), 1080, 1920), i(S("crocs-8"), 1080, 1350)]], 16);
