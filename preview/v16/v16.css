@@ -1055,3 +1055,11 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .bye .bye__mail { align-self: stretch; margin: 0; padding: .1em 0 .06em; border-bottom: 0; }
 .bye__tel { white-space: nowrap; }
 @media (max-width: 760px) { .bye__row { border-bottom-width: 1px; flex-direction: column; align-items: flex-start; gap: 10px; } .bye__row .bye__tel { align-self: flex-start; } }
+
+/* ===== 움직임 수준 맞추기(예리 12/03 승인, 기준: Koto Index Press·Pearlfisher Skinny Pop): 등장은 0.3초 페이드만, 반응은 0.2초, 스크롤은 부드럽게 ===== */
+:root { --dur: .2s; }
+.rv, [data-case] .rv, .phone--3d.rv { transform: none; transition: opacity .3s cubic-bezier(.4, 0, .2, 1); }
+.wr .w { transform: none; transition: opacity .3s cubic-bezier(.4, 0, .2, 1); }
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

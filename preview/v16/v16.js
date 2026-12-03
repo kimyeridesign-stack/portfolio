@@ -742,3 +742,17 @@
   };
   fade(); new MutationObserver(fade).observe(cs, { childList: true, subtree: true });
 })();
+
+/* 부드러운 스크롤(예리 12/03 승인, Skinny Pop 수준): 마우스 쓰는 화면에서만. 실제 스크롤 위치를 그대로 움직이므로 고정(sticky)·스크롤 연출과 같이 돈다 */
+(function () {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search)) return;
+  var sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js";
+  sc.onload = function () {
+    if (!window.Lenis) return;
+    var l = new window.Lenis({ lerp: 0.11, anchors: true });
+    window.__lenis = l;
+    (function raf(t) { l.raf(t); requestAnimationFrame(raf); })(performance.now());
+  };
+  document.head.appendChild(sc);
+})();
