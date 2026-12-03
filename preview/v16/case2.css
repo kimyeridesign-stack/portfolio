@@ -498,3 +498,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .nxc .nx__t { font-size: 44px; }
   .nxc__im { aspect-ratio: 16 / 10; }
 }
+/* 하단 메뉴(높이 60px, 화면 아래 고정)가 옆 단 Next 이름을 덮지 않게: 옆 단 아래 여백 = 메뉴 60 + 24 */
+@media (min-width: 761px) {
+  .c3-side { padding-bottom: 84px; }
+  .c3-side__in { min-height: calc(100vh - var(--top) - 1.3vw - 84px); min-height: calc(100svh - var(--top) - 1.3vw - 84px); }
+}
