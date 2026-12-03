@@ -132,10 +132,10 @@ function init() {
   lathe([[MR - MW, MH - 0.004], ...arc(MR - MW - 0.03, 0.08, 0.03, 0, -Math.PI / 2).slice(0), [0, 0.05]], Object.assign(steel.clone(), { side: THREE.DoubleSide }));
   const mugRim = new THREE.Mesh(new THREE.TorusGeometry(MR - MW / 2, MW / 2, 10, 64).rotateX(Math.PI / 2), steel); mugRim.position.y = MH - 0.004; mug.add(mugRim);
   /* 손잡이: 옆에서 본 각진 D자(둥근 모서리 사각 고리)를 손잡이 두께만큼 밀어냄. 간지 원본의 손잡이 위치(몸통 위 15%~아래 20%) */
-  const hx0 = MR - 0.03, hx1 = MR + wpx(1203, 1297), hy0 = MH * 0.2, hy1 = MH * 0.84, hb = 0.034;
+  const hx0 = MR - 0.03, hx1 = MR + wpx(1203, 1297), hy0 = MH * 0.2, hy1 = MH * 0.84, hb = 0.024;
   const hs = rrect(new THREE.Shape(), hx0, hy0, hx1, hy1, 0.07), hh = rrect(new THREE.Path(), MR + 0.012, hy0 + hb, hx1 - hb, hy1 - hb, 0.035); hs.holes.push(hh);
   const hG = new THREE.ExtrudeGeometry(hs, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 4, curveSegments: 12 }).translate(0, 0, -0.025);
-  const handle = new THREE.Mesh(hG, std({ color: 0xf4f4f2, roughness: 0.55 })); handle.castShadow = handle.receiveShadow = true; mug.add(handle);
+  const handle = new THREE.Mesh(hG, std({ color: 0xd8d9da, roughness: 0.5 })); /* 실물 사진: 가는 연회색 손잡이 */ handle.castShadow = handle.receiveShadow = true; mug.add(handle);
   /* 투명 뚜껑: 굴절 없이 낮은 불투명도 + 가장자리 테두리만 또렷하게 */
   const lid = new THREE.Mesh(new THREE.CylinderGeometry(MR + 0.008, MR + 0.008, 0.018, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, transparent: true, opacity: 0.08, depthWrite: false }));
   lid.position.y = MH + 0.009; mug.add(lid);
