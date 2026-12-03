@@ -5,9 +5,9 @@
 /* 키워드: Instrument Serif + 민트 블록 + 글자 윤곽을 따라가는 민트(소개 Brand Campaign과 같은 문법) */
 /* 소개 키워드(.hi--k .hi__k)와 같은 방식(12/03 예리 "이 방식이어야"): 글자 높이 .86em 민트 블록 + 블록 양옆 .05em 여유,
    글자에 .2em 민트 외곽을 칠해 g·y 꼬리, 위로 솟은 획 둘레만 둥글게 붙음. 등장은 블록과 외곽을 한꺼번에 왼쪽에서 닦음 */
-.wt-k { position: relative; display: inline-flex; align-items: center; height: .86em; vertical-align: -.06em; font: 400 1.06em/1 "Instrument Serif", Georgia, serif; font-style: normal; letter-spacing: -0.015em; clip-path: inset(-.3em 100% -.3em -.3em); transition: clip-path .8s var(--ease-io) .3s; }
+.wt-k { position: relative; display: inline-block; vertical-align: baseline; font: 400 calc(var(--serk, 1.03) * 1em)/1 "Instrument Serif", Georgia, serif; font-style: normal; letter-spacing: -0.015em; clip-path: inset(-.3em 100% -.3em -.3em); transition: clip-path .8s var(--ease-io) .3s; }
 .wt-k::before { content: none; }   /* 직선 블록 폐기: 민트는 --hug 필터 곡선(v16.js) */
-.wt-k span { position: relative; padding: 0 .02em; transform: translateY(.04em); filter: var(--hug, none); }
+.wt-k span { position: relative; padding: 0 .02em; filter: var(--hug, none); } /* 기준선 보정: 내림 없이 Inter 기준선 그대로, 크기는 --serk(v16.css) */
 
 /* ── A: 큰 이름 줄 (12/03 예리 "크기가 제각각" → 정리 규칙) ──
    1) 모든 작업명 한 크기(--wfs): 가장 긴 이름 + 열린 사진이 오른쪽 칸에 꼭 맞는 값
