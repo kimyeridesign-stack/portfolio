@@ -1172,13 +1172,13 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__k { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: .86em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -0.015em; line-height: 1; color: var(--ink); }
 .hi--k .hi__k::before { content: ""; position: absolute; inset: 0 -.05em; background: var(--accent); transform-origin: 0 50%; }
 .hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); }
-/* 등장: 큰 글자는 16px 올라오고, 키워드 민트는 왼쪽에서 곧게 닦임 */
-.hi--k.rv .hi__t { clip-path: none; transition: transform .6s var(--ease-io), opacity .6s var(--ease-io); }
-.hi--k.rv:not(.in) .hi__t { transform: translateY(16px); opacity: 0; clip-path: none; }
-.hi--k .hi__k { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .8s var(--ease-io); }
-.hi--k.rv:not(.in) .hi__k { clip-path: inset(-.3em 100% -.3em 0); }
-.hi--k .hi__l:nth-child(2) > * { transition-delay: .1s; } .hi--k .hi__l:nth-child(3) > * { transition-delay: .2s; }
-.hi--k .hi__k { transition-delay: .3s !important; } .hi--k .hi__l:nth-child(2) .hi__k { transition-delay: .4s !important; } .hi--k .hi__l:nth-child(3) .hi__k { transition-delay: .5s !important; }
+/* 등장(12/03 예리 "어지럽지 않을 정도의 애니메이션", "민트 쓸고 지나가는 건 에바"): 블록이 화면에 40% 들어오면 한 번.
+   줄마다 0.15초 간격으로 단어들이 제자리에서 16px 올라오며 나타남(0.6초). 키워드 민트도 자기 글자와 같이 제자리에서 나타나고, 닦이거나 다른 글자 위로 지나가지 않음 */
+.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; }
+.hi--k.rv .hi__t, .hi--k .hi__k { clip-path: none; transition: transform .6s var(--ease-io) var(--d), opacity .6s var(--ease-io) var(--d); }
+.hi--k .hi__l > :nth-child(2) { transition-delay: calc(var(--d) + .08s); }
+.hi--k .hi__l > :nth-child(3) { transition-delay: calc(var(--d) + .16s); }
+.hi--k.rv:not(.in) .hi__t, .hi--k.rv:not(.in) .hi__k { transform: translateY(16px); opacity: 0; clip-path: none; }
 @media (prefers-reduced-motion: reduce) { .hi--k .hi__t, .hi--k .hi__k { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; } }
 /* (12/03 예리) 키워드 민트는 Brand Campaign처럼 글자에 딱 붙게, 왼쪽 정렬. 남는 폭은 줄 끝 큰 글자를 오른쪽 끝으로 */
 .hi--k .hi__k { flex: none; justify-content: flex-start; } /* (12/03 예리 "양끝정렬이라 난리") 민트는 키워드 글자에만 붙고 늘리지 않음. 줄은 왼쪽 정렬, 오른쪽 끝은 자연스럽게 */
