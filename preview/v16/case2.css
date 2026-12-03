@@ -510,12 +510,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 첫 화면 A+B(예리 12/03 선택): 줄마다 민트 블록이 왼쪽에서 닦여 덮었다가 오른쪽으로 빠지고, 그 사이 글자가 .14em 올라온다. 민트는 지나가기만 하고 남지 않는다 */
 .chx-t > span { position: relative; width: fit-content; transform-origin: 0 0; will-change: transform; }
 .chx-l { display: inline-block; font-style: normal; }
-.chx-t > span::after { content: ""; position: absolute; left: -.05em; right: -.05em; top: .06em; bottom: -.04em; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
 .chx-pre .chx-t .chx-l { opacity: 0; }
-.chx-intro .chx-t > span::after { animation: chxBlk .95s cubic-bezier(.65, 0, .35, 1) both; animation-delay: calc(var(--i) * .13s + .1s); }
-.chx-intro .chx-t .chx-l { animation: chxTxt .95s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * .13s + .1s); }
-@keyframes chxBlk { 0% { transform: scaleX(0); transform-origin: 0 50%; } 48% { transform: scaleX(1); transform-origin: 0 50%; } 52% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
-@keyframes chxTxt { 0%, 50% { opacity: 0; transform: translateY(.14em); } 50.1% { opacity: 1; transform: translateY(.14em); } 100% { opacity: 1; transform: none; } }
+/* 예리 12/03 "민트 나오는 거 에바" → 민트 블록 뺌. 줄마다 아래에서 곧게 올라오기만(시차 0.13초) */
+.chx-intro .chx-t .chx-l { animation: chxTxt .8s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * .13s + .1s); }
+@keyframes chxTxt { 0% { opacity: 0; transform: translateY(.3em); } 100% { opacity: 1; transform: none; } }
 .chx-img img { transform-origin: 50% 50%; }
 
 /* 체레미 제품 목록 + 사진(12/03 예리 2안): 왼쪽 패키지 이름 줄(점선, 시작·끝 굵은 선), 오른쪽 사진 한 장. 지금 줄은 목차처럼 글자 윤곽을 따라가는 민트 */
@@ -544,3 +542,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wc__h { border-bottom: var(--rule-d); }
 .cf-sam__d { width: 0; background: none; border-left: var(--rule-d); }
 .cml__list { border-bottom: 0; }   /* 라인업 목록도 닫는 선 없음 */
+/* 12/03 예리 "네모박스가 아니라 다 폰트를 감싸는 느낌으로": Next 이름 민트를 섹션 목록 현재 항목과 같은 방식으로
+   (대문자 높이 띠 20~84% + 글자에 .22em 민트 외곽 → 꼬리·솟은 획 둘레만 둥글게 붙음, 사각 상자 없음) */
+.nx__t > span { padding: 0 .06em; background: linear-gradient(transparent 20%, var(--accent) 20%, var(--accent) 84%, transparent 84%); paint-order: stroke fill; -webkit-text-stroke: .22em var(--accent); }
+.nxc .nx__t > span { display: table; margin-top: .08em; }
+.nx--side .nx__t { margin-top: 12px; }
+.nxc .nx__t > span { padding: 0 .04em; background: linear-gradient(transparent 12%, var(--accent) 12%, var(--accent) 90%, transparent 90%); -webkit-text-stroke: .12em var(--accent); }   /* 큰 글자는 외곽을 얇게: 띠가 글자 높이를 채우고 외곽은 꼬리·솟은 획에만 */
