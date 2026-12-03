@@ -3,30 +3,32 @@
 .wt img { display: block; }
 .wt a { color: var(--ink); text-decoration: none; }
 /* 키워드: Instrument Serif + 민트 블록 + 글자 윤곽을 따라가는 민트(소개 Brand Campaign과 같은 문법) */
-.wt-k { position: relative; font: 400 1.06em/1 "Instrument Serif", Georgia, serif; font-style: normal; letter-spacing: -0.015em; }
-.wt-k::before { content: ""; position: absolute; inset: .1em -.04em .06em; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--ease-io) .3s; }
-.wt-k span { position: relative; padding: 0 .03em; paint-order: stroke fill; -webkit-text-stroke: .2em transparent; transition: -webkit-text-stroke-color .3s ease .9s; }
+/* 소개 키워드(.hi--k .hi__k)와 같은 방식(12/03 예리 "이 방식이어야"): 글자 높이 .86em 민트 블록 + 블록 양옆 .05em 여유,
+   글자에 .2em 민트 외곽을 칠해 g·y 꼬리, 위로 솟은 획 둘레만 둥글게 붙음. 등장은 블록과 외곽을 한꺼번에 왼쪽에서 닦음 */
+.wt-k { position: relative; display: inline-flex; align-items: center; height: .86em; vertical-align: -.06em; font: 400 1.06em/1 "Instrument Serif", Georgia, serif; font-style: normal; letter-spacing: -0.015em; clip-path: inset(-.3em 100% -.3em 0); transition: clip-path .8s var(--ease-io) .3s; }
+.wt-k::before { content: ""; position: absolute; inset: 0 -.05em; background: var(--accent); }
+.wt-k span { position: relative; padding: 0 .02em; transform: translateY(.04em); paint-order: stroke fill; -webkit-text-stroke: .2em var(--accent); }
 
 /* ── A: 큰 이름 줄 (12/03 예리 "크기가 제각각" → 정리 규칙) ──
    1) 모든 작업명 한 크기(--wfs): 가장 긴 이름 + 열린 사진이 오른쪽 칸에 꼭 맞는 값
-   2) 왼쪽 선 하나: 정보 칸(22%) 다음 칸 시작선에 전부 왼쪽 정렬(좌우 번갈이 폐기)
+   2) 왼쪽 선 하나: 작업명은 틀 왼쪽 선에 붙여 왼쪽 정렬, 연도·분야는 오른쪽 끝(12/03 예리)
    3) 줄 높이 같음: 위아래 여백 고정, 정보(연도·분야)는 작업명 첫 줄 기준선에 맞춤
    4) 키워드 민트·사진 간격은 낱말 사이 띄어쓰기 하나로 통일 */
 .wt--a { --wfs: 4.3vw; padding-top: var(--sp-l, 120px); padding-bottom: var(--sp-l, 120px); }
 .wa { border-top: var(--rb); border-bottom: var(--rb); }
-.wa__r { display: grid; grid-template-columns: 22% 1fr; align-items: baseline; padding: 1.5vw 0 1.6vw; }
+.wa__r { display: grid; grid-template-columns: 1fr auto; gap: var(--cg); align-items: baseline; padding: 1.5vw 0 1.6vw; } /* 12/03 예리: 작업명이 맨 왼쪽 1번, 연도·분야는 맨 오른쪽 */
 .wa__r + .wa__r { border-top: var(--rd); }
-.wa__m { font: 500 12px/1.45 var(--sans); }
+.wa__m { order: 2; text-align: right; font: 500 12px/1.45 var(--sans); }
 .wa__m b { display: block; font: 500 12px/1.4 var(--disp); letter-spacing: .02em; }
-.wa__n { overflow: hidden; padding: .1em 0 .14em; margin: -.1em 0 -.14em; }
+.wa__n { overflow: hidden; font-size: var(--wfs); padding: .3em 0 .34em; margin: -.3em 0 -.34em; } /* 민트 꼬리(g 아래)가 잘리지 않게 넉넉히 */
 .wa__t { display: block; font: 500 var(--wfs)/1 var(--disp); letter-spacing: -0.04em; white-space: nowrap; transform: translateY(115%); transition: transform .9s var(--ease-io); }
 .wa__r:nth-child(2) .wa__t { transition-delay: .06s; } .wa__r:nth-child(3) .wa__t { transition-delay: .12s; } .wa__r:nth-child(4) .wa__t { transition-delay: .18s; } .wa__r:nth-child(5) .wa__t { transition-delay: .24s; }
 .wa__r.in .wa__t { transform: none; }
-.wa__r.in .wt-k::before { transform: none; }
-.wa__r.in .wt-k span { -webkit-text-stroke-color: var(--accent); }
+.wa__r.in .wt-k { clip-path: inset(-.3em 0 -.3em 0); } /* 소개와 같게: 양옆은 블록 끝에서 자름(옆으로 삐져나온 외곽 없음) */
 .wa__ph { display: inline-block; vertical-align: -.08em; height: .82em; width: 0; margin-left: 0; border-radius: .08em; overflow: hidden; transition: width .8s var(--ease-io), margin .8s var(--ease-io); }
 .wa__ph img { height: 100%; width: 1.6em; object-fit: cover; }
 .wa__r.on .wa__ph { width: 1.6em; margin-left: .24em; }
+.wa__r.on .wa__ph--b { margin-left: 0; margin-right: .24em; } /* 키워드 앞에 들어갈 때는 오른쪽에 같은 간격 */
 @media (max-width: 760px) {
   .wt--a { --wfs: 9.2vw; }
   .wa__r { grid-template-columns: 1fr; padding: 14px 0 18px; }
@@ -38,5 +40,4 @@
 /* 움직임 줄이기 */
 .wt--still *, .wt--still *::before { transition: none !important; }
 .wt--still .wa__t { transform: none; }
-.wt--still .wt-k::before { transform: none; }
-.wt--still .wt-k span { -webkit-text-stroke-color: var(--accent); }
+.wt--still .wt-k { clip-path: inset(-.3em 0 -.3em 0); }

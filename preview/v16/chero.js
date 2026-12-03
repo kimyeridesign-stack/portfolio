@@ -20,6 +20,10 @@
   /* 제목 두 벌: 바탕 위 검정(이미지 아래 층) + 이미지 안 밝은 글자(이미지 칸에 잘림) → 이미지 가장자리가 지나가는 자리에서 색이 곧게 바뀐다 */
   var ttl = h1.cloneNode(true); ttl.className = "chx-t"; lay.insertBefore(ttl, box);
   var ttl2 = h1.cloneNode(true); ttl2.className = "chx-t chx-t--in"; box.appendChild(ttl2);
+  /* 줄마다 감싸기(B: 줄마다 민트 블록이 닦이고 글자가 올라옴, 줄마다 시차를 두고 왼쪽 자리로 착지) */
+  [ttl, ttl2].forEach(function (t) { [].forEach.call(t.children, function (sp, k) { sp.style.setProperty("--i", k); sp.innerHTML = '<i class="chx-l">' + sp.innerHTML + "</i>"; }); });
+  var L1 = [].slice.call(ttl.children), L2 = [].slice.call(ttl2.children), ys = [];
+  lay.classList.add("chx-pre");
   document.body.appendChild(lay);
   /* 세로로 긴 표지(KT 다이어리 보드처럼 아래에 글이 박힌 것)는 화면 가득일 때 위쪽을 보여준다 */
   if (img.naturalHeight / img.naturalWidth > .8 || (+img.getAttribute("height")) / (+img.getAttribute("width")) > .8) bimg.style.objectPosition = "50% 0";
@@ -51,16 +55,17 @@
     var off = r.top + y - top, toff = t.top + y - top;
     R = { l: r.left, t: off, w: r.width, h: r.height };
     T = { l: t.left, t: toff, w: t.width, h: t.height };
+    ys = [].map.call(h1.children, function (sp) { return sp.getBoundingClientRect().top - t.top; });
     /* 시작 칸 = 상세 틀선 안쪽(양옆 세로선 16px + 1px, 윗선 --ft + 1px ~ 화면 바닥) */
     var ft = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ft")) || 16;
-    F = { l: 17, t: ft + 1, w: innerWidth - 34, h: innerHeight - ft - 1 };
+    F = { l: 17, t: ft + 1, w: document.documentElement.clientWidth - 34, h: innerHeight - ft - 1 };
     rad = parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0;
     var fs = getComputedStyle(h1);
     var tf = "width:" + T.w + "px;font-size:" + fs.fontSize + ";line-height:" + fs.lineHeight + ";letter-spacing:" + fs.letterSpacing;
     ttl.style.cssText = "left:" + T.l + "px;top:" + T.t + "px;" + tf; ttl2.style.cssText = tf;
     /* 시작: 이미지 왼쪽 아래, 여백(--gut) 안쪽. 폭은 화면 62%, 높이는 화면 58%를 넘지 않게 */
     var gut = parseFloat(getComputedStyle(c3).paddingLeft) || 0;
-    s0 = Math.min(innerWidth * 0.62 / T.w, innerHeight * 0.58 / T.h);
+    s0 = Math.min(document.documentElement.clientWidth * 0.62 / T.w, innerHeight * 0.58 / T.h);
     tx0 = gut - T.l; ty0 = innerHeight - gut * 0.9 - T.h * s0 - T.t;
     frame();
   };
@@ -83,8 +88,13 @@
     box.style.width = lerp(F.w, R.w, e) + "px"; box.style.height = lerp(F.h, R.h, e) + "px";
     box.style.borderRadius = lerp(0, rad, e) + "px";
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
-    var f = ease(seg(p, .1, 1)), s = lerp(s0, 1, f);
-    ttl.style.transform = ttl2.style.transform = "translate3d(" + lerp(tx0, 0, f) + "px," + lerp(ty0, 0, f) + "px,0) scale(" + s + ")";
+    /* 줄마다 시차: 첫 줄이 먼저 출발, 마지막 줄이 끝에 착지. 줄 k의 시작 = 전체 제목을 s0배로 키운 자리 */
+    L1.forEach(function (sp, k) {
+      var f = ease(seg(p, .08 + k * .06, .88 + k * .06)), s = lerp(s0, 1, f), yk = ys[k] || 0;
+      sp.style.transform = L2[k].style.transform = "translate3d(" + lerp(tx0, 0, f) + "px," + lerp(ty0 + yk * (s0 - 1), 0, f) + "px,0) scale(" + s + ")";
+    });
+    /* A: 칸이 줄어드는 동안 안의 사진은 1.15배 → 1배로 같이 빠짐(카메라가 뒤로 물러나는 깊이) */
+    bimg.style.transform = "scale(" + lerp(1.15, 1, e) + ")";
     ttl2.style.left = (T.l - bl) + "px"; ttl2.style.top = (T.t - bt) + "px";
     /* 왼쪽 나머지(부제·정보표·목록·Next): 이미지가 비켜난 뒤 16px 올라옴 */
     side.forEach(function (el, k) { var q = ease(seg(p, .7 + k * .02, .92 + k * .015)); el.style.opacity = q; el.style.transform = q < 1 ? "translateY(" + (1 - q) * 16 + "px)" : ""; });
@@ -95,6 +105,13 @@
   /* 주소에 #섹션이 있으면 첫 화면 연출 없이 바로(섹션 위치는 연출 길이만큼 아래) */
   if (location.hash && document.getElementById(location.hash.slice(1))) addEventListener("load", function () { setTimeout(function () { last = -1; frame(); }, 80); });
   measure();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { last = -1; measure(); });
+  /* 첫 화면 등장: 글꼴이 준비되면 줄마다 민트 블록 → 글자. 맨 위에서 열었을 때만 */
+  var intro = function () {
+    if (!lay.classList.contains("chx-pre")) return;
+    last = -1; measure(); lay.classList.remove("chx-pre");
+    if (scrollY < 10) { lay.classList.add("chx-intro"); setTimeout(function () { lay.classList.remove("chx-intro"); }, 1800); }
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(intro); else intro();
+  setTimeout(intro, 1500);
   addEventListener("load", function () { last = -1; measure(); });
 })();
