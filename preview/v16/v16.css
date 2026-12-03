@@ -1070,3 +1070,6 @@ html.lenis { scroll-behavior: auto !important; }
 .hi__l--r { justify-content: flex-end; }
 .hi__gap { display: block; flex: 1; width: auto; padding-left: .1em; }
 .hi__pic { height: .715em; width: .715em; }
+
+/* 표지는 고정하지 않고 통째로 올라간다(예리 12/03: 다음 화면이 표지를 덮으며 올라오는 게 어색). 예전 3D 글자 표지 때의 sticky를 끈다 */
+.cover.cv { position: relative; }
