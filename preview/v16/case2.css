@@ -330,7 +330,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-side { padding-right: 0; }
 @media (min-width: 1800px) { .c3-side, .c3-main { grid-column: auto; } }
 @media (min-width: 761px) and (max-width: 1100px) { .c3 { grid-template-columns: 34% 63.6%; } .c3-side, .c3-main { grid-column: auto; } }
-.c3-side .c2-title { font-size: 15.2cqi; line-height: 1; letter-spacing: -0.02em; }
+.c3-side .c2-title { font-size: 15.2cqi; line-height: 1; letter-spacing: -0.02em; font-weight: 400; }   /* 피그마: Inter Regular 71 */
 .c3-side .c2-kor { margin-top: 5.36cqi; font-size: max(16px, 5.8cqi); line-height: 1.46; font-weight: 400; color: var(--ink); }
 .c3-side .c2-facts { width: 91.07%; margin-top: 6.25cqi; border-top: 1px dotted var(--line2); }
 .c3-side .c2-facts li { min-height: 9.82cqi; padding: max(6px, 1.2cqi) 0; border-bottom: 1px dotted var(--line2); font-size: max(13px, 3.57cqi); }
@@ -344,7 +344,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
 .c3-next__a svg { width: 55%; height: 55%; }
 /* 오른쪽 섹션 머리: 이름(28 Bold) → 9 → 실선 1px → 24 → 글(15, 폭 1006) */
-.cf-h .c2-h { padding: 0 0 max(8px, .67cqi); border-bottom: 1px solid var(--ink); font-size: max(20px, 2.09cqi); font-weight: 600; line-height: 1.29; }
+.cf-h .c2-h { padding: 0 0 max(8px, .67cqi); border-bottom: 1px solid var(--ink); font-size: max(20px, 2.09cqi); font-weight: 700; line-height: 1.29; }
 .cf-desc { margin-top: max(16px, 1.79cqi); font-size: max(14px, 1.12cqi); line-height: 1.6; color: var(--ink); }
 /* 위 여백: 피그마 1080 화면에서 오른쪽 단은 위 100에서 시작, 제목은 그보다 조금 아래, Next는 아래에서 70 */
 @media (min-width: 761px) {
