@@ -435,7 +435,7 @@ video.vin { animation: vin 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .kit.is-3d { display: block; height: 250vh; margin-bottom: 10px; }
 .kit.is-3d + .kit-fb { display: none; }
 .kit__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
-.kit__stage { position: relative; width: 100%; height: calc(100svh - 48px); border-radius: var(--r); overflow: hidden; background: #0f0f0f; }
+.kit__stage { position: relative; width: 100%; height: calc(100svh - 48px); border-radius: var(--r); overflow: hidden; background: transparent; }
 .kit__stage canvas { display: block; width: 100%; height: 100%; }
 .kit__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .kit__lines line { stroke: rgba(255, 255, 255, .7); stroke-width: 1; opacity: 0; transition: opacity .4s ease; }

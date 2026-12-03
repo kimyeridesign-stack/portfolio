@@ -14,7 +14,7 @@ const kit = document.querySelector("[data-kit]");
 function init() {
   if (!kit || RM) return;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch (e) { return; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   if (!renderer.getContext()) return;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -26,7 +26,9 @@ function init() {
   stage.prepend(renderer.domElement); renderer.domElement.setAttribute("aria-hidden", "true");
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor || "#0f0f0f");
+  /* 배경 투명(12/03): 무대는 페이지 배경을 그대로 비춘다(밝은 톤 전환). 그림자 진하기만 페이지 밝기에 맞춘다 */
+  renderer.setClearColor(0x000000, 0);
+  const pageLum = () => { for (let el = stage; el; el = el.parentElement) { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; } return 1; };
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   scene.environmentIntensity = 0.32;
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
@@ -195,11 +197,12 @@ function init() {
   const aoT = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const g = c.getContext("2d");
     for (let i = 0; i < 24; i++) { const k = i / 24; g.fillStyle = `rgba(0,0,0,${0.06})`; const r = 10 + k * 44; g.beginPath(); g.roundRect(r * 1.2, r * 0.6, 256 - r * 2.4, 128 - r * 1.2, 50); g.fill(); }
     return new THREE.CanvasTexture(c); })();
-  const ao = (parent, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, opacity: 0.9 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.003; m.renderOrder = -1; parent.add(m); };
+  const aoMs = [], ao = (parent, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: aoT, transparent: true, depthWrite: false, opacity: 0.9 })); aoMs.push(m.material); m.rotation.x = -Math.PI / 2; m.position.y = 0.003; m.renderOrder = -1; parent.add(m); };
   ao(sleeve, SW_ + 0.5, SD + 0.45); ao(tray, W + 0.45, D + 0.4);
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
+    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.3 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.45 : 0.9);
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 2 * Math.atan(Math.max(Math.tan(13 * Math.PI / 180), 0.4 / cam.aspect)) * 180 / Math.PI;   /* 데스크톱: 무대가 좁아도(12/03 상세 좌우 단, 오른쪽 단 폭) 가로 화각을 넓은 무대 때만큼 지켜, 서랍이 다 열려도 양끝이 안 잘린다 */   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.updateProjectionMatrix();
   }
