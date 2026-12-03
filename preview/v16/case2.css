@@ -339,6 +339,28 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-sum { margin-top: 6.25cqi; }
 .c3-sum .c2-lab { margin: 0 0 2.23cqi; font-size: calc(12 * var(--tu)); font-weight: 700; letter-spacing: 0.06em; }
 .c3-sum p { font-size: calc(15 * var(--tu)); line-height: 1.6; color: var(--ink); }
+/* 정보 영수증(12/03 예리 A안 "진짜 그래픽처럼, 덧붙여지게"): 바탕 위에 얹힌 종이 한 장. 위아래 톱니, 옅은 그림자, 살짝 기울기 */
+.rc { margin-top: 6.25cqi; padding: 0 3cqi; filter: drop-shadow(0 1px 1px rgba(17, 17, 17, .10)) drop-shadow(0 10px 18px rgba(17, 17, 17, .12)); }
+.rc__p { --z: 7px; position: relative; padding: calc(var(--z) + max(14px, 5cqi)) max(14px, 6cqi) calc(var(--z) + max(14px, 5cqi)); background: var(--paper); color: var(--ink); transform: rotate(-1.6deg); font-variant-numeric: tabular-nums;
+  -webkit-mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) top / calc(var(--z) * 2) var(--z) repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - var(--z) * 2) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / calc(var(--z) * 2) var(--z) repeat-x;
+  mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) top / calc(var(--z) * 2) var(--z) repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - var(--z) * 2) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / calc(var(--z) * 2) var(--z) repeat-x; }
+.rc__head { margin: 0; text-align: center; font-family: var(--sans); font-weight: 500; font-size: var(--t-xl); line-height: 1.35; text-wrap: balance; word-break: keep-all; }
+.rc__head span { padding: 0 .08em; background: linear-gradient(transparent 14%, var(--accent) 14%, var(--accent) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rc__date { margin: max(8px, 2.4cqi) 0 0; padding-bottom: max(12px, 4cqi); border-bottom: var(--rule-d); text-align: center; font-size: var(--t-s); letter-spacing: 0.04em; }
+.rc__items { list-style: none; margin: 0; padding: max(6px, 1.6cqi) 0; }
+.rc__items li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: max(5px, 1.4cqi) 0; font-size: var(--t-s); line-height: 1.5; }
+.rc__items li > span { flex: none; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; }
+.rc__items b { font-weight: 400; text-align: right; text-wrap: pretty; word-break: keep-all; }
+.rc__items .nw { white-space: normal; }
+.rc__tot { display: grid; grid-template-columns: auto 1fr; align-items: center; row-gap: 2px; padding-top: max(10px, 3cqi); border-top: var(--rule-b); }
+.rc__tot > span { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; }
+.rc__tot b { justify-self: end; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: max(40px, 15cqi); line-height: 1; }
+.rc__tot b span { padding: 0 .06em; background: linear-gradient(transparent 20%, var(--accent) 20%, var(--accent) 84%, transparent 84%); paint-order: stroke fill; -webkit-text-stroke: .12em var(--accent); }
+.rc__tot small { grid-column: 1 / -1; justify-self: end; font-size: var(--t-xs); line-height: 1.5; }
+.rc__head .nw { white-space: nowrap; }
+.rc__head--long { font-size: var(--t-m); line-height: 1.6; }
+.rc + .c3-sum { margin-top: max(24px, 8cqi); }
+@media (max-width: 760px) { .rc { padding: 0 6cqi; } .c3-side__in > .c3-sum:last-of-type { margin-bottom: 40px; } }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
 .c3-next__a { width: max(44px, 13.6cqi); height: max(44px, 13.6cqi); background: var(--accent); }
