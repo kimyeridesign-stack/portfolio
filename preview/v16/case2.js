@@ -46,6 +46,12 @@
   /* 피그마 그대로 행(자동 2장 나눔 없이): 칸 폭 = 각 이미지 비율, 간격은 피그마 값(오른쪽 단 1340 기준 %) */
   var frow = function (items, gap, first) { return '<div class="c2-row cf-row"' + (gap != null ? ' style="--fg:' + (gap / 13.4).toFixed(3) + '%"' : "") + ">" + items.map(function (m, k) { return media(m, first && !k); }).join("") + "</div>"; };
   var frows = function (list, gap, first) { return '<div class="cf-rows" style="--fg:' + (gap / 13.4).toFixed(3) + '%">' + list.map(function (r, k) { return frow(r, gap, first && !k); }).join("") + "</div>"; };
+  /* 캐러셀(피그마 carousel 인스턴스): 흰 원 + 가는 짙은 회색 꺾쇠, 첫 장은 다음만·마지막 장은 이전만·중간은 둘 다 */
+  var chev = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 L5 8 L10 13" : "M6 3 L11 8 L6 13") + '"/></svg>'; };
+  var car = function (items, w, h) {
+    return '<figure class="c2-m cf-car" style="aspect-ratio:' + w + " / " + h + ";--a:" + (w / h).toFixed(4) + '"><div class="cf-car__t">' + items.map(function (m) { return media(m); }).join("") + "</div>" +
+      '<button class="arrow cf-car__b cf-car__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-car__b cf-car__b--n" type="button" aria-label="다음">' + chev(1) + "</button></figure>";
+  };
   /* 피그마 섹션 머리: 이름 + 가로선 → 설명(피그마 본문 폭 1006/1340) */
   var fhead = function (h, desc) { return '<div class="cf-h"><h2 class="c2-h">' + esc(h) + "</h2></div>" + (desc ? '<p class="cf-desc">' + flat(desc) + "</p>" : ""); };
   var fsec = function (id, inner) { return '<section class="cf-sec"' + (id ? ' id="' + id + '"' : "") + ">" + inner + "</section>"; };
@@ -77,33 +83,28 @@
   /* ── 프로젝트별 구성 ── */
   var body = "";
   if (p.slug === "digital-design") {
-    html += '<div class="c2-hero">' + rows([["cetaphil", "dolcegusto", "braun"].map(function (b) { return i("img/dp/" + b + "-1.webp", 1080, 1350); })], true) + "</div>" + lead;
+    /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
-    var DPW = { cetaphil: [1080, 1350], dolcegusto: [1080, 1350], braun: [1020, 1275] };
+    var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
-      var id = slugify(s.h), R = null;
-      if (s.h === "ABBVIE") R = [
-        [i(S("abbvie-reel-1"), 1080, 1920), v(IMG + "video/abbvie-reel-2.mp4", IMG + "video/abbvie-reel-2-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-3.mp4", IMG + "video/abbvie-reel-3-poster.webp", 720, 1280)],
-        [1, 2, 3].map(function (k) { return i(S("abbvie-c" + k + "-1"), 1080, 1440); }),
-        [1, 2, 3].map(function (k) { return i(S("abbvie-c" + k + "-2"), 1080, 1440); })];
-      else if (s.h === "SAMSUNG MEMBERS") R = [
-        [i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389)],
-        [i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389), win([[SM("article.webp"), 635, 8000]], 720, 1389, 90)]];
-      else if (s.h === "CROCS") R = [
-        [v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280), i(S("crocs-7"), 1080, 1920)],
-        [i(S("crocs-3"), 1080, 1350), i(S("crocs-8"), 1080, 1350)],
-        [i(S("crocs-2"), 1080, 1080), i(S("crocs-6"), 1080, 1080)]];
-      else if (s.h === "THERAFLU") R = [
-        [v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960), v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)],
-        [1, 2, 3].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }),
-        [4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); })];
-      else {
-        var bl = blockOf(s, "img"), b = bl && bl.img.split("/")[1];
-        var list = bl.m.map(function (c) { return [V12(c[0]) + (bl.img.indexOf("detail-pages/") === 0 ? "?v=2" : ""), c[1], c[2]]; });
-        if (DPW[b]) R = [[win(list, 1080, 1350, { cetaphil: 150, dolcegusto: 130, braun: 110 }[b]), i("img/dp/" + b + "-2.webp", DPW[b][0], DPW[b][1])]];
-        else R = [list.map(function (c, k) { return win([c], 1080, 1350, [120, 95, 112][k]); })];   // 체레미마카 제품 상세: 창 세 개
-      }
-      body += sec(id, head(s.h, s.desc) + rows(R));
+      var id = slugify(s.h), B = "";
+      if (s.h === "ABBVIE")   /* 릴스 436×775 세 장(간격 16, 머리에서 48) → 3:4 캐러셀 세 개 */
+        B = '<div class="cf-gap48">' + frows([[i(S("abbvie-reel-1"), 1080, 1920), v(IMG + "video/abbvie-reel-2.mp4", IMG + "video/abbvie-reel-2-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-3.mp4", IMG + "video/abbvie-reel-3-poster.webp", 720, 1280)]], 16) + "</div>" +
+          '<div class="cf-row c2-row" style="--fg:1.194%;margin-top:1.194%">' + [1, 2, 3].map(function (k) { return car([i(S("abbvie-c" + k + "-1"), 1080, 1440), i(S("abbvie-c" + k + "-2"), 1080, 1440)], 1080, 1440); }).join("") + "</div>";
+      else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
+        B = '<div class="cf-sam"><div class="cf-sam__l">' + car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389) +
+          '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90)) + "</div></div>";
+      else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16 */
+        B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
+          [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), i(S("crocs-7"), 1080, 1920), i(S("crocs-8"), 1080, 1350)]], 16);
+      else if (s.h === "THERAFLU")   /* 릴스 427×569 두 개 + 454×569 캐러셀 */
+        B = '<div class="cf-gap48"><div class="cf-row c2-row" style="--fg:1.194%">' + media(v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)) +
+          car([1, 2, 3, 4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }), 1080, 1350) + "</div></div>";
+      else if (DP[s.h]) {   /* 상세페이지: 피그마 세 기둥(396, 간격 32), 기둥마다 이어 붙인 긴 원본 한 장 */
+        var bl = blockOf(s, "img");
+        B = '<div class="cf-mas">' + bl.m.map(function (c) { return '<div class="cf-mas__c">' + media(i(V12(c[0]) + "?v=2", c[1], c[2])) + "</div>"; }).join("") + "</div>";
+      } else return;   /* 체레미마카 제품 상세는 피그마처럼 체레미마카 페이지에만 */
+      body += fsec(id, fhead(s.h, s.desc) + B);
     });
   } else if (p.slug === "cheremimaka") {
     /* 12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬": 피그마 07 Cheremi Maka(26:169) 오른쪽 단 배치·순서·크기·간격 그대로.
@@ -135,33 +136,33 @@
     var wb = secBy("WEB DESIGN");
     body += fsec("web-design", fhead(wb.h, wb.desc) + frows([[i(V12("cheremimaka/web"), 1800, 1177)]], 0));
   } else if (p.slug === "kt-jinro") {
-    html += hero("kt-jinro/hero", 1800, 1367) + lead;
-    p.sections.filter(function (s) { return s.h; }).forEach(function (s) { var bl = blockOf(s, "img"); body += sec(slugify(s.h), head(s.h, s.desc) + rows([[i(V12(bl.img), bl.w, bl.h)]])); });
+    /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
+    html += '<div class="cf-hero">' + frow([i(V12(MOB ? "kt-jinro/hero-m" : "kt-jinro/hero"), 1800, 1367)], 0, true) + "</div>";
+    var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
+    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
+    body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
   } else if (p.slug === "welcome-kit") {
-    html += hero("welcome-kit/hero", 1800, 1013) + lead;
-    var wc = blockOf(p.sections[0], "cols").cols, W = function (k) { return i("img/wk-photos/" + k + ".webp", 2000, 1333); };
-    body += sec("package", cols(wc.map(function (c) { return { h: c[0], b: paras([c[1]]) }; })) +
-      '<div class="c2-rows"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div><div class="kit-fb">' + row([i(V12("welcome-kit/structure"), 1800, 577)]) + "</div></div>" +
-      rows([[W(1), W(2)], [W(3), W(4), W(5)]]));
+    /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
+    html += '<div class="cf-hero">' + frow([i(V12("welcome-kit/hero"), 1800, 1013)], 0, true) + "</div>";
+    var wc = blockOf(p.sections[0], "cols").cols;
+    body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
+      '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div><div class="kit-fb">' + frow([i(V12("welcome-kit/structure"), 1800, 577)], 0) + "</div></div>" +
+      frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
-    html += hero("kt-diary/hero", 1340, 1019) + lead;
-    body += sec("", rows([[i(V12("kt-diary/board"), 1340, 1272), win([[V12("kt-diary/illustration"), 1340, 3153]], 1340, 1272, 70)],
-      [i(V12("kt-diary/calendar"), 1340, 1110), i(V12("kt-diary/pages"), 1340, 1030)]]));
+    /* 피그마 09 KT Diary(109:149): 보드 → 키비주얼 → 캘린더 → 페이지 구성 → 일러스트, 전부 전체폭, 간격 16 */
+    html += '<div class="cf-hero">' + frows([[i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
       return '<div class="pst__p" style="aspect-ratio:' + x[1] + " / " + x[2] + '"><div class="pst__in"><img src="img/posters/' + x[0] + '.webp" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '"' + (k ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"><i class="pst__fx" aria-hidden="true"></i><i class="pst__gl" aria-hidden="true"></i></div></div>';
     }).join("") + "</div></div>" + lead;
-    /* 모바일은 합본 대신 이미 잘라 둔 판을 한 줄에 하나씩 */
-    var EP = { "event-poster/femi": [["../../v15/img/ep-femi-poster", 805, 1136], ["../../v15/img/ep-femi-tickets", 1065, 1136]], "event-poster/standup-1": [["strip/event-poster-standup-1-1", 893, 1187], ["strip/event-poster-standup-1-2", 890, 1187]], "event-poster/standup-2": [["strip/event-poster-standup-2-1", 861, 1187], ["strip/event-poster-standup-2-2", 892, 1187]] };
-    p.sections.forEach(function (s) {
-      var R = [];
-      s.blocks.filter(function (b) { return b.img; }).forEach(function (bl) {
-        if (MOB && EP[bl.img]) EP[bl.img].forEach(function (c) { R.push([i(V12(c[0]), c[1], c[2])]); });
-        else R.push([i(V12(bl.img), bl.w, bl.h)]);
-      });
-      body += sec("", head(s.h, s.desc) + rows(R));
-    });
+    /* 피그마 10 Personal Work(142:125): 페미와락 = 포스터(535) + 오른쪽 상품권 두 장(523, 간격 24), 묶음 폭 1165 / 스탠드업 = 662 두 장씩 두 줄(간격 16) */
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
+    var s1 = p.sections[0], s2 = p.sections[1];
+    body += fsec("femi-warak", fhead(s1.h, s1.desc) + '<div class="cf-femi"><div class="cf-femi__p">' + media(FG("femi-1", 803, 1136)) + '</div><div class="cf-femi__t">' + media(FG("femi-2", 783, 400)) + media(FG("femi-3", 783, 402)) + "</div></div>");
+    body += fsec("standup", fhead(s2.h, s2.desc) + frows([[FG("su1-1", 887, 1184), FG("su1-2", 887, 1184)], [FG("su2-1", 887, 1184), FG("su2-2", 887, 1184)]], 16));
   }
   html += body;
 
@@ -191,6 +192,12 @@
     var see = new IntersectionObserver(function (es) { es.forEach(function (e) { var vd = e.target; if (e.isIntersecting) { load(vd); var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause(); }); }, { threshold: 0.15 });
     vids.forEach(function (vd) { near.observe(vd); see.observe(vd); });
   } else vids.forEach(function (vd) { load(vd); vd.autoplay = true; });
+  /* 캐러셀: 첫 장은 다음만, 마지막은 이전만 */
+  cs.querySelectorAll(".cf-car").forEach(function (c) {
+    var t = c.querySelector(".cf-car__t"), n = t.children.length, k = 0, bp = c.querySelector(".cf-car__b--p"), bn = c.querySelector(".cf-car__b--n");
+    var go = function (d) { k = Math.max(0, Math.min(n - 1, k + d)); t.style.transform = "translateX(" + (-100 * k) + "%)"; bp.hidden = k === 0; bn.hidden = k === n - 1; };
+    bp.addEventListener("click", function () { go(-1); }); bn.addEventListener("click", function () { go(1); }); go(0);
+  });
   /* 흐르는 창: 화면 밖에서는 멈춤 */
   if (io) { var wio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-run", e.isIntersecting); }); }); cs.querySelectorAll(".c2-win").forEach(function (w) { wio.observe(w); }); }
   else cs.querySelectorAll(".c2-win").forEach(function (w) { w.classList.add("is-run"); });

@@ -935,3 +935,6 @@ a.wk__c:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
   .intro { padding: 120px var(--gut) 40px; }
   .bye { min-height: 86svh; padding-bottom: 130px; }
 }
+
+/* 12/03 예리 "전체적으로 다 굴려줘 이미지들을, 피그마랑 달라": 홈 WORK 대표 컷·소셜 카드도 공통 모서리 --r */
+.wk__im, .soc__c { border-radius: var(--r); }
