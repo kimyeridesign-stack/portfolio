@@ -517,3 +517,22 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 @keyframes chxBlk { 0% { transform: scaleX(0); transform-origin: 0 50%; } 48% { transform: scaleX(1); transform-origin: 0 50%; } 52% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
 @keyframes chxTxt { 0%, 50% { opacity: 0; transform: translateY(.14em); } 50.1% { opacity: 1; transform: translateY(.14em); } 100% { opacity: 1; transform: none; } }
 .chx-img img { transform-origin: 50% 50%; }
+
+/* 체레미 제품 목록 + 사진(12/03 예리 2안): 왼쪽 패키지 이름 줄(점선, 시작·끝 굵은 선), 오른쪽 사진 한 장. 지금 줄은 목차처럼 글자 윤곽을 따라가는 민트 */
+.cml { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); gap: max(20px, 2.6cqi); align-items: start; margin-top: max(48px, 5.36cqi); }
+.cml__list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-b); border-bottom: var(--rule-b); }
+.cml__list li + li { border-top: var(--rule-d); }
+.cml__it { display: flex; align-items: center; width: 100%; min-height: max(48px, 6.1cqi); padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: 0; }
+.cml__it span { padding: 0 .13em; margin-left: -.13em; }
+.cml__it.is-on span { paint-order: stroke fill; -webkit-text-stroke: .22em var(--accent); background: linear-gradient(transparent 20%, var(--accent) 20%, var(--accent) 84%, transparent 84%); }
+.cml__it:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cml__fig { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: #f6f5f3; position: sticky; top: 96px; }
+.cml__im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--ease); }
+.cml__im.is-on { clip-path: inset(0); z-index: 2; }
+.cml__im.is-was { clip-path: inset(0); z-index: 1; transition: none; }
+@media (max-width: 760px) {
+  .cml { grid-template-columns: 1fr; }
+  .cml__fig { order: -1; position: relative; top: auto; }
+  .cml__it { font-size: var(--fs-h3); min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .cml__im { transition: none; } }
