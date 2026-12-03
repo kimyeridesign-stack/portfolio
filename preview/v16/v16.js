@@ -823,7 +823,8 @@
     var cs = getComputedStyle(bye), w = bye.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     m.style.setProperty("--mfs", "100px");
     var bw = m.querySelector("b").getBoundingClientRect().width;
-    if (bw) m.style.setProperty("--mfs", (100 * w / bw * 0.985) + "px");
+    var k = parseFloat(getComputedStyle(m).getPropertyValue("--mail-fill")) || 1; /* 폭 대비 비율(예리 12/03 "너무 크다") */
+    if (bw) m.style.setProperty("--mfs", (100 * w / bw * 0.985 * k) + "px");
   };
   fit(); addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
