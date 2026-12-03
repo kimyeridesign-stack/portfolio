@@ -53,14 +53,14 @@
     T = { l: t.left, t: toff, w: t.width, h: t.height };
     /* 시작 칸 = 상세 틀선 안쪽(양옆 세로선 16px + 1px, 윗선 --ft + 1px ~ 화면 바닥) */
     var ft = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ft")) || 16;
-    F = { l: 17, t: ft + 1, w: innerWidth - 34, h: innerHeight - ft - 1 };
+    F = { l: 17, t: ft + 1, w: document.documentElement.clientWidth - 34, h: innerHeight - ft - 1 };
     rad = parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0;
     var fs = getComputedStyle(h1);
     var tf = "width:" + T.w + "px;font-size:" + fs.fontSize + ";line-height:" + fs.lineHeight + ";letter-spacing:" + fs.letterSpacing;
     ttl.style.cssText = "left:" + T.l + "px;top:" + T.t + "px;" + tf; ttl2.style.cssText = tf;
     /* 시작: 이미지 왼쪽 아래, 여백(--gut) 안쪽. 폭은 화면 62%, 높이는 화면 58%를 넘지 않게 */
     var gut = parseFloat(getComputedStyle(c3).paddingLeft) || 0;
-    s0 = Math.min(innerWidth * 0.62 / T.w, innerHeight * 0.58 / T.h);
+    s0 = Math.min(document.documentElement.clientWidth * 0.62 / T.w, innerHeight * 0.58 / T.h);
     tx0 = gut - T.l; ty0 = innerHeight - gut * 0.9 - T.h * s0 - T.t;
     frame();
   };
