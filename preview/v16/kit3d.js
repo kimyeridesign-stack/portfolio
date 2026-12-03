@@ -204,7 +204,7 @@ function init() {
 
   let SW = 1, SH = 1, mobile = false;
   function fit() {
-    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.3 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.45 : 0.9);
+    const lt = pageLum() > 0.5; ground.material.opacity = lt ? 0.42 : 0.75; aoMs.forEach(m => m.opacity = lt ? 0.7 : 0.9); fill.intensity = lt ? 0.75 : 0.22; /* 미색 바탕(#e7e7e4)에서 흰 상자 앞면이 바탕에 묻히지 않게 보조광을 올린다 */
     SW = stage.clientWidth; SH = stage.clientHeight; mobile = SW < 700;
     renderer.setSize(SW, SH, false); cam.aspect = SW / SH; cam.fov = mobile ? 2 * Math.atan(Math.tan(11.4 * Math.PI / 180) / cam.aspect) * 180 / Math.PI : 2 * Math.atan(Math.max(Math.tan(13 * Math.PI / 180), 0.4 / cam.aspect)) * 180 / Math.PI;   /* 데스크톱: 무대가 좁아도(12/03 상세 좌우 단, 오른쪽 단 폭) 가로 화각을 넓은 무대 때만큼 지켜, 서랍이 다 열려도 양끝이 안 잘린다 */   /* 모바일은 가로 화각 고정(검수 1차 E: 패널이 짧아져도 박스는 패널 폭의 85% 안팎) */ cam.updateProjectionMatrix();
   }
