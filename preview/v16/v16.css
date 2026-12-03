@@ -1289,3 +1289,20 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 
 /* 예리 12/03 "대문자로 전체 한 건 없도록": CSS로 대문자 바꾸던 곳 모두 해제(글 자체는 titlecase.js가 첫 글자만 대문자로) */
 *, *::before, *::after { text-transform: none !important; }
+
+/* (12/03 예리 A안) 끝인사 = 미색 닫는 화면. 맨 끝 한 화면을 채우고, 이메일은 두 줄로 폭에 맞춰 크게 + 줄마다 글자 따라가는 민트.
+   도크 CONTACT는 이 화면에서 검정으로 꺼져 이메일 민트와 겹치지 않게 */
+.bye { min-height: 100vh; min-height: 100svh; padding: clamp(48px, 7vh, 96px) var(--gut) calc(60px + clamp(28px, 4vh, 48px)); justify-content: space-between; }
+.bye__row { margin-top: 0; border-bottom: var(--rule-b); padding-bottom: clamp(18px, 2.4vh, 28px); }
+.bye .say { font-size: var(--fs-h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
+.bye .say i { display: block; font-style: normal; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; line-height: 1.15; margin-top: .12em; color: var(--ink); }
+.bye__row .bye__tel { font-size: var(--fs-h3); }
+.bye .bye__mail { margin-top: auto; align-self: stretch; background: none; padding: 0; border: 0; font-size: var(--mfs, calc((100vw - var(--gut) * 2) * 0.13)); font-weight: 500; line-height: .98; letter-spacing: -0.045em; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: .06em; }
+.bye .bye__mail b { font-weight: 500; background: var(--accent); padding: .02em .04em 0; margin-left: -.04em; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), clip-path .8s var(--ease-io); clip-path: inset(-.1em 0 -.2em 0); }
+.bye .bye__mail:hover b { background: var(--ink); color: var(--accent); }
+.bye .bye__mail.rv { opacity: 1; transform: none; }
+.bye .bye__mail.rv:not(.in) b { clip-path: inset(-.1em 100% -.2em 0); }
+.bye .bye__mail b + b { transition-delay: 0s, 0s, .12s; }
+.dock__cta.here, .dock__cta.here:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 760px) { .bye { min-height: 0; padding-top: var(--sp-xl); padding-bottom: calc(56px + 28px); } .bye .bye__mail { margin-top: clamp(96px, 18vh, 160px); } }
+@media (prefers-reduced-motion: reduce) { .bye .bye__mail b { clip-path: none !important; transition: none; } }
