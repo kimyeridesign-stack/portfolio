@@ -1323,3 +1323,7 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .hi--k .hi__k { height: auto; align-items: baseline; font-size: calc(var(--serk) * 1em); line-height: .8; padding: .04em 0; } /* 줄 간격은 그대로: Inter 줄(.hi__t)과 같은 행간 */
 .hi--k .hi__k span { transform: none; }
 
+/* (12/03 예리 "좀 더 작아져도", "아래 패딩 더") 이메일 PC 60%, 이메일과 도크 사이 여백 넓힘 */
+.bye .bye__mail { --mail-fill: .6; }
+.bye { padding-bottom: calc(60px + clamp(72px, 11vh, 140px)); }
+@media (max-width: 760px) { .bye .bye__mail { --mail-fill: 1; } .bye { padding-bottom: calc(56px + 56px); } }
