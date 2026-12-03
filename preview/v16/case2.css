@@ -548,3 +548,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc .nx__t > span { display: table; margin-top: .08em; }
 .nx--side .nx__t { margin-top: 12px; }
 .nxc .nx__t > span { padding: 0 .04em; background: linear-gradient(transparent 12%, var(--accent) 12%, var(--accent) 90%, transparent 90%); -webkit-text-stroke: .12em var(--accent); }   /* 큰 글자는 외곽을 얇게: 띠가 글자 높이를 채우고 외곽은 꼬리·솟은 획에만 */
+/* 예리 12/03 "행간 조정" → 큰 제목 줄 간격을 벌려 J 같은 내림 획이 다음 줄 대문자에 닿지 않게(첫 화면 연출 중에도 같은 값) */
+.c3-side .c2-title { line-height: 1.04; }
+/* 예리 12/03 "아래쪽에도 ____ 필요" → 상세 틀 아래도 윗선과 같은 여백(--ft) + 1px 가로선으로 닫는다. 사진이 창 모서리(둥근 창 귀퉁이)까지 닿지 않게 */
+[data-cv2]::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: var(--ft, 16px); z-index: 41; pointer-events: none;
+  background: linear-gradient(var(--ink), var(--ink)) 16px 0 / calc(100% - 32px) 1px no-repeat, var(--bg); }
+@media (max-width: 760px) { [data-cv2]::after { display: none; } }
+.chx-pan { position: fixed; inset: 0; background: var(--bg); }
