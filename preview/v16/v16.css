@@ -1189,3 +1189,30 @@ html.lenis { scroll-behavior: auto !important; }
   .cv__lines li { height: calc(56 * var(--u)); font-size: max(12px, calc(21 * var(--u))); }
   .cv__cta { top: calc(547 * var(--u) + 168 * var(--u) + 40 * var(--u)); height: calc(60 * var(--u)); }
 }
+
+/* ── 홈 라인 통일 + 소개 위계·여백 (12/03 예리 "라인 요소가 계속 일관되게", "여백감이 너무 멀어") ──
+   규칙: 표지 틀 세로선이 페이지 끝까지 / 큰 덩어리 아래·위는 굵은 검정 선 / 목록·정보 줄 사이는 점선 */
+:root { --rule-b: 2px solid var(--ink); --rule-d: 1px dashed rgba(17, 17, 17, .45); }
+body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right: 16px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); pointer-events: none; z-index: 40; }
+/* 소개: 위 굵은 선, 왼쪽 굵은 한 문장(강) / 오른쪽 본문·정보표(약), 간격 한 단계로 */
+.about__grid { border-top: var(--rule-b); margin-top: var(--sp-l); padding-top: 28px; }
+.ab1__h { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.38; letter-spacing: -0.025em; word-break: keep-all; text-wrap: balance; max-width: 15em; }
+.ab1__q { margin-top: 18px; max-width: 30em; word-break: keep-all; text-wrap: pretty; }
+.about__bio { word-break: keep-all; text-wrap: pretty; }
+.rows { margin-top: 32px; border-top: var(--rule-d); }
+.rows li { border-bottom: var(--rule-d); min-height: 52px; }
+.rows li:last-child { border-bottom: var(--rule-b); }
+/* 경력: 위아래 굵은 선, 회사 줄 사이 점선, 간격 줄이고 줄바꿈 정리 */
+.cv { padding-top: var(--sp-l); }
+.cv__g { border-top: var(--rule-b); }
+.cv__g:last-child { border-bottom: var(--rule-b); }
+.cv__list .acc:first-child { border-top: var(--rule-d); }
+.cv__list .acc + .acc { border-top: var(--rule-d); }
+.acc__pad { padding-bottom: 24px; }
+.acc__pad p, .acc__pad li { word-break: keep-all; text-wrap: pretty; }
+.acc__pad p { max-width: 30em; }
+@media (max-width: 760px) {
+  .about__body { margin-top: 28px; }
+  .ab1__h { font-size: 22px; }
+  .about__grid { padding-top: 24px; }
+}
