@@ -116,5 +116,6 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{
 addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;o.style.setProperty('--rot',((innerHeight-r.top)*0.28).toFixed(1)+'deg');});},{passive:true});})();
 </script>
 <script src="wkt.js?v=5"></script>
+<script>/* 소개 섞은 시안 미리보기(?ab=a|b|c, 예리 선택 전엔 이 주소에서만 보임) */if(/[?&]ab=[abc]/.test(location.search)){var l=document.createElement("link");l.rel="stylesheet";l.href="abmix.css?v=1";document.head.appendChild(l);var s=document.createElement("script");s.src="abmix.js?v=1";document.body.appendChild(s);}</script>
 </body>
 </html>

@@ -85,19 +85,23 @@
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
-  /* 정보표 = 레시피 카드 한 장(12/03 예리 레퍼: 지면 위에 얹힌 레시피 카드). 레퍼 줄 구성 그대로:
-     맨 위 두 줄 선 사이 칸 머리줄(Client | Type / Period | Contribution, 칸 사이 세로선) → 가운데 소제목(Role) + 줄 그은 품목(역할을 · 로 나눠 한 줄씩)
-     → 왼쪽 라벨 칸 + 세로선 + 글 칸의 표(Summary·Result, 줄마다 선). 종이 --paper, 오른쪽 가장자리 구멍 두 개(민트·회색) */
+  /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
+     레퍼 문법: 굵은 산세리프 제목(클라이언트) → 굵은 검정 띠로 덩어리 구획 → 라벨 왼쪽 굵게 · 값 오른쪽 끝, 줄 사이 가는 실선
+     → 기여도는 영양표 "Calories 30"처럼 굵은 큰 줄 → 역할은 들여쓴 하위 줄 → 요약·결과는 표 아래 각주 글. 종이는 연노랑 한 색(--label, 예리 12/03 선택) */
   var rcpt = function (L, sum, res) {
     var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
-    var ro = g("ROLE");
-    var bar = ["CLIENT", "TYPE", "PERIOD", "CONTRIBUTION"].map(g).filter(Boolean);
+    var cl = g("CLIENT"), ty = g("TYPE"), pe = g("PERIOD"), co = g("CONTRIBUTION"), ro = g("ROLE");
+    var cm = co ? String(co[1]).match(/^(\d+%)\s*\((.*)\)$/) : null;
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
-    var steps = [["SUMMARY", sum], ["RESULT", res]].filter(function (r) { return r[1]; });
+    var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
+    var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
     return '<div class="rc"><div class="rc__p">' +
-      '<div class="rc__bar' + (bar.length % 2 ? " rc__bar--odd" : "") + '">' + bar.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></div>"; }).join("") + "</div>" +
-      (parts.length ? '<h2 class="rc__h">' + esc(ro[0]) + '</h2><ul class="rc__ing">' + parts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
-      '<ul class="rc__prep">' + steps.map(function (r) { return "<li><span>" + r[0] + "</span><p>" + flat(r[1]) + "</p></li>"; }).join("") + "</ul>" +
+      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '">' + keep(cl[1]) + "</p>" : "") +
+      '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
+      '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
+      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), esc(cm ? cm[1] : co[1])) + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
+      (parts.length ? '<ul class="rc__l rc__l--sec">' + row(cap(ro[0]), "") + parts.map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") +
+      '<div class="rc__note">' + [["Summary", sum], ["Result", res]].filter(function (r) { return r[1]; }).map(function (r) { return "<p><b>" + r[0] + "</b> " + flat(r[1]) + "</p>"; }).join("") + "</div>" +
       "</div></div>";
   };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
