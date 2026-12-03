@@ -85,22 +85,19 @@
     return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '" alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
-  /* 정보표 = 영수증 한 장(12/03 예리 A안 → "Summary·Result까지 합해서 레퍼런스와 똑같은 형태로"). 영수증 줄 순서 그대로:
-     상호(클라이언트, 글자에 붙은 민트) → 날짜(기간) → 점선 사이 * * * 한 줄(작업 유형) * * * → 품목 머리줄(Role) + 품목(역할을 · 로 나눠 한 줄씩)
-     → 2px 위 합계 줄(기여도 큰 숫자 + 내역) → 점선 아래 요약·결과. 종이(--paper) 위아래 톱니 */
+  /* 정보표 = 레시피 카드 한 장(12/03 예리 레퍼: 지면 위에 얹힌 레시피 카드). 레퍼 줄 구성 그대로:
+     맨 위 두 줄 선 사이 칸 머리줄(Client | Type / Period | Contribution, 칸 사이 세로선) → 가운데 소제목(Role) + 줄 그은 품목(역할을 · 로 나눠 한 줄씩)
+     → 왼쪽 라벨 칸 + 세로선 + 글 칸의 표(Summary·Result, 줄마다 선). 종이 --paper, 오른쪽 가장자리 구멍 두 개(민트·회색) */
   var rcpt = function (L, sum, res) {
     var g = function (k) { return L.filter(function (r) { return r[0] === k; })[0]; };
-    var cl = g("CLIENT"), pe = g("PERIOD"), co = g("CONTRIBUTION"), ty = g("TYPE"), ro = g("ROLE");
-    var cm = co ? String(co[1]).match(/^(\d+%)\s*\((.*)\)$/) : null;
+    var ro = g("ROLE");
+    var bar = ["CLIENT", "TYPE", "PERIOD", "CONTRIBUTION"].map(g).filter(Boolean);
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
-    var txt = function (k, v) { return v ? '<div class="rc__txt"><h2>' + k + "</h2><p>" + flat(v) + "</p></div>" : ""; };
+    var steps = [["SUMMARY", sum], ["RESULT", res]].filter(function (r) { return r[1]; });
     return '<div class="rc"><div class="rc__p">' +
-      (cl ? '<p class="rc__head' + (String(cl[1]).length > 20 ? " rc__head--long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
-      (pe ? '<p class="rc__date">' + esc(pe[1]) + "</p>" : "") +
-      (ty ? '<p class="rc__star"><i>* * *</i><span>' + flat(ty[1]) + "</span><i>* * *</i></p>" : "") +
-      (parts.length ? '<div class="rc__items"><p class="rc__ih">' + esc(ro[0]) + '</p><ul>' + parts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "") +
-      (co ? '<div class="rc__tot"><span>' + esc(co[0]) + '</span><b><span>' + esc(cm ? cm[1] : co[1]) + "</span></b>" + (cm ? "<small>" + esc(cm[2]) + "</small>" : "") + "</div>" : "") +
-      txt("SUMMARY", sum) + txt("RESULT", res) +
+      '<div class="rc__bar' + (bar.length % 2 ? " rc__bar--odd" : "") + '">' + bar.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><b>" + keep(r[1]) + "</b></div>"; }).join("") + "</div>" +
+      (parts.length ? '<h2 class="rc__h">' + esc(ro[0]) + '</h2><ul class="rc__ing">' + parts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      '<ul class="rc__prep">' + steps.map(function (r) { return "<li><span>" + r[0] + "</span><p>" + flat(r[1]) + "</p></li>"; }).join("") + "</ul>" +
       "</div></div>";
   };
   var side = '<aside class="c3-side"><div class="c3-side__in"><h1 class="c2-title">' + p.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("") + '</h1><p class="c2-kor">' + esc(p.kor) + "</p>" +
