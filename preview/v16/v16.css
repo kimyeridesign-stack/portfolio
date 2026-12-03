@@ -11,6 +11,7 @@
   --t-xs: calc(12 * var(--tu)); --t-s: calc(14 * var(--tu)); --t-m: calc(16 * var(--tu)); --t-l: calc(20 * var(--tu)); --t-xl: calc(24 * var(--tu));   /* 점선은 사이트 전체 이 한 값(12/03 점검) */
   --chip: #d6d6d2;
   --card: #dbdbd7;
+  --paper: #f5f4f0;   /* 상세 정보 영수증 종이 */
   --stage: #d9d9d5;    /* 3D 무대 바탕 */
   --accent: #00F5A1;   /* 민트: 글자색으로 쓰지 않고 글자 뒤 블록·버튼 바탕으로만 */
   --chev: #3a3a3a;
