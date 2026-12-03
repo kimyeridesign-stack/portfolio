@@ -1264,3 +1264,9 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .dock__cta { justify-self: end; padding: 0 22px; border-radius: 0; font: 600 14px/1 var(--disp); letter-spacing: 0.04em; background: var(--accent); color: var(--ink); }
 .dock__cta:hover { background: var(--ink); color: var(--bg); }
 @media (max-width: 760px) { .dock { left: 16px; right: 16px; height: calc(48px + env(safe-area-inset-bottom)); } .dock__logo { padding: 0 4px; } .dock__p a { padding: 0 9px; } .dock__p a::after { left: 9px; right: 9px; } .dock__cta { padding: 0 14px; font-size: 13px; } }
+
+/* ── 소개 큰 글자 빈 공간(12/03 예리 "중간에 끊겨져있는 공간 초록으로 채워"): 줄 양끝은 그대로 맞추되, 남는 폭을 빈칸으로 두지 않고
+   키워드 민트가 다음 큰 글자 앞까지 곧게 이어진다(형광펜처럼). 키워드 글자는 왼쪽에 붙고 윤곽 따라가는 민트도 그대로 ── */
+.hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: flex-start; }
+.hi--k .hi__k { flex: 1 1 auto; justify-content: flex-start; }
+.hi--k .hi__k::before { inset: 0 0 0 -.05em; }
