@@ -32,9 +32,9 @@ function init() {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   scene.environmentIntensity = 0.34; /* 환경광(방 안 소프트박스들) 비중을 올려 면마다 은은한 명암 차 */
   /* 제품 촬영 조명: 왼쪽 위 키(부드러운 그림자) + 오른쪽 낮은 보조 + 뒤에서 모서리를 따는 림 */
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 0.22));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-1.2, 10, 2.2); /* 위에서 내려오는 큰 소프트박스: 그림자가 짧고 아래로 붙는다 */ key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 9; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
+  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x262b33, 0.22));
+  const key = new THREE.DirectionalLight(0xfbfdff, 2.2); key.position.set(-0.35, 10, 0.7); /* 위에서 내려오는 큰 소프트박스: 그림자가 짧고 아래로 붙는다 */ key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
   const fill = new THREE.DirectionalLight(0xeef2ff, 0.22); fill.position.set(7, 2, 5); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xffffff, 1.3); rim.position.set(3, 6, -8); scene.add(rim);
   Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); scene.add(key);
@@ -54,7 +54,7 @@ function init() {
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, v = (f[i] * 2 + f[y * N + (x + 1) % N] + f[y * N + (x + 2) % N]) / 4; const n = 122 + v * 12; const o = i * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = n; im.data[o + 3] = 255; }
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); return t; })();
   /* 재질 3종: 종이(따뜻한 미색, 거칠기 0.85) · 플라스틱(차가운 흰색 0.42) · 금속(0.35) */
-  const white = std({ color: 0xfdfdfd, roughness: 0.86, bumpMap: grain, bumpScale: 0.12, roughnessMap: grain }), inner = std({ color: 0xf2f2f2, roughness: 0.9, bumpMap: grain, bumpScale: 0.1 });
+  const white = std({ color: 0xf6f9fd, /* 12/03 예리 실물 사진: 노란기 없는 차가운 화이트(옆면 그늘도 푸른 연회색) */ roughness: 0.86, bumpMap: grain, bumpScale: 0.12, roughnessMap: grain }), inner = std({ color: 0xedf1f5, roughness: 0.9, bumpMap: grain, bumpScale: 0.1 });
   const plastic = o => new THREE.MeshPhysicalMaterial(Object.assign({ color: 0xf3f5f7, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.5 }, o));
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
@@ -192,10 +192,10 @@ function init() {
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }));
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshPhysicalMaterial({ color: 0xf4f8fb, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.24, envMapIntensity: 1.6, depthWrite: false }) /* 들렸을 때 유리처럼 빛을 받는 아크릴 */);
   const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic.png"), transparent: true, depthWrite: false }));
   lines3.rotation.x = -Math.PI / 2; lines3.position.y = 0.009; plate.add(glass); plate.add(lines3);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.75, color: 0x3a342e }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.75, color: 0x47463f }) /* 미색 바탕을 어둡게 한 색 */);
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   /* 바닥에 닿는 부분의 진한 접지 그림자(AO): 가장자리로 갈수록 흐려지는 판을 슬리브·트레이 밑에 하나씩 */
   /* 접촉 그림자 두 겹(짧고 진한 것 + 옅고 넓은 것), 순검정 말고 바탕을 어둡게 한 따뜻한 회색. 판마다 실제 크기로 번짐을 계산해 계단·타원 모양이 안 생기게 */
@@ -204,10 +204,11 @@ function init() {
     for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const px = Math.abs((x + 0.5) * sx - (w / 2 + m)) - w / 2, pz = Math.abs((y + 0.5) * sz - (d / 2 + m)) - d / 2, o = Math.hypot(Math.max(px, 0), Math.max(pz, 0)), k = Math.max(0, 1 - o / m), a = k * k * (3 - 2 * k), i = (y * cw + x) * 4;
       im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = a * 255; }
     g.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); };
-  const aoMs = [], aoPlane = (parent, w, d, y, op, m = 0.06) => { const t = aoTex(w, d, m), mat = new THREE.MeshBasicMaterial({ color: 0x3a342e, map: t, transparent: true, depthWrite: false, opacity: op }), mm = new THREE.Mesh(new THREE.PlaneGeometry(w + 2 * m, d + 2 * m), mat);
+  const aoMs = [], aoPlane = (parent, w, d, y, op, m = 0.06) => { const t = aoTex(w, d, m), mat = new THREE.MeshBasicMaterial({ color: 0x47463f, map: t, transparent: true, depthWrite: false, opacity: op }), mm = new THREE.Mesh(new THREE.PlaneGeometry(w + 2 * m, d + 2 * m), mat);
     mat.userData.op = op; aoMs.push(mat); mm.rotation.x = -Math.PI / 2; mm.position.y = y; mm.renderOrder = -1; parent.add(mm); return mm; };
-  const ao = (parent, w, d) => { aoPlane(parent, w, d, 0.003, 0.5, 0.07); aoPlane(parent, w, d, 0.002, 0.14, 0.45); };
-  ao(sleeve, SW_, SD); ao(tray, W, D);
+  /* 12/03 예리 그림자 2차: 바닥 접촉선은 아주 얇고 진하게 + 그 위로 넓고 부드러운 한 겹 */
+  const ao = (parent, w, d) => [aoPlane(parent, w, d, 0.0035, 0.78, 0.022), aoPlane(parent, w, d, 0.003, 0.3, 0.12), aoPlane(parent, w, d, 0.002, 0.13, 0.55)];
+  ao(sleeve, SW_, SD); const trayAO = ao(tray, W, D);
   /* 트레이 안: 간지가 벽에 닿는 네 모서리 그늘 + 구성품마다 접촉 그림자 */
   [[0, -ID / 2 + 0.08, IW - 0.16, 0.04], [0, ID / 2 - 0.08, IW - 0.16, 0.04], [-IW / 2 + 0.08, 0, 0.04, ID - 0.16], [IW / 2 - 0.08, 0, 0.04, ID - 0.16]].forEach(([x, z, w, d]) => { const m = aoPlane(tray, w, d, IY + 0.0015, 0.2, 0.06); /* 판 바깥 끝이 벽 안쪽 면에서 끝나게 */ m.position.x = x; m.position.z = z; });
   [[70, 190, 205, 458], [268, 193, 604, 372], [275, 418, 598, 645], [1360, 226, 1480, 588]].forEach(([x0, y0, x1, y1]) => { const w = wpx(x0, x1), d = dpx(y0, y1);
@@ -227,16 +228,20 @@ function init() {
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
   const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   function draw(p) {
-    const e1 = ease(seg(p, 0.05, 0.42)), e2 = ease(seg(p, 0.42, 0.74)), ec = ease(seg(p, 0, 0.78));
-    const S = W * 0.94 * e1;
-    sleeve.position.x = -S * 0.5;
-    tray.position.set(S * 0.5, T * 1.5, 0);
-    plate.position.set(0, H - 0.03, 0);
-    /* 카메라: 처음엔 낮은 3/4, 서랍이 빠지면 물러서고, 판이 들리면 위에서 내려다본다 */
-    const az = ((mobile ? 30 : 30) - 16 * ec) * Math.PI / 180, el = (26 + 26 * e2 + 10 * e1) * Math.PI / 180, dist = (mobile ? 14.2 : 7.5) + e1 * (mobile ? 12.8 : 6.3) /* 12/03 예리: 닫힌 첫 상태는 화면을 크게 채우고, 열리며 물러나 끝 상태는 그대로 */;
-    const ty = 0.35 + e2 * 0.25;
-    cam.position.set(Math.sin(az) * Math.cos(el) * dist * FK, ty + Math.sin(el) * dist * FK, Math.cos(az) * Math.cos(el) * dist * FK);
-    cam.lookAt(0, ty, 0);
+    /* 12/03 예리: ① 서랍이 슬리브에서 끝까지 빠진다 ② 슬리브는 옆으로 비켜 화면 밖으로 ③ 투명판이 트레이에서 떨어져 앞쪽으로 비스듬히 들린다 */
+    const e1 = ease(seg(p, 0.04, 0.36)), e2 = ease(seg(p, 0.34, 0.58)), e3 = ease(seg(p, 0.58, 0.9)), ec = ease(seg(p, 0, 0.6));
+    const S = W * 1.1 * e1; /* 트레이 폭보다 조금 더: 슬리브 끝을 완전히 벗어난다 */
+    sleeve.position.set(-S * 0.5 - e2 * W * 1.6, 0, -e2 * D * 0.6);
+    tray.position.set(S * 0.5, T * 1.5 * (1 - seg(e1, 0.93, 1)), 0); /* 슬리브 바닥판에서 내려와 바닥에 닿는다 */
+    trayAO.forEach((m, i) => m.position.y = 0.0035 - i * 0.0007 - tray.position.y); /* 접촉 그림자는 늘 바닥에 */
+    plate.position.set(0, H - 0.03 + e3 * 1.25, e3 * D * 0.42);
+    plate.rotation.x = e3 * 0.5; /* 뒤쪽 끝이 올라가며 판이 보는 사람 쪽으로 기운다(사진: 앞으로 들어 올린 판) */
+    /* 카메라: 처음엔 낮은 3/4로 크게, 서랍이 빠지면 물러섰다가, 슬리브가 비키면 트레이 쪽으로 옮겨 위에서 내려다본다 */
+    const az = (30 - 30 * ec) * Math.PI / 180, el = (26 + 10 * e1 + 30 * e2 + 4 * e3) * Math.PI / 180;
+    const dist = (mobile ? 14.2 : 7.5) + e1 * (mobile ? 12.8 : 6.3) - e2 * (mobile ? 11 : 4.2) + e3 * (mobile ? 1.2 : 0.9);
+    const tx = e2 * S * 0.5, ty = 0.35 + e2 * 0.25 + e3 * 0.35;
+    cam.position.set(tx + Math.sin(az) * Math.cos(el) * dist * FK, ty + Math.sin(el) * dist * FK, Math.cos(az) * Math.cos(el) * dist * FK);
+    cam.lookAt(tx, ty, 0);
     renderer.render(scene, cam);
   }
 
