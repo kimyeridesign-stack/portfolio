@@ -23,17 +23,29 @@
   document.body.appendChild(lay);
   /* 세로로 긴 표지(KT 다이어리 보드처럼 아래에 글이 박힌 것)는 화면 가득일 때 위쪽을 보여준다 */
   if (img.naturalHeight / img.naturalWidth > .8 || (+img.getAttribute("height")) / (+img.getAttribute("width")) > .8) bimg.style.objectPosition = "50% 0";
-  /* 표지가 밝으면(KT 진로·다이어리) 이미지 안 제목도 검정으로: 제목이 놓이는 왼쪽 아래 밝기를 잰다 */
+  /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
+     사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
+  var PW = .58, FE = .24;
   var tone = function () {
     try {
-      var c = document.createElement("canvas"); c.width = 40; c.height = 24; var x = c.getContext("2d");
-      x.drawImage(bimg, 0, bimg.naturalHeight * .35, bimg.naturalWidth * .5, bimg.naturalHeight * .5, 0, 0, 40, 24);
-      var d = x.getImageData(0, 0, 40, 24).data, L = 0;
-      for (var k = 0; k < d.length; k += 4) L += .2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2];
-      lay.classList.toggle("chx--lt", L / (d.length / 4) / 255 > .62);
+      if (!F || !bimg.naturalWidth) return;
+      var W = bimg.naturalWidth, H = bimg.naturalHeight, bw = F.w * PW, bh = F.h, sx = 0, sy = 0, sw = W, sh = H;
+      if (W / H > bw / bh) { sw = H * bw / bh; sx = (W - sw) / 2; } else { sh = W * bh / bw; sy = bimg.style.objectPosition ? 0 : (H - sh) / 2; }
+      var N = 16, c = document.createElement("canvas"); c.width = 4; c.height = N; var x = c.getContext("2d");
+      x.drawImage(bimg, sx, sy, sw * .03, sh, 0, 0, 4, N);
+      var d = x.getImageData(0, 0, 4, N).data, st = [], L = 0, rows = [];
+      for (var r = 0; r < N; r++) { var a3 = [0, 0, 0]; for (var q = 0; q < 4; q++) { var i = (r * 4 + q) * 4; a3[0] += d[i] / 4; a3[1] += d[i + 1] / 4; a3[2] += d[i + 2] / 4; } rows.push(a3); }
+      /* 가장자리에 걸친 물건(진로 병 같은)이 띠로 번지지 않게: 위아래 7칸 중앙값으로 다듬음 */
+      var med = function (r, ch) { var v = []; for (var k = Math.max(0, r - 3); k <= Math.min(N - 1, r + 3); k++) v.push(rows[k][ch]); v.sort(function (m, n) { return m - n; }); return Math.round(v[v.length >> 1]); };
+      for (var r = 0; r < N; r++) {
+        var R0 = med(r, 0), G0 = med(r, 1), B0 = med(r, 2);
+        st.push("rgb(" + R0 + "," + G0 + "," + B0 + ") " + Math.round(r / (N - 1) * 100) + "%");
+        if (r >= N * .4) L += .2126 * R0 + .7152 * G0 + .0722 * B0;
+      }
+      box.style.backgroundImage = "linear-gradient(180deg," + st.join(",") + ")";
+      lay.classList.toggle("chx--lt", L / Math.ceil(N * .6) / 255 > .62);   /* 제목이 앉는 아래쪽 색이 밝으면 제목 검정 */
     } catch (e) {}
   };
-  if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener("load", tone, { once: true });
   document.documentElement.classList.add("chx-on");
 
   var D = 0, F = null, R = null, T = null, s0 = 1, tx0 = 0, ty0 = 0, rad = 0;
@@ -60,8 +72,9 @@
     ttl.style.cssText = "left:" + T.l + "px;top:" + T.t + "px;" + tf; ttl2.style.cssText = tf;
     /* 시작: 이미지 왼쪽 아래, 여백(--gut) 안쪽. 폭은 화면 62%, 높이는 화면 58%를 넘지 않게 */
     var gut = parseFloat(getComputedStyle(c3).paddingLeft) || 0;
-    s0 = Math.min(document.documentElement.clientWidth * 0.62 / T.w, innerHeight * 0.58 / T.h);
+    s0 = Math.min((F.w * (1 - PW) + F.w * PW * FE * .35 - gut * 1.6) / T.w, innerHeight * 0.58 / T.h);   /* 제목은 색 면 안쪽 폭에 */
     tx0 = gut - T.l; ty0 = innerHeight - ft - gut * 0.8 - T.h * s0 - T.t;
+    if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener("load", tone, { once: true });
     frame();
   };
 
@@ -73,6 +86,7 @@
     if (p >= 1) {
       document.documentElement.classList.remove("chx-mid"); c3.style.transform = "none";
       side.forEach(function (e) { e.style.opacity = ""; e.style.transform = ""; });
+      bimg.style.left = "0"; bimg.style.width = "100%"; bimg.style.webkitMaskImage = bimg.style.maskImage = "none";
       return;
     }
     document.documentElement.classList.add("chx-mid");
@@ -82,6 +96,9 @@
     box.style.left = bl + "px"; box.style.top = bt + "px";
     box.style.width = lerp(F.w, R.w, e) + "px"; box.style.height = lerp(F.h, R.h, e) + "px";
     box.style.borderRadius = lerp(0, rad, e) + "px";
+    var pl = lerp(1 - PW, 0, e), fe = lerp(FE, 0, e) * 100;
+    bimg.style.left = pl * 100 + "%"; bimg.style.width = (1 - pl) * 100 + "%";
+    bimg.style.webkitMaskImage = bimg.style.maskImage = fe > .3 ? "linear-gradient(90deg, transparent 0, #000 " + fe + "%)" : "none";
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
     var f = ease(seg(p, .1, 1)), s = lerp(s0, 1, f);
     ttl.style.transform = ttl2.style.transform = "translate3d(" + lerp(tx0, 0, f) + "px," + lerp(ty0, 0, f) + "px,0) scale(" + s + ")";

@@ -122,19 +122,21 @@ window.PROJECTS = [
   },
   {
     slug: "kt-jinro",
-    title: "KT × JINRO\nCollaboration\nGoods",
-    kor: "KT × 진로 콜라보 굿즈 KIT",
-    row: { title: "KT × JINRO Collaboration Goods", cat: "패키지 · 인쇄", client: "KT × 진로", period: "2020 – 2022" },
+    title: "KT GiGA Genie\nBrand\nCollaboration",
+    kor: "KT 기가지니 브랜드 콜라보 프로젝트",
+    row: { title: "KT GiGA Genie Brand Collaboration", cat: "패키지 · 인쇄", client: "KT", period: "2020 – 2022" },
     info: [
       ["CLIENT", "KT"],
       ["PERIOD", "2020.02 – 2022.11"],
       ["CONTRIBUTION", "100%"]
     ],
-    summary: "기가지니와 진로가 시즌마다 선보인 콜라보 프로모션을, 에코백·소주병\n라벨·폰케이스 등 굿즈까지 하나의 콘셉트로 이어 디자인했습니다.",
+    summary: "기가지니가 진로·꾸까·키티버니포니와 시즌마다 선보인 콜라보 프로모션을,\n에코백·소주병 라벨·폰케이스 등 굿즈까지 하나의 콘셉트로 이어 디자인했습니다.",
     sections: [
       { blocks: [{ img: "kt-jinro/hero", w: 1800, h: 1367 }] },
       { h: "COLLABORATION 1", desc: "KT의 AI 스피커 ‘기가지니’와 진로 두꺼비 캐릭터의 콜라보레이션 여름 프로모션 패키지를 기획하고 디자인했습니다. 에코백, 소주병 라벨, 폰케이스, 볼펜 등 다양한 굿즈\n아이템을 하나의 통일된 콘셉트로 묶었습니다.", blocks: [{ img: "kt-jinro/collab1", w: 1800, h: 900 }] },
-      { h: "COLLABORATION 2", desc: "진로 캐릭터를 활용한 추석 선물세트를 기획하고 디자인했습니다. 전통적인 추석 선물의 품격을 유지하면서도 진로 캐릭터를 통해 친근한 감성을 담아냈습니다.", blocks: [{ img: "kt-jinro/collab2", w: 1800, h: 813 }] }
+      { h: "COLLABORATION 2", desc: "진로 캐릭터를 활용한 추석 선물세트를 기획하고 디자인했습니다. 전통적인 추석 선물의 품격을 유지하면서도 진로 캐릭터를 통해 친근한 감성을 담아냈습니다.", blocks: [{ img: "kt-jinro/collab2", w: 1800, h: 813 }] },
+      { h: "COLLABORATION 3", desc: "기가지니는 계절마다 콜라보레이션을 진행합니다. 봄에는 꽃을 담았습니다.", blocks: [] },
+      { h: "COLLABORATION 4", desc: "기가지니 X 키티버니포니 크리스마스 패키지", blocks: [] }
     ]
   },
   {

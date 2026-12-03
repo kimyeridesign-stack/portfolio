@@ -95,11 +95,11 @@
     var parts = ro ? String(ro[1]).replace(/\s*\n\s*/g, " ").split(/\s*·\s*/).filter(Boolean) : [];
     var row = function (k, v, c) { return '<li' + (c ? ' class="' + c + '"' : "") + "><span>" + k + "</span><b>" + v + "</b></li>"; };
     var cap = function (k) { return esc(k.charAt(0) + k.slice(1).toLowerCase()); };
-    return '<div class="rc"><div class="rc__p">' +
-      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '">' + keep(cl[1]) + "</p>" : "") +
+    return '<div class="rc rc--n rc--a"><div class="rc__p">' +
+      (cl ? '<p class="rc__t' + (String(cl[1]).length > 14 ? " is-long" : "") + '"><span>' + keep(cl[1]) + "</span></p>" : "") +
       '<p class="rc__sub">' + esc(p.row && p.row.cat || "") + "</p>" +
       '<ul class="rc__l">' + (pe ? row(cap(pe[0]), esc(pe[1])) : "") + (ty ? row(cap(ty[0]), keep(ty[1])) : "") + "</ul>" +
-      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), esc(cm ? cm[1] : co[1])) + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
+      (co ? '<ul class="rc__l rc__l--big">' + row(cap(co[0]), "<i>" + esc(cm ? cm[1] : co[1]) + "</i>") + "</ul>" + (cm ? '<ul class="rc__l">' + cm[2].split("+").map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") : "") +
       (parts.length ? '<ul class="rc__l rc__l--sec">' + row(cap(ro[0]), "") + parts.map(function (t) { return row(esc(t), "", "is-in"); }).join("") + "</ul>" : "") +
       '<div class="rc__note">' + [["Summary", sum], ["Result", res]].filter(function (r) { return r[1]; }).map(function (r) { return "<p><b>" + r[0] + "</b> " + flat(r[1]) + "</p>"; }).join("") + "</div>" +
       "</div></div>";
@@ -182,9 +182,9 @@
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
-    var CLG = [["ph1-1-hi", 2, 4, 11, 0, 3, 30], ["ph1-2", 40, -6, 12, 36, -3, 24], ["ph1-4-hi", 5, 30, 17, 66, 10, 30], ["ph2-1", 70, 4, 12, 4, 62, 28],
-      ["ph1-3", 24, 70, 14, 36, 66, 30], ["ph2-3-hi", 88, 16, 12, 74, 82, 22], ["ph3-3", 53, 72, 13, 34, 22, 20], ["ph3-1", 78, 54, 14, 70, 58, 26]];
-    /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 판 한가운데 두고 사진이 둘레에 흩어짐. 제목은 사진 위에 얹힘 */
+    var CLG = [["ph1-4-hi", 2, 6, 33, 0, 0, 52], ["ph3-1", 66, 56, 26, 50, 58, 50], ["ph1-1-hi", 36, 0, 14, 60, 4, 26], ["ph1-2", 58, 6, 8, 80, 26, 14],
+      ["ph2-1", 80, 10, 15, 0, 58, 30], ["ph2-3-hi", 8, 70, 9, 60, 28, 13], ["ph1-3", 30, 68, 13, 14, 83, 20], ["ph3-3", 52, 74, 9, 36, 84, 12]];
+    /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 가운데 두고 사진이 둘레에 흩어짐(아주 큰 것 둘 + 작은 것들). 제목은 사진 위에 얹힘 */
     var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c) { return media(i(CF(c[0]), 434, 543)).replace('style="', 'style="--x:' + c[1] + ";--y:" + c[2] + ";--w:" + c[3] + ";--mx:" + c[4] + ";--my:" + c[5] + ";--mw:" + c[6] + ";"); }).join("") + "</div>";
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
@@ -205,6 +205,10 @@
     var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
+    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 같은 2장·3장 행 문법 */
+    var c3 = secBy("COLLABORATION 3"), c4 = secBy("COLLABORATION 4");
+    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
+    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + frows([[FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16).replace('class="c2-row cf-row"', 'class="c2-row cf-row cf-row--3"'));
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };

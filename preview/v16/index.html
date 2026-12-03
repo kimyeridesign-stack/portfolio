@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
-<link rel="stylesheet" href="v16.css?v=142">
+<link rel="stylesheet" href="v16.css?v=146">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="wkt.css?v=12"><!-- 홈 WORK 타이포 판 -->
-<link rel="stylesheet" href="about.css?v=1"><!-- 소개 아래 정보 구조(12/03 예리 A안) -->
+<link rel="stylesheet" href="wkt.css?v=13"><!-- 홈 WORK 타이포 판 -->
+<link rel="stylesheet" href="about.css?v=2"><!-- 소개 아래 정보 구조(12/03 예리 A안) -->
 <title>Kim Yeri — Design Portfolio</title>
 </head>
 <body class="has-cover">
@@ -24,10 +24,10 @@
     <div class="cv__stage">
       <div class="cv__blk cv__blk--a" aria-hidden="true"></div>
       <div class="cv__blk cv__blk--b" aria-hidden="true"></div>
-      <h1 class="cv__w cv__w--1" aria-label="Design Portfolio">Design Portfo-</h1>
-      <p class="cv__w cv__w--2" aria-hidden="true">lio</p>
-      <div class="cv__path" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="cv__m" aria-hidden="true"><span>Design</span><span>Portfo-</span><span>lio</span><b class="cv__mp"><i></i><i></i><i></i></b></p>
+      <h1 class="cv__w cv__w--1" aria-label="Design Portfolio">Design</h1>
+      <p class="cv__w cv__w--2" aria-hidden="true">Portfolio</p>
+      <div class="cv__rule cv__rule--1" aria-hidden="true"></div>
+      <div class="cv__rule cv__rule--2" aria-hidden="true"></div>
       <p class="cv__name"><span>Kim Yeri</span><span>Digital &amp; Brand Designer</span></p>
       <div class="cv__contact"><a href="mailto:kimyeri.design@gmail.com">Kimyeri.design@gmail.com</a><a href="tel:01042242261">010 4224 2261</a></div>
       <div class="cv__lead"><strong>브랜드의 톤을<br>일관되게 이어갑니다.</strong><p>9년차 디지털·브랜드 디자이너.<br>글로벌 브랜드 캠페인부터 패키지,<br>SNS 콘텐츠, 영상 제작까지<br>다양한 작업을 해왔습니다.</p></div>
@@ -58,12 +58,11 @@
 </main>
 <nav class="dock" aria-label="메뉴">
   <a class="dock__p dock__logo" href="#top">Kim Yeri</a>
-  <div class="dock__p"><a href="#work">Work</a><a href="#about">About</a></div>
-  <a class="dock__cta" href="#contact">CONTACT</a>
+  <div class="dock__p"><a href="#top" data-sec=".cover">Home</a><a href="#work">Work</a><a href="#about">About</a></div>
 </nav>
-<script src="../../assets/js/data.js?v=5"></script>
-<script src="titlecase.js?v=3"></script>
-<script src="v16.js?v=90"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="titlecase.js?v=4"></script>
+<script src="v16.js?v=92"></script>
 <script>
 /* 소개 큰 글자: 첫 줄이 양옆 여백 안쪽 폭을 꽉 채우게 글자 크기를 맞춘다 */
 (function(){var h=document.querySelector('.hi'),l=h&&h.querySelector('[data-fit]');if(!l)return;
@@ -75,7 +74,7 @@ fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(f
 (function(){var c=document.querySelector('.cover.cv'),w=document.querySelector('.cvpin'),f=c&&c.querySelector('.cv__fill'),bb=c&&c.querySelector('.cv__blk--b');if(!c)return;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search),M=matchMedia('(max-width: 760px)');
 if(RM){c.classList.add('is-in','is-set');return;}
-requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},2600);
+requestAnimationFrame(function(){c.classList.add('is-in')});setTimeout(function(){c.classList.add('is-set')},1400);
 if(!w||!f||!bb)return;w.classList.add('cvpin--on');
 var raf=0;
 /* 민트 면은 테두리 안쪽 전체 크기로 깔려 있고, 처음 블록이 열릴 때처럼 왼쪽에서 오른쪽으로 곧게 닦이며 찬다(네모가 커지는 방식은 어색해서 뺌, 예리 12/03) */
@@ -88,6 +87,6 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{
 (function(){var o=document.querySelector('.hi__s--o');if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search))return;var raf=0;
 addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;o.style.setProperty('--rot',((innerHeight-r.top)*0.28).toFixed(1)+'deg');});},{passive:true});})();
 </script>
-<script src="wkt.js?v=5"></script>
+<script src="wkt.js?v=7"></script>
 </body>
 </html>

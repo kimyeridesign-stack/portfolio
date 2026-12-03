@@ -217,7 +217,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }
 /* 12/03 예리 "한 판에 정리"(콜라주 레퍼): 체레미 Naked with Nature 8장을 종이 한 판 위에 크기 제각각으로 흩어 놓음. 판 끝에 걸친 사진은 잘림, 사진은 각진 모서리, 캡션 없음 */
-.cf-clg { position: relative; aspect-ratio: 1340 / 820; margin-top: max(56px, 7.16cqi); background: var(--paper); border-radius: var(--media-r); overflow: hidden; isolation: isolate; }
+.cf-clg { position: relative; aspect-ratio: 1340 / 1000; margin-top: max(56px, 7.16cqi); isolation: isolate; }   /* 12/03 예리: 따로 판 없이 사이트 바탕 위에 바로, 크기 대비 크게 */
 .cf-clg > .c2-m { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: auto; border-radius: 0; }
 .cf-clg__t.cf-display { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center; font-size: clamp(44px, 8.6cqi, 124px); pointer-events: none; }
 
@@ -270,7 +270,8 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-row + .cf-row { margin-top: 8px; }
   .cf-row > .c2-m { flex: none !important; width: calc(50% - 4px) !important; }
   .cf-row > .c2-m:only-child { width: 100% !important; }
-  .cf-clg { aspect-ratio: 3 / 4; }
+  .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
+  .cf-clg { aspect-ratio: 3 / 5; }
   .cf-clg__t.cf-display { font-size: 13.5vw; }
   .cf-clg > .c2-m { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%) !important; }
   .cf-mas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
@@ -356,25 +357,36 @@ img.c2-fi.c2-ld { opacity: 1; }
 .rc__p > * { margin: 0; }
 .rc__p { outline: 1px solid var(--ink); outline-offset: -10px; }
 .rc__t, .rc__sub, .rc__l, .rc__note { margin-left: 10px !important; margin-right: 10px !important; }
-.rc__t { padding-top: max(20px, 6cqi); font-family: var(--sans); font-weight: 800; font-size: max(26px, 9.6cqi); line-height: 1.12; letter-spacing: -0.03em; word-break: keep-all; }
-.rc__t.is-long { font-size: var(--t-l); line-height: 1.35; letter-spacing: -0.02em; }
+.rc__t { padding-top: max(20px, 6cqi); font-family: var(--sans); font-weight: 700; font-size: var(--t-xl); line-height: 1.12; letter-spacing: -0.03em; word-break: keep-all; }
+.rc__t.is-long { font-size: var(--t-m); line-height: 1.35; letter-spacing: -0.02em; }
 .rc__t .nw { white-space: nowrap; }
-.rc__sub { padding: 6px 0 12px; border-bottom: 6px solid var(--ink); font-size: var(--t-xs); font-weight: 600; }
+.rc__sub { padding: 6px 0 12px; border-bottom: var(--rule-b); font-size: var(--t-xs); font-weight: 600; }
 .rc__l { list-style: none; padding: 0; }
 .rc__l li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-size: var(--t-s); line-height: 1.45; }
 .rc__l li > span { flex: none; font-weight: 700; }
 .rc__l li > b { font-weight: 400; text-align: right; word-break: keep-all; }
 .rc__l li.is-in > span { flex: 1; padding-left: 1.2em; font-weight: 400; }
 .rc__l .nw { white-space: normal; }
-.rc__l--big { border-top: 6px solid var(--ink); }
-.rc__l--big li { padding: 6px 0 4px; border-bottom: 3px solid var(--ink); }
-.rc__l--big li > span, .rc__l--big li > b { font-weight: 800; font-size: max(22px, 7.4cqi); line-height: 1.1; letter-spacing: -0.02em; }
-.rc__l--sec { border-top: 6px solid var(--ink); }
-.rc__l--sec li:last-child { border-bottom: 3px solid var(--ink); }
+.rc__l--big { border-top: var(--rule-b); }
+.rc__l--big li { padding: 8px 0 6px; }
+.rc__l--big li > span, .rc__l--big li > b { font-weight: 700; font-size: var(--t-l); line-height: 1.2; letter-spacing: -0.01em; }
+.rc__l--sec { border-top: var(--rule-b); }
+.rc__l--sec li:last-child { border-bottom: 0; }
 .rc__note { padding: 14px 0 max(22px, 6.5cqi); }
 .rc__note p { font-size: var(--t-xs); line-height: 1.7; word-break: keep-all; text-wrap: pretty; }
 .rc__note p + p { margin-top: 8px; }
 .rc__note b { font-weight: 700; }
+.rc__note { border-top: var(--rule-b); }
+/* 12/03 예리 "아직 너무 튀어": 면·틀을 뺌(n, 예리 선택), 글자·띠는 사이트 위계(2px 여는 선, 20~24 굵게 700)로 낮춤 */
+.rc--n .rc__p { padding: 0; background: none; outline: 0; }
+.rc--n .rc__t, .rc--n .rc__sub, .rc--n .rc__l, .rc--n .rc__note { margin-left: 0 !important; margin-right: 0 !important; }
+.rc--n .rc__t { padding-top: 0; }
+.rc--n .rc__note { padding-bottom: 0; }
+/* 12/03 예리 "깔끔한데 재미가 빠졌어": 면·틀 없이 깜찍한 한 점만(사이트 공통 민트 곡선 --hug + Instrument Serif). 눈 가는 곳은 한 군데
+   기여도 숫자에만(예리 A안 선택) */
+.rc__l--big i { font-style: normal; }
+.rc--a .rc__l--big li { align-items: center; }
+.rc--a .rc__l--big i { display: inline-block; padding: 0 .06em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: max(56px, 19cqi); line-height: .95; letter-spacing: -0.02em; filter: var(--hug, none); }
 @media (max-width: 760px) { .rc { margin: 28px 0 40px; } }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
@@ -634,3 +646,4 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .bg-col__s { flex: 0 0 100%; } .bg-col__s ul { flex-direction: row; } .bg-col__s .bg-sw { flex: 1 1 25%; min-width: 0; aspect-ratio: auto; min-height: 120px; padding: 10px 8px; font-size: 11px; overflow-wrap: anywhere; }
   .bg-t--pat .bg-patim { margin-top: 14%; }
 }
+.chx-img img { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
