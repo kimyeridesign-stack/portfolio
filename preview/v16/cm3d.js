@@ -21,7 +21,7 @@ function init() {
   if (!renderer.getContext()) return;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.14;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x000000, 0);
   const cv = renderer.domElement; cv.setAttribute("aria-label", "체레미마카 리얼 0.035 패키지 3D. 끌어서 돌려보고, 누르면 열고 닫을 수 있음"); cv.setAttribute("role", "img");
@@ -30,12 +30,12 @@ function init() {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   scene.environmentIntensity = 0.36;
-  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x262b33, 0.24));
-  const key = new THREE.DirectionalLight(0xfbfdff, 2.1); key.position.set(-3, 9, 6); key.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xfaf8f4, 0x2e2c28, 0.26));
+  const key = new THREE.DirectionalLight(0xfffcf6, 1.75); key.position.set(-3, 9, 6); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.008;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 30 }); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xeef2ff, 0.5); fill.position.set(7, 2, 6); scene.add(fill);
-  const back = new THREE.DirectionalLight(0xf4f7ff, 0.55); back.position.set(-5, 3, -7); scene.add(back); /* 뒷면을 돌려 봤을 때 너무 어둡지 않게 */
+  const fill = new THREE.DirectionalLight(0xf7f5f1, 0.55); fill.position.set(7, 2, 6); scene.add(fill);
+  const back = new THREE.DirectionalLight(0xf7f5f1, 0.55); back.position.set(-5, 3, -7); scene.add(back); /* 뒷면을 돌려 봤을 때 너무 어둡지 않게 */
   const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(3, 6, -8); scene.add(rim);
 
   const loader = new THREE.TextureLoader();
@@ -46,7 +46,7 @@ function init() {
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, v = (f[i] * 2 + f[y * N + (x + 1) % N] + f[y * N + (x + 2) % N]) / 4, n = 122 + v * 12, o = i * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = n; im.data[o + 3] = 255; }
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 8); return t; })();
   const paper = o => new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, roughness: 0.84, metalness: 0, bumpMap: grain, bumpScale: 0.1, roughnessMap: grain }, o));
-  const plain = paper({ color: 0xf6f8fb }), inside = paper({ color: 0xeef1f4 }), edge = paper({ color: 0xe9ecef });
+  const plain = paper({ color: 0xf1f0ec }), inside = paper({ color: 0xeae9e4 }), edge = paper({ color: 0xe5e3de }) /* 살짝 미색 판지(예리 12/03) */;
 
   /* 치수(장면 단위, 가로 2 = 11.5cm). 판지 두께 T */
   const W = 2, H = W * 0.527, D = W * 0.2, T = 0.008;
@@ -68,7 +68,7 @@ function init() {
     const uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < ps.count; i++) uv.setXY(i, (ps.getX(i) - x0) / (x1 - x0), ps.getY(i) / H);
     const wc = document.createElement("canvas"); wc.width = 2048; wc.height = Math.round(2048 * H / (x1 - x0));
     const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const paint = () => { const c = wc.getContext("2d"); c.fillStyle = "#f6f8fb"; c.fillRect(0, 0, wc.width, wc.height);
+    const paint = () => { const c = wc.getContext("2d"); c.fillStyle = "#f1f0ec"; c.fillRect(0, 0, wc.width, wc.height);
       if (!WHITE) { c.fillStyle = "#3d4046"; c.font = "500 30px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
         c.fillText("패키지의 재활용률을 높이기 위해 비닐코팅을 하지 않았습니다.", wc.width * 0.5, wc.height * 0.62); } /* 사진 25: 앞벽 가운데 아래쪽 */
       wt.needsUpdate = true; dirty = true; };
@@ -88,7 +88,7 @@ function init() {
   /* 뚜껑 = 윗면 + 앞판 + 곡선 날개 한 장. 뒤쪽 윗모서리가 경첩이라 위로 들려 뒤로 넘어간다(사진 19·25: 윗면 안쪽 저장방법, 앞판 안쪽 사용방법) */
   const lid = new THREE.Group(); lid.position.set(0, H, -D / 2); box.add(lid);
   slab(lid, W, T, D, 0, -T / 2, D / 2, six({ py: paper({ map: tex("top.webp") }), ny: inside }));
-  slab(lid, W, H, T, 0, -H / 2, D - T / 2, six({ pz: paper({ map: tex("front.webp") }), nz: paper({ map: tex("lid-inner.webp", Math.PI) }) }));
+  slab(lid, W, H, T, 0, -H / 2, D - T / 2, six({ pz: paper({ map: tex("front.webp") }), nz: paper({ map: tex("lid-inner.webp", Math.PI), color: 0xe6e5e1 }) /* 위를 보는 면이라 빛을 많이 받아 글자가 날아가지 않게 살짝 낮춤 */ }));
   /* 곡선 날개: 앞판 아래 끝에 경첩, 닫히면 바닥 밑으로 접힘. 겉 인쇄(제조번호·바코드)는 바닥 사진에서 그대로 */
   const flap = new THREE.Group(); flap.position.set(0, -H, D - T / 2); lid.add(flap);
   { const prof = u => { const a = Math.min(u, 1 - u); /* 옆 끝에서 가운데로: 0.24D → 1.0D (바닥 사진의 곡선을 잰 값) */
@@ -99,7 +99,7 @@ function init() {
     const g = new THREE.ShapeGeometry(s, 1); const p = g.attributes.position, uv = g.attributes.uv;
     /* 바닥 사진: 위 = 앞 모서리, 왼쪽 = 상자 오른쪽 */
     for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 - p.getX(i) / W, 1 - p.getY(i) / D); /* 밑에서 봤을 때 글자가 바로 읽히게(검수: 밑면 카메라) */
-    const out = paper({ map: tex("bottom.webp"), side: THREE.FrontSide }), inn = paper({ color: 0xeef1f4, side: THREE.BackSide });
+    const out = paper({ map: tex("bottom.webp"), side: THREE.FrontSide }), inn = paper({ color: 0xeae9e4, side: THREE.BackSide });
     const a = new THREE.Mesh(g, out), b = new THREE.Mesh(g, inn); a.castShadow = b.castShadow = true; a.receiveShadow = b.receiveShadow = true;
     /* 날개 판은 앞판에서 이어져 나온다: 펼침 상태(각 0)에서 앞판과 같은 면, 아래로 */
     /* ShapeGeometry는 xy평면·앞(+z)을 향함 → z축 반 바퀴로 깊이(+y)가 아래(-y)로, 겉면은 그대로 앞을 향한다 */
@@ -107,7 +107,7 @@ function init() {
     /* 가운데 반원 탭(사진 19·37): 닫히면 뒷면 쪽으로 90도 꺾여 올라가 스티커로 붙는다 */
     const tr = W * 0.085, ts = new THREE.Shape(); ts.moveTo(-tr, 0); ts.absarc(0, 0, tr, Math.PI, 0, true); ts.lineTo(-tr, 0);
     const tg = new THREE.ShapeGeometry(ts, 24); const tab = new THREE.Group(); tab.position.y = FD;
-    const t1 = new THREE.Mesh(tg, paper({ color: 0xf4f6f9 })), t2 = new THREE.Mesh(tg, paper({ color: 0xeef1f4, side: THREE.BackSide })); t1.castShadow = true; tab.add(t1, t2); fl.add(tab);
+    const t1 = new THREE.Mesh(tg, paper({ color: 0xf1f0ec })), t2 = new THREE.Mesh(tg, paper({ color: 0xeae9e4, side: THREE.BackSide })); t1.castShadow = true; tab.add(t1, t2); fl.add(tab);
     flap.add(fl); flap.userData.tab = tab; }
 
   /* 바닥: 부드러운 그림자 + 접촉 그림자 */
