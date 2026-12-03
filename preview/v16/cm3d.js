@@ -1,5 +1,5 @@
 // 체레미마카 리얼 0.035 콘돔 패키지 3D(v16 상세, PRODUCT PACKAGE 섹션 머리). 12/03 2차: 모든 면 + 여는 구조.
-// 면: 정면은 원본 패키지 파일, 나머지(뒷면·양옆·윗면·바닥·앞판 안쪽 사용방법·포일)는 실물 사진(네이버 블로그 yongju320/223403357906 원본 2400px)을 원근 보정해 씀.
+// 면: 모든 면을 실물 문구 그대로 다시 조판(Pretendard, 벡터 선, 바코드·데이터매트릭스 재생성). 사진은 글자를 읽는 데만 씀. 손 그림·인증 마크는 사진 선을 따서 깨끗하게 다시 그림.
 // 실물 구조(사진 확인): 뒷면·양옆·바닥은 고정. 윗면+앞판이 한 장으로 뒤쪽 윗모서리를 축으로 들려 뒤로 넘어가고(앞판 안쪽에 사용목적·사용방법 인쇄),
 //   앞판 아래 끝에 이어진 곡선 날개(바코드 인쇄, 가운데 반원 탭)가 바닥으로 접혀 들어가 뒷면 쪽에 스티커로 봉인된다.
 //   속에는 위가 곡선으로 파인 안쪽 앞벽이 있고, 반으로 접힌 2장 연결 포일이 세로로 서 있다.
@@ -81,7 +81,7 @@ function init() {
     const g = new THREE.Group(), m1 = new THREE.Mesh(fg, foilM), m2 = new THREE.Mesh(fg, foilM);
     m2.position.z = -0.004; m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
     /* 앞(왼쪽)에서 뒤(오른쪽)로 비스듬히 엇갈려 꽂힘 */
-    const x = -W / 2 + T + FS / 2 + 0.03 + k * (W - 2 * T - FS - 0.06) / 4, z = D / 2 - T * 4 - 0.02 - k * (D - T * 9 - 0.04) / 4;
+    const x = -W / 2 + T + FS / 2 + 0.03 + k * (W - 2 * T - FS - 0.06) / 4, z = D / 2 - T * 5 - 0.03 - k * (D - T * 12 - 0.05) / 4;
     g.position.set(x, T * 1.5, z); box.add(g); foils.push({ g, k, x, z });
   }
   /* 앞판(뚜껑): 앞쪽 윗모서리에 경첩. 겉은 원본 정면, 안쪽은 사용목적·사용방법 */
@@ -143,9 +143,9 @@ function init() {
     const fo = ease(seg(open, 0, 0.32)), lo = ease(seg(open, 0.25, 0.78)), po = ease(seg(open, 0.62, 1));
     flap.rotation.x = (1 - fo) * Math.PI / 2 + fo * 0.62; /* 다 열려도 날개는 접힘 자국대로 안쪽으로 굽어 있음(사진 19) */
     flap.userData.tab.rotation.x = -(1 - ease(seg(open, 0, 0.14))) * Math.PI / 2 - ease(seg(open, 0, 0.14)) * 0.5; /* 탭이 먼저 떨어지고 날개가 펴진다 */      /* 닫힘: 바닥 밑으로 90도 접힘(겉면이 아래를 향함) */
-    lid.rotation.x = -lo * THREE.MathUtils.degToRad(200); /* 수직을 지나 20도 뒤로 기대 누움(사진 19·25): 앞판 안쪽 사용방법이 위·앞을 본다 */
+    lid.rotation.x = -lo * THREE.MathUtils.degToRad(210); /* 수직을 지나 30도 뒤로 기대 누움(사진 19·25): 앞판 안쪽 사용방법이 위·앞을 본다 */
     /* 사진 25: 묶음들이 살짝 들려 윗부분이 왼쪽으로 기운 부채꼴 */
-    foils.forEach(f => { const up = 0.36 - f.k * 0.05; f.g.position.y = T * 1.5 + po * H * up; f.g.position.x = f.x + po * (0.16 - 0.01 * f.k); f.g.rotation.z = po * (0.3 + f.k * 0.05); f.g.rotation.x = -po * (0.06 + 0.03 * f.k); });
+    foils.forEach(f => { const up = 0.36 - f.k * 0.05; f.g.position.y = T * 1.5 + po * H * up; f.g.position.x = f.x + po * (0.16 - 0.01 * f.k); f.g.rotation.z = po * (0.3 + f.k * 0.05); f.g.rotation.x = po * (0.04 + 0.03 * f.k); /* 위가 뒤로 기댐(앞벽을 뚫지 않게) */ });
     const el = THREE.MathUtils.degToRad(9 + 17 * lo), dd = dist * (1 + 0.3 * lo);
     const ty = H * (0.42 + 0.46 * lo);
     cam.position.set(0, ty + Math.sin(el) * dd, Math.cos(el) * dd); cam.lookAt(0, ty, 0);
