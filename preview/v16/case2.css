@@ -2,7 +2,7 @@
    예리(12/02) "홈에 있는 디자인 규칙들은 디테일 페이지에도": 숫자는 전부 홈 토큰만 쓴다(새 값 없음).
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
-[data-cv2] { display: block; --media-r: 0; --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+[data-cv2] { display: block; --media-r: var(--r); --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -304,8 +304,8 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-wc { grid-template-columns: 1fr; row-gap: 32px; }
 }
 
-/* 이미지 모서리(12/03 예리 "전체적으로 다 굴려줘, 피그마랑 달라"): 피그마 오른쪽 단 1340에서 20px → 단 폭 비례(1.5cqi), 10~20px */
-[data-cv2] { --media-r: clamp(10px, 1.5cqi, 20px); }
+/* 이미지 모서리: 12/03 오후 예리 "둥근 사진 별로, 다 펴" → v16.css :root --r(0) 하나를 따름. 다시 굴리려면 --r만 바꾸면 됨 */
+[data-cv2] { --media-r: var(--r); }
 .c2-m, .cf-car, .c2-win { border-radius: var(--media-r); overflow: hidden; }
 .cf-car .c2-m { border-radius: 0; }
 
@@ -514,9 +514,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
 
 /* 체레미 WEB DESIGN 페이지 띠(12/03 A안): PC 1832×4096 · 모바일 715×3821 을 같은 높이로 */
-.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 12px; }
+.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
 .cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.2%; }
-.cf-wd__pc, .cf-wd__m { border-radius: 6px; overflow: hidden; }
+.cf-wd__pc, .cf-wd__m { border-radius: var(--r); overflow: hidden; }
 .cf-wd img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .cf-wd { flex-direction: column; align-items: center; gap: 24px; padding: 8% 6%; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 64%; } }
 
@@ -539,7 +539,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
 .nxc__k { display: block; margin-top: 18px; font-size: var(--t-m); }
-.nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, 8px); overflow: hidden; background: var(--line); }
+.nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
 @media (max-width: 760px) {
