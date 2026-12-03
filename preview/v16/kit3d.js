@@ -192,9 +192,10 @@ function init() {
   /* 투명판: 선 그림만 남긴 판 + 아주 옅은 유리 몸 */
   const plate = new THREE.Group(); tray.add(plate);
   const PW = W - T * 2.4, PD = D - T * 2.4;
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshPhysicalMaterial({ color: 0xf4f8fb, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.24, envMapIntensity: 1.6, depthWrite: false }) /* 들렸을 때 유리처럼 빛을 받는 아크릴 */);
-  const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic.png"), transparent: true, depthWrite: false }));
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.014, PD), new THREE.MeshPhysicalMaterial({ color: 0xeef3f7, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.24, envMapIntensity: 1.6, depthWrite: false }) /* 들렸을 때 유리처럼 빛을 받는 아크릴 */);
+  const lines3 = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshBasicMaterial({ map: tex("kit-acrylic-hi.png"), transparent: true, depthWrite: false }));
   lines3.rotation.x = -Math.PI / 2; lines3.position.y = 0.009; plate.add(glass); plate.add(lines3);
+  { const ed = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(PW, 0.014, PD)), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })); plate.add(ed); } /* 판 모서리 하이라이트 한 줄 */
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.75, color: 0x47463f }) /* 미색 바탕을 어둡게 한 색 */);
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   /* 바닥에 닿는 부분의 진한 접지 그림자(AO): 가장자리로 갈수록 흐려지는 판을 슬리브·트레이 밑에 하나씩 */
@@ -226,22 +227,23 @@ function init() {
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
-  const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  /* 사이트 공통 --ease-io: cubic-bezier(.65, 0, .2, 1) */
+  const ease = k => { if (k <= 0) return 0; if (k >= 1) return 1; let lo = 0, hi = 1, t = k; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; const x = 3 * (1 - t) * (1 - t) * t * 0.65 + 3 * (1 - t) * t * t * 0.2 + t * t * t; if (x < k) lo = t; else hi = t; } return 3 * (1 - t) * t * t + t * t * t; };
   function draw(p) {
-    /* 12/03 예리: ① 서랍이 슬리브에서 끝까지 빠진다 ② 슬리브는 옆으로 비켜 화면 밖으로 ③ 투명판이 트레이에서 떨어져 앞쪽으로 비스듬히 들린다 */
-    const e1 = ease(seg(p, 0.04, 0.36)), e2 = ease(seg(p, 0.34, 0.58)), e3 = ease(seg(p, 0.58, 0.9)), ec = ease(seg(p, 0, 0.6));
+    /* 12/03 예리 연출: 닫힌 상자 → 서랍이 끝까지 빠짐 → 잠깐 멈춤 → 슬리브가 비키며 카메라가 트레이 위로 내려앉음 → 투명판이 앞으로 들림(마지막 비트) → 딱 멈춰 선다(표류 없음) */
+    const e1 = ease(seg(p, 0.04, 0.32)), e2 = ease(seg(p, 0.38, 0.6)), e3 = ease(seg(p, 0.62, 0.88)), ec = ease(seg(p, 0, 0.6));
     const S = W * 1.1 * e1; /* 트레이 폭보다 조금 더: 슬리브 끝을 완전히 벗어난다 */
-    sleeve.position.set(-S * 0.5 - e2 * W * 1.6, 0, -e2 * D * 0.6);
+    sleeve.position.set(-S * 0.5 - e2 * W * 1.8, 0, -e2 * D * 0.6);
     tray.position.set(S * 0.5, T * 1.5 * (1 - seg(e1, 0.93, 1)), 0); /* 슬리브 바닥판에서 내려와 바닥에 닿는다 */
     trayAO.forEach((m, i) => m.position.y = 0.0035 - i * 0.0007 - tray.position.y); /* 접촉 그림자는 늘 바닥에 */
-    plate.position.set(0, H - 0.03 + e3 * 1.25, e3 * D * 0.42);
-    plate.rotation.x = e3 * 0.5; /* 뒤쪽 끝이 올라가며 판이 보는 사람 쪽으로 기운다(사진: 앞으로 들어 올린 판) */
-    /* 카메라: 처음엔 낮은 3/4로 크게, 서랍이 빠지면 물러섰다가, 슬리브가 비키면 트레이 쪽으로 옮겨 위에서 내려다본다 */
-    const az = (30 - 30 * ec) * Math.PI / 180, el = (26 + 10 * e1 + 30 * e2 + 4 * e3) * Math.PI / 180;
-    const dist = (mobile ? 14.2 : 7.5) + e1 * (mobile ? 12.8 : 6.3) - e2 * (mobile ? 11 : 4.2) + e3 * (mobile ? 1.2 : 0.9);
-    const tx = e2 * S * 0.5, ty = 0.35 + e2 * 0.25 + e3 * 0.35;
+    plate.position.set(0, H - 0.03 + e3 * 1.15, e3 * D * 0.5); /* 실물 사진처럼 판이 트레이 아래 절반 위로 들려 온다 */
+    plate.rotation.x = e3 * 0.42; /* 뒤쪽 끝이 올라가며 판이 보는 사람 쪽으로 기운다 */
+    /* 카메라: 처음엔 낮은 3/4로 크게, 서랍이 빠지면 물러섰다가, 슬리브가 비키면 트레이 앞쪽 위(약 66도)로 내려앉아 끝 컷은 트레이가 화면 폭 70~75% */
+    const az = (30 - 30 * ec) * Math.PI / 180, el = (26 + 10 * e1 + 30 * e2) * Math.PI / 180;
+    const dist = (mobile ? 14.2 : 7.5) + e1 * (mobile ? 12.8 : 6.3) - e2 * (mobile ? 12.6 : 5.6) + e3 * (mobile ? 0.6 : 0.3);
+    const tx = e2 * S * 0.5, ty = 0.35 + e2 * 0.15 + e3 * 0.3;
     cam.position.set(tx + Math.sin(az) * Math.cos(el) * dist * FK, ty + Math.sin(el) * dist * FK, Math.cos(az) * Math.cos(el) * dist * FK);
-    cam.lookAt(tx, ty, 0);
+    cam.lookAt(tx, ty, e3 * 0.25);
     renderer.render(scene, cam);
   }
 

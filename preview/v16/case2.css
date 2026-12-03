@@ -82,7 +82,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c2-st__r > .c2-m { flex: none; width: 100%; }
 
 /* 3D 무대: 판 없이 전체폭, 페이지 바탕색 */
-[data-cv2] .kit.is-3d { height: 170vh; margin: 0; }
+[data-cv2] .kit.is-3d { height: 260vh; margin: 0; } /* 12/03 연출: 단계마다 스크롤 여유, 끝은 짧게 서고 다음 섹션으로 */
 [data-cv2] .kit__stage { border-radius: var(--media-r); background: transparent; height: 100svh; }
 [data-cv2] .kit.is-3d + .kit-fb { display: none; }
 [data-cv2] .pst__in { border-radius: var(--media-r); }
