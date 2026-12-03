@@ -1144,3 +1144,7 @@ html.lenis { scroll-behavior: auto !important; }
 /* 소개 조형 철회(예리 12/03 "의미가 하나도 없다"): 근거 없이 넣은 원·반원·막대는 뺀다. 글자와 알약, 등장 움직임만 남김 */
 .hi__s { display: none; }
 .hi__l:nth-child(2) { justify-content: flex-end; }
+/* 경력(예리 12/03 "플러스가 너무 많아, 커리어 누르면 한 번에 다 뜨게"): 접는 건 묶음 제목 하나뿐. 회사 줄은 늘 펼쳐져 있고 플러스 없음 */
+.cv__list .acc__q { grid-template-columns: 1fr auto; cursor: default; pointer-events: none; }
+.cv__list .acc__plus { display: none; }
+.cv__list .acc .acc__a { grid-template-rows: 1fr; }
