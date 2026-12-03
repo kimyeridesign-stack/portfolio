@@ -461,3 +461,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: 16px; left: 16
 .cf-display, .c3-main .c2-display { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
 .c3-side .c2-facts li > span { flex: none; width: calc(8.4em + 14px); letter-spacing: 0.04em; }   /* 제일 긴 라벨 CONTRIBUTION + 14px 띄움, 모든 줄 같은 폭 */
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
+
+/* 체레미 WEB DESIGN 페이지 띠(12/03 A안): PC 1832×4096 · 모바일 715×3821 을 같은 높이로 */
+.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 12px; }
+.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.2%; }
+.cf-wd__pc, .cf-wd__m { border-radius: 6px; overflow: hidden; }
+.cf-wd img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .cf-wd { flex-direction: column; align-items: center; gap: 24px; padding: 8% 6%; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 64%; } }
