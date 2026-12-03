@@ -365,3 +365,10 @@ img.c2-fi.c2-ld { opacity: 1; }
 @media (hover: hover) { .c3-toc a:hover { color: var(--ink); } }
 @media (max-width: 760px) { .c3-toc { display: none; } }
 .c3-side__in > .c3-toc:not([hidden]) + .c3-next { padding-top: 20px; }   /* 목록이 들어가면 Next 위 여백을 줄여 자리를 만든다 */
+
+/* 체레미마카 패키지 3D 무대(cm3d.js): 오른쪽 단 전체 폭 칸과 같은 폭·모서리, 배경 투명. 3D가 안 되면 자리 자체가 없다 */
+.cf-cm3d { display: none; }
+.cf-cm3d.is-3d { display: block; position: relative; width: 100%; aspect-ratio: 1800 / 820; margin-top: max(20px, 2.39cqi); border-radius: var(--media-r); overflow: hidden; }
+.cf-cm3d canvas { display: block; width: 100%; height: 100%; }
+.cf-cm3d.is-3d + .cf-rows { margin-top: max(20px, 2.39cqi); }
+@media (max-width: 760px) { .cf-cm3d.is-3d { aspect-ratio: 4 / 3; } }
