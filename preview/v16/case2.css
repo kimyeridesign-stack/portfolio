@@ -542,3 +542,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wc__h { border-bottom: var(--rule-d); }
 .cf-sam__d { width: 0; background: none; border-left: var(--rule-d); }
 .cml__list { border-bottom: 0; }   /* 라인업 목록도 닫는 선 없음 */
+/* 12/03 예리 "네모박스가 아니라 다 폰트를 감싸는 느낌으로": Next 이름 민트를 섹션 목록 현재 항목과 같은 방식으로
+   (대문자 높이 띠 20~84% + 글자에 .22em 민트 외곽 → 꼬리·솟은 획 둘레만 둥글게 붙음, 사각 상자 없음) */
+.nx__t > span { padding: 0 .06em; background: linear-gradient(transparent 20%, var(--accent) 20%, var(--accent) 84%, transparent 84%); paint-order: stroke fill; -webkit-text-stroke: .22em var(--accent); }
+.nxc .nx__t > span { display: table; margin-top: .08em; }
+.nx--side .nx__t { margin-top: 12px; }
+.nxc .nx__t > span { padding: 0 .04em; background: linear-gradient(transparent 12%, var(--accent) 12%, var(--accent) 90%, transparent 90%); -webkit-text-stroke: .12em var(--accent); }   /* 큰 글자는 외곽을 얇게: 띠가 글자 높이를 채우고 외곽은 꼬리·솟은 획에만 */
