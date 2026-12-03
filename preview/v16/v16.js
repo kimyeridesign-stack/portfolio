@@ -444,7 +444,11 @@
   var rio = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".rv").forEach(function (n) { rio.observe(n); });
+  /* 소개 큰 글자는 화면에 40% 들어왔을 때 열린다(일찍 열려 안 보이고 지나가던 것) */
+  var hio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); hio.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  document.querySelectorAll(".rv").forEach(function (n) { (n.classList.contains("hi--k") ? hio : rio).observe(n); });
 
   /* ───── 표지를 지나면 아래 메뉴가 나온다 ───── */
   var dock = document.querySelector(".dock");
