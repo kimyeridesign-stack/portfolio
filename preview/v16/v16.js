@@ -545,7 +545,7 @@
   /* 4. 폰 오브제: 스크롤로 들어오면 일어서며 자리 잡고, 그 뒤엔 마우스 쪽으로 살짝 기운다(최대 8도) */
   document.querySelectorAll(".phone").forEach(function (ph) {
     ph.classList.add("phone--3d");
-    if (!HOVER) return;
+    return; /* 마우스 기울기 뺌(예리 12/03 움직임 정리) */
     var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, live = false;
     var loop = function () {
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
@@ -574,7 +574,7 @@
 
   /* 포스터: 마우스 쪽으로 종이가 살짝 돌아보고(최대 7도), 반사광이 따라 움직인다. 화면에 보일 때만 계산 */
   document.querySelectorAll("[data-pst]").forEach(function (box) {
-    if (!HOVER || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    return; /* 마우스 기울기·반사광 뺌(예리 12/03 움직임 정리) */
     var ps = [].slice.call(box.querySelectorAll(".pst__p")), tx = 0, ty = 0, cx = 0, cy = 0, vis = false, raf = 0;
     var tick = function () {
       cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
@@ -598,7 +598,7 @@
   });
 
   /* 6. 버튼: 마우스 쪽으로 살짝 끌려오고(최대 6px) 화살표가 한 번 더 움직인다 */
-  if (HOVER) {
+  if (false) { /* 자석 버튼 뺌(예리 12/03 움직임 정리) */
     document.querySelectorAll(".btn, .dock__cta").forEach(function (b) {
       b.classList.add("mag");
       b.addEventListener("pointermove", function (e) {
