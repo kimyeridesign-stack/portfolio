@@ -1027,3 +1027,31 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .phone--3d.rv.in { transform: none; }
 .arrow:hover { transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv, [data-case] .rv, .wr .w, .phone--3d.rv { transform: none; transition: none; opacity: 1; } }
+
+/* ===== 소개 정렬(12/03 예리 "전부 적용"): 큰 글자 아래 가는 선 하나에 두 덩어리를 같은 윗선으로. 왼쪽 1~5칸 첫 문단, 오른쪽 7~12칸 긴 글+정보표(Career 내용 단과 같은 세로선). 간격은 --sp-xl / --sp-l 두 단계, 글 16px, 라벨 12px ===== */
+.ab1 { min-height: 0; display: block; padding: var(--sp-l) var(--gut) 0; }
+.about__grid { margin: var(--sp-l) var(--gut) 0; padding: var(--sp-s) 0 0; border-top: 1px solid var(--line); align-items: start; }
+.ab1__txt { grid-column: 1 / span 5; align-self: start; padding-top: 0; }
+.ab1__h, .ab1__q, .about__bio { font-size: 16px; line-height: 1.75; }
+.ab1__h { font-weight: 700; color: var(--ink); }
+.ab1__q { margin-top: 0; }
+.about__body { grid-column: 7 / span 6; margin-top: 0; }
+.about__bio { margin-top: 0; }
+.rows { margin-top: var(--sp-l); }
+.rows li { font-size: 16px; }
+.rows span { font-size: 12px; }
+.cv { padding-top: var(--sp-xl); }
+.cv__g + .cv__g { margin-top: var(--sp-l); }
+@media (max-width: 760px) {
+  .ab1 { padding-bottom: 0; }
+  .about__grid { display: block; padding-top: 28px; }
+  .about__body { margin-top: var(--sp-l); }
+}
+
+/* ===== 끝인사 정렬(예리 12/03): 문장·전화가 한 선 위에 걸리고, 그 선 바로 아래 이메일 민트 블록(표지의 선+블록 짜임) ===== */
+.bye__row { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: clamp(14px, 2vh, 22px); border-bottom: 2px solid var(--ink); }
+.bye__row .say { margin: 0; }
+.bye__row .bye__tel { align-self: flex-end; margin: 0; }
+.bye .bye__mail { align-self: stretch; margin: 0; padding: .1em 0 .06em; border-bottom: 0; }
+.bye__tel { white-space: nowrap; }
+@media (max-width: 760px) { .bye__row { border-bottom-width: 1px; flex-direction: column; align-items: flex-start; gap: 10px; } .bye__row .bye__tel { align-self: flex-start; } }
