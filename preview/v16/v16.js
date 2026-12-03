@@ -669,7 +669,7 @@
   }
   /* 아래 메뉴: 지금 보고 있는 구역(Work / About)에 표시 */
   if (dock) {
-    var dl = [].slice.call(dock.querySelectorAll('.dock__p a[href^="#"]')).map(function (a) { return [a, document.querySelector(a.getAttribute("href"))]; }).filter(function (x) { return x[1]; });
+    var dl = [].slice.call(dock.querySelectorAll('.dock__p a[href^="#"]')).map(function (a) { return [a, document.querySelector(a.getAttribute("data-sec") || a.getAttribute("href"))]; }).filter(function (x) { return x[1]; });
     if (dl.length) tasks.push(function () {
       var mid = innerHeight * 0.5, on = null;
       dl.forEach(function (x) { var r = x[1].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = x[0]; });
