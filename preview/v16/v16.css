@@ -1180,7 +1180,8 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__k { transition-delay: .3s !important; } .hi--k .hi__l:nth-child(2) .hi__k { transition-delay: .4s !important; } .hi--k .hi__l:nth-child(3) .hi__k { transition-delay: .5s !important; }
 @media (prefers-reduced-motion: reduce) { .hi--k .hi__t, .hi--k .hi__k { transition: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; } }
 /* (12/03 예리) 키워드 민트는 Brand Campaign처럼 글자에 딱 붙게, 왼쪽 정렬. 남는 폭은 줄 끝 큰 글자를 오른쪽 끝으로 */
-.hi--k .hi__k { flex: none; justify-content: flex-start; }
+.hi--k .hi__k { flex: 1 1 auto; justify-content: flex-start; } /* (12/03 예리 "빈 공간 초록으로 채워") 줄의 남는 폭은 키워드 민트가 다음 큰 글자 앞까지 이어서 채운다. 글자는 왼쪽에 붙음 */
+.hi--k .hi__k::before { inset: 0 0 0 -.05em; }
 .hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: auto; }
 /* (12/03 예리) 소개 전체 왼쪽 정렬: 단어 간격 같게 이어 붙이고 오른쪽 끝은 자연스럽게 */
 .hi--k .hi__l > .hi__t:last-child:not(:first-child) { margin-left: 0; }
@@ -1239,8 +1240,7 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .about { border-top: 0; }
 .cv__name span { border-bottom: var(--rule-d); }
 .cv__lines li { border-bottom: var(--rule-d); }
-/* 6. 소개 큰 글자 2줄째 "&"도 1·3줄처럼 오른쪽 끝선에 닿게: 남는 폭을 두 사이에 고르게 */
-.hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: space-between; }
+/* 6. 소개 큰 글자 줄 끝은 오른쪽 끝선에 닿는다. 단, 남는 폭은 빈칸(space-between)으로 나누지 않고 키워드 민트가 채운다(위 A+C 블록) */
 /* 8. 모바일: 세로 프레임선과 글자 사이 6px → 16px */
 @media (max-width: 760px) { :root { --gut: 32px; } .cv__stage { padding-left: 16px; padding-right: 16px; } .cv__strip { padding-left: 16px; padding-right: 16px; } }
 @media (max-width: 760px) { .cv__name { font-size: 27px; } }
