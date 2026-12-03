@@ -1222,3 +1222,21 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: 16px; right
 .cv__frame { top: 0; border-top: 0; }
 @media (min-width: 761px) { .cv__strip { top: 0; } }
 @media (max-width: 760px) { .cover.cv { padding-top: 0; } }
+/* ===== 비주얼 점검 반영(12/03 예리 "일단 다 먼저 돌려봐") ===== */
+/* 2. 하단 메뉴: 알약 → 직각(표지 버튼과 같은 모양), 영문 Inter, 순흰색 대신 미색 변수 */
+.dock { gap: 0; }
+.dock__p, .dock__cta { border-radius: 0; font-family: var(--disp); }
+.dock__p { color: var(--bg); }
+.dock__p a::after { border-radius: 0; }
+.dock__cta { color: var(--ink); letter-spacing: 0.04em; }
+.dock__cta:hover { background: var(--bg); color: var(--ink); }
+/* 3. View Portfolio: 민트를 글자색으로 쓰지 않음 → 민트 바탕 + 검정 글자 */
+.cv__cta { background: var(--accent); color: var(--ink); }
+/* 4. 소개 위 회색 1px 선(프레임 밖까지 뻗음) 삭제, 아래 2px 검정 선만. 점선 농도 하나로 */
+.about { border-top: 0; }
+.cv__name span { border-bottom: var(--rule-d); }
+.cv__lines li { border-bottom: var(--rule-d); }
+/* 6. 소개 큰 글자 2줄째 "&"도 1·3줄처럼 오른쪽 끝선에 닿게: 남는 폭을 두 사이에 고르게 */
+.hi--k .hi__l, .hi--k .hi__l:nth-child(2) { justify-content: space-between; }
+/* 8. 모바일: 세로 프레임선과 글자 사이 6px → 16px */
+@media (max-width: 760px) { :root { --gut: 32px; } .cv__stage { padding-left: 16px; padding-right: 16px; } .cv__strip { padding-left: 16px; padding-right: 16px; } }
