@@ -314,6 +314,9 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-kit + .cf-rows .cf-row { flex-wrap: nowrap; gap: 0; }   /* 12/05 예리 웰컴키트 사진 틈 0: 폰에서도 한 줄씩, 높이 맞춤, 안 잘림 */
   .cf-kit + .cf-rows .cf-row + .cf-row { margin-top: 0; }
   .cf-kit + .cf-rows .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
+  .c2-p-olive-young .cf-row { flex-wrap: nowrap; gap: 0; }   /* 12/05 예리 올리브영 "패딩 없이 다닥다닥": 폰에서도 한 줄씩 틈 0, 높이 맞춤 */
+  .c2-p-olive-young .cf-row + .cf-row { margin-top: 0; }
+  .c2-p-olive-young .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
   #year-2019 .cf-12 { gap: 8px; margin: 8px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-gal__t.cf-display { font-size: 13.5vw; }
   .cf-gal .arrow { width: 20px; height: 40px; } .cf-gal .arrow svg { width: 16px; height: 16px; } .cf-gal .cf-gal__b--p { left: -22px; } .cf-gal .cf-gal__b--n { right: -22px; }
