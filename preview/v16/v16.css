@@ -1345,9 +1345,14 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .goods, .strip--grid .strip__track { gap: 0 !important; }   /* 대표 상세페이지 3컷(chero3)은 예리 번복으로 옛 간격 유지 */
 
 /* 표지 민트 계단 깨기(예리 12/05): 원본 레퍼(Museo Re·imaginado 포스터)의 "두 줄 블록 계단 + 오른쪽 아래 민트 정보칸" 실루엣을 뺀다.
-   민트는 Portfolio 띠 한 장 + View Portfolio 버튼만. Design은 회색 바탕 위, 인사말 세 줄은 민트 없이 점선만.
+   민트는 Portfolio 글자 곡선(--hug) + View Portfolio 버튼(3차). Design은 회색 바탕 위, 인사말 세 줄은 민트 없이 점선만.
    되돌리기: 이 블록 삭제 (백업 브랜치 backup-hero-original-1205) */
-.cv__blk--a { display: none; }
+.cv__blk--a, .cv__blk--b { display: none; }  /* 12/05 2차: 직각 민트 블록 전부 뺌 */
+/* 12/05 3차(예리 "직각 네모 빼고 이 형식"): Portfolio 한 단어만 사이트 공통 민트 곡선(--hug, v16.js)으로 감쌈. Design의 g 꼬리가 민트 위로 오게 Design을 위에 */
+.cv__w--2 { filter: var(--hug, none); }
+.cv__w--1 { z-index: 3; } .cv__w--2 { z-index: 1; } .cv__stage .cv__rule { z-index: 0; }  /* 가로선은 민트 곡선 밑으로 들어가게 */
+.cv__rule--2 { display: none; }  /* Portfolio 아래 선은 곡선 사이로 토막나 보여서 뺌 */
+@media (min-width: 761px) { .cv__lines, .cv__fields, .cv__cta { margin-top: calc(24 * var(--u)); } }  /* 곡선 아래 숨 */
 .cv__lines { background: none; }
 .cv__lines li { padding-left: 0; }
-@media (max-width: 760px) { .cv__w--1 { background: none; } }
+@media (max-width: 760px) { .cv__w--1, .cv__w--2 { background: none; } }
