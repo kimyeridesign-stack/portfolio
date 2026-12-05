@@ -263,15 +263,15 @@
     /* 12/05 예리 "피그마 시연영상처럼": 한 틀 안에 한 화면 분량 스틸컷(원본 캡처를 틀 비율로 잘라 씀, 늘리지 않음)이 전체 보이고, 메뉴 탭 순서대로 틀 안 화면이 통째로 전환 효과 없이 바뀐다(cmweb.js). 탭 = 캡처 메뉴 이름 */
     /* 12/05 예리 "풀 페이지로 가만히 있고, 홈페이지 메뉴 따라 자동으로 느리게 띡띡 바뀌게 — 각 페이지 레이아웃을 보여줄 수 있게".
        PC·모바일 틀 안에 페이지 전체가 잘림 없이(틀 높이에 맞춰 축소) 보이고, 메인 → SHOP → 브랜드 → 1% for SRHR → 지속가능성 순으로 전환 효과 없이 바뀐다(cmweb.js).
-       메인 = 피그마 원본 캡처(img/cm), 나머지 = 공식몰 cheremimaka.com 실제 페이지 전체 캡처(img/cmweb, 12/05 촬영, 늘리지 않음) */
+       메인 = 피그마 원본 캡처(img/cm), 나머지 = 12/05 예리 "피그마에서 디자인된 거만 롤링" → 공식몰 캡처 빼고 피그마 파일 ByKLI1ng4hmCeoKVarALYZ 프레임(img/cmfig). PC: SHOP 2304:8062, 브랜드 2361:10141, 1% for SRHR 2348:7832, 지속가능성 2359:9342(1x→1832). 모바일v3: SHOP 43:452, 브랜드 2217:9863, 1% FOR SRHR 2217:8175, 지속가능 환경 2217:8574(원본 375, 늘리지 않음). 아래 빈 흰 여백만 잘라냄 */
     var PG = function (src, W, H, k) { return '<div class="cf-wd__pg' + (k ? "" : " is-on") + '" style="--w:' + W + ";--h:" + H + '">' + src + "</div>"; };
     var IM = function (u, W, H, k) { return '<img src="' + u + '" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async">'; };
-    var LP = [["shop", 4478, 6266], ["brand", 8825, 11436], ["srhr", 6929, 8985], ["sus", 4766, 6386]];
+    var LP = [["shop", 4097, 4327], ["brand", 7133, 5236], ["srhr", 6725, 5022], ["sus", 3004, 4008]];
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
-      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmweb/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
+      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
       '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
       PG(IM("img/cm/mob-bar.webp", 715, 145, 1) + '<div class="cf-wd__mb">' + IM("img/cm/mob-body.webp", 715, 3676, 1) + "</div>", 715, 3815, 0) +
-      LP.map(function (x) { return PG(IM("img/cmweb/mo-" + x[0] + ".webp", 715, x[2], 1), 715, x[2], 1); }).join("") + "</div></div></div>");
+      LP.map(function (x) { return PG(IM("img/cmfig/mo-" + x[0] + ".webp", 375, x[2], 1), 375, x[2], 1); }).join("") + "</div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=3" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
