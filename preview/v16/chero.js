@@ -11,7 +11,8 @@
   if (innerWidth / innerHeight < 1.15) return;
   var c3 = cs.querySelector(".c3"), fig = cs.querySelector(".c3-main .cf-hero .c2-m, .c3-main .c2-hero .c2-m"), h1 = cs.querySelector(".c3-side .c2-title");
   if (!c3 || !fig || !h1) return;
-  var img = fig.querySelector("img"); if (!img) return;
+  var img = fig.querySelector("img, video"); if (!img) return;
+  var isVid = img.tagName === "VIDEO";
   var side = [].slice.call(cs.querySelectorAll(".c3-side__in > *")).filter(function (e) { return e !== h1; });
   /* 오른쪽 단의 대표 이미지 아래 내용(본문 등): 첫 화면에서 사진이 살짝만 줄어도 틀 아래로 글자가 비쳐 보이지 않게, 왼쪽 나머지와 같이 늦게 올라옴(12/05 예리 캡처) */
   var heroEl = fig.closest(".c3-main > *");
@@ -21,7 +22,15 @@
   var run = document.createElement("div"); run.className = "chx-run"; c3.parentNode.insertBefore(run, c3);
   var lay = document.createElement("div"); lay.className = "chx"; lay.setAttribute("aria-hidden", "true");
   lay.innerHTML = '<div class="chx-img"><div class="chx-ph"><img alt="" decoding="async"></div></div>';
-  var box = lay.firstChild, ph = box.firstChild, bimg = ph.firstChild; bimg.src = img.currentSrc || img.src;
+  var box = lay.firstChild, ph = box.firstChild, bimg = ph.firstChild;
+  if (isVid) {   /* 영상 표지(디지털 디자인 릴스 3장): 같은 영상을 첫 화면에서도 돌린다 */
+    var vv = document.createElement("video"); vv.muted = true; vv.loop = true; vv.playsInline = true; vv.autoplay = true; vv.setAttribute("alt", "");
+    vv.src = img.dataset.src || img.currentSrc || img.src; vv.poster = img.dataset.poster || ""; ph.replaceChild(vv, bimg); bimg = vv;
+    Object.defineProperty(bimg, "naturalWidth", { get: function () { return bimg.videoWidth || 0; } });
+    Object.defineProperty(bimg, "naturalHeight", { get: function () { return bimg.videoHeight || 0; } });
+    Object.defineProperty(bimg, "complete", { get: function () { return bimg.readyState >= 2; } });
+    bimg.play().catch(function () {});
+  } else bimg.src = img.currentSrc || img.src;
   /* 제목 두 벌: 바탕 위 검정(이미지 아래 층) + 이미지 안 밝은 글자(이미지 칸에 잘림) → 이미지 가장자리가 지나가는 자리에서 색이 곧게 바뀐다 */
   var ttl = h1.cloneNode(true); ttl.className = "chx-t"; lay.insertBefore(ttl, box);
   var ttl2 = h1.cloneNode(true); ttl2.className = "chx-t chx-t--in"; box.appendChild(ttl2);
@@ -95,21 +104,22 @@
     var gut = parseFloat(getComputedStyle(c3).paddingLeft) || 0;
     s0 = Math.min((F.w * (1 - PW) + F.w * PW * FE * .35 - gut * 1.6) / T.w, innerHeight * 0.58 / T.h);   /* 제목은 색 면 안쪽 폭에 */
     tx0 = gut - T.l; ty0 = innerHeight - ft - gut * 0.8 - T.h * s0 - T.t;
-    if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener("load", tone, { once: true });
+    if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener(isVid ? "loadeddata" : "load", tone, { once: true });
     frame();
   };
 
-  var last = -1;
+  var last = -1, synced = 0;
   var frame = function () {
     raf = 0;
     var y = scrollY, p = clamp(y / D);
     if (p === last && p !== 0) return; last = p;
     if (p >= 1) {
+      if (isVid && !synced) { synced = 1; try { img.currentTime = bimg.currentTime; } catch (e) {} }
       document.documentElement.classList.remove("chx-mid"); c3.style.transform = "none";
       side.concat(mainRest).forEach(function (e) { e.style.opacity = ""; e.style.transform = ""; });
       return;
     }
-    document.documentElement.classList.add("chx-mid");
+    synced = 0; document.documentElement.classList.add("chx-mid");
     c3.style.transform = "translate3d(0," + (y - D) + "px,0)";   /* 들어오는 동안 진짜 레이아웃은 제자리 */
     /* 이미지: 0~0.85 구간에서 화면 가득 → 오른쪽 칸 */
     var e = ease(seg(p, 0, .85)), bl = lerp(F.l, R.l, e), bt = lerp(F.t, R.t, e);

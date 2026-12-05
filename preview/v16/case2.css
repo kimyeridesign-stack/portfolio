@@ -504,9 +504,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .chx { display: none; }
 .chx-mid .chx { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .chx-img { position: fixed; overflow: hidden; background: var(--line); }
-.chx-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chx-img img, .chx-img video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .chx-ph { position: absolute; overflow: hidden; }   /* 사진이 보이는 창(피사체 칸 맞춤, chero.js geo) */
-.chx-ph img { position: absolute; max-width: none; object-fit: fill; }
+.chx-ph img, .chx-ph video { position: absolute; max-width: none; object-fit: fill; }
 .c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
 .chx-t { position: fixed; margin: 0; transform-origin: 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--ink); will-change: transform; }
 .chx-t--in { position: absolute; color: var(--bg); }
@@ -661,4 +661,4 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .bg-col__s { flex: 0 0 100%; } .bg-col__s ul { flex-direction: row; } .bg-col__s .bg-sw { flex: 1 1 25%; min-width: 0; aspect-ratio: auto; min-height: 120px; padding: 10px 8px; font-size: 11px; overflow-wrap: anywhere; }
   .bg-t--pat .bg-patim { margin-top: 14%; }
 }
-.chx-img img { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
+.chx-img img, .chx-img video { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
