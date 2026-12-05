@@ -284,7 +284,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-split .c2-m, .cf-femi .c2-m { flex: none; width: 100%; }
 .cf-h + .cf-split, .cf-desc + .cf-split, .cf-h + .cf-femi, .cf-desc + .cf-femi { margin-top: max(20px, 2.39cqi); }
 /* 웰컴키트: 글 두 칸(420 · 간격 60, 라벨 아래 실선) → 3D 서랍(피그마 구조 판 자리) → 사진 두 줄 */
-.cf-wc { display: grid; grid-template-columns: 31.34% 31.34%; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }
+.cf-wc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }   /* 12/05 예리 "오른쪽 이빨 빠진 것 같아" → 두 칸이 오른쪽 단 폭을 꽉 채움 */
 .cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .cf-wc p { margin: var(--gap-t) 0 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-kit { margin-top: max(48px, 4.78cqi); }
@@ -316,8 +316,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-car { position: relative; }
 .cf-car__t { display: flex; height: 100%; transition: transform .6s var(--ease, ease); }
 .cf-car__t > .c2-m { flex: 0 0 100% !important; width: 100% !important; height: 100%; }
-.cf-car .arrow { width: 40px; height: 40px; margin-top: -20px; }
-.cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; }
+.cf-car .arrow { width: 48px; height: 48px; margin-top: -24px; }
+.cf-car .cf-car__b--p { left: 16px; } .cf-car .cf-car__b--n { right: 16px; }
+@media (max-width: 760px) { .cf-car .arrow { width: 40px; height: 40px; margin-top: -20px; } .cf-car .arrow svg { width: 16px; height: 16px; } .cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; } }
 /* 삼성: 662 | 세로선 | 662. 왼쪽 팁 캐러셀은 가운데 폰 크기(약 250), 오른쪽 기사는 335 폭 730 높이 창 */
 .cf-sam { display: flex; align-items: center; margin-top: max(20px, 2.39cqi); }
 .cf-sam__l, .cf-sam__r { flex: 1 1 0; display: flex; justify-content: center; }
@@ -433,7 +434,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-ph__s .c2-win__col img { width: 100%; }
 .cf-ph__f { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .cf-sam__l .cf-ph .cf-car { width: 100%; }
-.cf-ph .cf-car .arrow { width: 32px; height: 32px; margin-top: -16px; }
+.cf-ph .cf-car .arrow { width: 34px; height: 34px; margin-top: -17px; }
+.cf-ph .cf-car .arrow svg { width: 14px; height: 14px; }
 .cf-ph .cf-car .cf-car__b--p { left: 8px; } .cf-ph .cf-car .cf-car__b--n { right: 8px; }
 @media (max-width: 760px) { .cf-sam__l, .cf-sam__r { flex: none; width: 100%; } .cf-ph { width: 70%; } }
 /* 섹션 목록 지금 섹션: 점 대신 민트 블록(예리 12/03 "점 없이 초록색으로"). 민트는 글자 뒤 바탕으로만 */
@@ -497,12 +499,15 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 예리 12/03 9개 후보 중 7번 Instrument Serif 선택("일단 해보자"): 제목·섹션 목록. 홈 소개 키워드와 같은 서체. 굵기가 하나라 제목은 크게 */
 .c3-side .c2-title, .c3-toc a { font-family: "Instrument Serif", Georgia, serif; font-stretch: normal; font-weight: 400; text-transform: none; }
 .c3-side .c2-title { font-size: 21cqi; line-height: .92; letter-spacing: -0.02em; }
-.c3-toc a { font-size: var(--t-xl); line-height: 1.12; letter-spacing: 0; }
+.c3-toc a { font-size: var(--t-xl); line-height: 1.4; letter-spacing: 0; }   /* 12/05 예리 "행간 조정": 1.12면 지금 섹션 민트 윤곽이 위아래 줄에 닿음 → 풀어 줌 */
 /* 상세 첫 화면 풀블리드 → 2분할(chero.js, 12/03 예리): 들어오는 동안만 복제 이미지·제목이 위에서 움직이고, 진짜는 숨겨 둔다 */
 .chx { display: none; }
 .chx-mid .chx { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .chx-img { position: fixed; overflow: hidden; background: var(--line); }
 .chx-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chx-ph { position: absolute; overflow: hidden; }   /* 사진이 보이는 창(피사체 칸 맞춤, chero.js geo) */
+.chx-ph img { position: absolute; max-width: none; object-fit: fill; }
+.c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
 .chx-t { position: fixed; margin: 0; transform-origin: 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--ink); will-change: transform; }
 .chx-t--in { position: absolute; color: var(--bg); }
 .chx--lt .chx-t--in { color: var(--ink); }
@@ -514,12 +519,27 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c3-side .c2-facts li > span { flex: none; width: calc(8.4em + 14px); letter-spacing: 0.04em; }   /* 제일 긴 라벨 CONTRIBUTION + 14px 띄움, 모든 줄 같은 폭 */
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
 
-/* 체레미 WEB DESIGN 페이지 띠(12/03 A안): PC 1832×4096 · 모바일 715×3821 을 같은 높이로 */
-.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
-.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.2%; }
-.cf-wd__pc, .cf-wd__m { border-radius: var(--r); overflow: hidden; }
+/* 체레미 WEB DESIGN(12/03 A안 → 12/05 화면 창 안에서 움직임): PC 1832×4096 · 모바일 715×3676(바닥 흰 줄 6px은 창 밖으로 안 나오게 cmweb.js에서 2268까지만 내려감) */
+.cf-wd { padding: 4.5% 5.5% 5.5%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
+/* 12/05 웹 화면 창: PC 16:10 / 폰 390:844(상태줄 고정 + 아래 페이지가 움직임). 두 창 높이가 같도록 폭 비율을 맞춤 */
+.cf-wd__row { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; }
+.cf-wd__pc { width: 69%; } .cf-wd__m { width: 19.9%; }
+.cf-wd__pc, .cf-wd__m { border-radius: var(--r); overflow: hidden; background: var(--paper); }
 .cf-wd img { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) { .cf-wd { flex-direction: column; align-items: center; gap: 24px; padding: 8% 6%; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 64%; } }
+.cf-wd__vp { position: relative; overflow: hidden; }
+.cf-wd__pc .cf-wd__vp { aspect-ratio: 1832 / 1145; }
+.cf-wd__m .cf-wd__vp { aspect-ratio: 715 / 1402; }
+.cf-wd__pg { position: absolute; inset: 0 0 auto 0; will-change: transform; }
+.cf-wd[data-wd="a"] .cf-wd__pg { transition: transform 1.6s cubic-bezier(.65, 0, .35, 1); }
+.cf-wd__pg.is-wipe { clip-path: inset(0 100% 0 0); }
+.cf-wd__pg.is-wipe.is-in { clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+.cf-wd__tabs { display: flex; flex-wrap: wrap; gap: 6px max(18px, 2.2cqi); margin: 0 0 max(18px, 2.4cqi) calc((100% - 69% - 4.4% - 19.9%) / 2); }
+.cf-wd__tab { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; font-size: var(--t-s, 15px); font-weight: 500; letter-spacing: .01em; line-height: 1.4; color: var(--mute); transition: color .3s var(--ease); }
+.cf-wd__tab span { display: inline-block; padding: 0 .1em; }
+.cf-wd__tab.is-on { color: var(--ink); }
+.cf-wd__tab.is-on span { filter: var(--hug, none); }
+@media (hover: hover) { .cf-wd__tab:hover { color: var(--ink); } }
+@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: column; align-items: center; gap: 20px; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 58%; } .cf-wd__tabs { margin-left: 0; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .cf-wd__tab { flex: none; font-size: 12px; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
    옆 단: 2px 검정 선 → NEXT PROJECT 줄(점선 아래) → 다음 작업 이름(Instrument Serif, 글자에 붙은 민트 블록)
