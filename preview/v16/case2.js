@@ -307,11 +307,12 @@
     body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> 프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</p></div>' +
       frows([[i("img/kt-diary/board-top-wide.webp", 2660, 1266)], [i("img/kt-diary/y2021-diagonal-wide.webp", 2400, 1350)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
       MO("y21-m", 563, 742));
-    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>2020 MEMORY GIFT PROJECT. 루안 반 블리엣의 그림으로 VIP용 캘린더와 다이어리를 만들었습니다. 검은 상자에 원목 받침과 탁상 캘린더를 함께 담아 VIP 세트를 구성하고, 다이어리는 여러 색 커버로 묶었습니다.</p><p><b>Ruan van Vliet</b> 아일랜드 더블린에서 활동하는 일러스트레이터입니다. 밝은 색과 장난스러운 형태로 엉뚱한 장면을 그립니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075), i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 0));
+    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>2020 MEMORY GIFT PROJECT. 루안 반 블리엣의 그림으로 VIP용 캘린더와 다이어리를 만들었습니다. 검은 상자에 원목 받침과 탁상 캘린더를 함께 담아 VIP 세트를 구성하고, 다이어리는 여러 색 커버로 묶었습니다.</p><p><b>Ruan van Vliet</b> 아일랜드 더블린에서 활동하는 일러스트레이터입니다. 밝은 색과 장난스러운 형태로 엉뚱한 장면을 그립니다.</p></div>' + frows([[i("img/kt-diary/y2020-flat.webp", 1400, 1075)], [i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075), i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)], [i("img/kt-diary/y2020-stack.webp", 1400, 1075), i("img/kt-diary/y2020-inner.webp", 1399, 1113)]], 0) +
+      MO("y20-m", 206, 271));   /* 12/05 예리 "2021과 세트감": 비헨스 원본(1400px)으로 평면 구성 → VIP·탁상 → 다이어리·내지 → 열두 달(비헨스 낱장 판에서 그림만 원본 크기 크롭, 늘림 없음) */
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
-    var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp?v=2", w, h); };
+    var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp?v=3", w, h); };
     /* 12/05 예리 "달력 깨져": 4월 캘린더면(y19-cal 999×1441, 구워진 작은 글자가 뭉개짐)을 원본 배치 그대로 진짜 글자로 다시 짬. 단위 --u = 원본 1px. 비헨스 원본은 1400px 장표라 더 작아서 못 씀 */
     var cal19 = function () {
       var mini = function (x, lab, first, days, red) {
@@ -332,7 +333,7 @@
     /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
       '<div class="cf-intro"><p>2019 CALENDAR PROJECT. 장 줄리앙의 그림으로 \u2018KT 5G 세상의 감성 라이프\u2019를 담았습니다. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 넣고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p><p><b>Jean Jullien</b> 뉴욕타임스와 가디언이 주목한 프랑스 아티스트입니다. 굵은 선과 컬러풀한 색으로 위트 있는 그림을 그립니다.</p></div>' +
-      frows([[Y("desk", 948, 730), Y("flat", 948, 735)]], 0) +
+      frows([[Y("desk", 1400, 1075), Y("flat", 1400, 1075)]], 0) +
       /* 12/05 예리 "이런 이미지 말고 제품 사진(목업)": 4월 펼침면(클로즈업 + 다시 짠 캘린더면) 뺌. 제품 사진은 위 목업 줄 */
       MO("y19-m", 720, 927));
   } else if (p.slug === "cj-the-market") {
