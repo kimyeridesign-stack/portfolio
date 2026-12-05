@@ -290,16 +290,16 @@
       '</div></div><div class="cf-wd__m"><div class="cf-ip"><div class="cf-ip__s">' + IM("img/cm/mob-bar.webp", 715, 145, 1) + IM("img/cm/mob-body.webp", 715, 3676, 1) + '</div><img class="cf-ip__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div></div>');
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
-    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro2-[34]$|^kukka-3$/.test(n) ? "?v=2" : n === "jinro1-1" ? "?v=5" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=4", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
-    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 874))  /* 12/05 틈 0 이후 왼쪽이 오른쪽 두 장(437×2)보다 길어 아래로 삐져나옴 → 오른쪽 높이에 맞춰 위아래 1.4%씩 크롭 */ + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
+    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 840, 828))  /* 12/05 틈 0 이후 왼쪽이 오른쪽 두 장(437×2)보다 길어 아래로 삐져나옴 → 오른쪽 높이에 맞춰 위아래 1.4%씩 크롭 */ + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
       /* 12/05 예리 "진로 썸머 패키지 연출컷 더해줘": 2020.07 보도용 연출컷(같은 지니이즈백 패키지, 출처 /mnt/project-files/jinro-summer/sources.md). 침실·타월 한 줄(12/05 예리 "모델컷은 빼자"로 모델 두 장 삭제. 패키지 전체 컷은 위 jinro1-1과 겹쳐 뺌, 원본 1000~1280px라 한 장 풀폭 대신 두 장씩), 칸 폭 = 각 비율 */
       '<div class="cf-rows cf-jps">' + frow([FG("jinro1-p1", 1280, 853), FG("jinro1-p3", 1024, 576)], 16) + "</div>");
-    body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)], [FG("jinro2-3", 1024, 683), FG("jinro2-4", 1024, 683)]], 16)  /* 12/05 예리 "귀여운 거 2장 더": 와디즈 펀딩 원본(1024px) 두꺼비 탈+세트, 윷놀이판 연출 */);
+    body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-3", 1019, 679), FG("jinro2-4", 955, 679)], [FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16)  /* 12/05 예리 "귀여운 거 2장 더": 와디즈 펀딩 원본(1024px) 두꺼비 탈+세트, 윷놀이판 연출 */);
     /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), (12/05 예리: 키티버니포니는 실물이 집 모양 아닌 네모 상자라 3D·전개도 모두 뺌) 옛 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
     var c3 = secBy("kukka Special Package");
-    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1c", 810, 805), FG("kukka-2", 1040, 1080)], [FG("kukka-4", 963, 997), FG("kukka-3", 1010, 798)]], 16)  /* 12/05 예리 "이런 것도": 베이지 연출 박스컷(예리 캡처), 스피커 클로즈업(꾸까 이벤트 페이지 pc_001, 글자 아래 크롭) */);
+    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1c", 810, 805), FG("kukka-2", 1040, 1080)], [FG("kukka-4", 963, 997), FG("kukka-3", 1004, 792)]], 16)  /* 12/05 예리 "이런 것도": 베이지 연출 박스컷(예리 캡처), 스피커 클로즈업(꾸까 이벤트 페이지 pc_001, 글자 아래 크롭) */);
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
