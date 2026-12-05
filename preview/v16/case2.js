@@ -222,7 +222,7 @@
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=3", 530, PP[k - 1][1])); }).join("") + "</div>"; };
-    body += fsec("product-page", fhead("PRODUCT PAGE", "체레미마카 전 제품의 상세페이지를 개발했습니다.") + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
+    body += fsec("product-page", fhead("PRODUCT PAGE", "콘돔·젤·생리대·생리컵·여성청결제·생리팬티까지, 6개 제품군 20종의 상세페이지를 모두 기획하고 디자인했습니다.") + '<p class="cf-desc">' + flat("브랜드 공통 인증·기부 안내와 제품군별 정보 모듈을 하나의 체계로 정리해, 제품이 늘어나도 같은 톤과 구조로 이어지도록 만들었습니다. 묶음·기획상품 메인 이미지 31종도 함께 제작해 자사몰 전 상품의 상세 화면을 같은 체계로 맞췄습니다.") + "</p>" + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
