@@ -16,7 +16,9 @@ function init() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   if (!renderer.getContext()) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  /* 12/05 예리 "애니메이션 뚝뚝 안 끊기게": 움직이는 동안만 해상도를 낮춰 그리고(LO), 멈추면 원래 선명도(HI)로 한 번 다시 그림 */
+  const HI = Math.min(devicePixelRatio || 1, 2), LO = Math.max(1, HI * 0.6);
+  renderer.setPixelRatio(HI);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; /* radius로 넓게 번지는 그림자(12/03 예리: 딱딱한 그림자 가짜 같음) */
@@ -250,7 +252,7 @@ function init() {
   }
 
   const prog = () => { const r = kit.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
-  let cur = STILL ? prog() : 0, vis = false, dirty = true;
+  let cur = STILL ? prog() : 0, vis = false, dirty = true, lo = false, moved = 0;
   fit(); draw(cur);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); dirty = true; }, 120); });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; dirty = true; }, { rootMargin: "100px 0px" }).observe(kit);
@@ -258,7 +260,10 @@ function init() {
     requestAnimationFrame(loop);
     if (!vis || document.hidden) return;
     const p = prog(), d = p - cur;
-    if (Math.abs(d) < 1e-4 && !dirty) return;
+    const now = performance.now();
+    if (Math.abs(d) < 1e-4 && !dirty) { if (lo && now - moved > 140) { lo = false; renderer.setPixelRatio(HI); draw(cur); } return; }
+    if (!STILL && !lo && LO < HI) { lo = true; renderer.setPixelRatio(LO); }
+    moved = now;
     cur = STILL ? p : cur + d * 0.12; dirty = false;
     draw(cur);
   })();
