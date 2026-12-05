@@ -134,9 +134,9 @@
       else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
         B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
           '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90))) + "</div></div>";
-      else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16 */
+      else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16. 12/05 예리: crocs-7 정지컷 자리 = 마르디콜라보 Day and night switch 영상 */
         B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
-          [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), i(S("crocs-7"), 1080, 1920), i(S("crocs-8"), 1080, 1350)]], 16);
+          [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), v("img/crocs/day-night.mp4", "img/crocs/day-night.webp", 720, 1280), i(S("crocs-8"), 1080, 1350)]], 16);
       else if (s.h === "THERAFLU")   /* 릴스 427×569 두 개 + 454×569 캐러셀 */
         B = '<div class="cf-gap48"><div class="cf-row c2-row" style="--fg:1.194%">' + media(v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel-3.mp4?v=2", IMG + "video/theraflu-reel-3-poster.webp?v=2", 1080, 1920)) +   /* 12/05 예리 "테라플루도 넣어줘": 10월 social 2차(로고 추가) 원본 1080×1920 */
           car([1, 2, 3, 4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }), 1080, 1350) + "</div></div>";
