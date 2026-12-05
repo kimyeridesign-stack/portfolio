@@ -106,12 +106,11 @@
         "</div></div>";
     },
     cuts: function () {
-      var t = document.createElement("div"); t.innerHTML = after();
-      /* 12/05 예리 "핸드폰에 넣어서 목업, 자동으로 스크롤": 두 줄기를 각각 폰 화면 안에 넣고 위→아래로 천천히 흘린다(init의 폰 스크롤).
-         폰은 코드로 그린 최소 틀(검정 테두리 + 다이내믹 아일랜드). 기기 모서리만 둥글고 무대는 직각 */
-      return '<div class="cj-stage cj-stage--ph"><div class="cj-scr">' + COLS.map(function (c) {
-        return '<div class="cj-col cj-rv"><div class="cj-ph"><div class="cj-ph__in"><div class="cj-ph__scr" data-cjph><div class="cj" data-keepcase>' + c.map(function (q) { var e = t.querySelector(q); return e ? e.outerHTML : ""; }).join("") + '</div></div><i class="cj-ph__is" aria-hidden="true"></i></div></div></div>';
-      }).join("") + "</div></div>";
+      /* 12/05 예리 "비포로, 핸드폰 목업에 스크롤 내려서": 디자인을 고친 코드 재현(after) 대신 원래 시안 이미지(before.webp 720×6253, 원본 그대로)를 폰 한 대 화면에 넣고 init의 폰 스크롤로 위→아래로 흘린다.
+         폰은 홈 화면에서 쓰던 3D 아이폰 틀(img/phone-frame.webp, v16.css .phone과 같은 화면 자리)을 그대로 쓴다. 무대는 직각 */
+      return '<div class="cj-stage cj-stage--ph"><div class="cj-scr"><div class="cj-col cj-rv"><div class="cj-ph"><div class="cj-ph__scr" data-cjph>' +
+        '<img src="' + I("before") + '" width="720" height="6253" alt="CJ 더마켓 앱 6월 상반기 결산 프로모션 더세페 페이지 전체" loading="eager" decoding="async">' +
+        '</div><img class="cj-ph__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div></div></div>';
     },
     /* 12/05 예리 "띡띡 멈춤 → 빠르고 자연스럽게": 녹화 영상의 멈춤·중복 프레임을 빼고 스크롤 구간을 일정 속도(초당 화면 0.7장, 시작·끝만 부드럽게)로 다시 짜 60fps로 구움(25초 → 13초).
        비비고 브랜드관(12/05 예리 "스크롤 되면서 애니메이션 나오는 거 스크롤 내려가는 것까지"): 실제 페이지를 1440×900 화면으로 위에서 끝까지 스크롤하며 녹화한 영상.
@@ -120,7 +119,7 @@
       return '<div class="cj-stage cj-stage--web"><div class="cj-web"><video src="' + BIBIGO_V + (mob ? "-m" : "") + '.mp4?v=2" poster="' + BIBIGO_V + '-poster.webp" width="1440" height="900" muted loop playsinline autoplay preload="metadata" aria-label="비비고 브랜드관 페이지를 위에서 아래로 스크롤하는 화면"></video></div></div>';
     },
     init: function (root) {
-      /* 폰 화면 자동 스크롤: 화면 높이의 30%/초로 끊김 없이 내려가고, 끝에서 1.2초 쉬었다 1.2초 만에 위로 돌아가 1초 쉬고 반복.
+      /* 폰 화면 자동 스크롤: 화면 높이의 13%/초로 끊김 없이 내려가고, 끝에서 1.2초 쉬었다 1.2초 만에 위로 돌아가 1초 쉬고 반복.
          화면에 보일 때만, 마우스를 올리면 멈추고 휠로 직접 넘겨 볼 수 있다. 모션 줄이기면 자동 없이 화면 안 스크롤만 */
       var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       [].slice.call(root.querySelectorAll("[data-cjph]")).forEach(function (scr, k) {
@@ -136,8 +135,8 @@
             if (hold > 0) hold -= dt;
             else if (back) { var p = Math.min(1, (t - back.t0) / 1200), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; pos = back.from * (1 - e); if (p >= 1) { back = null; hold = 1000; run0 = 0; } }
             else {
-              /* 비비고 영상과 같은 모션: 일정 속도(초당 화면 0.3장), 출발 0.6초만 서서히 붙고 끝 0.6초만 서서히 멈춤 */
-              var vm = scr.clientHeight * .3, run = (run0 += dt) / 600, left = (m - pos) / (vm * .3);
+              /* 비비고 영상과 같은 모션: 일정 속도(초당 화면 0.13장, 예리 "천천히"), 출발 0.6초만 서서히 붙고 끝 0.6초만 서서히 멈춤 */
+              var vm = scr.clientHeight * .13, run = (run0 += dt) / 600, left = (m - pos) / (vm * .3);
               pos += vm * Math.max(.06, Math.min(1, run, Math.sqrt(Math.max(0, left)))) * dt / 1000;
               if (pos >= m - .5) { pos = m; back = { t0: t + 1200, from: m }; hold = 1200; run0 = 0; }
             }
