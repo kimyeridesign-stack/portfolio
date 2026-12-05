@@ -480,7 +480,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-cm3d canvas { display: block; width: 100%; height: 100%; }
 .cf-cm3d.is-3d + .cf-rows { margin-top: max(20px, 2.39cqi); }
 /* 스크롤 연출(12/03 3차): 무대가 화면 가운데 붙어 있는 동안 상자가 열린다. 스크롤 길이 = host 높이 */
-.cf-cm3d.is-pin { --sh: min(calc(100svh - 150px), 82cqi); height: calc(var(--sh) + 150svh); }
+.cf-cm3d.is-pin { --sh: min(calc(100svh - 200px), 70cqi); height: calc(var(--sh) + 150svh); }
 .cf-cm3d.is-pin .cf-cm3d__stage { position: sticky; top: calc((100svh - var(--sh)) / 2 - 16px); height: var(--sh); aspect-ratio: auto; }
 @media (max-width: 760px) { .cf-cm3d__stage { aspect-ratio: 4 / 3.4; } .cf-cm3d.is-pin { --sh: min(calc(100svh - 170px), 128cqi); height: calc(var(--sh) + 120svh); } }
 /* 삼성: 팁 캐러셀·기사 모두 같은 갤럭시 폰 틀 안에(피그마), 두 폰 같은 크기 */
@@ -586,7 +586,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wd__pg { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100cqw, 100cqh * var(--w) / var(--h)); aspect-ratio: var(--w) / var(--h); overflow: hidden; display: none; }
 .cf-wd__pg.is-on { display: block; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__mb { overflow: hidden; aspect-ratio: 715 / 3670; }
+.cf-wd__m .cf-ph { width: 100%; }   /* 12/05 모바일은 폰 틀 안 첫 화면 고정 */
+.cf-wd__m .cf-ph__s { background: #fff; }
 @media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
@@ -645,7 +646,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cml__d b { display: block; font-weight: 600; color: var(--ink); }
 .cml__it.is-on .cml__n { filter: var(--hug, none); }
 .cml__it:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.cml__fig { position: relative; align-self: start; aspect-ratio: 1 / 1; border-radius: var(--r); overflow: hidden; background: var(--card); }
+.cml__fig { position: relative; align-self: center; justify-self: center; width: 86%; aspect-ratio: 1 / 1; border-radius: var(--r); overflow: hidden; background: var(--card); }
+/* 12/05 예리 "살짝 줄여서 여백 확보, 가운데": 사진 칸 86%, 칸 안 가로·세로 가운데(목록 높이는 그대로) */
 .cml__im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--ease); }
 .cml__im.is-on { clip-path: inset(0); z-index: 2; }
 .cml__im.is-was { clip-path: inset(0); z-index: 1; transition: none; }
@@ -775,10 +777,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 }
 
 /* 12/05 예리 "폰트 크기·스타일이 달라" / "줄바꿈 신경써줘": 케이스 본문 문단은 전부 cf-desc와 같은 한 벌(16 · ink · lh-ko-l), 한글은 어절 단위로 끊는다. 웰컴키트 마무리 3줄(cf-close)도 같은 문단 */
-.cf-desc, .cf-intro p, .cf-note p, .cf-close p { font-family: inherit; font-size: var(--t-m); font-weight: 400; line-height: var(--lh-ko-l); letter-spacing: normal; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
-.cf-close { width: 75.1%; }
-.cf-close p { margin: 0; text-wrap: balance; }
-.cf-close p + p { margin-top: 0.8em; }
+.cf-desc, .cf-intro p, .cf-note p, .cf-close p, .cf-wc p { font-family: inherit; font-size: var(--t-m); font-weight: 400; line-height: var(--lh-ko-l); letter-spacing: normal; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.cf-close { width: 75.1%; margin-top: max(20px, 2.39cqi); }   /* 12/05 예리 "사진이랑 좀 붙여": 섹션 간격 말고 사진-글 간격 */
+.cf-close p { margin: 0; }
 .cf-hook, .cf-wc p, .cf-3 p, .cf-t p { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 @media (max-width: 760px) { .cf-close { width: auto; } }
 
@@ -804,3 +805,38 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cal-days span { padding-top: calc(3 * var(--u)); font-size: calc(10.5 * var(--u)); line-height: 1.45; color: #555; letter-spacing: -0.02em; white-space: nowrap; }
 .cal-sig { position: absolute; right: calc(112 * var(--u)); top: calc(1360 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
 .cal-kt { position: absolute; left: calc(897 * var(--u)); top: calc(1344 * var(--u)); width: calc(54 * var(--u)); height: auto; }
+.cf-rows + .cf-row, .cf-row + .cf-rows, .cf-rows + .cf-rows { margin-top: 0 !important; }   /* 12/05 예리 애브비 "붙여주세용": 묶음 사이 세로 틈도 0 */
+/* 12/05 예리 번복: 디지털 페이지(애브비·삼성·크록스·테라플루·상세페이지)는 블록마다 각자 작업이라 옛 간격 그대로. 위 틈 0 규칙을 이 페이지만 되돌림 */
+.c2-p-digital-design .cf-row { gap: var(--fg, 0) !important; }
+.c2-p-digital-design .cf-row + .cf-row, .c2-p-digital-design .cf-rows + .cf-row { margin-top: var(--fg, 0) !important; }
+.c2-p-digital-design .cf-gap48 > .cf-rows + .cf-row { margin-top: 1.194% !important; }
+.c2-p-digital-design .cf-mas { gap: 2.56% !important; }
+.c2-p-digital-design .cf-mas__c { gap: 2.39cqi !important; }
+@media (max-width: 760px) {
+  .c2-p-digital-design .cf-row { gap: 8px !important; }
+  .c2-p-digital-design .cf-row + .cf-row, .c2-p-digital-design .cf-rows + .cf-row { margin-top: 8px !important; }
+  .c2-p-digital-design .cf-row > .c2-m { width: calc(50% - 4px) !important; }
+  .c2-p-digital-design .cf-row > .c2-m:only-child { width: 100% !important; }
+  .c2-p-digital-design .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }
+  .c2-p-digital-design .cf-mas { gap: 10px !important; }
+}
+/* 12/05 예리 "상세페이지도 떨어져있어야해": 긴 상세페이지 기둥(cf-mas)은 모든 페이지에서 옛 간격 */
+.cf-mas { gap: 2.56% !important; }
+.cf-mas__c { gap: 2.39cqi !important; }
+@media (max-width: 760px) { .cf-mas { gap: 10px !important; } }
+/* 12/05 예리 "디지털 프로젝트 안 페이지들 다 마찬가지": 디지털 페이지의 나머지 묶음도 옛 간격 */
+.c2-p-digital-design .c2-rows, .c2-p-digital-design .c2-row:not(.cf-row), .c2-p-digital-design .c2-st__r { gap: var(--cg) !important; }
+.c2-p-digital-design .c2-g { column-gap: var(--cg) !important; row-gap: var(--cg) !important; }
+.c2-p-digital-design .cf-split { gap: 1.194% !important; }
+.c2-p-digital-design .cf-split__c, .c2-p-digital-design .cf-12 { gap: 1.194cqi !important; }
+.c2-p-digital-design .cf-split + .cf-jps { margin-top: 1.194cqi !important; }
+/* 12/05 예리 "얘는 띄워줘야해": 로고 카드 묶음(cf-rb__logos)은 사진이 아니라 옛 간격 */
+.cf-rb__logos { gap: 1.64cqi !important; }
+@media (max-width: 760px) { .cf-rb__logos { gap: 12px !important; } .cf-rb__logos .c2-m { width: calc(50% - 6px) !important; } }
+
+/* 12/05 예리 "인티밋젤 상세 세 기둥 작게, 간격 띄워서(깨짐 안 보이게 다른 것보다 더 작게)": 원본이 530px라 화면에서 거의 원본 크기로만 보이게 폭 66%, 가운데, 기둥·카드 사이 틈 */
+#product-page .cf-mas { width: 66%; margin-left: auto; margin-right: auto; gap: 4% !important; }
+#product-page .cf-mas__c { gap: max(16px, 2.4cqi) !important; }
+@media (max-width: 1024px) {
+  #product-page .cf-mas { width: 86%; gap: 16px !important; }
+}

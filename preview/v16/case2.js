@@ -248,7 +248,7 @@
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
     var GAL = 37; /* 12/05 예리: 컷 정리(첫 묶음 5컷 등 13컷 뺌), 옛 컷은 원본에서 피사체 가운데로 다시 크롭. 옛 g26~g37은 예리가 직접 준 원본, g38~g50은 예리가 준 상세페이지에서 사진만 잘라냄(g50은 움직이는 webp)(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
     var PH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
-      '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=4" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
+      '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=5" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
       '<div class="cf-gal__nav"><span class="cf-gal__n"></span><div class="cf-gal__ds"></div></div></div>';
     body += fsec("brand-photography", fhead(ph.h) +
@@ -264,23 +264,22 @@
     /* 12/05 예리 "피그마 시연영상처럼": 한 틀 안에 한 화면 분량 스틸컷(원본 캡처를 틀 비율로 잘라 씀, 늘리지 않음)이 전체 보이고, 메뉴 탭 순서대로 틀 안 화면이 통째로 전환 효과 없이 바뀐다(cmweb.js). 탭 = 캡처 메뉴 이름 */
     /* 12/05 예리 "풀 페이지로 가만히 있고, 홈페이지 메뉴 따라 자동으로 느리게 띡띡 바뀌게 — 각 페이지 레이아웃을 보여줄 수 있게".
        PC·모바일 틀 안에 페이지 전체가 잘림 없이(틀 높이에 맞춰 축소) 보이고, 메인 → SHOP → 브랜드 → 1% for SRHR → 지속가능성 순으로 전환 효과 없이 바뀐다(cmweb.js).
-       메인 = 피그마 원본 캡처(img/cm), 나머지 = 공식몰 cheremimaka.com 실제 페이지 전체 캡처(img/cmweb, 12/05 촬영, 늘리지 않음) */
+       메인 = 피그마 원본 캡처(img/cm), 나머지 = 12/05 예리 "피그마에서 디자인된 거만 롤링" → 공식몰 캡처 빼고 피그마 파일 ByKLI1ng4hmCeoKVarALYZ 프레임(img/cmfig). PC: SHOP 2304:8062, 브랜드 2361:10141, 1% for SRHR 2348:7832, 지속가능성 2359:9342(1x→1832). 모바일v3: SHOP 43:452, 브랜드 2217:9863, 1% FOR SRHR 2217:8175, 지속가능 환경 2217:8574(원본 375, 늘리지 않음). 아래 빈 흰 여백만 잘라냄 */
     var PG = function (src, W, H, k) { return '<div class="cf-wd__pg' + (k ? "" : " is-on") + '" style="--w:' + W + ";--h:" + H + '">' + src + "</div>"; };
     var IM = function (u, W, H, k) { return '<img src="' + u + '" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async">'; };
-    var LP = [["shop", 4478, 6266], ["brand", 8825, 11436], ["srhr", 6929, 8985], ["sus", 4766, 6386]];
+    var LP = [];   /* 12/05 예리 "첫페이지로 그냥 고정, 안 예쁘다": 롤링 없이 피그마 메인만(다른 페이지 피그마 프레임은 git 6d94e60 img/cmfig) */
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
-      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmweb/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
-      '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
-      PG(IM("img/cm/mob-bar.webp", 715, 145, 1) + '<div class="cf-wd__mb">' + IM("img/cm/mob-body.webp", 715, 3676, 1) + "</div>", 715, 3815, 0) +
-      LP.map(function (x) { return PG(IM("img/cmweb/mo-" + x[0] + ".webp", 715, x[2], 1), 715, x[2], 1); }).join("") + "</div></div></div>");
+      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
+      /* 12/05 예리 "모바일은 핸드폰 안에 넣어줘, pc만 풀페이지로": 모바일 메인 첫 화면을 갤럭시 폰 틀(PH) 안에 고정 */
+      '</div></div><div class="cf-wd__m">' + PH(IM("img/cm/mob-bar.webp", 715, 145, 1) + IM("img/cm/mob-body.webp", 715, 3676, 1)) + "</div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=4", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
-    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
-      /* 12/05 예리 "진로 썸머 패키지 연출컷 더해줘": 2020.07 보도용 연출컷(같은 지니이즈백 패키지, 출처 /mnt/project-files/jinro-summer/sources.md). 침실·타월 → 모델 두 장(패키지 전체 컷은 위 jinro1-1과 겹쳐 뺌, 원본 1000~1280px라 한 장 풀폭 대신 두 장씩), 칸 폭 = 각 비율 */
-      '<div class="cf-rows cf-jps">' + frow([FG("jinro1-p1", 1280, 853), FG("jinro1-p3", 1024, 576)], 16) + frow([FG("jinro1-p4", 1000, 563), FG("jinro1-p5", 1200, 627)], 16) + "</div>");
+    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 874))  /* 12/05 틈 0 이후 왼쪽이 오른쪽 두 장(437×2)보다 길어 아래로 삐져나옴 → 오른쪽 높이에 맞춰 위아래 1.4%씩 크롭 */ + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
+      /* 12/05 예리 "진로 썸머 패키지 연출컷 더해줘": 2020.07 보도용 연출컷(같은 지니이즈백 패키지, 출처 /mnt/project-files/jinro-summer/sources.md). 침실·타월 한 줄(12/05 예리 "모델컷은 빼자"로 모델 두 장 삭제. 패키지 전체 컷은 위 jinro1-1과 겹쳐 뺌, 원본 1000~1280px라 한 장 풀폭 대신 두 장씩), 칸 폭 = 각 비율 */
+      '<div class="cf-rows cf-jps">' + frow([FG("jinro1-p1", 1280, 853), FG("jinro1-p3", 1024, 576)], 16) + "</div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
     /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), (12/05 예리: 키티버니포니는 실물이 집 모양 아닌 네모 상자라 3D·전개도 모두 뺌) 옛 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
     var c3 = secBy("kukka Special Package");
@@ -297,7 +296,7 @@
       '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div></div>' +
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 0) +
       /* 12/05 예리 "너무 갑작스럽게 끝나니까": 마지막 사진 아래 퀘스트 카드 마무리 3줄(콘셉트 문장, 사실은 사진·케이스 텍스트의 퀘스트 가이드·1~4 카드·커스텀 스티커만) */
-      fsec("", '<div class="cf-close"><p>웰컴키트는 물건을 건네는 데서 끝나지 않고, 첫 미션을 건네며 마무리됩니다.</p><p>\u2018두근두근 QUEST 가이드\u2019와 1~4번 카드, 커스텀 스티커를 함께 담았습니다.</p><p>신규 입사자가 입사 첫날부터 퀘스트를 깨듯 회사를 하나씩 알아가도록 했습니다.</p></div>');   /* 12/05 예리 "다른 사진들처럼 패딩 없이": 칸 사이 틈 0 */
+      '<div class="cf-close"><p>웰컴키트는 물건을 건네는 데서 끝나지 않고, 첫 미션을 건네며 마무리됩니다. \u2018두근두근 QUEST 가이드\u2019와 1~4번 카드, 커스텀 스티커를 함께 담아, 신규 입사자가 입사 첫날부터 퀘스트를 깨듯 회사를 하나씩 알아가도록 했습니다.</p></div>';   /* 12/05 예리 "다른 사진들처럼 패딩 없이": 칸 사이 틈 0 */
   } else if (p.slug === "kt-diary") {
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
