@@ -277,6 +277,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-mas { display: flex; gap: 2.56%; align-items: flex-start; }
 .cf-mas__c { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2.39cqi; }
 .cf-mas .c2-m { flex: none; width: 100%; }
+.c2-m > video.c2-ov { position: absolute; left: 0; width: 100%; object-fit: fill; background: transparent; }   /* 상세페이지 긴 이미지 위 원래 GIF 자리 */
 
 @media (max-width: 760px) {
   .cf-rb { display: block; }

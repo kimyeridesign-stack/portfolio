@@ -140,7 +140,17 @@
           car([1, 2, 3, 4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }), 1080, 1350) + "</div></div>";
       else if (DP[s.h]) {   /* 상세페이지: 피그마 세 기둥(396, 간격 32), 기둥마다 이어 붙인 긴 원본 한 장 */
         var bl = blockOf(s, "img");
-        B = '<div class="cf-mas">' + bl.m.map(function (c) { return '<div class="cf-mas__c">' + media(i(V12(c[0]) + "?v=2", c[1], c[2])) + "</div>"; }).join("") + "</div>";
+        /* 원래 GIF 자리(12/05 예리 출고 원본): 기둥 위 같은 자리에 mp4를 겹쳐 움직이게. [파일, 위%, 높이%] = 출고 GIF의 기둥 안 y / 기둥 높이(1280px 기준) */
+        var GIF = {
+          "detail-pages/cetaphil-m1": [["cetaphil-g2", 2784, 1222], ["cetaphil-g3", 4006, 732]],
+          "detail-pages/cetaphil-m2": [["cetaphil-g5", 9654 - 7373, 1108], ["cetaphil-g7", 12896 - 7373, 454]],
+          "detail-pages/cetaphil-m3": [["cetaphil-g9", 14616 - 13619, 750]]
+        };
+        B = '<div class="cf-mas">' + bl.m.map(function (c) {
+          var f = media(i(V12(c[0]) + "?v=3", c[1], c[2])), g = GIF[c[0]];
+          if (g) f = f.replace("</figure>", g.map(function (x) { return '<video class="c2-ov" muted loop playsinline preload="none" aria-hidden="true" data-poster="" data-src="img/dp/' + x[0] + '.mp4" style="top:' + (x[1] / c[2] * 100).toFixed(4) + "%;height:" + (x[2] / c[2] * 100).toFixed(4) + '%"></video>'; }).join("") + "</figure>");
+          return '<div class="cf-mas__c">' + f + "</div>";
+        }).join("") + "</div>";
       } else return;   /* 체레미마카 제품 상세는 피그마처럼 체레미마카 페이지에만 */
       body += fsec(id, fhead(s.h, s.desc) + B);
     });
