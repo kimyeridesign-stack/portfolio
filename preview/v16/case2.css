@@ -312,6 +312,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-wc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }   /* 12/05 예리 "오른쪽 이빨 빠진 것 같아" → 두 칸이 오른쪽 단 폭을 꽉 채움 */
 .cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .cf-wc p { margin: var(--gap-t) 0 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
+.cf-struct { margin-top: max(48px, 4.78cqi); padding: 7% 6%; background: #5a5a5a; }   /* 구조도 판: 이미지 바탕색 그대로 넓힌 직각 판 */
+.cf-struct .c2-m { margin: 0; background: none; }
 .cf-kit { margin-top: max(48px, 4.78cqi); }
 .cf-kit + .cf-rows { margin-top: 1.194cqi; }
 [data-cv2] .cf-kit .kit.is-3d { height: 170vh; }
@@ -581,11 +583,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc__txt { display: block; margin-top: max(24px, 2.5cqi); }
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
-/* 12/05 Next 버튼(예리 "더 크게 해서 버튼답게"): 민트 직각 판 + 검정 글자, 카드에 마우스 올리면 검정이 왼쪽에서 곧게 닦이고 글자는 민트 */
-.nxc__go { display: inline-flex; align-items: center; gap: 16px; margin-top: max(36px, 3.4cqi); height: 76px; padding: 0 36px 0 40px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat var(--accent); color: var(--ink); font: 500 24px/1 var(--disp); letter-spacing: -0.015em; transition: background-size .6s var(--ease), color .6s var(--ease); }
-.nxc__go svg { width: 24px; height: 24px; transition: transform .6s var(--ease); }
-@media (hover: hover) { .nxc:hover .nxc__go { background-size: 100% 100%; color: var(--accent); } .nxc:hover .nxc__go svg { transform: translate(3px, -3px); } }
-@media (max-width: 760px) { .nxc__go { height: 60px; margin-top: 28px; padding: 0 26px 0 28px; gap: 12px; font-size: 19px; } .nxc__go svg { width: 20px; height: 20px; } }
+/* 12/05 Next 버튼(예리 "너무 커, 좀 얇게, 그냥 초록색으로만 애니메이션 없이"): 민트 직각 판 + 검정 글자, 정적 */
+.nxc__go { display: inline-flex; align-items: center; gap: 12px; margin-top: max(32px, 3cqi); height: 50px; padding: 0 24px 0 26px; background: var(--accent); color: var(--ink); font: 500 18px/1 var(--disp); letter-spacing: -0.01em; }
+.nxc__go svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .nxc__go { height: 48px; margin-top: 24px; padding: 0 20px 0 22px; font-size: 17px; } .nxc__go svg { width: 16px; height: 16px; } }
 .nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
