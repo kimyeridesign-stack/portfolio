@@ -214,6 +214,12 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-h .c2-h { padding: 0 0 max(10px, .75cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-h3); }
 .cf-desc { width: 75.1%; margin: max(18px, 1.79cqi) 0 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-h + .cf-rows, .cf-desc + .cf-rows, .cf-h + .cf-rb, .cf-h + .cf-mas { margin-top: max(20px, 2.39cqi); }
+/* KT 다이어리 2021: 사진 아래 설명을 이미지 대신 진짜 글자로. 바탕은 사진 하단 색에서 이어지는 베이지(12/05 예리 "뿌예서 텍스트로") */
+.cf-board { flex: none; width: 100%; background: rgb(230, 212, 193); }
+.cf-board > img { display: block; width: 100%; height: auto; }
+.cf-note { padding: 0 9% 6.5%; background: linear-gradient(rgb(230, 212, 193), rgb(237, 219, 200)); word-break: keep-all; text-wrap: pretty; }
+.cf-note h3 { margin: 0; font-size: max(18px, 2.09cqi); font-weight: 700; line-height: 1.29; color: var(--ink); }
+.cf-note p { margin: max(14px, 1.6cqi) 0 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-rows { display: flex; flex-direction: column; gap: 0; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }

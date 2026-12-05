@@ -29,6 +29,7 @@
   var media = function (m, first) {
     var ar = m.w + " / " + m.h + ";--a:" + (m.w / m.h).toFixed(4), lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
     if (m.t === "sp") return '<div class="c2-m c2-sp" style="aspect-ratio:' + ar + '" aria-hidden="true"></div>';
+    if (m.t === "n") return '<figure class="c2-m cf-board" style="--a:' + (m.w / m.h).toFixed(4) + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"><div class="cf-note"><h3>' + esc(m.h3) + "</h3><p>" + esc(m.p) + "</p></div></figure>";
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
@@ -237,7 +238,7 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[i(V12("kt-diary/board") + "?v=2", 1340, 1272)], [i(V12("kt-diary/hero") + "?v=2", 1340, 1019)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i(V12("kt-diary/pages") + "?v=2", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16));
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top.webp", w: 2400, h: 1520, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/illustration-clean.webp", 1340, 3153)]], 16));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp", 1400, 1075)], [i("img/kt-diary/y2020-2.webp", 1400, 1075)]], 16));
     body += fsec("year-2019", fhead(y19.h, y19.desc) + frows([[i("img/kt-diary/y2019-1.webp", 950, 2400)], [i("img/kt-diary/y2019-2.webp", 950, 2400)], [i("img/kt-diary/y2019-3.webp", 950, 2400)], [i("img/kt-diary/y2019-4.webp", 950, 1714)]], 16));
   } else if (p.slug === "cj-the-market") {
