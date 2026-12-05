@@ -80,7 +80,7 @@
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
   var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
   var NX_H = !LAST && HERO[next.slug];
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp" : V12(next.slug + "/hero"));
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=2" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
@@ -205,7 +205,7 @@
       PH);
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
-    var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k), 530, PP[k - 1][1])); }).join("") + "</div>"; };
+    var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=2", 530, PP[k - 1][1])); }).join("") + "</div>"; };
     body += fsec("product-page", fhead("PRODUCT PAGE", "체레미마카 전 제품의 상세페이지를 개발했습니다.") + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
@@ -217,8 +217,8 @@
       '</div></div></div><div class="cf-wd__m"><div class="cf-wd__ph">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
-    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
-    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp", 1200, 800)], 0, true) + "</div>";
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[123]$/.test(n) ? "?v=2" : ""), w, h); };
+    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=2", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
@@ -235,7 +235,7 @@
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 피그마 09 KT Diary(109:149): 보드 → 키비주얼 → 캘린더 → 페이지 구성 → 일러스트, 전부 전체폭, 간격 16 */
-    html += '<div class="cf-hero">' + frows([[i(MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp", MOB ? 1400 : 3200, MOB ? 1176 : 1800)], [i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i(MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp", MOB ? 1400 : 3200, MOB ? 1176 : 1800)], [i(V12("kt-diary/board") + "?v=2", 1340, 1272)], [i(V12("kt-diary/hero") + "?v=2", 1340, 1019)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i(V12("kt-diary/pages") + "?v=2", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 "CJ 지원 때 만든 웹도 포폴에": 더세페 6월 프로모션(After 코드 + Before 원본 나란히) · 비비고 브랜드관(바이브 코딩) 화면 녹화. 글·구성은 cj.js */
     html += '<div class="cf-hero">' + frow([i("img/cj/hero.webp", 1800, 1000)], 0, true) + "</div>";
