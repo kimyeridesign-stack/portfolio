@@ -804,3 +804,4 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cal-days span { padding-top: calc(3 * var(--u)); font-size: calc(10.5 * var(--u)); line-height: 1.45; color: #555; letter-spacing: -0.02em; white-space: nowrap; }
 .cal-sig { position: absolute; right: calc(112 * var(--u)); top: calc(1360 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
 .cal-kt { position: absolute; left: calc(897 * var(--u)); top: calc(1344 * var(--u)); width: calc(54 * var(--u)); height: auto; }
+.cf-rows + .cf-row, .cf-row + .cf-rows, .cf-rows + .cf-rows { margin-top: 0 !important; }   /* 12/05 예리 애브비 "붙여주세용": 묶음 사이 세로 틈도 0 */
