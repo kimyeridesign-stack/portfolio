@@ -183,7 +183,10 @@ window.PROJECTS = [
           { img: "kt-diary/calendar", w: 1340, h: 1110 },
           { img: "kt-diary/pages", w: 1340, h: 1030 },
           { img: "kt-diary/illustration", w: 1340, h: 3153 }
-        ] }
+        ] },
+      { h: "2021", desc: "Collaboration with Tiffany Beucher", blocks: [] },
+      { h: "2020", desc: "Collaboration with Ruan van Vliet", blocks: [] },
+      { h: "2019", desc: "Collaboration with Jean Jullien", blocks: [] }
     ]
   },
   {
