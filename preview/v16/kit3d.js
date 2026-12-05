@@ -59,7 +59,9 @@ function init() {
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
-  const topM = [white, white, (() => { const b = loader.load(new URL("img/kit-layer1.webp?v=3", import.meta.url).href, () => { dirty = true; }); return std({ map: tex("kit-layer1.webp?v=3"), roughness: 0.82, bumpMap: b, bumpScale: 0.9 }); })() /* 뚜껑 인쇄(Hello·WELCOME KIT)를 살짝 눌린 엠보로 */, white, white, white];
+  /* 뚜껑(12/05 외장하드 원본 패키지지기구조.png 7661px에서 다시 조판): 구운 그라데이션 없이 흰 판지 + 빨간 Hello 인쇄 + WELCOME KIT 은박(진짜 금속 반사, I는 홀로) + 은박 자리만 눌린 디보싱 */
+  const topM = [white, white, (() => { const rm = tex("kit-lid-rm.webp"), bp = tex("kit-lid-bump.webp"); rm.colorSpace = bp.colorSpace = THREE.NoColorSpace;
+    return std({ map: tex("kit-lid.webp"), color: 0xf6f9fd, roughness: 1, metalness: 1, roughnessMap: rm, metalnessMap: rm, bumpMap: bp, bumpScale: 1.4, envMapIntensity: 1.7 }); })(), white, white, white];
   box(sleeve, SW_, T, SD, 0, SH_ - T / 2, 0, topM);
   box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
