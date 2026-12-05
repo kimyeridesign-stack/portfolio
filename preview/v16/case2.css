@@ -283,6 +283,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* BRAND PHOTOGRAPHY: 글 세 칸(435, 간격 18) → 큰 문장 → 사진 4·4·3(간격 16) */
 .cf-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.34%; margin-top: max(18px, 1.79cqi); }
 .cf-3__h { margin: 0 0 8px; font-size: calc(15 * var(--tu)); font-weight: 600; color: var(--ink); }
+#brand-photography .cf-3__h { margin-bottom: var(--gap-t); padding-bottom: var(--gap-rule); border-bottom: var(--rule-d); }   /* 12/05 예리 "여기 안 들어가도 되나?": Brand Story와 같은 소제목+문단 구조라 같은 dashed 밑줄(체레미마카만) */
 .cf-3 p { margin: 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-3 p, .cf-3__h { word-break: keep-all; text-wrap: balance; }   /* 12/05 예리 "문단이 애매하게 끝나": 어절 단위로 끊고 줄 길이를 고르게 */
 .cf-display { margin: max(56px, 7.16cqi) 0 max(28px, 4.18cqi); font-family: var(--disp); font-weight: 500; font-size: clamp(40px, 6.2cqi, 88px); line-height: 1; letter-spacing: -0.03em; }
@@ -713,10 +714,14 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .bg-pal__s .bg-pal__c { min-height: 0; }
 .bg-pal__tn { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .bg-pal__tn li { height: max(8px, 1.75cqi); background: color-mix(in srgb, var(--c) var(--t), #fff); }
-/* 32쪽 Pattern system 판: 서체 판과 같은 종이·이름 단, PDF처럼 줄 사이 선 없음 */
+/* 32쪽 Pattern system 판: 서체 판과 같은 종이·이름 단·줄 문법(12/05 예리 "라인 들어가야": 첫 줄 2px 여는 선, 줄 사이 dashed), 그림은 이름 단 오른쪽을 꽉 채움 */
 .bg-pat { margin-top: max(18px, 1.6cqi); }
-.bg-ty__r.bg-pat__r { border-top: 0; padding: 0 0 calc(18 * var(--k)); }
-.bg-pat__im { grid-column: 2 / -1; display: block; width: min(100%, calc(589 * var(--k) * 1.15)); height: auto; aspect-ratio: 590 / 152; overflow: visible; font-family: inherit; }
+.bg-ty__r.bg-pat__r { padding: calc(14 * var(--k)) 0 calc(26 * var(--k)); }
+.bg-pat__r .bg-pat__k { padding-top: calc(4 * var(--k)); }
+.bg-pat__im { grid-column: 2 / -1; display: block; width: 100%; height: auto; aspect-ratio: 510 / 152; overflow: visible; font-family: inherit; }
+/* Application 판: 패턴 판 바로 아래 붙은 어두운 칸(SVG 바탕색과 같은 색) */
+.bg-t--app { grid-column: 1 / -1; display: block; }
+.bg-app { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .bg-t--hero { aspect-ratio: 6 / 3.4; } .bg-sig { width: 82%; }
   .bg-t--emb { grid-column: 1 / -1; aspect-ratio: 6 / 3.4; } .bg-emb { width: 24%; }
