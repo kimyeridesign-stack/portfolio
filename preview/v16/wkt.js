@@ -10,15 +10,15 @@
   /* [사진들, 키워드(제목 안 한 단어)] */
   var X = {
     "digital-design": [[V12 + "strip/s-crocs-1", V12 + "strip/s-abbvie-c1-1", V16 + "dp/cetaphil-2"], "Design", "Digital Design"],
-    "cheremimaka": [[V16 + "hero/cheremimaka-next", V12 + "strip/ph15", V12 + "strip/ph2"], "Rebranding", "Cheremimaka"],
-    "kt-jinro": [[V16 + "hero/kt-jinro", V16 + "crop/w08", V12 + "strip/kt-jinro-collab1-2"], "Collaboration", "KT GiGA Genie"],
+    "cheremimaka": [[V16 + "thumb/cheremimaka", V12 + "strip/ph15", V12 + "strip/ph2"], "Rebranding", "Cheremimaka"],
+    "kt-jinro": [[V16 + "thumb/kt-jinro", V16 + "crop/w08", V12 + "strip/kt-jinro-collab1-2"], "Collaboration", "KT GiGA Genie"],
     "welcome-kit": [[V16 + "hero/welcome-kit-thumb", V16 + "wk-photos/1", V16 + "wk-photos/2"], "Welcome Kit", "KT Welcome Kit"],
-    "kt-diary": [[V16 + "hero/kt-diary-m", V12 + "kt-diary/calendar", V12 + "kt-diary/pages"], "Diary", "KT Diary"],
+    "kt-diary": [[V16 + "thumb/kt-diary", V12 + "kt-diary/calendar", V12 + "kt-diary/pages"], "Diary", "KT Diary"],
     "cj-the-market": [[V16 + "cj/thumb-bb", V16 + "cj/thumb-2", V16 + "cj/t-kimchi"], "Promotion", "CJ THE MARKET"],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1", V16 + "posters/femi", V16 + "posters/tikitaka-1"], "Poster", "Event Poster"]
   };
-  /* 12/05 예리 "가운데에 안맞아 이상하게 잘려": 1.9:1 사진 칸에서 피사체가 가운데 오도록 사진별 맞춤 위치(없으면 가운데) */
-  var FOC = { "digital-design": "50% 58%", "cj-the-market": "50% 50%", "event-poster": "50% 25%" };
+  /* 12/05 예리 "가운데에 안맞아 이상하게 잘려": 1.9:1 사진 칸에서 피사체가 가운데 오도록 사진별 맞춤 위치(없으면 가운데). 체레미·KT 진로·다이어리는 피사체 가운데로 다시 자른 1.9:1 썸네일(img/thumb) */
+  var FOC = { "digital-design": "50% 58%", "event-poster": "50% 25%" };
   var list = P.filter(function (p) { return X[p.slug]; });
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
   var href = function (p) { return "case.html?p=" + p.slug; };
