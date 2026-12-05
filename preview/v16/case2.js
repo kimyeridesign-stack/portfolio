@@ -131,7 +131,7 @@
       var id = slugify(s.h), B = "";
       if (s.h === "ABBVIE")   /* 릴스 436×775 세 장(간격 16, 머리에서 48) → 3:4 캐러셀 세 개 */
         B = '<div class="cf-gap48">' + frows([[v(IMG + "video/abbvie-reel-1.mp4", IMG + "video/abbvie-reel-1-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-2.mp4", IMG + "video/abbvie-reel-2-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-3.mp4", IMG + "video/abbvie-reel-3-poster.webp", 720, 1280)]], 16) + "</div>" +
-          '<div class="cf-row c2-row" style="--fg:1.194%;margin-top:1.194%">' + [1, 2, 3].map(function (k) { return car([i(S("abbvie-c" + k + "-1"), 1080, 1440), i(S("abbvie-c" + k + "-2"), 1080, 1440)], 1080, 1440); }).join("") + "</div>";
+          '<div class="cf-row c2-row" style="--fg:0">' + [1, 2, 3].map(function (k) { return car([i(S("abbvie-c" + k + "-1"), 1080, 1440), i(S("abbvie-c" + k + "-2"), 1080, 1440)], 1080, 1440); }).join("") + "</div>";
       else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
         B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
           '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90))) + "</div></div>";
