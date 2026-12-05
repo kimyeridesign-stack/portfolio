@@ -119,7 +119,7 @@
   if (p.slug === "digital-design") {
     /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
-    html += '<div class="cf-hero">' + frow([i("img/hero/digital-design.webp?v=3", 1800, 1000)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([v("img/hero/digital-design.mp4", "img/hero/digital-design.webp?v=4", 1800, 1000)], 0, true) + "</div>";
     var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
       var id = slugify(s.h), B = "";
@@ -191,7 +191,7 @@
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
       CML +
-      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
+      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=2", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
