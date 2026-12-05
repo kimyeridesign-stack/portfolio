@@ -530,7 +530,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .chx-ph { position: absolute; overflow: hidden; }   /* 사진이 보이는 창(피사체 칸 맞춤, chero.js geo) */
 .chx-ph img, .chx-ph video { position: absolute; max-width: none; object-fit: fill; }
 .c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }
-.c2-p-digital-design .cf-hero .c2-m { border-radius: 0; }   /* 디지털 디자인: 크록스 장면 아래 삼성 장면이 틈 없이 이어짐(예리 SNS 장표 12/05) */   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
+.c2-p-digital-design .cf-hero .c2-m { border-radius: 0; }   /* 디지털 디자인 크록스 표지: 각지게 */   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
 .chx-t { position: fixed; margin: 0; transform-origin: 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--ink); will-change: transform; }
 .chx-t--in { position: absolute; color: var(--bg); }
 .chx--lt .chx-t--in { color: var(--ink); }
