@@ -579,6 +579,11 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
 .nxc__k { display: block; margin-top: 18px; font-size: var(--t-m); }
+/* 12/05 Next 버튼: 검정 직각 판 + 흰 글자, 카드에 마우스 올리면 민트가 왼쪽에서 곧게 닦임 */
+.nxc__go { display: inline-flex; align-items: center; gap: 10px; margin-top: max(28px, 2.6cqi); height: 52px; padding: 0 22px 0 24px; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 100% no-repeat var(--ink); color: var(--bg); font: 500 16px/1 var(--disp); letter-spacing: -0.01em; transition: background-size .6s var(--ease), color .6s var(--ease); }
+.nxc__go svg { width: 18px; height: 18px; transition: transform .6s var(--ease); }
+@media (hover: hover) { .nxc:hover .nxc__go { background-size: 100% 100%; color: var(--ink); } .nxc:hover .nxc__go svg { transform: translate(3px, -3px); } }
+@media (max-width: 760px) { .nxc__go { height: 48px; margin-top: 24px; font-size: 15px; } }
 .nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
