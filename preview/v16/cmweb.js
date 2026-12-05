@@ -45,7 +45,7 @@
   function tick() { clearTimeout(timer); if (!seen || reduce) return; timer = setTimeout(function () { go((cur + 1) % PC.length); tick(); }, Math.max(DWELL, hold - Date.now())); }
 
   /* b: 섹션마다 멈추며 아래로(멈춤 1.8초, 이동 2.6초), 끝에서 맨 위로 천천히 돌아감 */
-  var BP = [0, 1024, 1600, 2444, 2808, 2951], BM = [0, 560, 996, 1384, 1900, 2274];
+  var BP = [0, 1024, 1600, 2444, 2808, 2951], BM = [0, 560, 996, 1384, 1900, 2268];
   var bt = 0, last = 0, raf = 0, SEG = 4.4, MOVE = 2.6, BACK = 4;
   var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   function bpos(t) {
