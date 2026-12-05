@@ -1340,3 +1340,6 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .bye .bye__mail { --mail-fill: .6; }
 .bye { padding-bottom: calc(60px + clamp(72px, 11vh, 140px)); }
 @media (max-width: 760px) { .bye .bye__mail { --mail-fill: 1; } .bye { padding-bottom: calc(56px + 56px); } }
+
+/* 12/05 예리 "사진 묶음 전부 패딩 0": 굿즈·이미지 격자·대표 3컷도 틈 없이 */
+.goods, .strip--grid .strip__track, [data-case] .chero3 { gap: 0 !important; }

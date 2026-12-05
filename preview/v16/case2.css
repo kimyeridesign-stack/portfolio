@@ -756,3 +756,18 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .cf-jps .cf-row { flex-wrap: nowrap; }
   .cf-jps .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
 }
+
+/* 12/05 예리 "전체페이지 사진 묶음 다 패딩 0, 여백 없이 딱딱 붙여줘": 사진 타일끼리의 틈은 전부 0 (바깥 섹션 여백·글 간격은 그대로). 위쪽 개별 gap·--fg 인라인 값을 덮는다 */
+.c2-rows, .c2-row, .c2-g, .c2-st__r,
+.cf-rows, .cf-row, .cf-12, .cf-mas, .cf-mas__c, .cf-split, .cf-split__c, .cf-jps, .cf-jps .cf-row, .cf-rb__logos { gap: 0 !important; }
+.cf-row + .cf-row, .cf-split + .cf-jps, .cf-gap48 .cf-row + .cf-row { margin-top: 0 !important; }
+.c2-g + .c2-g.c2-g--pho, .c2-rows + .c2-g { margin-top: 0; }
+.cf-12 { margin: 0; }
+.c2-st > .c2-m { width: 60%; }
+@media (max-width: 760px) {
+  .cf-row > .c2-m { width: 50% !important; }
+  .cf-row > .c2-m:only-child { width: 100% !important; }
+  .cf-row--3 > .c2-m { width: 33.3333% !important; }
+  .cf-12 { margin: 0; }
+  .cf-rb__logos .c2-m { width: 50%; }
+}
