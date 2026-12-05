@@ -520,6 +520,11 @@
     q.addEventListener("click", function () { var g = q.closest(".cv__g"), o = g.classList.toggle("open"); q.setAttribute("aria-expanded", o); if (window.__lenis && window.__lenis.resize) setTimeout(function () { window.__lenis.resize(); }, 450); });
   });
 
+  /* 소개 아래 Education 접고 펴기(12/05 예리) */
+  document.querySelectorAll(".abx__t--fold .abx__tg").forEach(function (q) {
+    q.addEventListener("click", function () { var t = q.closest(".abx__t--fold"), o = t.classList.toggle("open"); q.setAttribute("aria-expanded", o); if (window.__lenis && window.__lenis.resize) setTimeout(function () { window.__lenis.resize(); }, 450); });
+  });
+
   /* ═════ v15 인터랙션. 움직임 줄이기 설정이면 아무것도 붙이지 않는다(내용은 그냥 보인다) ═════ */
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;

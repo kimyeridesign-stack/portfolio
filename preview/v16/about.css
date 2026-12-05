@@ -38,6 +38,15 @@
 .abx__w li { position: relative; padding-left: 1em; font-size: var(--t-s); line-height: 1.85; font-weight: 400; color: var(--sec); }
 .abx__w li::before { content: "–"; position: absolute; left: 0; }
 
+/* Education 접기(12/05 예리 "클릭하면 펼쳐지는 접기"): 기본 접힘. 제목 아래 굵은 선은 그대로 두고 표만 열림. + 표시는 경력 아코디언(.acc__plus)과 같은 모양 */
+.abx__tg { display: flex; align-items: center; width: 100%; text-align: left; font: inherit; letter-spacing: inherit; }
+.abx__tg .acc__plus { margin-left: auto; }
+.abx__t--fold.open .acc__plus::after { transform: rotate(0); }
+.abx__t--fold .abx__tb { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+.abx__t--fold.open .abx__tb { grid-template-rows: 1fr; }
+.abx__t--fold .abx__ti { overflow: hidden; min-height: 0; }
+@media (hover: hover) { .abx__tg:hover .acc__plus::before, .abx__tg:hover .acc__plus::after { background: var(--mute); } }
+
 
 @media (max-width: 760px) {
   .abx { display: flex; flex-direction: column; margin-top: var(--sp-l); padding-top: 24px; }
