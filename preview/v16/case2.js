@@ -254,7 +254,6 @@
     html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-keym.webp?v=2" : "img/hero/welcome-kit-key.webp?v=2", MOB ? 1344 : 1920, 1080)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
     /* 12/05 예리 "콘셉트가 먼저 나와야": 한 줄 훅 + 설명 → 세부(Box Package·Clear Cover) */
-    if (p.concept) body += fsec("concept", fhead("CONCEPT") + '<p class="cf-hook">' + esc(p.concept[0]) + '</p><p class="cf-desc">' + flat(p.concept[1]) + "</p>");
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       /* 12/05 예리 "이것도 넣어줘": 피그마 BOX PACKAGE·CONCEPT 아래 layer 1·2·3 구조도(고화질 원본, 이름표는 피그마 그대로), 그다음 3D 서랍 */
       '<div class="cf-struct">' + media(i(V12("welcome-kit/structure") + "?v=3", 3600, 1153)) + "</div>" +
@@ -271,12 +270,13 @@
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
     var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp", w, h); };
-    var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927));
+    var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += '<div class="cf-mo">' + media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>";
+    /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
+      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16) +
       '<div class="cf-intro"><p>\u2018뉴욕타임즈\u2019, \u2018가디언\u2019등이 주목해야 할 비주얼 아티스트로 선정한 프랑스 아티스트 장 줄리앙. 그만의 컬러풀하고 위트 있는 표현으로 그려낸 \u2018KT 5G 세상의 감성 라이프\u2019를 만나세요.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
-      frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 16) +
-      '<div class="cf-12">' + m12 + "</div>" +
-      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16));
+      '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 0) + "</div>" +
+      '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
@@ -296,6 +296,8 @@
     body += fsec("femi-warak", fhead(s1.h, s1.desc) + '<div class="cf-femi"><div class="cf-femi__p">' + media(FG("femi-1", 803, 1136)) + '</div><div class="cf-femi__t">' + media(FG("femi-2", 783, 400)) + media(FG("femi-3", 783, 402)) + "</div></div>");
     body += fsec("standup", fhead(s2.h, s2.desc) + frows([[FG("su1-1", 887, 1184), FG("su1-2", 887, 1184)], [FG("su2-1", 887, 1184), FG("su2-2", 887, 1184)]], 16));
   }
+  /* 12/05 예리 "콘셉트가 먼저 나와야": 모든 상세 오른쪽 단 첫 섹션 = CONCEPT(한 줄 훅 + 설명), 그다음 세부 */
+  if (p.concept) body = fsec("concept", fhead("CONCEPT") + '<p class="cf-hook">' + esc(p.concept[0]) + '</p><p class="cf-desc">' + flat(p.concept[1]) + "</p>") + body;
   html += body;
 
   /* ── 다음 프로젝트: 모바일은 왼쪽 단이 위로 올라가므로 끝에 한 번 더 ── */

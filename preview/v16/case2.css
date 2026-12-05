@@ -226,7 +226,13 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-intro p + p { margin-top: 0.8em; }
 .cf-intro + .cf-rows { margin-top: max(20px, 2.39cqi); }
 .cf-12 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.194cqi; margin: 1.194cqi 0; }
-.cf-12 > .c2-m { flex: none; width: 100%; }
+.cf-12 > .cf-mo > .c2-m { flex: none; width: 100%; }
+.cf-mo { display: flex; flex-direction: column; background: #fff; }
+.cf-mo__n { display: block; padding: max(6px, .6cqi) 0 max(7px, .7cqi); text-align: center; font-family: 'Instrument Serif', serif; font-size: max(20px, 2.1cqi); line-height: 1; color: var(--ink); }
+/* 스프링 제본 펼침면: 위 가장자리에 링, 두 면은 맞닿음 */
+.cf-spread { position: relative; margin-top: max(20px, 2.39cqi); padding: max(26px, 3cqi) max(14px, 1.5cqi) max(14px, 1.5cqi); background: var(--paper); }
+.cf-spread::before { content: ""; position: absolute; left: 0; right: 0; top: max(8px, .9cqi); height: max(10px, 1.1cqi); background: radial-gradient(ellipse at center, transparent 0 34%, var(--ink) 38% 62%, transparent 66%) 0 0 / max(16px, 1.8cqi) 100% repeat-x; }
+.cf-spread .cf-rows { margin: 0; }
 .cf-rows { display: flex; flex-direction: column; gap: 0; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }
@@ -299,13 +305,14 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-row > .c2-m:only-child { width: 100% !important; }
   .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }
   .cf-intro { width: auto; }
-  .cf-12 { grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+  .cf-12 { grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+  .cf-mo__n { font-size: 20px; }
   #year-2019 .cf-row { flex-wrap: nowrap; gap: 6px; }   /* 2019 페어·맥락 3컷은 폰에서도 한 줄, 높이 맞춤 */
   #year-2019 .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
   .cf-kit + .cf-rows .cf-row { flex-wrap: nowrap; gap: 0; }   /* 12/05 예리 웰컴키트 사진 틈 0: 폰에서도 한 줄씩, 높이 맞춤, 안 잘림 */
   .cf-kit + .cf-rows .cf-row + .cf-row { margin-top: 0; }
   .cf-kit + .cf-rows .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
-  #year-2019 .cf-12 { gap: 6px; margin: 6px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
+  #year-2019 .cf-12 { gap: 8px; margin: 8px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-gal__t.cf-display { font-size: 13.5vw; }
   .cf-gal__v { aspect-ratio: 4 / 5; }
   .cf-gal__s { padding: 8% 6%; }
