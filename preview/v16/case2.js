@@ -249,7 +249,9 @@
     html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-keym.webp" : "img/hero/welcome-kit-key.webp", MOB ? 1400 : 3200, MOB ? 1125 : 1800)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
-      '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div><div class="kit-fb">' + frow([i(V12("welcome-kit/structure"), 1800, 577)], 0) + "</div></div>" +
+      /* 12/05 예리 "이것도 넣어줘": 피그마 BOX PACKAGE·CONCEPT 아래 layer 1·2·3 구조도(고화질 원본, 이름표는 피그마 그대로), 그다음 3D 서랍 */
+      '<div class="cf-struct">' + media(i(V12("welcome-kit/structure") + "?v=3", 3600, 1153)) + "</div>" +
+      '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div></div>' +
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
