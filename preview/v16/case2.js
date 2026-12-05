@@ -292,7 +292,7 @@
     /* 12/05 예리 "콘셉트가 먼저 나와야": 한 줄 훅 + 설명 → 세부(Box Package·Clear Cover) */
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       /* 12/05 예리 "이것도 넣어줘": 피그마 BOX PACKAGE·CONCEPT 아래 layer 1·2·3 구조도(고화질 원본, 이름표는 피그마 그대로), 그다음 3D 서랍 */
-      '<div class="cf-struct">' + media(i(V12("welcome-kit/structure") + "?v=3", 3600, 1153)) + "</div>" +
+      '<div class="cf-struct"><div class="cf-struct__in">' + media(i("img/welcome-kit-structure-light.webp?v=1", 3600, 1153)) + '<span class="cf-struct__l" style="left:0;top:56.3%">layer 1</span><span class="cf-struct__l" style="left:31.9%;top:82.3%">layer 2</span><span class="cf-struct__l" style="left:59.6%;top:95.7%">layer 3</span></div></div>' +
       '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div></div>' +
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 0) +
       /* 12/05 예리 "너무 갑작스럽게 끝나니까": 마지막 사진 아래 퀘스트 카드 마무리 3줄(콘셉트 문장, 사실은 사진·케이스 텍스트의 퀘스트 가이드·1~4 카드·커스텀 스티커만) */
