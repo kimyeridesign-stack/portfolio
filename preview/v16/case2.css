@@ -223,6 +223,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* KT 다이어리 2019(12/05 예리 "쪼개서"): 장표 소개글 진짜 글자, 12달 일러스트 6×2 격자(간격은 cf-rows 16px과 같은 비율) */
 .cf-intro { margin-top: max(20px, 2.39cqi); width: 75.1%; word-break: keep-all; text-wrap: pretty; }
 .cf-intro p { margin: 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
+.cf-intro p + p { margin-top: 0.8em; }
 .cf-intro + .cf-rows { margin-top: max(20px, 2.39cqi); }
 .cf-12 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.194cqi; margin: 1.194cqi 0; }
 .cf-12 > .c2-m { flex: none; width: 100%; }
