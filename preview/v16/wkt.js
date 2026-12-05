@@ -12,7 +12,7 @@
     "digital-design": [[V12 + "strip/s-crocs-1", V12 + "strip/s-abbvie-c1-1", V16 + "dp/cetaphil-2"], "Design", "Digital Design"],
     "cheremimaka": [[V12 + "strip/hero", V12 + "strip/ph15", V12 + "strip/ph2"], "Rebranding", "Cheremimaka"],
     "kt-jinro": [[V16 + "hero/kt-jinro", V16 + "crop/w08", V12 + "strip/kt-jinro-collab1-2"], "Collaboration", "KT GiGA Genie"],
-    "welcome-kit": [[V16 + "hero/welcome-kit-m", V16 + "wk-photos/1", V16 + "wk-photos/2"], "Welcome Kit", "KT Welcome Kit"],
+    "welcome-kit": [[V16 + "hero/welcome-kit-thumb", V16 + "wk-photos/1", V16 + "wk-photos/2"], "Welcome Kit", "KT Welcome Kit"],
     "kt-diary": [[V16 + "hero/kt-diary-m", V12 + "kt-diary/calendar", V12 + "kt-diary/pages"], "Diary", "KT Diary"],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1", V16 + "posters/femi", V16 + "posters/tikitaka-1"], "Poster", "Event Poster"]
   };
