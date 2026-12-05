@@ -721,9 +721,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .bg-pal__tn li { height: max(8px, 1.75cqi); background: color-mix(in srgb, var(--c) var(--t), #fff); }
 /* 32쪽 Pattern system 판: 서체 판과 같은 종이·이름 단·줄 문법(12/05 예리 "라인 들어가야": 첫 줄 2px 여는 선, 줄 사이 dashed), 그림은 이름 단 오른쪽을 꽉 채움 */
 .bg-pat { margin-top: max(18px, 1.6cqi); }
-.bg-ty__r.bg-pat__r { padding: calc(14 * var(--k)) 0 calc(26 * var(--k)); }
+.bg-ty__r.bg-pat__r { padding: calc(10 * var(--k)) 0 calc(16 * var(--k)); }   /* 12/05 예리 "간격 조금씩만 줄이면": 14/26 → 10/16 */
 .bg-pat__r .bg-pat__k { padding-top: calc(4 * var(--k)); }
-.bg-pat__im { grid-column: 2 / -1; display: block; width: 100%; height: auto; aspect-ratio: 510 / 152; overflow: visible; font-family: inherit; }
+.bg-pat__im { grid-column: 2 / -1; display: block; width: 100%; height: auto; aspect-ratio: 474 / 152; overflow: visible; font-family: inherit; }
 /* Application 판: 패턴 판 바로 아래 붙은 어두운 칸(SVG 바탕색과 같은 색) */
 .bg-t--app { grid-column: 1 / -1; display: block; }
 .bg-app { display: block; width: 100%; height: auto; }

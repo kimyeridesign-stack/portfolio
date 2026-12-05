@@ -198,13 +198,17 @@
           l: [["확장가능", 187.5, 23, 1], ["고정영역", 187.5, 110.5, 1], ["고정영역", 364.5, 110.5, 1], ["확장가능", 442, 146.5, 0]] }
       };
       return function (k, cls) {
-        var d = D[k], u = d.up, a = d.rt, s = "";
-        d.t.forEach(function (t) { s += T[k](t); });
-        s += '<g fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke"><path d="' + d.g + '"/>' +
-          '<path d="M195.5 ' + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2) + '"/>' +
-          '<path d="M' + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5) + '"/></g>';
-        s += '<g fill="#2A2822" font-size="6.8" letter-spacing="-.1">' + d.l.map(function (l) { return '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"; }).join("") + "</g>";
-        return '<svg class="' + cls + '" viewBox="0 0 510 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
+        /* 12/05 예리 "블록들 간격 조금씩만 줄이면": 2·3번째 칸을 왼쪽으로 SH씩 당겨 칸 사이를 좁힘(그림·주석은 그대로) */
+        var d = D[k], u = d.up, a = d.rt, s = "", SH = 18;
+        var mv = function (n, x) { return n ? '<g transform="translate(' + (-SH * n) + ' 0)">' + x + "</g>" : x; };
+        var cl = function (x) { return x >= 360 ? 2 : x >= 180 ? 1 : 0; };
+        var ln = function (dd) { return '<path fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke" d="' + dd + '"/>'; };
+        d.t.forEach(function (t, n) { s += mv(n, T[k](t)); });
+        d.g.split("M").filter(Boolean).forEach(function (g) { s += mv(cl(parseFloat(g)), ln("M" + g)); });
+        s += mv(1, ln("M195.5 " + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2)));
+        s += mv(2, ln("M" + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5)));
+        s += '<g fill="#2A2822" font-size="6.8" letter-spacing="-.1">' + d.l.map(function (l) { return mv(l[1] >= 300 ? 2 : l[1] >= 180 ? 1 : 0, '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"); }).join("") + "</g>";
+        return '<svg class="' + cls + '" viewBox="0 0 474 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
       };
     })();
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
@@ -233,7 +237,7 @@
         T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
           [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         /* 12/05 예리 "어플리케이션을 위로 올려서 패턴이랑 같이 붙이자": PRODUCT PACKAGE 끝에 있던 APPLICATION 판을 패턴 판 바로 아래 같은 격자 칸으로(틈 0, 이름표는 다른 칸과 같게) */
-        T("bg-t--app", "--c:#211e18;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=5" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
+        T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=6" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
         "</div>");
     }
     /* 12/05 예리 "전에 쓴 연출컷으로, 종이 패키지 같이 나오게(젤·워시는 병만 OK)": 울트라씬·생리컵 = 예전 sku 연출컷, 윤활제 = g40(인티밋 젤 라벤더), 생리대 = g41, 워시 = g25, 생리팬티 = 기존(박스 든 모델컷). 9:10, 피사체 가운데, 약한 샤픈만 */
