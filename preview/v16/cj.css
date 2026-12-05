@@ -139,8 +139,20 @@
 .cj-stage--ph { padding: 6% 4%; }
 .cj-stage--ph .cj-scr { justify-content: center; align-items: flex-start; gap: 7%; }
 .cj-stage--ph .cj-col { width: 40.8%; container-type: normal; }   /* 12/05 예리 "너무 작아 120%": 34% → 40.8% */
-.cj-ph__kv { position: absolute; inset: 0; container-type: size; background: #166bf7; color: #fff; font-family: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
-.cj-ph__kv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); transform-origin: 50% 42%; }   /* 12/05 예리 "아래가 남아, 영상 더 키워도 돼": 1.25배로 키워 오브젝트가 화면 위아래로 퍼지게(영상 1080×1920, 폰 화면이 이보다 작아 흐림 없음) */
+.cj-ph__kv { position: absolute; inset: 0; overflow: hidden; container-type: size; background: linear-gradient(rgb(25 111 245) 0%, rgb(24 109 245) 30%, rgb(25 115 247) 45%, rgb(30 136 249) 60%, rgb(44 160 251) 70%, rgb(66 186 252) 80%, rgb(84 202 253) 100%); color: #fff; font-family: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+/* 누끼 오브제(원본 프레임 크기 그대로, 폰 화면에서 영상과 같은 배율 안팎) — 위아래 고르게, 글자 묶음(가운데)·70% 원(오른쪽 위)은 비켜서. 잘린 면(바구니 왼쪽·구름 오른쪽·통 오른쪽)은 화면 끝에 붙임 */
+.cj-kv__o img { position: absolute; height: auto; animation: cjFloat var(--d, 5s) ease-in-out var(--dl, 0s) infinite; }
+.cj-kv__milk { left: 21cqw; top: 6cqh; width: 17cqw; --r: -6deg; --d: 5.6s; }
+.cj-kv__basket { left: 0; top: 17cqh; width: 34cqw; --r: 4deg; --d: 6.4s; --dl: -1.2s; }
+.cj-kv__gift { left: 42cqw; top: 26cqh; width: 18cqw; --r: -5deg; --d: 4.8s; --dl: -2s; }
+.cj-kv__cloud-r { right: 0; top: 7cqh; width: 26cqw; --r: 0deg; --d: 7s; --dl: -3s; }
+.cj-kv__gift2 { right: 4cqw; top: 63cqh; width: 16cqw; --r: 6deg; --d: 5.2s; --dl: -.8s; }
+.cj-kv__cloud { left: 3cqw; top: 66cqh; width: 30cqw; --r: 0deg; --d: 6.8s; --dl: -2.4s; }
+.cj-kv__cup { left: 45cqw; top: 71cqh; width: 19cqw; --r: -4deg; --d: 5.8s; --dl: -1.6s; }
+.cj-kv__tub { right: 0; top: 77cqh; width: 25cqw; --r: 3deg; --d: 6.6s; --dl: -3.4s; }
+.cj-kv__cloud-2 { left: 18cqw; top: 89cqh; width: 24cqw; --r: 0deg; --d: 7.4s; --dl: -4s; scale: -1 1; }
+@keyframes cjFloat { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -1.6cqh; rotate: var(--r, 0deg); } }
+@media (prefers-reduced-motion: reduce) { .cj-kv__o img { animation: none; } }
 /* 원래 KV(720 폭)에서 잰 비율: 부제 높이 32·로고 폭 556·날짜 높이 25, 사이 28·36 → 화면 폭 기준 cqw */
 .cj-kv__t { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cj-kv__t p { margin: 0; font-weight: 600; font-size: 5.9cqw; line-height: 1; }
