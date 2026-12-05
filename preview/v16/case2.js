@@ -119,6 +119,7 @@
   if (p.slug === "digital-design") {
     /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
+    html += '<div class="cf-hero">' + frow([i("img/hero/digital-design.webp?v=3", 1800, 1000)], 0, true) + "</div>";
     var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
       var id = slugify(s.h), B = "";
@@ -175,7 +176,7 @@
         "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
-    var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 휴대용 콘돔", "0.045–0.050mm · 3pcs"], ["original", "ORIGINAL", "오리지널 콘돔 RRI", "0.045–0.049mm"], ["real", "REAL 0.035", "리얼 0.035 콘돔", "0.035–0.039mm"], ["fingerdom", "FINGERDOM", "핑거돔", "윤활제량 200–300mg"], ["aloe", "ALOE", "MD젤 케어 알로에", "3등급 의료기기 · 개인용 윤활제"], ["lavender", "LAVENDER", "MD젤 케어 라벤더", "3등급 의료기기 · 개인용 윤활제"], ["silicone", "SILICONE", "MD젤 케어 실리콘", "3등급 의료기기 · 개인용 윤활제"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["sterilizer", "STERILIZING CUP", "소독컵", "100% 무독성 실리콘"]];
+    var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 휴대용 콘돔", "0.045–0.050mm · 3pcs"], ["original", "ORIGINAL", "오리지널 콘돔 RRI", "0.045–0.049mm"], ["real", "REAL 0.035", "리얼 0.035 콘돔", "0.035–0.039mm"], ["fingerdom", "FINGERDOM", "핑거돔", "윤활제량 200–300mg"], ["longliner", "LONG LINER", "순면커버 롱라이너", "의약외품 · 생리대"], ["regular", "REGULAR", "순면커버 생리대 중형", "의약외품 · 생리대"], ["overnight", "OVERNIGHT", "유기농 순면커버 슈퍼롱 오버나이트", "의약외품 · 10매입"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["sterilizer", "STERILIZING CUP", "소독컵", "100% 무독성 실리콘"]];
     var CML = '<div class="cml" data-cml><ul class="cml__list">' + CMLP.map(function (c, k) { return '<li><button type="button" class="cml__it' + (k ? "" : " is-on") + '" data-k="' + k + '"><span class="cml__n">' + c[1] + '</span><span class="cml__d"><b>' + c[2] + "</b>" + c[3] + "</span></button></li>"; }).join("") + '</ul><div class="cml__fig">' +
       CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp" width="800" height="1000" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
     var pk = secBy("PRODUCT PACKAGE");
@@ -200,13 +201,9 @@
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
-    /* 12/05 예리 "탭이 있다던가 해서 움직임을 조금씩 천천히": 긴 캡처를 화면 크기 창(PC 16:10, 폰 390:844)으로 잘라 안에서 페이지가 움직인다. 움직임은 cmweb.js
-       탭 = 원래 사이트 메뉴 이름(피그마 원본 캡처에 있는 글자 그대로). 시안 a 탭+스크롤 / b 자동 스크롤 / c 탭+닦이는 전환 (?wd=b 등으로 미리보기) */
-    var WDM = (/[?&]wd=([abc])/.exec(location.search) || [0, "a"])[1];
-    var WDT = WDM === "b" ? "" : '<div class="cf-wd__tabs" role="tablist">' + ["CHEREMI MAKA", "SHOP", "SRHR", "지속가능성", "브랜드"].map(function (t, k) {
-      return '<button type="button" role="tab" class="cf-wd__tab' + (k ? "" : " is-on") + '" aria-selected="' + (k ? "false" : "true") + '"><span>' + t + "</span></button>"; }).join("") + "</div>";
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd" data-wd="' + WDM + '">' + WDT + '<div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
-      '</div></div></div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div>");
+    /* 12/05 예리 "피그마 시연영상처럼": 피그마 web-design-artwork(PC Web 화면 + 폰 틀 Mobile Web)처럼 PC 화면과 폰 틀 안에서 페이지가 쉬지 않고 천천히 내려가는 시연 영상 연출(cmweb.js). 탭·버튼 없음 */
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
+      '</div></div></div><div class="cf-wd__m"><div class="cf-wd__ph">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };

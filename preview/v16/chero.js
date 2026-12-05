@@ -2,7 +2,7 @@
    PC만. 진짜 레이아웃(.c3)은 그대로 두고, 들어오는 동안만 제자리에 붙여 둔 채(transform) 그 위에서 이미지·제목 복제본이 움직인다. 끝나는 순간 진짜와 같은 자리라 이음매가 없다.
    움직임 문법: 곧게(흐림·튕김 없음), 스크롤에 붙음 */
 (function () {
-  var ON = ["cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
+  var ON = ["digital-design", "cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
   var cs = document.querySelector("[data-cv2]"); if (!cs) return;
   var slug = new URLSearchParams(location.search).get("p");
   if (ON.indexOf(slug) < 0) return;
@@ -30,7 +30,7 @@
   /* 주요 피사체 칸(12/05 예리 "노트북에서도 안 잘리게"): 사진 안에서 꼭 보여야 하는 물건의 범위 [왼, 오, 위, 아래] (사진 폭·높이 비율).
      화면 비율이 어떻든 사진 칸이 이 범위를 다 담도록 자리를 옮기고, 그래도 모자라면(좁은 노트북·세로 태블릿) 사진을 덜 확대한다.
      덜 확대해서 남는 위아래는 사진 가장자리 색 면이 채우고, 사진 끝은 그 면에 녹아든다 */
-  var FOC = { "cheremimaka": [.32, .88, .07, .85], "kt-jinro": [.33, .62, .2, .97], "welcome-kit": [.27, .95, .06, .93], "kt-diary": [.15, .82, .25, .88] };
+  var FOC = { "digital-design": [.3, .98, .04, .96], "cheremimaka": [.32, .88, .07, .85], "kt-jinro": [.33, .62, .2, .97], "welcome-kit": [.27, .95, .06, .93], "kt-diary": [.15, .82, .25, .88] };
   var S = FOC[slug] || [0, 1, 0, 1], MG = .03;   /* 피사체 둘레 여유 = 사진의 3% */
   var NW = function () { return bimg.naturalWidth || +img.getAttribute("width") || 1; }, NH = function () { return bimg.naturalHeight || +img.getAttribute("height") || 1; };
   /* 칸(bw×bh) 안에서 사진 칸은 왼쪽 pl 비율 뒤부터. 사진 크기·자리(i*)와 실제로 보이는 창(w*)을 돌려준다 */
