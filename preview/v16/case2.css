@@ -284,7 +284,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-split .c2-m, .cf-femi .c2-m { flex: none; width: 100%; }
 .cf-h + .cf-split, .cf-desc + .cf-split, .cf-h + .cf-femi, .cf-desc + .cf-femi { margin-top: max(20px, 2.39cqi); }
 /* 웰컴키트: 글 두 칸(420 · 간격 60, 라벨 아래 실선) → 3D 서랍(피그마 구조 판 자리) → 사진 두 줄 */
-.cf-wc { display: grid; grid-template-columns: 31.34% 31.34%; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }
+.cf-wc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }   /* 12/05 예리 "오른쪽 이빨 빠진 것 같아" → 두 칸이 오른쪽 단 폭을 꽉 채움 */
 .cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .cf-wc p { margin: var(--gap-t) 0 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-kit { margin-top: max(48px, 4.78cqi); }
@@ -497,7 +497,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 예리 12/03 9개 후보 중 7번 Instrument Serif 선택("일단 해보자"): 제목·섹션 목록. 홈 소개 키워드와 같은 서체. 굵기가 하나라 제목은 크게 */
 .c3-side .c2-title, .c3-toc a { font-family: "Instrument Serif", Georgia, serif; font-stretch: normal; font-weight: 400; text-transform: none; }
 .c3-side .c2-title { font-size: 21cqi; line-height: .92; letter-spacing: -0.02em; }
-.c3-toc a { font-size: var(--t-xl); line-height: 1.12; letter-spacing: 0; }
+.c3-toc a { font-size: var(--t-xl); line-height: 1.4; letter-spacing: 0; }   /* 12/05 예리 "행간 조정": 1.12면 지금 섹션 민트 윤곽이 위아래 줄에 닿음 → 풀어 줌 */
 /* 상세 첫 화면 풀블리드 → 2분할(chero.js, 12/03 예리): 들어오는 동안만 복제 이미지·제목이 위에서 움직이고, 진짜는 숨겨 둔다 */
 .chx { display: none; }
 .chx-mid .chx { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
