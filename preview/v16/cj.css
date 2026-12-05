@@ -141,17 +141,23 @@
 .cj-stage--ph .cj-col { width: 40.8%; container-type: normal; }   /* 12/05 예리 "너무 작아 120%": 34% → 40.8% */
 .cj-ph__kv { position: absolute; inset: 0; overflow: hidden; container-type: size; background: linear-gradient(rgb(25 111 245) 0%, rgb(24 109 245) 30%, rgb(25 115 247) 45%, rgb(30 136 249) 60%, rgb(44 160 251) 70%, rgb(66 186 252) 80%, rgb(84 202 253) 100%); color: #fff; font-family: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
 /* 누끼 오브제(원본 프레임 크기 그대로, 폰 화면에서 영상과 같은 배율 안팎) — 위아래 고르게, 글자 묶음(가운데)·70% 원(오른쪽 위)은 비켜서. 잘린 면(바구니 왼쪽·구름 오른쪽·통 오른쪽)은 화면 끝에 붙임 */
-.cj-kv__o img { position: absolute; height: auto; animation: cjFloat var(--d, 5s) ease-in-out var(--dl, 0s) infinite; }
-.cj-kv__milk { left: 21cqw; top: 6cqh; width: 17cqw; --r: -6deg; --d: 5.6s; }
-.cj-kv__basket { left: 0; top: 17cqh; width: 34cqw; --r: 4deg; --d: 6.4s; --dl: -1.2s; }
-.cj-kv__gift { left: 42cqw; top: 26cqh; width: 18cqw; --r: -5deg; --d: 4.8s; --dl: -2s; }
-.cj-kv__cloud-r { right: 0; top: 7cqh; width: 26cqw; --r: 0deg; --d: 7s; --dl: -3s; }
-.cj-kv__gift2 { right: 4cqw; top: 63cqh; width: 16cqw; --r: 6deg; --d: 5.2s; --dl: -.8s; }
-.cj-kv__cloud { left: 3cqw; top: 66cqh; width: 30cqw; --r: 0deg; --d: 6.8s; --dl: -2.4s; }
-.cj-kv__cup { left: 45cqw; top: 71cqh; width: 19cqw; --r: -4deg; --d: 5.8s; --dl: -1.6s; }
-.cj-kv__tub { right: 0; top: 77cqh; width: 25cqw; --r: 3deg; --d: 6.6s; --dl: -3.4s; }
-.cj-kv__cloud-2 { left: 18cqw; top: 89cqh; width: 24cqw; --r: 0deg; --d: 7.4s; --dl: -4s; scale: -1 1; }
-@keyframes cjFloat { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -1.6cqh; rotate: var(--r, 0deg); } }
+.cj-kv__o img { position: absolute; height: auto; transform: rotate(var(--a, 0deg)); animation: cjFloat var(--d, 6s) cubic-bezier(.45, 0, .55, 1) var(--dl, 0s) infinite; will-change: transform; }
+/* 12/05 예리 "원본 참고해서 크기·각도, 둥둥 더": 크기는 원본 프레임 픽셀 폭 × 0.105cqw로 서로 비례 맞춤, 기울기는 원본처럼 제각각(--a), 둥둥은 위아래 폭 키우고(--amp) 옆으로 살짝 흔들며(--sx) 기울기도 출렁(--w), 오브제마다 속도·위상 다르게 */
+.cj-kv__milk { left: 22cqw; top: 6cqh; width: 15.8cqw; --a: -9deg; --d: 6.2s; --dl: -1s; --amp: 2.4cqh; --sx: 1.2cqw; --w: 4deg; }
+.cj-kv__basket { left: -2cqw; top: 18cqh; width: 32cqw; --a: 7deg; --d: 7.4s; --dl: -3.1s; --amp: 2cqh; --sx: 1cqw; --w: 3deg; }
+.cj-kv__gift { left: 43cqw; top: 26cqh; width: 18cqw; --a: -12deg; --d: 5.4s; --dl: -2.2s; --amp: 2.8cqh; --sx: 1.6cqw; --w: 6deg; }
+.cj-kv__cloud-r { right: -2cqw; top: 8cqh; width: 26cqw; --a: 0deg; --d: 8.6s; --dl: -4s; --amp: 1.6cqh; --sx: 2cqw; --w: 1deg; }
+.cj-kv__gift2 { right: 5cqw; top: 63cqh; width: 16cqw; --a: 14deg; --d: 5.8s; --dl: -.6s; --amp: 2.6cqh; --sx: 1.4cqw; --w: 6deg; }
+.cj-kv__cloud { left: 2cqw; top: 67cqh; width: 28.6cqw; --a: 0deg; --d: 8.2s; --dl: -2.6s; --amp: 1.8cqh; --sx: 2.2cqw; --w: 1deg; }
+.cj-kv__cup { left: 44cqw; top: 71cqh; width: 18.7cqw; --a: -10deg; --d: 6.6s; --dl: -1.8s; --amp: 2.6cqh; --sx: 1.2cqw; --w: 5deg; }
+.cj-kv__tub { right: -3cqw; top: 78cqh; width: 23.3cqw; --a: 6deg; --d: 7.8s; --dl: -3.6s; --amp: 2cqh; --sx: 1cqw; --w: 3deg; }
+.cj-kv__cloud-2 { left: 20cqw; top: 89cqh; width: 20cqw; --a: 0deg; --d: 9s; --dl: -5s; --amp: 1.4cqh; --sx: 2cqw; --w: 1deg; opacity: .9; }
+@keyframes cjFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--a, 0deg)); }
+  25% { transform: translate3d(var(--sx, 1cqw), calc(var(--amp, 2cqh) * -.9), 0) rotate(calc(var(--a, 0deg) + var(--w, 3deg))); }
+  50% { transform: translate3d(0, calc(var(--amp, 2cqh) * -1.5), 0) rotate(var(--a, 0deg)); }
+  75% { transform: translate3d(calc(var(--sx, 1cqw) * -1), calc(var(--amp, 2cqh) * -.6), 0) rotate(calc(var(--a, 0deg) - var(--w, 3deg))); }
+}
 @media (prefers-reduced-motion: reduce) { .cj-kv__o img { animation: none; } }
 /* 원래 KV(720 폭)에서 잰 비율: 부제 높이 32·로고 폭 556·날짜 높이 25, 사이 28·36 → 화면 폭 기준 cqw */
 .cj-kv__t { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; text-align: center; }
