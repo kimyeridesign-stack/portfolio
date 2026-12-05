@@ -47,7 +47,8 @@
   };
   /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
      사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
-  var PW = .58, FE = .24;
+  var CFG = { "welcome-kit": [.74, .07, .4], "kt-diary": [.72, .08, .42], "cheremimaka": [.66, .14, .44] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
+  var PW = (CFG[slug] || [])[0] || .58, FE = (CFG[slug] || [])[1] || .24, TW = (CFG[slug] || [])[2] || (1 - PW + PW * FE * .35);
   var tone = function () {
     try {
       if (!F || !bimg.naturalWidth) return;
@@ -93,7 +94,7 @@
     ttl.style.cssText = "left:" + T.l + "px;top:" + T.t + "px;" + tf; ttl2.style.cssText = tf;
     /* 시작: 이미지 왼쪽 아래, 여백(--gut) 안쪽. 폭은 화면 62%, 높이는 화면 58%를 넘지 않게 */
     var gut = parseFloat(getComputedStyle(c3).paddingLeft) || 0;
-    s0 = Math.min((F.w * (1 - PW) + F.w * PW * FE * .35 - gut * 1.6) / T.w, innerHeight * 0.58 / T.h);   /* 제목은 색 면 안쪽 폭에 */
+    s0 = Math.min((F.w * TW - gut * 1.6) / T.w, innerHeight * 0.58 / T.h);   /* 제목은 색 면 안쪽 폭에 */
     tx0 = gut - T.l; ty0 = innerHeight - ft - gut * 0.8 - T.h * s0 - T.t;
     if (bimg.complete && bimg.naturalWidth) tone(); else bimg.addEventListener("load", tone, { once: true });
     frame();
