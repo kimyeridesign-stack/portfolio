@@ -386,7 +386,8 @@ img.c2-fi.c2-ld { opacity: 1; }
    기여도 숫자에만(예리 A안 선택) */
 .rc__l--big i { font-style: normal; }
 .rc--a .rc__l--big li { align-items: center; }
-.rc--a .rc__l--big i { display: inline-block; padding: 0 .06em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: max(56px, 19cqi); line-height: .95; letter-spacing: -0.02em; filter: var(--hug, none); }
+/* 12/05 예리 "100% 좀 작게": 19cqi→12cqi(행 높이가 Period·Type 행과 덜 차이 나게) */
+.rc--a .rc__l--big i { display: inline-block; padding: 0 .06em; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: max(36px, 12cqi); line-height: .95; letter-spacing: -0.02em; filter: var(--hug, none); }
 @media (max-width: 760px) { .rc { margin: 28px 0 40px; } }
 .c3-next { gap: 1.34cqi; color: var(--ink); }
 .c3-next__t { height: max(44px, 13.6cqi); padding: 0 5.36cqi; background: var(--accent); font-size: max(18px, 8.04cqi); font-weight: 400; letter-spacing: -0.01em; }
