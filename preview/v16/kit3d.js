@@ -59,7 +59,7 @@ function init() {
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
-  const topM = [white, white, (() => { const b = loader.load(new URL("img/kit-layer1.webp?v=2", import.meta.url).href, () => { dirty = true; }); return std({ map: tex("kit-layer1.webp?v=2"), roughness: 0.82, bumpMap: b, bumpScale: 0.9 }); })() /* 뚜껑 인쇄(Hello·WELCOME KIT)를 살짝 눌린 엠보로 */, white, white, white];
+  const topM = [white, white, (() => { const b = loader.load(new URL("img/kit-layer1.webp?v=3", import.meta.url).href, () => { dirty = true; }); return std({ map: tex("kit-layer1.webp?v=3"), roughness: 0.82, bumpMap: b, bumpScale: 0.9 }); })() /* 뚜껑 인쇄(Hello·WELCOME KIT)를 살짝 눌린 엠보로 */, white, white, white];
   box(sleeve, SW_, T, SD, 0, SH_ - T / 2, 0, topM);
   box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
@@ -77,7 +77,7 @@ function init() {
      간지에서는 구성품 그림과 투명판 선을 지운 바닥(kit-floor), 구성품 윗면 인쇄는 원본에서 선만 지운 판(kit-items)을 위에서 비춰 입힌다 */
   const IW = W - T * 2, ID = D - T * 2, FY = 0.49, IY = FY + 0.012;  /* 회색 간지(종이)는 트레이 중간 높이: 누운 머그가 간지 구멍에 반쯤 끼워진다(12/03 예리) */
   const PX = x => (x / 1551 - 0.5) * IW, PZ = y => (y / 702 - 0.5) * ID;
-  const itemsT = tex("kit-items.webp"), itemM = std({ map: itemsT, roughness: 0.8 }), sideM = std({ color: 0xf1efea, roughness: 0.85 }), plasM = plastic({ map: itemsT }), plasS = plastic({});
+  const itemsT = tex("kit-items.webp?v=2"), itemM = std({ map: itemsT, roughness: 0.8 }), sideM = std({ color: 0xf1efea, roughness: 0.85 }), plasM = plastic({ map: itemsT }), plasS = plastic({});
   /* 위에서 비추는 UV: 지오메트리의 (x, z) → 간지 원본 좌표 */
   const topUV = (g, ox = 0, oz = 0) => { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (ox + p.getX(i)) / IW + 0.5, 1 - ((oz + p.getZ(i)) / ID + 0.5)); uv.needsUpdate = true; return g; };
   /* 둥근 모서리 판: 위에서 본 둥근 사각형을 밀어 올리고 모든 모서리를 1mm 급으로 굴림(칼같은 모서리가 코드 모델 티의 대부분) */
