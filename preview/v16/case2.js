@@ -162,7 +162,7 @@
     {
       /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
       var ST = [["WHY", "더 나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
-      var TY = [["Korean", "ko", 128, 74, 200, 104], ["English", "en", 124, 68, 260, 74], ["For web", "web", 133, 68, 285, 75]];
+      var TY = [["Korean", "ko", 128, 74, 200, 45], ["English", "en", 124, 68, 260, 45], ["For web", "web", 133, 68, 285, 45]];
       var PAL = [["Primary Color", 2, [["Pantone 5463 C", "C95 M79 Y71 K53|R2 G38 B45", "#02262D", 1], ["Pantone 7614 C", "C47 M60 Y64 K2|R152 G112 B91", "#98705B", 1]]],
         ["Accent Color", 2, [["Pantone 2436 C", "C40 M78 Y76 K4|R164 G81 B64", "#A45140", 1], ["Pantone Black C", "C78 M75 Y78 K54|R42 G40 B34", "#2A2822", 1]]],
         ["Essential Color", 1, [["Pantone 434 C", "C20 M22 Y21 K0|R211 G199 B194", "#D3C7C2", 0]]],
