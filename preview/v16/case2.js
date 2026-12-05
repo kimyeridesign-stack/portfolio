@@ -279,12 +279,11 @@
       '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
-       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
+       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
     html += '<div class="cf-hero">' + frow([MOB ? v("img/cj/kv.mp4", "img/cj/kv-poster.webp", 720, 852) : i("img/cj/hero-kv.webp", 3200, 1800)], 0, true) + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.cuts());
-    var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
-    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
+    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {

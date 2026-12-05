@@ -1,6 +1,6 @@
-/* CJ THE MARKET 상세(12/05 예리 재기획): 더세페 6월 프로모션 모바일 웹(코드로 짠 화면)을 섹션별로 꺼내 두 장씩 놓고, 비비고 브랜드관은 실제 페이지를 작게 연다(웹 속의 웹).
+/* CJ THE MARKET 상세(12/05 예리 재기획): 더세페 6월 프로모션 모바일 웹(코드로 짠 화면)을 섹션별로 꺼내 두 장씩 놓고, 비비고 브랜드관은 실제 페이지를 끝까지 스크롤하는 녹화 영상으로 보여 준다.
    글은 피그마 원문 그대로 다시 쳐 넣었고(이미지에 박힌 글 아님), 모바일에서 작아 보이던 글자만 키웠다. 숫자·이름이 안 맞던 곳은 아래 FIX 주석 참고.
-   case2.js가 window.CJ.cuts()·embed()로 HTML을 받고, window.CJ.init(root)가 동작(섹션 높이 맞춤·웹 속 웹)을 붙인다. */
+   case2.js가 window.CJ.cuts()·scroll()로 HTML을 받고, window.CJ.init(root)가 등장 움직임과 영상 재생을 붙인다. */
 (function () {
   var I = function (n) { return "img/cj/" + n + ".webp"; };
   var img = function (n, w, h, alt) { return '<img src="' + I(n) + '" width="' + w + '" height="' + h + '" alt="' + (alt || "") + '" loading="eager" decoding="async">'; };
@@ -59,40 +59,35 @@
       "</div>";
   }
 
-  /* 섹션 컷: 코드 화면에서 섹션을 하나씩 꺼내 각자 폰 폭(720 기준) 틀에 넣는다. 줄마다 높이가 같도록 init에서 폭을 각 컷의 가로세로비만큼 나눈다 */
-  var ROWS = [[".cj-coupon", ".cj-gray:not(.cj-gongu)"], [".cj-fridge", ".cj-gongu"], [".cj-rank", ".cj-live"]];
-  var BIBIGO = "https://kimyeridesign-stack.github.io/bibigo-brand-page/";
+  /* 섹션 컷(12/05 예리 "상세페이지 어떻게 올렸는지 보고 규칙대로"): 체레미 Web Design과 같은 문법 = 옅은 회색 무대 하나 위에 화면을 틈 없이.
+     모든 섹션을 같은 폭(같은 배율)으로 두 줄기에 이어 붙이고(실제 페이지처럼 섹션끼리 맞닿음), 두 줄기는 아래 끝을 맞춘다. 모바일은 한 줄기.
+     섹션마다 화면에 들어오면 16px·0.6초 올라온다. 박스 테두리·칸 사이 틈·섹션마다 다른 배율은 쓰지 않는다 */
+  var COLS = [[".cj-coupon", ".cj-gray:not(.cj-gongu)", ".cj-fridge"], [".cj-gongu", ".cj-rank", ".cj-live"]];
+  var BIBIGO_V = "img/cj/bb-scroll";
 
   window.CJ = {
     cuts: function () {
       var t = document.createElement("div"); t.innerHTML = after();
-      return '<div class="cj-cuts">' + ROWS.map(function (r) {
-        return '<div class="cj-cuts__r">' + r.map(function (q) { var e = t.querySelector(q); return '<div class="cj-cut"><div class="cj" data-keepcase>' + (e ? e.outerHTML : "") + "</div></div>"; }).join("") + "</div>";
-      }).join("") + "</div>";
+      return '<div class="cj-stage"><div class="cj-scr">' + COLS.map(function (c) {
+        return '<div class="cj-col"><div class="cj" data-keepcase>' + c.map(function (q) { var e = t.querySelector(q); return e ? '<div class="cj-rv">' + e.outerHTML + "</div>" : ""; }).join("") + "</div></div>";
+      }).join("") + "</div></div>";
     },
-    /* 웹 속의 웹(PC): 실제 페이지를 1440×900 화면 그대로 칸 폭에 맞게 줄여 넣는다. 처음엔 투명한 덮개가 있어 사이트 스크롤이 그냥 지나가고, 한 번 누르면 안에서 스크롤·클릭. 칸 밖으로 나가면 다시 덮개 */
-    embed: function () {
-      return '<div class="cj-emb" data-cjemb><iframe title="bibigo 브랜드관" data-src="' + BIBIGO + '" tabindex="-1"></iframe><button class="cj-emb__on" type="button" aria-label="비비고 브랜드관 페이지 안에서 둘러보기"></button></div>';
+    /* 비비고 브랜드관(12/05 예리 "스크롤 되면서 애니메이션 나오는 거 스크롤 내려가는 것까지"): 실제 페이지를 1440×900 화면으로 위에서 끝까지 스크롤하며 녹화한 영상.
+       히어로 슬라이드(로고 → 사진)와 섹션 등장 움직임이 그대로 담김. 같은 회색 무대 위, 기기 틀 없이(체레미 Web Design과 같은 문법). PC 2160px·폰 1440px 영상 */
+    scroll: function (mob) {
+      return '<div class="cj-stage cj-stage--web"><div class="cj-web"><video src="' + BIBIGO_V + (mob ? "-m" : "") + '.mp4" poster="' + BIBIGO_V + '-poster.webp" width="1440" height="900" muted loop playsinline autoplay preload="metadata" aria-label="비비고 브랜드관 페이지를 위에서 아래로 스크롤하는 화면"></video></div></div>';
     },
     init: function (root) {
-      /* 줄마다 같은 높이: 컷 폭 비율 = 가로/세로 (모든 크기가 폭 비례라 비율은 폭과 상관없이 같다) */
-      var fit = function () {
-        [].slice.call(root.querySelectorAll(".cj-cuts__r")).forEach(function (r) {
-          [].slice.call(r.children).forEach(function (c) { var h = c.firstChild.offsetHeight, w = c.offsetWidth; if (h && w) c.style.flexGrow = (w / h).toFixed(4); });
-        });
-      };
-      fit(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit);
-      var emb = root.querySelector("[data-cjemb]");
-      if (emb) {
-        var fr = emb.querySelector("iframe"), on = emb.querySelector(".cj-emb__on");
-        var sz = function () { emb.style.setProperty("--s", (emb.clientWidth / 1440).toFixed(5)); };
-        sz(); addEventListener("resize", sz);
-        var load = function () { if (!fr.src) fr.src = fr.dataset.src; };
-        if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "800px 0px" }).observe(emb);
-        else load();
-        on.addEventListener("click", function () { load(); emb.classList.add("is-on"); fr.tabIndex = 0; fr.focus(); });
-        emb.addEventListener("mouseleave", function () { emb.classList.remove("is-on"); fr.tabIndex = -1; });
-      }
+      /* 영상은 화면에 있을 때만 재생 */
+      [].slice.call(root.querySelectorAll(".cj-web video")).forEach(function (v) {
+        if (!("IntersectionObserver" in window)) return;
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
+      });
+      var rv = [].slice.call(root.querySelectorAll(".cj-rv, .cj-web"));
+      if (!rv.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      [].slice.call(root.querySelectorAll(".cj-stage")).forEach(function (s) { s.classList.add("is-js"); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      rv.forEach(function (e) { io.observe(e); });
     }
   };
 })();
