@@ -3,6 +3,7 @@
    여백 --gut · 간격 --cg · 모서리 --r · 리듬 --sp-xl(섹션 사이) / --sp-l(제목→이미지) / --sp-s(제목→설명) · 글자 --fs-* · 움직임 --ease/--dur-*
    읽는 글 축은 홈 About 본문과 같은 7번 칸, 정보 줄은 홈 About 정보표(.rows)와 같은 선·글자 */
 [data-cv2] { display: block; --media-r: var(--r); --ink2: var(--sec, var(--ink)); --line2: var(--dot, color-mix(in srgb, var(--ink) 45%, transparent)); } /* 작업물(이미지·영상·흐르는 창·3D 무대) 모서리. 예리(12/02) "이상하면 빼도 돼" → 0. 되돌리려면 var(--r) */
+@media (max-width: 760px) { [data-cv2] { --rule-b: 1.5px solid var(--ink); } }   /* 12/05 예리 "두꺼운 곳은 너무 두꺼워": 상세 굵은 선(정보표·Next·섹션 머리) 모바일만 2→1.5px. 홈·PC는 그대로(PC 1배 화면에선 1.5px가 1px로 깎여 위계가 사라짐) */
 
 .c2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 0 var(--gut); }
 
@@ -320,9 +321,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-car { position: relative; }
 .cf-car__t { display: flex; height: 100%; transition: transform .6s var(--ease, ease); }
 .cf-car__t > .c2-m { flex: 0 0 100% !important; width: 100% !important; height: 100%; }
-.cf-car .arrow { width: 48px; height: 48px; margin-top: -24px; }
+.cf-car .arrow { width: 28px; height: 28px; margin-top: -14px; }
 .cf-car .cf-car__b--p { left: 16px; } .cf-car .cf-car__b--n { right: 16px; }
-@media (max-width: 760px) { .cf-car .arrow { width: 40px; height: 40px; margin-top: -20px; } .cf-car .arrow svg { width: 16px; height: 16px; } .cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; } }
+@media (max-width: 760px) { .cf-car .arrow { width: 26px; height: 26px; margin-top: -13px; } .cf-car .arrow svg { width: 10px; height: 10px; } .cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; } }
 /* 삼성: 662 | 세로선 | 662. 왼쪽 팁 캐러셀은 가운데 폰 크기(약 250), 오른쪽 기사는 335 폭 730 높이 창 */
 .cf-sam { display: flex; align-items: center; margin-top: max(20px, 2.39cqi); }
 .cf-sam__l, .cf-sam__r { flex: 1 1 0; display: flex; justify-content: center; }
@@ -438,8 +439,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-ph__s .c2-win__col img { width: 100%; }
 .cf-ph__f { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .cf-sam__l .cf-ph .cf-car { width: 100%; }
-.cf-ph .cf-car .arrow { width: 34px; height: 34px; margin-top: -17px; }
-.cf-ph .cf-car .arrow svg { width: 14px; height: 14px; }
+.cf-ph .cf-car .arrow { width: 24px; height: 24px; margin-top: -12px; }
+.cf-ph .cf-car .arrow svg { width: 10px; height: 10px; }
 .cf-ph .cf-car .cf-car__b--p { left: 8px; } .cf-ph .cf-car .cf-car__b--n { right: 8px; }
 @media (max-width: 760px) { .cf-sam__l, .cf-sam__r { flex: none; width: 100%; } .cf-ph { width: 70%; } }
 /* 섹션 목록 지금 섹션: 점 대신 민트 블록(예리 12/03 "점 없이 초록색으로"). 민트는 글자 뒤 바탕으로만 */
@@ -469,7 +470,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .c3-next__a { width: max(22px, 6.7cqi); height: max(22px, 6.7cqi); }
 .c3-next__a svg { width: 100%; height: 100%; }
 .c3-next--end { display: none; }
-.cf-h .c2-h { border-bottom: 2px solid var(--ink); }
+.cf-h .c2-h { border-bottom: var(--rule-b, 2px solid var(--ink)); }
 @media (max-width: 760px) {
   .c3-side .c2-title { font-size: min(16.4cqi, 72px); }
   .c3-next--side { display: none; }
@@ -508,9 +509,9 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .chx { display: none; }
 .chx-mid .chx { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .chx-img { position: fixed; overflow: hidden; background: var(--line); }
-.chx-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chx-img img, .chx-img video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .chx-ph { position: absolute; overflow: hidden; }   /* 사진이 보이는 창(피사체 칸 맞춤, chero.js geo) */
-.chx-ph img { position: absolute; max-width: none; object-fit: fill; }
+.chx-ph img, .chx-ph video { position: absolute; max-width: none; object-fit: fill; }
 .c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
 .chx-t { position: fixed; margin: 0; transform-origin: 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--ink); will-change: transform; }
 .chx-t--in { position: absolute; color: var(--bg); }
@@ -691,4 +692,4 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .bg-pal > .bg-pal__col:nth-of-type(5), .bg-pal__h:nth-of-type(3) + .bg-pal__col { grid-column: 1 / -1; }
   .bg-t--pat .bg-patim { margin-top: 14%; }
 }
-.chx-img img { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
+.chx-img img, .chx-img video { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
