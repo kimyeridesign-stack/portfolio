@@ -833,3 +833,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 12/05 예리 "얘는 띄워줘야해": 로고 카드 묶음(cf-rb__logos)은 사진이 아니라 옛 간격 */
 .cf-rb__logos { gap: 1.64cqi !important; }
 @media (max-width: 760px) { .cf-rb__logos { gap: 12px !important; } .cf-rb__logos .c2-m { width: calc(50% - 6px) !important; } }
+
+/* 12/05 예리 "인티밋젤 상세 세 기둥 작게, 간격 띄워서(깨짐 안 보이게 다른 것보다 더 작게)": 원본이 530px라 화면에서 거의 원본 크기로만 보이게 폭 66%, 가운데, 기둥·카드 사이 틈 */
+#product-page .cf-mas { width: 66%; margin-left: auto; margin-right: auto; gap: 4% !important; }
+#product-page .cf-mas__c { gap: max(16px, 2.4cqi) !important; }
+@media (max-width: 1024px) {
+  #product-page .cf-mas { width: 86%; gap: 16px !important; }
+}
