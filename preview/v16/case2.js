@@ -22,7 +22,7 @@
      i(주소, 가로, 세로): 이미지 / v(mp4, 포스터, 가로, 세로): 무음 반복 영상 / win(이미지들, 비율): 안에서 천천히 흘러내리는 창(긴 상세 이미지 전용) */
   var i = function (src, w, h, o) { return { t: "i", src: src, w: w, h: h, o: o || {} }; };
   var v = function (mp4, poster, w, h) { return { t: "v", src: mp4, poster: poster, w: w, h: h }; };
-  var win = function (list, w, h, sec) { return { t: "w", list: list, w: w, h: h, sec: sec || 110 }; };
+  var win = function (list, w, h, sec, once) { return { t: "w", list: list, w: w, h: h, sec: sec || 110, once: once }; };
   var V12 = function (s) { return IMG + s + ".webp"; };
   var S = function (s) { return IMG + "strip/s-" + s + ".webp"; };
 
@@ -34,6 +34,9 @@
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
+    /* once: 한 장을 끝까지 내려간 뒤 되감기 없이 바로 맨 위부터 다시(12/05 예리, 삼성 아티클) */
+    if (m.once) { var colH = m.list.reduce(function (t, x) { return t + x[2] / x[1]; }, 0), end = -(1 - (m.h / m.w) / colH) * 100;
+      return '<figure class="c2-m c2-win c2-win--once" style="aspect-ratio:' + ar + '"><div class="c2-win__col" style="--t:' + m.sec + "s;--end:" + end.toFixed(3) + '%">' + set + "</div></figure>"; }
     return '<figure class="c2-m c2-win" style="aspect-ratio:' + ar + '"><div class="c2-win__col" style="--t:' + m.sec + 's">' + set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"') + "</div></figure>";
   };
   var row = function (items, first) { return '<div class="c2-row c2-row--' + items.length + '">' + items.map(function (m, k) { return media(m, first && !k); }).join("") + "</div>"; };
@@ -133,8 +136,8 @@
         B = '<div class="cf-gap48">' + frows([[v(IMG + "video/abbvie-reel-1.mp4", IMG + "video/abbvie-reel-1-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-2.mp4", IMG + "video/abbvie-reel-2-poster.webp", 720, 1280), v(IMG + "video/abbvie-reel-3.mp4", IMG + "video/abbvie-reel-3-poster.webp", 720, 1280)]], 16) + "</div>" +
           '<div class="cf-row c2-row" style="--fg:1.194%;margin-top:1.194%">' + [1, 2, 3].map(function (k) { return car([i(S("abbvie-c" + k + "-1"), 1080, 1440), i(S("abbvie-c" + k + "-2"), 1080, 1440)], 1080, 1440); }).join("") + "</div>";
       else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
-        B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
-          '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90))) + "</div></div>";
+        B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
+          '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 40, 1))) + "</div></div>";
       else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16. 12/05 예리: crocs-7 정지컷 자리 = 마르디콜라보 Day and night switch 영상 */
         B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
           [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), v("img/crocs/day-night.mp4", "img/crocs/day-night.webp", 720, 1280), i(S("crocs-8"), 1080, 1350)]], 16);

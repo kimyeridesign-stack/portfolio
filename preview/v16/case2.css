@@ -52,6 +52,8 @@
 .c2-win__col img { display: block; width: 100%; height: auto; }
 .c2-win.is-run .c2-win__col { animation: c2roll var(--t, 110s) linear infinite; }
 @keyframes c2roll { to { transform: translateY(-50%); } }
+.c2-win--once.is-run .c2-win__col { animation-name: c2drop; }
+@keyframes c2drop { from { transform: translateY(0); } to { transform: translateY(var(--end)); } }
 img.c2-fi { opacity: 0; transition: opacity var(--dur-m) var(--ease); }
 img.c2-fi.c2-ld { opacity: 1; }
 
