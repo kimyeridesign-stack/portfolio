@@ -139,14 +139,14 @@
 .cj-stage--ph { padding: 6% 4%; }
 .cj-stage--ph .cj-scr { justify-content: center; align-items: flex-start; gap: 7%; }
 .cj-stage--ph .cj-col { width: 40.8%; container-type: normal; }   /* 12/05 예리 "너무 작아 120%": 34% → 40.8% */
-.cj-ph__kv { position: absolute; inset: 0; container-type: size; background: #0c6eff; color: #fff; font-family: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
-.cj-ph__kv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cj-ph__kv { position: absolute; inset: 0; container-type: size; background: #166bf7; color: #fff; font-family: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+.cj-ph__kv video { position: absolute; left: 0; top: 8%; width: 100%; height: 100%; object-fit: cover; }   /* 12/05 예리 "아래가 남아, 오브젝트 아래로": 영상을 화면 높이 8% 내림. 위 빈자리는 영상 맨 윗줄과 같은 단색(#166bf7)이라 이음매 없음, 잘리는 아래 8%는 빈 하늘 */
 /* 원래 KV(720 폭)에서 잰 비율: 부제 높이 32·로고 폭 556·날짜 높이 25, 사이 28·36 → 화면 폭 기준 cqw */
-.cj-kv__t { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cj-kv__t { position: absolute; left: 0; right: 0; top: 53%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cj-kv__t p { margin: 0; font-weight: 600; font-size: 5.9cqw; line-height: 1; }
 .cj-kv__t p:last-child { font-weight: 500; font-size: 5cqw; }
 .cj-kv__m { display: block; width: 77.2cqw; height: auto; margin: 3.9cqw 0 5cqw; }
-.cj-kv__b { position: absolute; top: 15cqh; right: 2cqw; width: 24cqw; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#59f8fa, #2dc5cc); color: #0e48ab; display: flex; flex-direction: column; align-items: center; justify-content: center; font-style: normal; line-height: .95; letter-spacing: -0.03em; }
+.cj-kv__b { position: absolute; top: 20cqh; right: 2cqw; width: 24cqw; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#59f8fa, #2dc5cc); color: #0e48ab; display: flex; flex-direction: column; align-items: center; justify-content: center; font-style: normal; line-height: .95; letter-spacing: -0.03em; }
 .cj-kv__b span { font-size: 4cqw; font-weight: 800; }
 .cj-kv__b b { font-size: 8.6cqw; font-weight: 900; }
 .cj-ph { position: relative; aspect-ratio: 615 / 1200; }
