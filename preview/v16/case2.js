@@ -254,7 +254,6 @@
     html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-keym.webp?v=2" : "img/hero/welcome-kit-key.webp?v=2", MOB ? 1344 : 1920, 1080)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
     /* 12/05 예리 "콘셉트가 먼저 나와야": 한 줄 훅 + 설명 → 세부(Box Package·Clear Cover) */
-    if (p.concept) body += fsec("concept", fhead("CONCEPT") + '<p class="cf-hook">' + esc(p.concept[0]) + '</p><p class="cf-desc">' + flat(p.concept[1]) + "</p>");
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       /* 12/05 예리 "이것도 넣어줘": 피그마 BOX PACKAGE·CONCEPT 아래 layer 1·2·3 구조도(고화질 원본, 이름표는 피그마 그대로), 그다음 3D 서랍 */
       '<div class="cf-struct">' + media(i(V12("welcome-kit/structure") + "?v=3", 3600, 1153)) + "</div>" +
@@ -295,6 +294,8 @@
     body += fsec("femi-warak", fhead(s1.h, s1.desc) + '<div class="cf-femi"><div class="cf-femi__p">' + media(FG("femi-1", 803, 1136)) + '</div><div class="cf-femi__t">' + media(FG("femi-2", 783, 400)) + media(FG("femi-3", 783, 402)) + "</div></div>");
     body += fsec("standup", fhead(s2.h, s2.desc) + frows([[FG("su1-1", 887, 1184), FG("su1-2", 887, 1184)], [FG("su2-1", 887, 1184), FG("su2-2", 887, 1184)]], 16));
   }
+  /* 12/05 예리 "콘셉트가 먼저 나와야": 모든 상세 오른쪽 단 첫 섹션 = CONCEPT(한 줄 훅 + 설명), 그다음 세부 */
+  if (p.concept) body = fsec("concept", fhead("CONCEPT") + '<p class="cf-hook">' + esc(p.concept[0]) + '</p><p class="cf-desc">' + flat(p.concept[1]) + "</p>") + body;
   html += body;
 
   /* ── 다음 프로젝트: 모바일은 왼쪽 단이 위로 올라가므로 끝에 한 번 더 ── */
