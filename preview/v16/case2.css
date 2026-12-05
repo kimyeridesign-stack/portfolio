@@ -556,22 +556,18 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
 
 /* 체레미 WEB DESIGN(12/03 A안 → 12/05 화면 창 안에서 움직임): PC 1832×4096 · 모바일 715×3676(바닥 흰 줄 6px은 창 밖으로 안 나오게 cmweb.js에서 2268까지만 내려감) */
-.cf-wd { padding: 4.5% 8% 6%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
-/* 12/05 예리: 틀 하나(PC 16:10 / 모바일 715:1547)에 한 화면 분량 스틸컷이 잘림 없이 보이고, 탭 순서대로 통째로 전환 효과 없이 바뀜. 폰 틀·스크롤·밝기 가림 없음, 직각. 두 틀 높이 같음(69% × 1145/1832 = 19.9% × 1547/715) */
-.cf-wd__row { display: flex; justify-content: center; align-items: flex-start; gap: 5%; }
-.cf-wd__pc { width: 69%; } .cf-wd__m { width: 19.9%; }
-.cf-wd__pc, .cf-wd__m { overflow: hidden; }
+.cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
+/* 12/05 예리 "전체 풀 페이지 + 섹션별로": PC·모바일 긴 풀페이지 직각, 높이 맞춤(PC 66%×4096/1832 = 모바일 27.66%×(145+3670)/715) */
+.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__vp { position: relative; overflow: hidden; }
-.cf-wd__pc .cf-wd__vp { aspect-ratio: 1832 / 1145; }
-.cf-wd__m .cf-wd__vp { aspect-ratio: 715 / 1402; }
-.cf-wd__pg { position: absolute; inset: 0 0 auto 0; }
-.cf-wd__tabs { display: flex; flex-wrap: wrap; gap: 6px max(18px, 2.2cqi); margin: 0 0 max(18px, 2.4cqi); padding-left: calc((100% - 69% - 5% - 19.9%) / 2); }
-.cf-wd__tab { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; font-size: var(--t-s, 15px); font-weight: 500; letter-spacing: .01em; line-height: 1.4; color: var(--mute); }
-.cf-wd__tab span { display: inline-block; padding: 0 .1em; }
-.cf-wd__tab.is-on { color: var(--ink); }
-.cf-wd__tab.is-on span { filter: var(--hug, none); }
-@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: row; gap: 4%; } .cf-wd__pc { width: 66%; } .cf-wd__m { width: 19%; } .cf-wd__tabs { padding-left: 0; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .cf-wd__tab { flex: none; font-size: 12px; } }
+.cf-wd__s { position: relative; overflow: hidden; }
+.cf-wd__si { position: absolute; inset: 0; }
+.cf-wd__s img { position: absolute; left: 0; width: 100%; height: auto; }
+.cf-wd.is-js .cf-wd__si { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.cf-wd.is-js .cf-wd__s.is-in .cf-wd__si { opacity: 1; transform: none; }
+.cf-wd.is-js .cf-wd__m > img { opacity: 0; transition: opacity .6s var(--ease); }
+.cf-wd.is-js .cf-wd__m.is-in > img { opacity: 1; }
+@media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } .cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
    옆 단: 2px 검정 선 → NEXT PROJECT 줄(점선 아래) → 다음 작업 이름(Instrument Serif, 글자에 붙은 민트 블록)

@@ -4,7 +4,7 @@
    결과는 글자 바깥 약 .1em을 따라가는 곡선 덩어리라 양끝도 글자 곡선대로 끝난다. px 단위라 글자 크기마다 필터를 만든다.
    CSS에서 각 자리(.hi__k span, .wt-k span, .nx__t span, .cml__it.is-on .cml__n, .c3-toc a.is-on, .rc__tot b span, .bye__mail b)가 filter: var(--hug)로 켠다. 민트는 글자 뒤에만. */
 (function () {
-  var SEL = ".hi__k > span, .cf-wd__tab span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .rc__l--big i, .bye__mail > b";
+  var SEL = ".hi__k > span, .wt-k > span, .nx__t > span, .cml__n, .c3-toc a, .rc__tot b > span, .rc__l--big i, .bye__mail > b";
   /* 12/03 예리 "양옆 뚱뚱해" → 가로 번짐 .11→.07. "테두리 울퉁불퉁"·"글자 속 빵꾸" → 닫기(크게 번졌다 다시 깎기)로 구멍 메우고, 마지막 윤곽은 넓게 번져 부드러운 경사로 잘라 매끈하게 */
   var K = { sx: .07, sy: .055, t1: .03, c: .07, s2: .07 };   /* 모두 글자 크기(em) 비율 */
   var defs = null, made = {};

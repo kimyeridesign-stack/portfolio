@@ -224,10 +224,15 @@
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
     /* 12/05 예리 "피그마 시연영상처럼": 한 틀 안에 한 화면 분량 스틸컷(원본 캡처를 틀 비율로 잘라 씀, 늘리지 않음)이 전체 보이고, 메뉴 탭 순서대로 틀 안 화면이 통째로 전환 효과 없이 바뀐다(cmweb.js). 탭 = 캡처 메뉴 이름 */
-    var WDT = '<div class="cf-wd__tabs" role="tablist">' + ["Cheremi Maka", "Shop", "SRHR", "지속가능성", "브랜드"].map(function (t, k) {
-      return '<button type="button" role="tab" class="cf-wd__tab' + (k ? "" : " is-on") + '" aria-selected="' + (k ? "false" : "true") + '"><span>' + t + "</span></button>"; }).join("") + "</div>";
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd">' + WDT + '<div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) + '</div></div></div>' +
-      '<div class="cf-wd__m">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div>");
+    /* 12/05 예리 "전체 풀 페이지로, 그 다음 섹션별로 나오게": PC·모바일 긴 풀페이지(피그마 원본 캡처, 직각)를 높이 맞춰 나란히. 같은 이미지를 섹션 구간으로 나눠 쌓고(이음매 없음),
+       스크롤로 각 섹션이 보일 때 안쪽 화면이 16px 올라오며 0.6초에 나타난다(cmweb.js). 구간 = 캡처 px [시작, 끝] */
+    var WS = function (n, W, H, cuts, top) {
+      return cuts.map(function (c, k) { var h = c[1] - c[0];
+        return '<div class="cf-wd__s" style="aspect-ratio:' + W + " / " + h + '"><div class="cf-wd__si">' + (k === 0 && top ? top : "") +
+          '<img src="img/cm/' + n + '.webp" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async" style="top:' + (-c[0] / h * 100).toFixed(4) + '%"></div></div>'; }).join(""); };
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc">' +
+      WS("pc-main", 1832, 4096, [[0, 1024], [1024, 1680], [1680, 2444], [2444, 2808], [2808, 3536], [3536, 4096]]) +
+      '</div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + WS("mob-body", 715, 3676, [[0, 996], [996, 1384], [1384, 2840], [2840, 3670]]) + "</div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[123]$/.test(n) ? "?v=2" : ""), w, h); };
