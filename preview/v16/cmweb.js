@@ -6,6 +6,7 @@
   if (!box) return;
   var cols = [].slice.call(box.querySelectorAll(".cf-wd__fr")).map(function (f) { return [].slice.call(f.querySelectorAll(".cf-wd__pg")); });
   var n = cols[0].length, cur = 0, seen = false, timer = 0, DWELL = 3000;
+  if (n < 2) return;   /* 12/05 메인 한 장 고정 */
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   function show(k) { cur = k; cols.forEach(function (pgs) { pgs.forEach(function (p, i) { p.classList.toggle("is-on", i === k); }); }); }
   function tick() { clearTimeout(timer); if (!seen) return; timer = setTimeout(function () { show((cur + 1) % n); tick(); }, DWELL); }

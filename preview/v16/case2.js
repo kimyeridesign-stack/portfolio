@@ -267,7 +267,7 @@
        메인 = 피그마 원본 캡처(img/cm), 나머지 = 12/05 예리 "피그마에서 디자인된 거만 롤링" → 공식몰 캡처 빼고 피그마 파일 ByKLI1ng4hmCeoKVarALYZ 프레임(img/cmfig). PC: SHOP 2304:8062, 브랜드 2361:10141, 1% for SRHR 2348:7832, 지속가능성 2359:9342(1x→1832). 모바일v3: SHOP 43:452, 브랜드 2217:9863, 1% FOR SRHR 2217:8175, 지속가능 환경 2217:8574(원본 375, 늘리지 않음). 아래 빈 흰 여백만 잘라냄 */
     var PG = function (src, W, H, k) { return '<div class="cf-wd__pg' + (k ? "" : " is-on") + '" style="--w:' + W + ";--h:" + H + '">' + src + "</div>"; };
     var IM = function (u, W, H, k) { return '<img src="' + u + '" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async">'; };
-    var LP = [["brand", 7133, 5236], ["srhr", 6725, 5022], ["sus", 3004, 4008]];   /* 12/05 예리: 피그마 SHOP은 회색 박스 시안이라 뺌 */
+    var LP = [];   /* 12/05 예리 "첫페이지로 그냥 고정, 안 예쁘다": 롤링 없이 피그마 메인만(다른 페이지 피그마 프레임은 git 6d94e60 img/cmfig) */
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
       PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
       '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
