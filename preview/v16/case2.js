@@ -302,8 +302,13 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p></div>' + frows([[{ t: "n", src: "img/kt-diary/board-top-sharp.webp", w: 2000, h: 1266, h3: "Tiffany Beucher", p: "프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1350)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
-    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075)], [i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 16));
+    /* 12/05 예리 "전체적으로 손 봐야 돼, 공통된 건 통일": 세 해를 같은 문법으로. 머리(연도·작가) → 소개글(작가 소개도 같은 글 칸, 판 위 글자 없음) → 사진 묶음 틈 0 → 열두 달 6×2 격자(2019와 같은 낱장 칸).
+       키비주얼과 같은 평면 배치 컷(hero-orig)은 첫 화면과 겹쳐 뺌. 2021 열두 달 = 예리 다이어리 판(illustration-desk 2400px)에서 그림만 원본 크기로 잘라냄(y21-mNN, 늘림·샤픈 없음) */
+    var MO = function (pre, w, h) { var o = ""; for (var mi = 1; mi <= 12; mi++) o += '<div class="cf-mo">' + media(i("img/kt-diary/" + pre + (mi < 10 ? "0" : "") + mi + ".webp", w, h)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>"; return '<div class="cf-12">' + o + "</div>"; };
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> 프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</p></div>' +
+      frows([[i("img/kt-diary/board-top-sharp.webp", 2000, 1266)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657), i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
+      MO("y21-m", 563, 742));
+    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075), i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 0));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
@@ -325,13 +330,12 @@
         '<p class="cal-big">4</p><p class="cal-mo">APRIL · 2019</p>' + g + "</ol>" +
         '<p class="cal-sig">PEOPLE. TECHNOLOGY.</p><img class="cal-kt" src="img/kt-diary/y19-kt-mark.webp" width="54" height="44" alt="kt"></div>';
     };
-    var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += '<div class="cf-mo">' + media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>";
     /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
-      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16) +
+      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 0) +
       '<div class="cf-intro"><p>2019년판은 뉴욕타임스와 가디언이 주목한 프랑스 아티스트 장 줄리앙과 협업했습니다. 컬러풀하고 위트 있는 그림으로 \u2018KT 5G 세상의 감성 라이프\u2019를 그렸습니다.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
       '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), { t: "h", cls: "cf-calp", w: 999, h: 1441, html: cal19() }]], 0) + "</div>" +
-      '<div class="cf-12">' + m12 + "</div>");
+      MO("y19-m", 720, 927));
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
