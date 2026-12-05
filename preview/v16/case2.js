@@ -247,13 +247,13 @@
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
     var GAL = 37; /* 12/05 예리: 컷 정리(첫 묶음 5컷 등 13컷 뺌), 옛 컷은 원본에서 피사체 가운데로 다시 크롭. 옛 g26~g37은 예리가 직접 준 원본, g38~g50은 예리가 준 상세페이지에서 사진만 잘라냄(g50은 움직이는 webp)(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
-    var PH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
+    var GALH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
       '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=5" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
       '<div class="cf-gal__nav"><span class="cf-gal__n"></span><div class="cf-gal__ds"></div></div></div>';
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
-      PH);
+      GALH);
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=3", 530, PP[k - 1][1])); }).join("") + "</div>"; };
