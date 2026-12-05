@@ -98,12 +98,7 @@
 
   window.CJ = {
     logo: function () {
-      return '<div class="cj-lg" data-cjlg>' + guide() +
-        '<div class="cj-lg__r">' +
-          '<div class="cj-lg__p cj-lg__p--neg">' + mark("#fff") + "</div>" +
-          '<div class="cj-lg__p cj-lg__p--pos">' + mark("#0e6bfe") + "</div>" +
-          '<div class="cj-lg__p cj-lg__p--size">' + [1, 2, 3, 4].map(function () { return mark("currentColor"); }).join("") + "</div>" +
-        "</div></div>";
+      return '<div class="cj-lg" data-cjlg>' + guide() + "</div>";
     },
     cuts: function () {
       var t = document.createElement("div"); t.innerHTML = after();
