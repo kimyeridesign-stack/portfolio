@@ -1343,3 +1343,11 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 
 /* 12/05 예리 "사진 묶음 전부 패딩 0": 굿즈·이미지 격자·대표 3컷도 틈 없이 */
 .goods, .strip--grid .strip__track { gap: 0 !important; }   /* 대표 상세페이지 3컷(chero3)은 예리 번복으로 옛 간격 유지 */
+
+/* 표지 민트 계단 깨기(예리 12/05): 원본 레퍼(Museo Re·imaginado 포스터)의 "두 줄 블록 계단 + 오른쪽 아래 민트 정보칸" 실루엣을 뺀다.
+   민트는 Portfolio 띠 한 장 + View Portfolio 버튼만. Design은 회색 바탕 위, 인사말 세 줄은 민트 없이 점선만.
+   되돌리기: 이 블록 삭제 (백업 브랜치 backup-hero-original-1205) */
+.cv__blk--a { display: none; }
+.cv__lines { background: none; }
+.cv__lines li { padding-left: 0; }
+@media (max-width: 760px) { .cv__w--1 { background: none; } }
