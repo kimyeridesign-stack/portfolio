@@ -17,10 +17,12 @@
     "cj-the-market": [[V16 + "cj/thumb-1", V16 + "cj/thumb-2", V16 + "cj/t-kimchi"], "Promotion", "CJ THE MARKET"],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1", V16 + "posters/femi", V16 + "posters/tikitaka-1"], "Poster", "Event Poster"]
   };
+  /* 12/05 예리 "가운데에 안맞아 이상하게 잘려": 1.9:1 사진 칸에서 피사체가 가운데 오도록 사진별 맞춤 위치(없으면 가운데) */
+  var FOC = { "digital-design": "50% 58%", "cj-the-market": "50% 55%", "event-poster": "50% 25%" };
   var list = P.filter(function (p) { return X[p.slug]; });
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still/.test(location.search);
   var href = function (p) { return "case.html?p=" + p.slug; };
-  var img = function (s, cls) { return '<img loading="lazy" decoding="async" alt=""' + (cls ? ' class="' + cls + '"' : "") + ' src="' + s + '.webp">'; };
+  var img = function (s, cls, fo) { return '<img loading="lazy" decoding="async" alt=""' + (cls ? ' class="' + cls + '"' : "") + (fo ? ' style="object-position:' + fo + '"' : "") + ' src="' + s + '.webp">'; };
   var kw = function (t, k) { var e = esc(t), i = e.indexOf(esc(k)); return i < 0 ? e : e.slice(0, i) + '<em class="wt-k"><span>' + esc(k) + "</span></em>" + e.slice(i + esc(k).length); };
   box.className = "wk wt wt--a" + (RM ? " wt--still" : "");
   box.removeAttribute("style");
@@ -29,7 +31,7 @@
   {
     box.innerHTML = '<div class="wa">' + list.map(function (p) {
       /* 사진은 이름 가운데에: 키워드 뒤가 기본, 키워드가 맨 끝 낱말이면(Digital Design) 키워드 앞 (12/03 예리) */
-      var x = X[p.slug], t = kw(p.row.title, x[1]), ph = img(x[0][0]), end = /<\/em>$/.test(t);
+      var x = X[p.slug], t = kw(p.row.title, x[1]), ph = img(x[0][0], 0, FOC[p.slug]), end = /<\/em>$/.test(t);
       t = end ? t.replace('<em class="wt-k">', '<span class="wa__ph wa__ph--b">' + ph + '</span><em class="wt-k">') : t.replace("</em>", '</em><span class="wa__ph">' + ph + "</span>");
       return '<a class="wa__r" href="' + href(p) + '"><span class="wa__n"><span class="wa__t">' + t + "</span></span></a>";
     }).join("") + "</div>";
