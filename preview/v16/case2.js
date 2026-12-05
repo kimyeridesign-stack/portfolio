@@ -175,7 +175,7 @@
     var G = function (n) { return "img/cmg/" + n; };
     var PATSVG = (function () {
       /* 12/05: 가이드 32쪽 패턴 판을 직접 그린 SVG(직각 판·진짜 글자). 원래 PDF 추출 SVG는 feImage 합성이라 사파리·파이어폭스에서 통째로 안 보였음 */
-      var CR = "#F0E8E1", TP = "#D3C7C2", BR = "#98705B", NV = "#02252D", LN = "#3a3a3a";
+      var CR = "#F0E8E1", TP = "#D3C7C2", BR = "#98705B", NV = "#02252D", LN = "#2A2822";
       var f = function (v) { return Math.round(v * 100) / 100; };
       var rr = function (x, y, w, h, r, c) { return '<path fill="' + c + '" d="M' + f(x) + " " + f(y) + "H" + f(x + w - r) + "A" + r + " " + r + " 0 0 1 " + f(x + w) + " " + f(y + r) + "V" + f(y + h) + "H" + f(x) + 'Z"/>'; };
       var re = function (x, y, w, h, c) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" fill="' + c + '"/>'; };
@@ -199,12 +199,11 @@
       return function (k, cls) {
         var d = D[k], u = d.up, a = d.rt, s = "";
         d.t.forEach(function (t) { s += T[k](t); });
-        s += '<g fill="none" stroke="' + LN + '" stroke-width=".45"><path d="' + d.g + '"/>' +
+        s += '<g fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke"><path d="' + d.g + '"/>' +
           '<path d="M195.5 ' + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2) + '"/>' +
           '<path d="M' + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5) + '"/></g>';
-        s += '<g fill="#8f8f8f">' + [549, 563.5, 578].map(function (x) { return '<circle cx="' + x + '" cy="' + d.dy + '" r="1.5"/>'; }).join("") + "</g>";
-        s += '<g fill="#333" font-size="6.4" letter-spacing="-.1">' + d.l.map(function (l) { return '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"; }).join("") + "</g>";
-        return '<svg class="' + cls + '" viewBox="0 0 590 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
+        s += '<g fill="#2A2822" font-size="6.8" letter-spacing="-.1">' + d.l.map(function (l) { return '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"; }).join("") + "</g>";
+        return '<svg class="' + cls + '" viewBox="0 0 510 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
       };
     })();
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
@@ -229,9 +228,11 @@
         '<div class="bg-pal" data-keepcase><p class="bg-pal__d">경쟁 브랜드가 밝고 쨍한 색으로 말할 때, 체레미마카는 중·저명도와 중·저채도의 차분한 색으로 말합니다. 지구와 몸, 그 사이의 온도를 닮은 여덟 가지 색입니다.</p>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
           var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + (x[4] ? '<span class="bg-pal__x">' + esc(x[4]) + "</span>" : "") + "</div>"; };
           return g[3] ? '<div class="bg-pal__s">' + c.map(sw1).join("") + "</div>" : '<div class="bg-pal__col" style="--c:' + c[2] + '">' + sw1(c) + '<ul class="bg-pal__tn" aria-hidden="true">' + [90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (t) { return '<li style="--t:' + t + '%"></li>'; }).join("") + "</ul></div>"; }).join(""); }).join("") + "</div>" +
-        /* 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PATSVG로 다시 그림(직각·진짜 글자, 사파리에서도 보이게) */
+        /* 12/05 예리 "라인 넣고 점 3개 지워": 서체 판과 같은 줄 문법(첫 줄 2px 검정 여는 선, 줄 사이 dashed), 주석 가이드선 1px, 오른쪽 ··· 삭제. 이전: 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PATSVG로 다시 그림(직각·진짜 글자, 사파리에서도 보이게) */
         T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
-          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
+          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
+        /* 12/05 예리 "어플리케이션을 위로 올려서 패턴이랑 같이 붙이자": PRODUCT PACKAGE 끝에 있던 APPLICATION 판을 패턴 판 바로 아래 같은 격자 칸으로(틈 0, 이름표는 다른 칸과 같게) */
+        T("bg-t--app", "--c:#211e18;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=5" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
         "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
@@ -240,8 +241,7 @@
       CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp?v=5" width="900" height="900" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1900, 603)]], 0) +
-      CML +
-      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=4", 1800, 730)]], 0) + "</div>");
+      CML );
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
     var GAL = 50; /* 12/05 예리: g26~g37은 예리가 직접 준 원본, g38~g50은 예리가 준 상세페이지에서 사진만 잘라냄(g50은 움직이는 webp)(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
