@@ -303,10 +303,10 @@
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
     /* 12/05 예리 "전체적으로 손 봐야 돼, 공통된 건 통일": 세 해를 같은 문법으로. 머리(연도·작가) → 소개글(작가 소개도 같은 글 칸, 판 위 글자 없음) → 사진 묶음 틈 0 → 열두 달 6×2 격자(2019와 같은 낱장 칸).
-       키비주얼과 같은 평면 배치 컷(hero-orig)은 첫 화면과 겹쳐 뺌. 2021 열두 달 = 예리 다이어리 판(illustration-desk 2400px)에서 그림만 원본 크기로 잘라냄(y21-mNN, 늘림·샤픈 없음) */
+       키비주얼과 같은 평면 배치 컷(hero-orig)은 첫 화면과 겹쳐 뺌. 12/05 예리: 사선 다이어리 컷은 높이 잘라 16:9(diagonal-wide), 민트 다이어리 컷(y2021-mint) 삭제. 2021 열두 달 = 예리 다이어리 판(illustration-desk 2400px)에서 그림만 원본 크기로 잘라냄(y21-mNN, 늘림·샤픈 없음) */
     var MO = function (pre, w, h) { var o = ""; for (var mi = 1; mi <= 12; mi++) o += '<div class="cf-mo">' + media(i("img/kt-diary/" + pre + (mi < 10 ? "0" : "") + mi + ".webp", w, h)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>"; return '<div class="cf-12">' + o + "</div>"; };
     body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> 프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</p></div>' +
-      frows([[i("img/kt-diary/board-top-sharp.webp", 2000, 1266)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657), i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
+      frows([[i("img/kt-diary/board-top-sharp.webp", 2000, 1266)], [i("img/kt-diary/y2021-diagonal-wide.webp", 2400, 1350)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
       MO("y21-m", 563, 742));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075), i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 0));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
