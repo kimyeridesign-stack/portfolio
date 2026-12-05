@@ -119,7 +119,7 @@ function init() {
   /* 실물 사진처럼 옆으로 눕혀 간지 구멍에 끼움: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
   mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + 0.03, PZ(573)); /* 축이 간지 바로 위: 아래 반은 구멍 속, 손잡이는 간지 위에 납작하게 */
   const steel = new THREE.MeshStandardMaterial({ color: 0xaeb2b7, metalness: 0.9, roughness: 0.36, envMap: scene.environment, envMapIntensity: 1.6 });
-  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 776; /* 둘레:길이 = π·286:340 */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
+  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 4096; c.height = 1552; /* 둘레:길이 = π·286:340 (12/05 발주 PDF 벡터 눈금이라 2배 캔버스) */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const im = new Image(); im.onload = () => { const h = c.height * 0.715, w = h * im.width / im.height; g.drawImage(im, c.width * 0.88 - w / 2, c.height * 0.144, w, h); t.needsUpdate = true; dirty = true; };
     im.src = new URL("img/kit-mugprint.png", import.meta.url).href; return t; })();
