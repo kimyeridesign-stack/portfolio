@@ -202,13 +202,24 @@
         var d = D[k], u = d.up, a = d.rt, s = "", SH = 28;
         var cy = d.t.map(function (t) { return t[1] + t[3] / 2; }), top = Math.min.apply(null, cy);
         var mv = function (n, x) { var dx = n ? -SH * n : 14 - d.t[0][0], dy = top - cy[n]; return dx || dy ? '<g transform="translate(' + dx + " " + f(dy) + ')">' + x + "</g>" : x; };
-        var cl = function (x) { return x >= 360 ? 2 : x >= 180 ? 1 : 0; };
-        var ln = function (dd) { return '<path fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke" d="' + dd + '"/>'; };
+        /* 12/05 예리 "확장 라인 더 예쁘게": 투박한 꺾쇠·굵은 화살표 → 도면식 표기. 고정·크기조정 영역 = 1px 점선 사각형, 확장 = 도식 옆 가는 치수선(시작 눈금 + 작은 화살촉), 라벨은 작게 선 가운데 옆에 */
+        var ln = function (dd, ds) { return '<path fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke"' + (ds ? ' stroke-dasharray="3 2"' : "") + ' d="' + dd + '"/>'; };
+        var tx = function (x, y, w, an) { return '<text x="' + f(x) + '" y="' + f(y) + '" dominant-baseline="central" text-anchor="' + an + '">' + w + "</text>"; };
+        var rg = d.g.split("M").filter(Boolean).map(function (g) { return g.match(/[\d.]+/g).map(Number); });
         d.t.forEach(function (t, n) { s += mv(n, T[k](t)); });
-        d.g.split("M").filter(Boolean).forEach(function (g) { s += mv(cl(parseFloat(g)), ln("M" + g)); });
-        s += mv(1, ln("M195.5 " + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2)));
-        s += mv(2, ln("M" + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5)));
-        s += '<g fill="#2A2822" font-size="6.8" letter-spacing="-.1">' + d.l.map(function (l) { return mv(l[1] >= 300 ? 2 : l[1] >= 180 ? 1 : 0, '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"); }).join("") + "</g>";
+        [1, 2].forEach(function (n) {
+          var t = d.t[n], x = t[0], y = t[1], w = t[2], b = t[1] + t[3], r = rg[n - 1], ry = r[1], rx = Math.min(r[2], x + w), o = "";
+          o += ln("M" + f(x) + " " + f(ry) + "H" + f(rx) + "V" + f(b) + "H" + f(x) + "Z", 1);
+          o += tx(x - 5, (ry + b) / 2, d.l[n === 1 ? 1 : 2][0], "end");
+          if (n === 1) { var vx = x - 5;
+            o += ln("M" + (vx - 1.6) + " " + f(ry) + "H" + (vx + 1.6) + "M" + vx + " " + f(ry) + "V" + f(y) + "M" + (vx - 1.4) + " " + f(y + 2.2) + "L" + vx + " " + f(y) + "L" + (vx + 1.4) + " " + f(y + 2.2));
+            o += tx(vx - 3.5, (y + ry) / 2, d.l[0][0], "end");
+          } else { var hy = b + 5, ex = x + w;
+            o += ln("M" + f(rx) + " " + (hy - 1.6) + "V" + (hy + 1.6) + "M" + f(rx) + " " + hy + "H" + f(ex) + "M" + f(ex - 2.2) + " " + (hy - 1.4) + "L" + f(ex) + " " + hy + "L" + f(ex - 2.2) + " " + (hy + 1.4));
+            o += tx((rx + ex) / 2, hy + 6, d.l[3][0], "middle");
+          }
+          s += mv(n, '<g fill="' + LN + '" font-size="6.2" letter-spacing="-.1">' + o + "</g>");
+        });
         return '<svg class="' + cls + '" viewBox="14 0 429 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
       };
     })();
