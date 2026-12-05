@@ -723,7 +723,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .bg-pat { margin-top: max(18px, 1.6cqi); }
 .bg-ty__r.bg-pat__r { padding: calc(10 * var(--k)) 0 calc(16 * var(--k)); }   /* 12/05 예리 "간격 조금씩만 줄이면": 14/26 → 10/16 */
 .bg-pat__r .bg-pat__k { padding-top: calc(4 * var(--k)); }
-.bg-pat__im { grid-column: 2 / -1; display: block; width: 100%; height: auto; aspect-ratio: 474 / 152; overflow: visible; font-family: inherit; }
+.bg-pat__im { grid-column: 2 / -1; display: block; width: 84%; height: auto; aspect-ratio: 429 / 152; overflow: visible; font-family: inherit; }
 /* Application 판: 패턴 판 바로 아래 붙은 어두운 칸(SVG 바탕색과 같은 색) */
 .bg-t--app { grid-column: 1 / -1; display: block; }
 .bg-app { display: block; width: 100%; height: auto; }
@@ -736,7 +736,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .bg-ty { grid-template-columns: 1fr; }
   .bg-ty__d { grid-column: 1 / -1; grid-row: auto; max-width: none; padding: 0 0 20px; }
       .bg-ty__r { grid-column: 1 / -1; grid-row: auto; grid-template-columns: 1fr; row-gap: 14px; padding: 12px 0 26px; }
-  .bg-pat__im { grid-column: 1 / -1; width: 100%; }
+  .bg-pat__im { grid-column: 1 / -1; width: 100%; }   /* 폰은 칸 폭 꽉(도식 크기 유지) */
   .bg-ty__s { width: calc(var(--w) * var(--k) * .95); } .bg-ty__w { width: min(100%, calc(var(--w) * var(--k))); }
     .bg-pal { grid-template-columns: 1fr 1fr; grid-template-rows: none; row-gap: 0; }
   .bg-pal__h, .bg-pal__col, .bg-pal__s { grid-row: auto; }

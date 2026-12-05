@@ -198,17 +198,29 @@
           l: [["확장가능", 187.5, 23, 1], ["고정영역", 187.5, 110.5, 1], ["고정영역", 364.5, 110.5, 1], ["확장가능", 442, 146.5, 0]] }
       };
       return function (k, cls) {
-        /* 12/05 예리 "블록들 간격 조금씩만 줄이면": 2·3번째 칸을 왼쪽으로 SH씩 당겨 칸 사이를 좁힘(그림·주석은 그대로) */
-        var d = D[k], u = d.up, a = d.rt, s = "", SH = 18;
-        var mv = function (n, x) { return n ? '<g transform="translate(' + (-SH * n) + ' 0)">' + x + "</g>" : x; };
-        var cl = function (x) { return x >= 360 ? 2 : x >= 180 ? 1 : 0; };
-        var ln = function (dd) { return '<path fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke" d="' + dd + '"/>'; };
+                /* 12/05 예리 "더 좁혀줘, 각 height의 align center": 칸 사이를 SH씩 더 당기고, 줄마다 가장 큰 도식의 세로 가운데에 나머지 도식을 맞춤(주석·가이드선도 같이 이동). "그리드 맞춰줘": 첫 도식 왼쪽 변을 서체 판 2번째 단 시작선에 딱 붙임(줄마다 같은 x) */
+        var d = D[k], u = d.up, a = d.rt, s = "", SH = 28;
+        var cy = d.t.map(function (t) { return t[1] + t[3] / 2; }), top = Math.min.apply(null, cy);
+        var mv = function (n, x) { var dx = n ? -SH * n : 14 - d.t[0][0], dy = top - cy[n]; return dx || dy ? '<g transform="translate(' + dx + " " + f(dy) + ')">' + x + "</g>" : x; };
+        /* 12/05 예리 "확장 라인 더 예쁘게": 투박한 꺾쇠·굵은 화살표 → 도면식 표기. 고정·크기조정 영역 = 1px 점선 사각형, 확장 = 도식 옆 가는 치수선(시작 눈금 + 작은 화살촉), 라벨은 작게 선 가운데 옆에 */
+        var ln = function (dd, ds) { return '<path fill="none" stroke="' + LN + '" stroke-width="1" vector-effect="non-scaling-stroke"' + (ds ? ' stroke-dasharray="3 2"' : "") + ' d="' + dd + '"/>'; };
+        var tx = function (x, y, w, an) { return '<text x="' + f(x) + '" y="' + f(y) + '" dominant-baseline="central" text-anchor="' + an + '">' + w + "</text>"; };
+        var rg = d.g.split("M").filter(Boolean).map(function (g) { return g.match(/[\d.]+/g).map(Number); });
         d.t.forEach(function (t, n) { s += mv(n, T[k](t)); });
-        d.g.split("M").filter(Boolean).forEach(function (g) { s += mv(cl(parseFloat(g)), ln("M" + g)); });
-        s += mv(1, ln("M195.5 " + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2)));
-        s += mv(2, ln("M" + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5)));
-        s += '<g fill="#2A2822" font-size="6.8" letter-spacing="-.1">' + d.l.map(function (l) { return mv(l[1] >= 300 ? 2 : l[1] >= 180 ? 1 : 0, '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"); }).join("") + "</g>";
-        return '<svg class="' + cls + '" viewBox="0 0 474 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
+        [1, 2].forEach(function (n) {
+          var t = d.t[n], x = t[0], y = t[1], w = t[2], b = t[1] + t[3], r = rg[n - 1], ry = r[1], rx = Math.min(r[2], x + w), o = "";
+          o += ln("M" + f(x) + " " + f(ry) + "H" + f(rx) + "V" + f(b) + "H" + f(x) + "Z", 1);
+          o += tx(x - 5, (ry + b) / 2, d.l[n === 1 ? 1 : 2][0], "end");
+          if (n === 1) { var vx = x - 5;
+            o += ln("M" + (vx - 1.6) + " " + f(ry) + "H" + (vx + 1.6) + "M" + vx + " " + f(ry) + "V" + f(y) + "M" + (vx - 1.4) + " " + f(y + 2.2) + "L" + vx + " " + f(y) + "L" + (vx + 1.4) + " " + f(y + 2.2));
+            o += tx(vx - 3.5, (y + ry) / 2, d.l[0][0], "end");
+          } else { var hy = b + 5, ex = x + w;
+            o += ln("M" + f(rx) + " " + (hy - 1.6) + "V" + (hy + 1.6) + "M" + f(rx) + " " + hy + "H" + f(ex) + "M" + f(ex - 2.2) + " " + (hy - 1.4) + "L" + f(ex) + " " + hy + "L" + f(ex - 2.2) + " " + (hy + 1.4));
+            o += tx((rx + ex) / 2, hy + 6, d.l[3][0], "middle");
+          }
+          s += mv(n, '<g fill="' + LN + '" font-size="6.2" letter-spacing="-.1">' + o + "</g>");
+        });
+        return '<svg class="' + cls + '" viewBox="14 0 429 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
       };
     })();
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
@@ -237,7 +249,7 @@
         T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
           [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         /* 12/05 예리 "어플리케이션을 위로 올려서 패턴이랑 같이 붙이자": PRODUCT PACKAGE 끝에 있던 APPLICATION 판을 패턴 판 바로 아래 같은 격자 칸으로(틈 0, 이름표는 다른 칸과 같게) */
-        T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=6" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
+        T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=7" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
         "</div>");
     }
     /* 12/05 예리 "전에 쓴 연출컷으로, 종이 패키지 같이 나오게(젤·워시는 병만 OK)": 울트라씬·생리컵 = 예전 sku 연출컷, 윤활제 = g40(인티밋 젤 라벤더), 생리대 = g41, 워시 = g25, 생리팬티 = 기존(박스 든 모델컷). 9:10, 피사체 가운데, 약한 샤픈만 */
@@ -252,7 +264,7 @@
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
     var GAL = 36; /* 12/05 예리: 컷 정리(첫 묶음 5컷 등 13컷 뺌), 옛 컷은 원본에서 피사체 가운데로 다시 크롭. 옛 g26~g37은 예리가 직접 준 원본, g38~g50은 예리가 준 상세페이지에서 사진만 잘라냄(g50은 움직이는 webp)(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
     var GALH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
-      '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=7" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
+      '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=8" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
       '<div class="cf-gal__nav"><span class="cf-gal__n"></span><div class="cf-gal__ds"></div></div></div>';
     body += fsec("brand-photography", fhead(ph.h) +
