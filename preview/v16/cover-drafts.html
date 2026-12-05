@@ -123,7 +123,7 @@ function layout() {
       var l = lines(lc, y3 + 2 * ROW, rcw); l.firstChild.style.borderTop = '0';
       c.children[1].style.borderBottom = '0';
       cta(lc, y3 + 5 * ROW + 40 * u, rcw);
-      el('ul', 'abs', ['Brand Campaign', 'Digital Content', 'Package &amp; Goods', 'SNS Contents', 'AI Film'].map(function (s) { return '<li style="height:' + ROW + 'px;display:flex;align-items:center">' + s + '</li>'; }).join(''), { left: px(X0 + lw + IN), top: px(y3), fontWeight: 500, fontSize: px(Math.max(12, 18 * u)) });
+      el('ul', 'abs', ['Brand Campaign', 'Digital Content', 'Package &amp; Goods', 'SNS Contents'].map(function (s) { return '<li style="height:' + ROW + 'px;display:flex;align-items:center">' + s + '</li>'; }).join(''), { left: px(X0 + lw + IN), top: px(y3), fontWeight: 500, fontSize: px(Math.max(12, 18 * u)) });
       var ld = lead(X0, 0, Math.max(250, (lw - IN))); var sf = Math.max(14, 22 * u); ld.style.top = px(y3 + ROW / 2 - sf * 1.45 / 2);
     } else {
       /* 모바일: Design / Portfo- / lio 세 줄, 같은 크기. 띠는 줄마다 끊겨 다음 줄로 이어짐 */
