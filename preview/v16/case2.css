@@ -805,3 +805,27 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cal-sig { position: absolute; right: calc(112 * var(--u)); top: calc(1360 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
 .cal-kt { position: absolute; left: calc(897 * var(--u)); top: calc(1344 * var(--u)); width: calc(54 * var(--u)); height: auto; }
 .cf-rows + .cf-row, .cf-row + .cf-rows, .cf-rows + .cf-rows { margin-top: 0 !important; }   /* 12/05 예리 애브비 "붙여주세용": 묶음 사이 세로 틈도 0 */
+/* 12/05 예리 번복: 디지털 페이지(애브비·삼성·크록스·테라플루·상세페이지)는 블록마다 각자 작업이라 옛 간격 그대로. 위 틈 0 규칙을 이 페이지만 되돌림 */
+.c2-p-digital-design .cf-row { gap: var(--fg, 0) !important; }
+.c2-p-digital-design .cf-row + .cf-row, .c2-p-digital-design .cf-rows + .cf-row { margin-top: var(--fg, 0) !important; }
+.c2-p-digital-design .cf-gap48 > .cf-rows + .cf-row { margin-top: 1.194% !important; }
+.c2-p-digital-design .cf-mas { gap: 2.56% !important; }
+.c2-p-digital-design .cf-mas__c { gap: 2.39cqi !important; }
+@media (max-width: 760px) {
+  .c2-p-digital-design .cf-row { gap: 8px !important; }
+  .c2-p-digital-design .cf-row + .cf-row, .c2-p-digital-design .cf-rows + .cf-row { margin-top: 8px !important; }
+  .c2-p-digital-design .cf-row > .c2-m { width: calc(50% - 4px) !important; }
+  .c2-p-digital-design .cf-row > .c2-m:only-child { width: 100% !important; }
+  .c2-p-digital-design .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }
+  .c2-p-digital-design .cf-mas { gap: 10px !important; }
+}
+/* 12/05 예리 "상세페이지도 떨어져있어야해": 긴 상세페이지 기둥(cf-mas)은 모든 페이지에서 옛 간격 */
+.cf-mas { gap: 2.56% !important; }
+.cf-mas__c { gap: 2.39cqi !important; }
+@media (max-width: 760px) { .cf-mas { gap: 10px !important; } }
+/* 12/05 예리 "디지털 프로젝트 안 페이지들 다 마찬가지": 디지털 페이지의 나머지 묶음도 옛 간격 */
+.c2-p-digital-design .c2-rows, .c2-p-digital-design .c2-row:not(.cf-row), .c2-p-digital-design .c2-st__r { gap: var(--cg) !important; }
+.c2-p-digital-design .c2-g { column-gap: var(--cg) !important; row-gap: var(--cg) !important; }
+.c2-p-digital-design .cf-split { gap: 1.194% !important; }
+.c2-p-digital-design .cf-split__c, .c2-p-digital-design .cf-12 { gap: 1.194cqi !important; }
+.c2-p-digital-design .cf-split + .cf-jps { margin-top: 1.194cqi !important; }
