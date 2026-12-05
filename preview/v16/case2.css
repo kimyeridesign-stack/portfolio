@@ -321,9 +321,9 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-car { position: relative; }
 .cf-car__t { display: flex; height: 100%; transition: transform .6s var(--ease, ease); }
 .cf-car__t > .c2-m { flex: 0 0 100% !important; width: 100% !important; height: 100%; }
-.cf-car .arrow { width: 48px; height: 48px; margin-top: -24px; }
+.cf-car .arrow { width: 28px; height: 28px; margin-top: -14px; }
 .cf-car .cf-car__b--p { left: 16px; } .cf-car .cf-car__b--n { right: 16px; }
-@media (max-width: 760px) { .cf-car .arrow { width: 40px; height: 40px; margin-top: -20px; } .cf-car .arrow svg { width: 16px; height: 16px; } .cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; } }
+@media (max-width: 760px) { .cf-car .arrow { width: 26px; height: 26px; margin-top: -13px; } .cf-car .arrow svg { width: 10px; height: 10px; } .cf-car .cf-car__b--p { left: 12px; } .cf-car .cf-car__b--n { right: 12px; } }
 /* 삼성: 662 | 세로선 | 662. 왼쪽 팁 캐러셀은 가운데 폰 크기(약 250), 오른쪽 기사는 335 폭 730 높이 창 */
 .cf-sam { display: flex; align-items: center; margin-top: max(20px, 2.39cqi); }
 .cf-sam__l, .cf-sam__r { flex: 1 1 0; display: flex; justify-content: center; }
@@ -439,8 +439,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-ph__s .c2-win__col img { width: 100%; }
 .cf-ph__f { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .cf-sam__l .cf-ph .cf-car { width: 100%; }
-.cf-ph .cf-car .arrow { width: 34px; height: 34px; margin-top: -17px; }
-.cf-ph .cf-car .arrow svg { width: 14px; height: 14px; }
+.cf-ph .cf-car .arrow { width: 24px; height: 24px; margin-top: -12px; }
+.cf-ph .cf-car .arrow svg { width: 10px; height: 10px; }
 .cf-ph .cf-car .cf-car__b--p { left: 8px; } .cf-ph .cf-car .cf-car__b--n { right: 8px; }
 @media (max-width: 760px) { .cf-sam__l, .cf-sam__r { flex: none; width: 100%; } .cf-ph { width: 70%; } }
 /* 섹션 목록 지금 섹션: 점 대신 민트 블록(예리 12/03 "점 없이 초록색으로"). 민트는 글자 뒤 바탕으로만 */
