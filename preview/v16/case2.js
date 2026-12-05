@@ -149,7 +149,7 @@
           "detail-pages/cetaphil-m3": [["cetaphil-g9", 14616 - 13619, 750]]
         };
         B = '<div class="cf-mas">' + bl.m.map(function (c) {
-          var f = media(i(V12(c[0]) + "?v=3", c[1], c[2])), g = GIF[c[0]];
+          var f = media(i(V12(c[0]) + (/braun/.test(c[0]) ? "?v=4" : "?v=3"), c[1], c[2])), g = GIF[c[0]];
           if (g) f = f.replace("</figure>", g.map(function (x) { return '<video class="c2-ov" muted loop playsinline preload="none" aria-hidden="true" data-poster="" data-src="img/dp/' + x[0] + '.mp4" style="top:' + (x[1] / c[2] * 100).toFixed(4) + "%;height:" + (x[2] / c[2] * 100).toFixed(4) + '%"></video>'; }).join("") + "</figure>");
           return '<div class="cf-mas__c">' + f + "</div>";
         }).join("") + "</div>";
@@ -160,7 +160,7 @@
     /* 12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬": 피그마 07 Cheremi Maka(26:169) 오른쪽 단 배치·순서·크기·간격 그대로.
        폭·간격은 피그마 오른쪽 단 1340px 기준 비율(%·cqi), 글자 크기만 사이트 토큰 */
     var CF = function (n) { return "img/cmf/" + n + ".webp"; };
-    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 2690, 1272)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 1389, 1180)], 0, true) + "</div>";
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var LG = function (src) { return '<figure class="c2-m" style="aspect-ratio:4346 / 4105"><img src="' + src + '" width="4346" height="4105" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
     var P = function (t) { return "<p>" + flat(t) + "</p>"; };
@@ -226,11 +226,11 @@
           '<p class="bg-ty__d">패키지, 온·오프라인 광고물, 명함 등 주요 홍보물 디자인에는 윤고딕 705와 Gilroy를 사용하고, 웹 전용 서체 필요 시 Pretendard를 사용합니다.</p>' +
           TY.map(function (r, n) { return '<div class="bg-ty__r' + (n ? "" : " is-first") + '"><b class="bg-ty__k">' + r[0] + "</b>" + GI("ty-" + r[1] + "-spec.svg", r[2], r[3], "bg-ty__s").replace("<img", '<img style="--w:' + r[2] + '"') + GI("ty-" + r[1] + "-wt.svg", r[4], r[5], "bg-ty__w").replace("<img", '<img style="--w:' + r[4] + '"') + "</div>"; }).join("") +
           "</div>") +
-        '<div class="bg-pal" data-keepcase><p class="bg-pal__d">경쟁 브랜드가 밝고 쨍한 색으로 말할 때, 체레미 마카는 중·저명도와 중·저채도의 차분한 색으로 말합니다. 지구와 몸, 그 사이의 온도를 닮은 여덟 가지 색입니다.</p>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
+        '<div class="bg-pal" data-keepcase><p class="bg-pal__d">경쟁 브랜드가 밝고 쨍한 색으로 말할 때, 체레미마카는 중·저명도와 중·저채도의 차분한 색으로 말합니다. 지구와 몸, 그 사이의 온도를 닮은 여덟 가지 색입니다.</p>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
           var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + (x[4] ? '<span class="bg-pal__x">' + esc(x[4]) + "</span>" : "") + "</div>"; };
           return g[3] ? '<div class="bg-pal__s">' + c.map(sw1).join("") + "</div>" : '<div class="bg-pal__col" style="--c:' + c[2] + '">' + sw1(c) + '<ul class="bg-pal__tn" aria-hidden="true">' + [90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (t) { return '<li style="--t:' + t + '%"></li>'; }).join("") + "</ul></div>"; }).join(""); }).join("") + "</div>" +
         /* 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PATSVG로 다시 그림(직각·진짜 글자, 사파리에서도 보이게) */
-        T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙에 준수하여 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
+        T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
           [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         "</div>");
     }
@@ -298,8 +298,7 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("kt-years-lead", '<div class="cf-intro"><p>KT 임직원용·마케팅용 캘린더와 다이어리를 2019년부터 해마다 이어서 만들었습니다. 매년 해외 일러스트 작가를 선정하고, 메일로 콘셉트 아이디어와 스케치를 주고받으며 작가의 그림을 캘린더와 다이어리 내지, 굿즈 전반에 맞춰 디자인했습니다.</p></div>');
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p></div>' + frows([[{ t: "n", src: "img/kt-diary/board-top-sharp.webp", w: 2000, h: 1266, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p></div>' + frows([[{ t: "n", src: "img/kt-diary/board-top-sharp.webp", w: 2000, h: 1266, h3: "Tiffany Beucher", p: "프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075)], [i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 16));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
@@ -309,7 +308,7 @@
     /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
       frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16) +
-      '<div class="cf-intro"><p>\u2018뉴욕타임즈\u2019, \u2018가디언\u2019등이 주목해야 할 비주얼 아티스트로 선정한 프랑스 아티스트 장 줄리앙. 그만의 컬러풀하고 위트 있는 표현으로 그려낸 \u2018KT 5G 세상의 감성 라이프\u2019를 만나세요.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
+      '<div class="cf-intro"><p>2019년판은 뉴욕타임스와 가디언이 주목한 프랑스 아티스트 장 줄리앙과 협업했습니다. 컬러풀하고 위트 있는 그림으로 \u2018KT 5G 세상의 감성 라이프\u2019를 그렸습니다.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
       '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 0) + "</div>" +
       '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
@@ -320,7 +319,7 @@
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
     body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
   } else if (p.slug === "olive-young") {
-    /* 12/05 올영세일 캐릭터. 첫 화면 = 플래너리 PDF 6쪽 표지(점프하는 세일천재 + 벽 포스터, 정보 글자만 같은 사진 배경으로 지움).
+    /* 12/05 올영세일 캐릭터. 예리 "패딩 없이 다닥다닥" → 이미지 사이 간격 0, 묶음 사이 띄움도 없음. 첫 화면 = 플래너리 PDF 6쪽 표지(점프하는 세일천재 + 벽 포스터, 정보 글자만 같은 사진 배경으로 지움).
        세일천재 = PDF 7·8쪽 벡터를 고해상도로 렌더해 낱장으로(라벨·캡션 뺌), 이벤트 웹은 PDF 안 원본(1020×3267)을 흐르는 창으로.
        블랙프라이데이 = 드라이브 2차 보드(1754px)에서 낱장으로 잘라냄 + 스케치 아이디어.ai(벡터) 포즈 6장. 레퍼런스 이미지(남의 캐릭터)는 안 씀 */
     var OY = function (n, w, h) { return i("img/oy/" + n + ".webp", w, h); };
@@ -330,12 +329,12 @@
       [OY("sg-char", 1400, 1529), OY("sg-video", 757, 424)],
       [OY("sg-card1", 768, 964), OY("sg-card2", 749, 964), OY("sg-card3", 749, 964)],
       [OY("sg-xban", 1300, 2071), OY("sg-app", 1000, 1888), win([["img/oy/sg-web.webp", 1020, 3267]], 1000, 1888, 45)]
-    ], 16));
+    ], 0));
     var SK = [1, 2, 3, 4, 5, 6].map(function (k) { return OY("bf-sketch-" + k, 1000, 1000); });
     var PB = [1, 2, 3, 4].map(function (k) { return OY("bf-pb" + k, 335, 502); }), PC = [1, 2, 3, 4].map(function (k) { return OY("bf-pc" + k, 335, 502); });
-    body += fsec("black-friday", fhead(o2.h, o2.desc) + frows([SK.slice(0, 3), SK.slice(3)], 16) +
-      '<div class="cf-gap48">' + frows([[OY("bf-ch-a", 590, 340), OY("bf-ch-b", 770, 315)], [OY("bf-ch-c", 325, 360), OY("bf-ch-x", 560, 320)]], 16) + "</div>" +
-      '<div class="cf-gap48">' + frows([[OY("bf-pa-v", 515, 772), OY("bf-pa-h", 700, 385)], PB, PC], 16) + "</div>");
+    body += fsec("black-friday", fhead(o2.h, o2.desc) + frows([SK.slice(0, 3), SK.slice(3)], 0) +
+      frows([[OY("bf-ch-a", 590, 340), OY("bf-ch-b", 770, 315)], [OY("bf-ch-c", 325, 360), OY("bf-ch-x", 560, 320)]], 0) +
+      frows([[OY("bf-pa-v", 515, 772), OY("bf-pa-h", 700, 385)], PB, PC], 0));
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
