@@ -145,7 +145,7 @@
     /* 12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬": 피그마 07 Cheremi Maka(26:169) 오른쪽 단 배치·순서·크기·간격 그대로.
        폭·간격은 피그마 오른쪽 단 1340px 기준 비율(%·cqi), 글자 크기만 사이트 토큰 */
     var CF = function (n) { return "img/cmf/" + n + ".webp"; };
-    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 1800, 852)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i("img/hero/cheremimaka-key.webp", 3200, 1516)], 0, true) + "</div>";
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var LG = function (src) { return '<figure class="c2-m" style="aspect-ratio:4346 / 4105"><img src="' + src + '" width="4346" height="4105" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
     var P = function (t) { return "<p>" + flat(t) + "</p>"; };
@@ -217,7 +217,7 @@
       '</div></div></div><div class="cf-wd__m"><div class="cf-wd__ph">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
-    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");

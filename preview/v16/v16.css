@@ -997,8 +997,8 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__w .ov { font-style: normal; position: relative; top: -.0114em; }
 .cv__w .ov--t { top: -.0071em; }
 .cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
-.cv__w--1 { --dx: 0; left: calc(-27.7 * var(--u)); top: calc(-48.6 * var(--u)); }
-.cv__w--2 { --dx: 0; left: calc(var(--lb) - 27.7 * var(--u)); top: calc(var(--t2) - 48.6 * var(--u) - 2px); }
+.cv__w--1 { --dx: 0; left: -.0864em; top: calc(-48.6 * var(--u)); }
+.cv__w--2 { --dx: 0; left: calc(var(--lb) - .0864em); top: calc(var(--t2) - 48.6 * var(--u) - 2px); }
 /* 이름: 53u·줄 60u → 대문자 윗선이 상자 위에서 10.8u 아래. 그만큼 올려 Design 윗선(0)에 맞춤 */
 .cv__name { left: var(--rc); right: 0; top: calc(-10.8 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
 .cv__name span { display: block; padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
@@ -1010,7 +1010,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
 .cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
 /* 분야: 반 칸(28u) 줄높이로 1·3·5번째가 민트 줄 1·2·3칸 가운데에 걸린다 */
-.cv__fields { left: var(--lb); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
+.cv__fields { left: calc(var(--lb) - .074em); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
 .cv__lines { left: var(--rc); right: 0; top: var(--t3); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
 .cv.is-in .cv__lines { transform: none; }
 .cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(21 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
@@ -1028,7 +1028,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__stage > * { position: static; }
   .cv__blk, .cv__rule { display: none; }
   /* 모바일도 데스크톱과 같은 규칙: 민트 = 대문자 높이 띠(줄높이 .727 → 윗선·기준선이 상자 위·아래와 일치), 글자 잉크 양 끝 = 민트 양 끝(왼쪽 여백 .078em 당김, 폭은 잰 잉크 폭) */
-  .cv__w { font-size: 21.5vw; line-height: .727; padding-top: .0225em !important; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.078em; transform: none; }
+  .cv__w { font-size: 21.5vw; line-height: .727; padding-top: .0225em !important; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.0864em; transform: none; }
   .cv__w--1 { margin-top: 40px; width: 2.951em; }
   .cv__w--2 { margin-left: auto; width: 3.557em; border-top: 2px solid var(--ink); padding-top: .034em !important; }
   .cv__name { margin-top: 24px; font-size: 30px; line-height: 1.2; }
