@@ -69,7 +69,7 @@ window.PROJECTS = [
           ] }
         ]
       },
-      { h: "CETAPHIL", desc: "세타필 세라마이드 로션 신제품 출시에 맞춰, 건조 피부 고민에서 트리플 배리어 성분, 수분량 증가 수치까지\n제품의 핵심 포인트가 차례로 읽히도록 설계했습니다.", blocks: [{ img: "detail-pages/cetaphil", w: 1800, h: 3124, m: [["detail-pages/cetaphil-m1", 1080, 6221], ["detail-pages/cetaphil-m2", 1080, 5266], ["detail-pages/cetaphil-m3", 1080, 5255]] }] },
+      { h: "CETAPHIL", desc: "세타필 세라마이드 로션 신제품 출시에 맞춰, 건조 피부 고민에서 트리플 배리어 성분, 수분량 증가 수치까지\n제품의 핵심 포인트가 차례로 읽히도록 설계했습니다.", blocks: [{ img: "detail-pages/cetaphil", w: 1800, h: 3124, m: [["detail-pages/cetaphil-m1", 1280, 7373], ["detail-pages/cetaphil-m2", 1280, 6246], ["detail-pages/cetaphil-m3", 1280, 6258]] }] },
       { h: "DOLCE GUSTO", desc: "네스카페 돌체구스토 네오의 스타벅스 카페 퀄리티, 앱 커넥티비티, 3가지 커피 등 제품의 USP를\n포인트별로 나눠 한눈에 읽히는 상세 이미지로 구성했습니다.", blocks: [{ img: "detail-pages/dolcegusto", w: 1800, h: 2608, m: [["detail-pages/dolcegusto-m1", 1080, 4827], ["detail-pages/dolcegusto-m2", 1080, 4947], ["detail-pages/dolcegusto-m3", 1080, 4456]] }] },
       { h: "BRAUN × MONAMI", desc: "브라운과 모나미의 콜라보 패키지 출시를 알리는 상세 이미지로, 제품 이미지와 핵심 메시지를\n또렷하게 강조해 콜라보의 특별함이 전달되도록 디자인했습니다.", blocks: [{ img: "detail-pages/braun", w: 1800, h: 2303, m: [["detail-pages/braun-m1", 1080, 4369], ["detail-pages/braun-m2", 1080, 3469], ["detail-pages/braun-m3", 1080, 3145]] }] },
       { h: "CHEREMIMAKA", blocks: [{ img: "cheremimaka/product-page", w: 1800, h: 3797, m: [["cheremimaka/product-page-m1", 1080, 7470], ["cheremimaka/product-page-m2", 1080, 5929], ["cheremimaka/product-page-m3", 1080, 6957]] }] }
