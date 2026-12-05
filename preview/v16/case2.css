@@ -606,9 +606,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
 /* 12/05 Next 버튼(예리 "너무 커, 좀 얇게, 그냥 초록색으로만 애니메이션 없이"): 민트 직각 판 + 검정 글자, 정적 */
-.nxc__go { display: inline-flex; align-items: center; gap: 12px; margin-top: max(32px, 3cqi); height: 50px; padding: 0 24px 0 26px; background: var(--accent); color: var(--ink); font: 500 18px/1 var(--disp); letter-spacing: -0.01em; }
-.nxc__go svg { width: 18px; height: 18px; }
-@media (max-width: 760px) { .nxc__go { height: 48px; margin-top: 24px; padding: 0 20px 0 22px; font-size: 17px; } .nxc__go svg { width: 16px; height: 16px; } }
+/* 표지 버튼(.cv__cta)과 같은 크기·비례(예리 12/05): 높이 60u · 글자 26u · 좌우 22u · 화살표 1.15em. u는 표지와 같은 식이라 같은 화면에서 같은 크기. 색·문구·직각은 그대로 */
+.nxc__go { --u: min(calc((100vw - var(--gut) * 2) / 1709), calc((100svh - 210px) / 840)); display: inline-flex; align-items: center; justify-content: space-between; gap: calc(40 * var(--u)); margin-top: max(32px, 3cqi); height: calc(60 * var(--u)); padding: 0 calc(22 * var(--u)); background: var(--accent); color: var(--ink); font: 500 max(13px, calc(26 * var(--u)))/1 var(--disp); letter-spacing: -0.01em; }
+.nxc__go svg { width: 1.5em; height: 1.5em; margin-right: -.2em; }
+@media (max-width: 760px) { .nxc__go { height: auto; margin-top: 24px; padding: 14px; gap: 40px; font-size: calc(16 * var(--tu)); } }
 .nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
