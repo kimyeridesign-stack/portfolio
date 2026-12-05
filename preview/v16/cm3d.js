@@ -20,7 +20,10 @@ function init() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: STILL }); } catch (e) { return; }
   if (!renderer.getContext()) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  /* 12/05 끊김 줄이기: 움직이는 동안만 낮은 해상도(LO), 멈추면 원래 선명도(HI)로 다시 그림 */
+  const HI = Math.min(devicePixelRatio || 1, 2), LO = Math.max(1, HI * 0.6);
+  let lo = false, moved = 0;
+  renderer.setPixelRatio(HI);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.12; /* 12/03 예리 "좀 더 뽀얗게" */
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -231,7 +234,9 @@ function init() {
     if (!vis || document.hidden) return;
     readScroll();
     if (back2) { const k = (now - back2.t) / 700; dyaw = back2.from + (back2.to - back2.from) * ease(clamp(k, 0, 1)); dirty = true; if (k >= 1) { dyaw = 0; back2 = null; } }
-    if (!dirty) return; dirty = false; draw();
+    if (!dirty) { if (lo && now - moved > 140) { lo = false; renderer.setPixelRatio(HI); draw(); } return; }
+    if (!STILL && !lo && LO < HI) { lo = true; renderer.setPixelRatio(LO); }
+    moved = now; dirty = false; draw();
   })(performance.now());
   window.__cm3d = { draw, cam, scene, rig, st: () => ({ vis, prog, dirty }), set: (y, o) => { if (y != null) yaw = y; if (o != null) prog = o; dirty = true; } };
 }
