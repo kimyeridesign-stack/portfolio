@@ -284,6 +284,7 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.34%; margin-top: max(18px, 1.79cqi); }
 .cf-3__h { margin: 0 0 8px; font-size: calc(15 * var(--tu)); font-weight: 600; color: var(--ink); }
 .cf-3 p { margin: 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
+.cf-3 p, .cf-3__h { word-break: keep-all; text-wrap: balance; }   /* 12/05 예리 "문단이 애매하게 끝나": 어절 단위로 끊고 줄 길이를 고르게 */
 .cf-display { margin: max(56px, 7.16cqi) 0 max(28px, 4.18cqi); font-family: var(--disp); font-weight: 500; font-size: clamp(40px, 6.2cqi, 88px); line-height: 1; letter-spacing: -0.03em; }
 
 /* PRODUCT PAGE: 세 기둥(396, 간격 32) */
