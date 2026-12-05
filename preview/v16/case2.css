@@ -666,7 +666,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nx--side.is-away { transform: translateY(16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .6s var(--ease-io, ease), opacity .6s var(--ease-io, ease), visibility 0s linear .6s; }
 
 /* ── 체레미 BRAND GUIDE(12/03): 가이드 PDF 원문·벡터로 다시 짠 정체성 판(A안 v2, 레퍼 Koto Index Press) ── */
-.bg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: max(6px, .6cqi); margin-top: max(20px, 2.39cqi); }
+.bg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; /* 12/05 예리 "패딩값 없이 다 붙어있도록" */ margin-top: max(20px, 2.39cqi); }
 .bg-t { position: relative; overflow: hidden; border-radius: var(--media-r); background: var(--c, var(--paper)); color: var(--i, var(--ink)); display: flex; align-items: center; justify-content: center; }
 .bg-l { position: absolute; left: max(12px, 1.2cqi); top: max(10px, 1cqi); font-size: var(--t-xs); font-weight: 500; letter-spacing: .02em; opacity: .8; }
 .bg-t--hero { grid-column: 1 / -1; aspect-ratio: 6 / 2.4; }
