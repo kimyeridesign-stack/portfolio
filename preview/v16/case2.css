@@ -533,7 +533,15 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wd__pc .cf-wd__vp { aspect-ratio: 1832 / 1145; }
 .cf-wd__m .cf-wd__vp { aspect-ratio: 715 / 1402; }
 .cf-wd__pg { position: absolute; inset: 0 0 auto 0; will-change: transform; }
-@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: column; gap: 24px; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 58%; } }
+.cf-wd__pg.is-wipe { clip-path: inset(0 100% 0 0); }
+.cf-wd__pg.is-wipe.is-in { clip-path: inset(0 0 0 0); transition: clip-path .5s cubic-bezier(.65, 0, .35, 1); }
+.cf-wd__tabs { display: flex; flex-wrap: wrap; gap: 6px max(18px, 2.2cqi); margin: 0 0 max(18px, 2.4cqi) calc((100% - 69% - 5% - 20.8%) / 2); }
+.cf-wd__tab { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; font-size: var(--t-s, 15px); font-weight: 500; letter-spacing: .01em; line-height: 1.4; color: var(--mute); transition: color .3s var(--ease); }
+.cf-wd__tab span { display: inline-block; padding: 0 .1em; }
+.cf-wd__tab.is-on { color: var(--ink); }
+.cf-wd__tab.is-on span { filter: var(--hug, none); }
+@media (hover: hover) { .cf-wd__tab:hover { color: var(--ink); } }
+@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: column; gap: 24px; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 58%; } .cf-wd__tabs { margin-left: 0; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .cf-wd__tab { flex: none; font-size: 12px; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
    옆 단: 2px 검정 선 → NEXT PROJECT 줄(점선 아래) → 다음 작업 이름(Instrument Serif, 글자에 붙은 민트 블록)

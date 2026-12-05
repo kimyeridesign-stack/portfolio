@@ -200,8 +200,10 @@
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
-    /* 12/05 예리 "피그마 시연영상처럼": 피그마 web-design-artwork(PC Web 화면 + 폰 틀 Mobile Web)처럼 PC 화면과 폰 틀 안에서 페이지가 쉬지 않고 천천히 내려가는 시연 영상 연출(cmweb.js). 탭·버튼 없음 */
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
+    /* 12/05 예리 "피그마 시연영상처럼": 긴 스크롤이 아니라 한 화면 크기 스틸컷이 메뉴 탭 순서대로 샥샥 바뀐다(cmweb.js). PC 화면 + 폰 틀(피그마 web-design-artwork). 탭 = 캡처 메뉴 이름 */
+    var WDT = '<div class="cf-wd__tabs" role="tablist">' + ["Cheremi Maka", "Shop", "SRHR", "지속가능성", "브랜드"].map(function (t, k) {
+      return '<button type="button" role="tab" class="cf-wd__tab' + (k ? "" : " is-on") + '" aria-selected="' + (k ? "false" : "true") + '"><span>' + t + "</span></button>"; }).join("") + "</div>";
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd">' + WDT + '<div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
       '</div></div></div><div class="cf-wd__m"><div class="cf-wd__ph">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
