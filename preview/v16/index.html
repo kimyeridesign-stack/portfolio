@@ -87,6 +87,6 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{
 (function(){var o=document.querySelector('.hi__s--o');if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search))return;var raf=0;
 addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;o.style.setProperty('--rot',((innerHeight-r.top)*0.28).toFixed(1)+'deg');});},{passive:true});})();
 </script>
-<script src="wkt.js?v=15"></script>
+<script src="wkt.js?v=16"></script>
 </body>
 </html>
