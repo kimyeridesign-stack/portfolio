@@ -160,7 +160,7 @@
     /* 12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬": 피그마 07 Cheremi Maka(26:169) 오른쪽 단 배치·순서·크기·간격 그대로.
        폭·간격은 피그마 오른쪽 단 1340px 기준 비율(%·cqi), 글자 크기만 사이트 토큰 */
     var CF = function (n) { return "img/cmf/" + n + ".webp"; };
-    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 2690, 1272)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 1389, 1180)], 0, true) + "</div>";
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var LG = function (src) { return '<figure class="c2-m" style="aspect-ratio:4346 / 4105"><img src="' + src + '" width="4346" height="4105" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
     var P = function (t) { return "<p>" + flat(t) + "</p>"; };

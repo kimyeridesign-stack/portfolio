@@ -39,7 +39,7 @@
   /* 주요 피사체 칸(12/05 예리 "노트북에서도 안 잘리게"): 사진 안에서 꼭 보여야 하는 물건의 범위 [왼, 오, 위, 아래] (사진 폭·높이 비율).
      화면 비율이 어떻든 사진 칸이 이 범위를 다 담도록 자리를 옮기고, 그래도 모자라면(좁은 노트북·세로 태블릿) 사진을 덜 확대한다.
      덜 확대해서 남는 위아래는 사진 가장자리 색 면이 채우고, 사진 끝은 그 면에 녹아든다 */
-  var FOC = { "digital-design": [.05, 1, .05, .95], "cheremimaka": [.31, 1, 0, 1], "kt-jinro": [.40, .74, .15, .88], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96], "cj-the-market": [.02, .98, .17, .82], "olive-young": [.26, .97, .05, .95] };
+  var FOC = { "digital-design": [.05, 1, .05, .95], "cheremimaka": [.12, 1, .05, .97], "kt-jinro": [.40, .74, .15, .88], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96], "cj-the-market": [.02, .98, .17, .82], "olive-young": [.26, .97, .05, .95] };
   var S = FOC[slug] || [0, 1, 0, 1], MG = .03;   /* 피사체 둘레 여유 = 사진의 3% */
   var NW = function () { return bimg.naturalWidth || +img.getAttribute("width") || 1; }, NH = function () { return bimg.naturalHeight || +img.getAttribute("height") || 1; };
   /* 칸(bw×bh) 안에서 사진 칸은 왼쪽 pl 비율 뒤부터. 사진 크기·자리(i*)와 실제로 보이는 창(w*)을 돌려준다 */
@@ -57,8 +57,9 @@
   };
   /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
      사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
-  var CFG = { "digital-design": [1, .001, .3, 1], "kt-jinro": [.70, .08, .34], "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.9, .12, .36, 1], "cj-the-market": [.72, .04, .34, 1], "olive-young": [.72, .06, .34] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
+  var CFG = { "digital-design": [1, .001, .3, 1], "kt-jinro": [.70, .08, .34], "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.56, .06, .40, 1], "cj-the-market": [.72, .04, .34, 1], "olive-young": [.72, .06, .34] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
   var PW = (CFG[slug] || [])[0] || .58, FE = (CFG[slug] || [])[1] || .24, FILL = (CFG[slug] || [])[3], TW = (CFG[slug] || [])[2] || (1 - PW + PW * FE * .35);
+  var FLAT = { "cheremimaka": [89, 88, 83] };   /* 12/05 체레미 대표 = 공식 뉴스레터 확대컷(1389px, 예리 A 선택): 사진 칸을 좁혀 늘어남 없이 */
   var tone = function () {
     try {
       if (!F || !bimg.naturalWidth) return;
@@ -71,6 +72,7 @@
       var med = function (r, ch) { var v = []; for (var k = Math.max(0, r - 3); k <= Math.min(N - 1, r + 3); k++) v.push(rows[k][ch]); v.sort(function (m, n) { return m - n; }); return Math.round(v[v.length >> 1]); };
       for (var r = 0; r < N; r++) {
         var R0 = med(r, 0), G0 = med(r, 1), B0 = med(r, 2);
+        if (FLAT[slug]) { R0 = FLAT[slug][0]; G0 = FLAT[slug][1]; B0 = FLAT[slug][2]; }   /* 사진 왼쪽 끝에 팔이 걸친 컷: 띠 대신 사진 바탕 회색 한 면 */
         st.push("rgb(" + R0 + "," + G0 + "," + B0 + ") " + ((g.wy + r / (N - 1) * g.wh) / F.h * 100).toFixed(1) + "%");
         if (r >= N * .4) L += .2126 * R0 + .7152 * G0 + .0722 * B0;
       }
