@@ -235,7 +235,7 @@
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 피그마 09 KT Diary(109:149): 보드 → 키비주얼 → 캘린더 → 페이지 구성 → 일러스트, 전부 전체폭, 간격 16 */
-    html += '<div class="cf-hero">' + frows([[i(MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp", MOB ? 1400 : 3200, MOB ? 1176 : 1800)], [i(V12("kt-diary/board") + "?v=2", 1340, 1272)], [i(V12("kt-diary/hero") + "?v=2", 1340, 1019)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i(V12("kt-diary/pages") + "?v=2", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=2", MOB ? 1698 : 2535, MOB ? 1426 : 1426)], [i(V12("kt-diary/board") + "?v=2", 1340, 1272)], [i(V12("kt-diary/hero") + "?v=2", 1340, 1019)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i(V12("kt-diary/pages") + "?v=2", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 "CJ 지원 때 만든 웹도 포폴에": 더세페 6월 프로모션(After 코드 + Before 원본 나란히) · 비비고 브랜드관(바이브 코딩) 화면 녹화. 글·구성은 cj.js */
     html += '<div class="cf-hero">' + frow([i("img/cj/hero.webp", 1800, 1000)], 0, true) + "</div>";
