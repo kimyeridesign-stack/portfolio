@@ -30,7 +30,7 @@
   /* 주요 피사체 칸(12/05 예리 "노트북에서도 안 잘리게"): 사진 안에서 꼭 보여야 하는 물건의 범위 [왼, 오, 위, 아래] (사진 폭·높이 비율).
      화면 비율이 어떻든 사진 칸이 이 범위를 다 담도록 자리를 옮기고, 그래도 모자라면(좁은 노트북·세로 태블릿) 사진을 덜 확대한다.
      덜 확대해서 남는 위아래는 사진 가장자리 색 면이 채우고, 사진 끝은 그 면에 녹아든다 */
-  var FOC = { "digital-design": [.3, .98, .04, .96], "cheremimaka": [.3, 1, 0, 1], "kt-jinro": [.33, .62, .2, .97], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96] };
+  var FOC = { "digital-design": [.3, .98, .04, .96], "cheremimaka": [.31, 1, 0, 1], "kt-jinro": [.33, .62, .2, .97], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96] };
   var S = FOC[slug] || [0, 1, 0, 1], MG = .03;   /* 피사체 둘레 여유 = 사진의 3% */
   var NW = function () { return bimg.naturalWidth || +img.getAttribute("width") || 1; }, NH = function () { return bimg.naturalHeight || +img.getAttribute("height") || 1; };
   /* 칸(bw×bh) 안에서 사진 칸은 왼쪽 pl 비율 뒤부터. 사진 크기·자리(i*)와 실제로 보이는 창(w*)을 돌려준다 */
@@ -48,7 +48,7 @@
   };
   /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
      사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
-  var CFG = { "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.78, .06, .30] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
+  var CFG = { "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.9, .12, .36, 1] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
   var PW = (CFG[slug] || [])[0] || .58, FE = (CFG[slug] || [])[1] || .24, FILL = (CFG[slug] || [])[3], TW = (CFG[slug] || [])[2] || (1 - PW + PW * FE * .35);
   var tone = function () {
     try {
@@ -123,7 +123,7 @@
     /* 사진 왼쪽 끝은 색 면에 녹아듦(첫 화면 사진 칸 폭의 FE) */
     ph.style.webkitMaskImage = ph.style.maskImage = fpx > 1 ? "linear-gradient(90deg, transparent 0, #000 " + Math.min(fpx, g.ww) + "px)" : "none";
     /* 덜 확대해서 위아래가 비면 사진 위아래 끝도 녹아듦 */
-    var vf = Math.min(14, (g.rh - g.ih) / g.rh * 60);
+    var vf = Math.min(3.5, (g.rh - g.ih) / g.rh * 60);   /* 위아래 끝 흐림은 살짝만(12/05 예리 "가장자리가 흐려 보임") */
     bimg.style.cssText = "left:" + (g.ix - g.wx) + "px;top:" + (g.iy - g.wy) + "px;width:" + g.iw + "px;height:" + g.ih + "px;" +
       (vf > .3 ? "-webkit-mask-image:linear-gradient(180deg,transparent,#000 " + vf + "%,#000 " + (100 - vf) + "%,transparent);mask-image:linear-gradient(180deg,transparent,#000 " + vf + "%,#000 " + (100 - vf) + "%,transparent)" : "");
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
