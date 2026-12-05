@@ -120,7 +120,7 @@
   if (p.slug === "digital-design") {
     /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
-    html += '<div class="cf-hero">' + frow([i("img/hero/digital-design-crocs.webp", 1920, 1078)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/digital-design-crocs-m.webp?v=2" : "img/hero/digital-design-crocs.webp?v=2", MOB ? 1400 : 3200, MOB ? 926 : 1800)], 0, true) + "</div>";
     var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
       var id = slugify(s.h), B = "";
