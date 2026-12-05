@@ -119,7 +119,7 @@
   if (p.slug === "digital-design") {
     /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
-    html += '<div class="cf-hero">' + frow([i("img/hero/digital-design.webp?v=2", 1080, 1200)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i("img/hero/digital-design.webp?v=3", 1800, 1000)], 0, true) + "</div>";
     var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
       var id = slugify(s.h), B = "";
@@ -195,10 +195,11 @@
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
-    var CLG = [["ph1-4-hi", 2, 6, 33, 0, 0, 52], ["ph3-1", 66, 56, 26, 50, 58, 50], ["ph1-1-hi", 36, 0, 14, 60, 4, 26], ["ph1-2", 58, 6, 8, 80, 26, 14],
-      ["ph2-1", 80, 10, 15, 0, 58, 30], ["ph2-3-hi", 8, 70, 9, 60, 28, 13], ["ph1-3", 30, 68, 13, 14, 83, 20], ["ph3-3", 52, 74, 9, 36, 84, 12]];
+    /* 12/05 예리: 공식몰 화보 컷으로 교체, 7장. [파일, 가로, 세로, PC x·y·폭(판 기준 %), 모바일 x·y·폭] */
+    var CLG = [["c06", 641, 802, 2, 4, 30, 0, 0, 54], ["c02", 620, 776, 68, 52, 25, 54, 58, 46], ["n6", 1000, 1000, 38, 0, 15, 60, 4, 40], ["c11", 800, 533, 60, 8, 12, 64, 28, 34],
+      ["c09", 798, 798, 82, 6, 13, 0, 58, 30], ["c07", 640, 800, 10, 68, 10, 4, 78, 22], ["c04", 780, 976, 28, 62, 14, 28, 76, 24]];
     /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 가운데 두고 사진이 둘레에 흩어짐(아주 큰 것 둘 + 작은 것들). 제목은 사진 위에 얹힘 */
-    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c) { return media(i(CF(c[0]), 434, 543)).replace('style="', 'style="--x:' + c[1] + ";--y:" + c[2] + ";--w:" + c[3] + ";--mx:" + c[4] + ";--my:" + c[5] + ";--mw:" + c[6] + ";"); }).join("") + "</div>";
+    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c, k) { return media(i(c[0] === "n6" ? "img/cm/n6.webp" : CF(c[0]), c[1], c[2])).replace('style="', 'style="--k:' + k + ";--x:" + c[3] + ";--y:" + c[4] + ";--w:" + c[5] + ";--mx:" + c[6] + ";--my:" + c[7] + ";--mw:" + c[8] + ";"); }).join("") + "</div>";
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
       PH);
@@ -209,13 +210,9 @@
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
-    /* 12/05 예리 "탭이 있다던가 해서 움직임을 조금씩 천천히": 긴 캡처를 화면 크기 창(PC 16:10, 폰 390:844)으로 잘라 안에서 페이지가 움직인다. 움직임은 cmweb.js
-       탭 = 원래 사이트 메뉴 이름(피그마 원본 캡처에 있는 글자 그대로). 시안 a 탭+스크롤 / b 자동 스크롤 / c 탭+닦이는 전환 (?wd=b 등으로 미리보기) */
-    var WDM = (/[?&]wd=([abc])/.exec(location.search) || [0, "a"])[1];
-    var WDT = WDM === "b" ? "" : '<div class="cf-wd__tabs" role="tablist">' + ["CHEREMI MAKA", "SHOP", "SRHR", "지속가능성", "브랜드"].map(function (t, k) {
-      return '<button type="button" role="tab" class="cf-wd__tab' + (k ? "" : " is-on") + '" aria-selected="' + (k ? "false" : "true") + '"><span>' + t + "</span></button>"; }).join("") + "</div>";
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd" data-wd="' + WDM + '">' + WDT + '<div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
-      '</div></div></div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div>");
+    /* 12/05 예리 "피그마 시연영상처럼": 피그마 web-design-artwork(PC Web 화면 + 폰 틀 Mobile Web)처럼 PC 화면과 폰 틀 안에서 페이지가 쉬지 않고 천천히 내려가는 시연 영상 연출(cmweb.js). 탭·버튼 없음 */
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
+      '</div></div></div><div class="cf-wd__m"><div class="cf-wd__ph">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
@@ -299,6 +296,8 @@
   };
   fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
   var io = "IntersectionObserver" in window;
+  /* 체레미 콜라주: 화면에 들어오면 사진이 차례로 곧게 닦여 올라옴 */
+  document.querySelectorAll(".cf-clg").forEach(function (g) { if (!io) { g.classList.add("in"); return; } var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { g.classList.add("in"); o.disconnect(); } }, { threshold: 0.2 }); o.observe(g); });
   /* 영상: 화면 근처에서 받고, 화면 안에서만 재생 */
   var vids = [].slice.call(cs.querySelectorAll("video[data-src]"));
   var load = function (vd) { if (vd.dataset.on) return; vd.dataset.on = 1; vd.poster = vd.dataset.poster; vd.src = vd.dataset.src; vd.preload = "auto"; };
