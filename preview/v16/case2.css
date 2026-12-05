@@ -516,7 +516,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 
 /* 체레미 WEB DESIGN 페이지 띠(12/03 A안): PC 1832×4096 · 모바일 715×3821 을 같은 높이로 */
 .cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
-.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.2%; }
+.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; }   /* 12/05 높이 맞춤: PC 66%×4096/1832 = 모바일 폭×(145+3676−6)/715 */
+.cf-wd__m img:last-child { margin-bottom: -.84%; }   /* 모바일 원본 바닥 흰 줄 6px(715폭 기준) 잘라냄 — 틀 overflow:hidden */
 .cf-wd__pc, .cf-wd__m { border-radius: var(--r); overflow: hidden; }
 .cf-wd img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .cf-wd { flex-direction: column; align-items: center; gap: 24px; padding: 8% 6%; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 64%; } }
