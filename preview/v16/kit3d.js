@@ -16,7 +16,9 @@ function init() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   if (!renderer.getContext()) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  /* 12/05 예리 "애니메이션 뚝뚝 안 끊기게": 움직이는 동안만 해상도를 낮춰 그리고(LO), 멈추면 원래 선명도(HI)로 한 번 다시 그림 */
+  const HI = Math.min(devicePixelRatio || 1, 2), LO = Math.max(1, HI * 0.6);
+  renderer.setPixelRatio(HI);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; /* radius로 넓게 번지는 그림자(12/03 예리: 딱딱한 그림자 가짜 같음) */
@@ -119,7 +121,7 @@ function init() {
   /* 실물 사진처럼 옆으로 눕혀 간지 구멍에 끼움: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
   mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + 0.03, PZ(573)); /* 축이 간지 바로 위: 아래 반은 구멍 속, 손잡이는 간지 위에 납작하게 */
   const steel = new THREE.MeshStandardMaterial({ color: 0xaeb2b7, metalness: 0.9, roughness: 0.36, envMap: scene.environment, envMapIntensity: 1.6 });
-  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 776; /* 둘레:길이 = π·286:340 */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
+  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 4096; c.height = 1552; /* 둘레:길이 = π·286:340 (12/05 발주 PDF 벡터 눈금이라 2배 캔버스) */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const im = new Image(); im.onload = () => { const h = c.height * 0.715, w = h * im.width / im.height; g.drawImage(im, c.width * 0.88 - w / 2, c.height * 0.144, w, h); t.needsUpdate = true; dirty = true; };
     im.src = new URL("img/kit-mugprint.png", import.meta.url).href; return t; })();
@@ -250,7 +252,7 @@ function init() {
   }
 
   const prog = () => { const r = kit.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
-  let cur = STILL ? prog() : 0, vis = false, dirty = true;
+  let cur = STILL ? prog() : 0, vis = false, dirty = true, lo = false, moved = 0;
   fit(); draw(cur);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); dirty = true; }, 120); });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; dirty = true; }, { rootMargin: "100px 0px" }).observe(kit);
@@ -258,7 +260,10 @@ function init() {
     requestAnimationFrame(loop);
     if (!vis || document.hidden) return;
     const p = prog(), d = p - cur;
-    if (Math.abs(d) < 1e-4 && !dirty) return;
+    const now = performance.now();
+    if (Math.abs(d) < 1e-4 && !dirty) { if (lo && now - moved > 140) { lo = false; renderer.setPixelRatio(HI); draw(cur); } return; }
+    if (!STILL && !lo && LO < HI) { lo = true; renderer.setPixelRatio(LO); }
+    moved = now;
     cur = STILL ? p : cur + d * 0.12; dirty = false;
     draw(cur);
   })();

@@ -220,6 +220,12 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-note { padding: 0 9% 6.5%; background: linear-gradient(rgb(230, 212, 193), rgb(237, 219, 200)); word-break: keep-all; text-wrap: pretty; }
 .cf-note h3 { margin: 0; font-size: max(18px, 2.09cqi); font-weight: 700; line-height: 1.29; color: var(--ink); }
 .cf-note p { margin: max(14px, 1.6cqi) 0 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
+/* KT 다이어리 2019(12/05 예리 "쪼개서"): 장표 소개글 진짜 글자, 12달 일러스트 6×2 격자(간격은 cf-rows 16px과 같은 비율) */
+.cf-intro { margin-top: max(20px, 2.39cqi); width: 75.1%; word-break: keep-all; text-wrap: pretty; }
+.cf-intro p { margin: 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
+.cf-intro + .cf-rows { margin-top: max(20px, 2.39cqi); }
+.cf-12 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.194cqi; margin: 1.194cqi 0; }
+.cf-12 > .c2-m { flex: none; width: 100%; }
 .cf-rows { display: flex; flex-direction: column; gap: 0; }
 .cf-row { gap: var(--fg, 0); }
 .cf-row + .cf-row { margin-top: var(--fg, 0); }
@@ -281,7 +287,12 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-row + .cf-row { margin-top: 8px; }
   .cf-row > .c2-m { flex: none !important; width: calc(50% - 4px) !important; }
   .cf-row > .c2-m:only-child { width: 100% !important; }
-  .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
+  .cf-row--3 > .c2-m { width: calc((100% - 16px) / 3) !important; }
+  .cf-intro { width: auto; }
+  .cf-12 { grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+  #year-2019 .cf-row { flex-wrap: nowrap; gap: 6px; }   /* 2019 페어·맥락 3컷은 폰에서도 한 줄, 높이 맞춤 */
+  #year-2019 .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
+  #year-2019 .cf-12 { gap: 6px; margin: 6px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-clg { aspect-ratio: 3 / 5.6; }
   .cf-clg__t.cf-display { font-size: 13.5vw; }
   .cf-clg > .c2-m { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%) !important; }
@@ -518,7 +529,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .chx-img img, .chx-img video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .chx-ph { position: absolute; overflow: hidden; }   /* 사진이 보이는 창(피사체 칸 맞춤, chero.js geo) */
 .chx-ph img, .chx-ph video { position: absolute; max-width: none; object-fit: fill; }
-.c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
+.c3-main .cf-hero .c2-row:first-child > .c2-m:first-child, .c3-main .c2-hero .c2-row:first-child > .c2-m:first-child { border-radius: 0; }
+.c2-p-digital-design .cf-hero .c2-m { border-radius: 0; }   /* 디지털 디자인: 크록스 장면 아래 삼성 장면이 틈 없이 이어짐(예리 SNS 장표 12/05) */   /* 상세 첫 화면 대표 사진은 모서리 둥글림 없음(12/05 예리 "둥글림 빼기"). 첫 화면 연출도 이 값을 따라 끝까지 각진 채 */
 .chx-t { position: fixed; margin: 0; transform-origin: 0 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--ink); will-change: transform; }
 .chx-t--in { position: absolute; color: var(--bg); }
 .chx--lt .chx-t--in { color: var(--ink); }
