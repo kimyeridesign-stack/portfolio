@@ -173,6 +173,40 @@
         flab("BRAND STORY", '<div class="cf-two">' + d.story.map(P).join("") + "</div>", "cf-rb__s") + "</div>");
     /* BRAND GUIDE(12/03 예리 승인 "브랜드를 처음부터 끝까지"): 글·숫자는 CHEREMIMAKA_Brand guide.pdf(2022) 원문 그대로, 로고·엠블럼·패턴은 가이드 PDF 벡터를 그대로 뽑은 SVG(img/cmg) */
     var G = function (n) { return "img/cmg/" + n; };
+    var PATSVG = (function () {
+      /* 12/05: 가이드 32쪽 패턴 판을 직접 그린 SVG(직각 판·진짜 글자). 원래 PDF 추출 SVG는 feImage 합성이라 사파리·파이어폭스에서 통째로 안 보였음 */
+      var CR = "#F0E8E1", TP = "#D3C7C2", BR = "#98705B", NV = "#02252D", LN = "#3a3a3a";
+      var f = function (v) { return Math.round(v * 100) / 100; };
+      var rr = function (x, y, w, h, r, c) { return '<path fill="' + c + '" d="M' + f(x) + " " + f(y) + "H" + f(x + w - r) + "A" + r + " " + r + " 0 0 1 " + f(x + w) + " " + f(y + r) + "V" + f(y + h) + "H" + f(x) + 'Z"/>'; };
+      var re = function (x, y, w, h, c) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" fill="' + c + '"/>'; };
+      var qc = function (x, b, r, c) { return '<path fill="' + c + '" d="M' + f(x) + " " + f(b - r) + "A" + r + " " + r + " 0 0 1 " + f(x + r) + " " + f(b) + "H" + f(x) + 'Z"/>'; };
+      var T = {
+        A: function (t) { var x = t[0], y = t[1], w = t[2], h = t[3], b = y + h, bt = 97.25, r = 64.75, dx = Math.sqrt(r * r - (b - bt) * (b - bt));
+          return re(x, y, w, h, CR) + rr(x, y, w, h, t[4], TP) + re(x, bt, w, b - bt, BR) + qc(x, b, r, BR) + '<path fill="' + NV + '" d="M' + f(x) + " " + bt + "H" + f(x + dx) + "A" + r + " " + r + " 0 0 1 " + f(x + r) + " " + f(b) + "H" + f(x) + 'Z"/>'; },
+        B: function (t) { var x = t[0], y = t[1], w = t[2], h = t[3];
+          return re(x, y, w, h, CR) + rr(x, y + t[5], w - t[4], h - t[5], t[6], TP) + qc(x, y + h, t[7], BR); },
+        C: function (t) { var x = t[0], y = t[1], w = t[2], h = t[3], bt = t[4];
+          var r = t[5]; return re(x, y, w, bt - y, CR) + '<path fill="' + BR + '" d="M' + f(x + w - r) + " " + f(y) + "H" + f(x + w) + "V" + f(y + r) + "A" + r + " " + r + " 0 0 0 " + f(x + w - r) + " " + f(y) + 'Z"/>' + re(x, bt, w, y + h - bt, TP) + qc(x, y + h, t[6], BR); }
+      };
+      var D = {
+        A: { t: [[16, 37, 92.75, 92.75, 48.5], [201, 2.25, 92.5, 127.5, 48.3], [379.25, 50, 118.75, 79.75, 42.2]], g: "M195 62.5H270V136.5M373 62.5H446.5V136.5", up: [44.5, 5], rt: [135.5, 456.5, 496], dy: 85,
+          l: [["확장가능", 187.5, 24, 1], ["고정영역", 187.5, 99.5, 1], ["고정영역", 364.5, 99.5, 1], ["확장가능", 469, 144.5, 0]] },
+        B: { t: [[13.75, 37.75, 92.5, 92.5, 13.25, 14.5, 30, 52.4], [201, 3, 92.5, 127.25, 13.25, 17.75, 32, 70.9], [379.25, 50.75, 118.75, 79.5, 13, 14.75, 33, 37.75]], g: "M195 56H275V135.5H195M373 92.25H415V136.25H373", up: [44, 4.5], rt: [135.25, 426, 465.5], dy: 92,
+          l: [["확장가능", 187.5, 23.5, 1], ["크기조정 가능", 187.5, 99, 1], ["크기조정 가능", 369, 114.5, 1], ["확장가능", 439, 144.5, 0]] },
+        C: { t: [[15.5, 38.5, 92.5, 92.75, 85.25, 48.3, 46], [201.5, 4, 92.75, 127.25, 85.25, 48.3, 46], [379, 51, 118.5, 80.25, 91.25, 42, 40]], g: "M195 81.25H251V136.25H195M372 86.25H423V137H372", up: [46, 7], rt: [137, 429.5, 468.5], dy: 90.5,
+          l: [["확장가능", 187.5, 23, 1], ["고정영역", 187.5, 110.5, 1], ["고정영역", 364.5, 110.5, 1], ["확장가능", 442, 146.5, 0]] }
+      };
+      return function (k, cls) {
+        var d = D[k], u = d.up, a = d.rt, s = "";
+        d.t.forEach(function (t) { s += T[k](t); });
+        s += '<g fill="none" stroke="' + LN + '" stroke-width=".45"><path d="' + d.g + '"/>' +
+          '<path d="M195.5 ' + u[0] + "V" + u[1] + "M194 " + (u[1] + 2.2) + "L195.5 " + u[1] + "L197 " + (u[1] + 2.2) + '"/>' +
+          '<path d="M' + a[1] + " " + a[0] + "H" + a[2] + "M" + (a[2] - 2.2) + " " + (a[0] - 1.5) + "L" + a[2] + " " + a[0] + "L" + (a[2] - 2.2) + " " + (a[0] + 1.5) + '"/></g>';
+        s += '<g fill="#8f8f8f">' + [549, 563.5, 578].map(function (x) { return '<circle cx="' + x + '" cy="' + d.dy + '" r="1.5"/>'; }).join("") + "</g>";
+        s += '<g fill="#333" font-size="6.4" letter-spacing="-.1">' + d.l.map(function (l) { return '<text x="' + l[1] + '" y="' + l[2] + '" dominant-baseline="central" text-anchor="' + (l[3] ? "end" : "middle") + '">' + l[0] + "</text>"; }).join("") + "</g>";
+        return '<svg class="' + cls + '" viewBox="0 0 590 152" role="img" aria-label="pattern ' + k + '">' + s + "</svg>";
+      };
+    })();
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
     {
       /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
@@ -195,9 +229,9 @@
         '<div class="bg-pal" data-keepcase><p class="bg-pal__d">경쟁 브랜드가 밝고 쨍한 색으로 말할 때, 체레미 마카는 중·저명도와 중·저채도의 차분한 색으로 말합니다. 지구와 몸, 그 사이의 온도를 닮은 여덟 가지 색입니다.</p>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
           var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + (x[4] ? '<span class="bg-pal__x">' + esc(x[4]) + "</span>" : "") + "</div>"; };
           return g[3] ? '<div class="bg-pal__s">' + c.map(sw1).join("") + "</div>" : '<div class="bg-pal__col" style="--c:' + c[2] + '">' + sw1(c) + '<ul class="bg-pal__tn" aria-hidden="true">' + [90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (t) { return '<li style="--t:' + t + '%"></li>'; }).join("") + "</ul></div>"; }).join(""); }).join("") + "</div>" +
-        /* 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PDF 벡터 그대로(img/cmg/pat-*.svg) */
+        /* 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PATSVG로 다시 그림(직각·진짜 글자, 사파리에서도 보이게) */
         T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙에 준수하여 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
-          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + GI("pat-" + k + ".svg", 589, 152, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
+          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */

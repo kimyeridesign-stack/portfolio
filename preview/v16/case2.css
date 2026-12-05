@@ -716,7 +716,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 /* 32쪽 Pattern system 판: 서체 판과 같은 종이·이름 단, PDF처럼 줄 사이 선 없음 */
 .bg-pat { margin-top: max(18px, 1.6cqi); }
 .bg-ty__r.bg-pat__r { border-top: 0; padding: 0 0 calc(18 * var(--k)); }
-.bg-pat__im { grid-column: 2 / -1; display: block; width: min(100%, calc(589 * var(--k) * 1.15)); height: auto; }
+.bg-pat__im { grid-column: 2 / -1; display: block; width: min(100%, calc(589 * var(--k) * 1.15)); height: auto; aspect-ratio: 590 / 152; overflow: visible; font-family: inherit; }
 @media (max-width: 760px) {
   .bg-t--hero { aspect-ratio: 6 / 3.4; } .bg-sig { width: 82%; }
   .bg-t--emb { grid-column: 1 / -1; aspect-ratio: 6 / 3.4; } .bg-emb { width: 24%; }
