@@ -244,7 +244,7 @@
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=4", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
-    var GAL = 37; /* 12/05 예리: g26~g37은 예리가 직접 준 원본(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
+    var GAL = 50; /* 12/05 예리: g26~g37은 예리가 직접 준 원본, g38~g50은 예리가 준 상세페이지에서 사진만 잘라냄(g50은 움직이는 webp)(단체컷·중복 제외), 4:5 크롭·가운데·약한 샤픈만. 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
     var PH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
       '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=3" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
