@@ -301,6 +301,9 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-12 { grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
   #year-2019 .cf-row { flex-wrap: nowrap; gap: 6px; }   /* 2019 페어·맥락 3컷은 폰에서도 한 줄, 높이 맞춤 */
   #year-2019 .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
+  .cf-kit + .cf-rows .cf-row { flex-wrap: nowrap; gap: 0; }   /* 12/05 예리 웰컴키트 사진 틈 0: 폰에서도 한 줄씩, 높이 맞춤, 안 잘림 */
+  .cf-kit + .cf-rows .cf-row + .cf-row { margin-top: 0; }
+  .cf-kit + .cf-rows .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
   #year-2019 .cf-12 { gap: 6px; margin: 6px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-gal__t.cf-display { font-size: 13.5vw; }
   .cf-gal__v { aspect-ratio: 4 / 5; }
