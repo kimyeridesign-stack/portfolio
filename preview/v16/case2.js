@@ -175,11 +175,11 @@
     {
       /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
       var ST = [["WHY", "더 나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
-      var TY = [["Korean", "ko", 128, 74, 200, 45], ["English", "en", 124, 68, 260, 45], ["For web", "web", 133, 68, 285, 45]];
-      var PAL = [["Primary Color", 2, [["Pantone 5463 C", "C95 M79 Y71 K53|R2 G38 B45", "#02262D", 1], ["Pantone 7614 C", "C47 M60 Y64 K2|R152 G112 B91", "#98705B", 1]]],
-        ["Accent Color", 2, [["Pantone 2436 C", "C40 M78 Y76 K4|R164 G81 B64", "#A45140", 1], ["Pantone Black C", "C78 M75 Y78 K54|R42 G40 B34", "#2A2822", 1]]],
-        ["Essential Color", 1, [["Pantone 434 C", "C20 M22 Y21 K0|R211 G199 B194", "#D3C7C2", 0]]],
-        ["Sub Color", 1, [[["Pantone 482 C 40%", "C7 M10 Y11 K0|R240 G232 B225", "#F0E8E1", 0], ["Pantone|warm gray 1 C 40%", "C8 M7 Y8 K0|R238 G236 B234", "#EEECEA", 0], ["White", "C0 M0 Y0 K0|R255 G255 B255", "#FFFFFF", 0]]], 1]];
+      var TY = [["Korean", "ko", 128, 74, 200, 45], ["English", "en", 124, 68, 260, 45]];
+      var PAL = [["Primary Color", 2, [["Pantone 5463 C", "C95 M79 Y71 K53|R2 G38 B45", "#02262D", 1, "해가 진 뒤의 깊은 바다. 브랜드의 목소리가 가장 낮고 단단해지는 색입니다."], ["Pantone 7614 C", "C47 M60 Y64 K2|R152 G112 B91", "#98705B", 1, "햇볕에 데워진 흙과 맨살. 몸과 지구가 같은 결이라는 이야기를 담았습니다."]]],
+        ["Accent Color", 2, [["Pantone 2436 C", "C40 M78 Y76 K4|R164 G81 B64", "#A45140", 1, "속에서 도는 체온. 꼭 필요한 순간에만 짚는 강조색입니다."], ["Pantone Black C", "C78 M75 Y78 K54|R42 G40 B34", "#2A2822", 1, "군더더기 없이 정리하는 마지막 한 획."]]],
+        ["Essential Color", 1, [["Pantone 434 C", "C20 M22 Y21 K0|R211 G199 B194", "#D3C7C2", 0, "어떤 피부색과도 다투지 않는, 포용의 바탕색."]]],
+        ["Sub Color", 1, [[["Pantone 482 C 40%", "C7 M10 Y11 K0|R240 G232 B225", "#F0E8E1", 0, "맨살에 닿는 듯한 온기."], ["Pantone|warm gray 1 C 40%", "C8 M7 Y8 K0|R238 G236 B234", "#EEECEA", 0, "숨 쉴 틈을 만드는 여백."], ["White", "C0 M0 Y0 K0|R255 G255 B255", "#FFFFFF", 0, "있는 그대로, 본연의 색."]]], 1]];
       var T = function (cls, st, lab, inner) { return '<div class="bg-t ' + cls + '"' + (st ? ' style="' + st + '"' : "") + ">" + (lab ? '<span class="bg-l">' + esc(lab) + "</span>" : "") + inner + "</div>"; };
       body += fsec("brand-guide", fhead("BRAND GUIDE") + '<div class="bg-grid">' +
         T("bg-t--hero", "--c:#02262D;--i:#EEECEA", "Logo + Tagline", GI("logo-sig-lt.svg", 303, 20, "bg-sig")) +
@@ -189,12 +189,13 @@
         T("bg-type", "--c:#FFFFFF", "Typography", '<div class="bg-ty">' +
           '<p class="bg-ty__d">패키지, 온·오프라인 광고물, 명함 등 주요 홍보물 디자인에는 윤고딕 705와 Gilroy를 사용하고, 웹 전용 서체 필요 시 Pretendard를 사용합니다.</p>' +
           TY.map(function (r, n) { return '<div class="bg-ty__r' + (n ? "" : " is-first") + '"><b class="bg-ty__k">' + r[0] + "</b>" + GI("ty-" + r[1] + "-spec.svg", r[2], r[3], "bg-ty__s").replace("<img", '<img style="--w:' + r[2] + '"') + GI("ty-" + r[1] + "-wt.svg", r[4], r[5], "bg-ty__w").replace("<img", '<img style="--w:' + r[4] + '"') + "</div>"; }).join("") +
-          '<p class="bg-ty__d bg-ty__d--2">국문은 윤고딕 705, 영문은 Gilroy 서체를 사용합니다. 숫자는 Gilroy로 표기합니다.</p>' +
-          '<div class="bg-ty__r bg-ty__r--mix">' + GI("ty-mix.svg", 398, 74, "bg-ty__m") + "</div></div>") +
-        '<div class="bg-pal" data-keepcase>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
-          var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + "</div>"; };
+          "</div>") +
+        '<div class="bg-pal" data-keepcase><p class="bg-pal__d">경쟁 브랜드가 밝고 쨍한 색으로 말할 때, 체레미 마카는 중·저명도와 중·저채도의 차분한 색으로 말합니다. 지구와 몸, 그 사이의 온도를 닮은 여덟 가지 색입니다.</p>' + PAL.map(function (g, gi) { return '<b class="bg-pal__h" style="--gc:' + g[1] + '">' + g[0] + "</b>" + g[2].map(function (c) {
+          var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + (x[4] ? '<span class="bg-pal__x">' + esc(x[4]) + "</span>" : "") + "</div>"; };
           return g[3] ? '<div class="bg-pal__s">' + c.map(sw1).join("") + "</div>" : '<div class="bg-pal__col" style="--c:' + c[2] + '">' + sw1(c) + '<ul class="bg-pal__tn" aria-hidden="true">' + [90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (t) { return '<li style="--t:' + t + '%"></li>'; }).join("") + "</ul></div>"; }).join(""); }).join("") + "</div>" +
-        ["A", "B", "C"].map(function (k, n) { return T("bg-t--pat", "", n ? "" : "Pattern system", GI("pattern-" + k + ".svg", 93, 93, "bg-patim")); }).join("") +
+        /* 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PDF 벡터 그대로(img/cmg/pat-*.svg) */
+        T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙에 준수하여 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
+          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + GI("pat-" + k + ".svg", 589, 152, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
