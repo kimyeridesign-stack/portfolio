@@ -191,7 +191,7 @@
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
       CML +
-      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg", 1800, 730)]], 0) + "</div>");
+      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=2", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
