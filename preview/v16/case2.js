@@ -234,10 +234,11 @@
           [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         "</div>");
     }
+    /* 12/05 예리 "전에 쓴 연출컷으로, 종이 패키지 같이 나오게(젤·워시는 병만 OK)": 울트라씬·생리컵 = 예전 sku 연출컷, 윤활제 = g40(인티밋 젤 라벤더), 생리대 = g41, 워시 = g25, 생리팬티 = 기존(박스 든 모델컷). 9:10, 피사체 가운데, 약한 샤픈만 */
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
     var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 콘돔", "0.045–0.050mm · 10pcs"], ["lube", "LUBRICANT", "윤활제", "인티밋 젤 내추럴 · MD루브 실리콘"], ["pad", "SANITARY PAD", "순면커버 생리대", "롱라이너 · 중형 · 대형 · 오버나이트"], ["panty", "PERIOD PANTY", "생리팬티", "라이트 · 오버나이트"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["foam", "FOAM WASH", "여성 청결제 거품형", "외음부 세정제"]];
     var CML = '<div class="cml" data-cml><ul class="cml__list">' + CMLP.map(function (c, k) { return '<li><button type="button" class="cml__it' + (k ? "" : " is-on") + '" data-k="' + k + '"><span class="cml__n">' + c[1] + '</span><span class="cml__d"><b>' + c[2] + "</b>" + c[3] + "</span></button></li>"; }).join("") + '</ul><div class="cml__fig">' +
-      CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp?v=5" width="900" height="900" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
+      CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp?v=6" width="900" height="900" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1900, 603)]], 0) +
       CML +
