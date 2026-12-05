@@ -226,7 +226,7 @@
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 피그마 09 KT Diary(109:149): 보드 → 키비주얼 → 캘린더 → 페이지 구성 → 일러스트, 전부 전체폭, 간격 16 */
-    html += '<div class="cf-hero">' + frows([[i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i("img/hero/kt-diary-key.webp", 2400, 1682)], [i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
