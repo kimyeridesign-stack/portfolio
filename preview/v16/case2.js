@@ -338,7 +338,7 @@
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
-    html += '<div class="cf-hero">' + frow([MOB ? i("img/cj/kv-m.webp", 1080, 1278) : i("img/cj/hero-bb.webp", 3480, 2900)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i("img/cj/hero-bb.webp", 3480, 2900)], 0, true)   /* 12/05 예리 "OUR PRODUCTS 이미지로": 모바일도 더세페 KV 대신 PC와 같은 비비고 OUR PRODUCTS 컷 */ + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
     body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
