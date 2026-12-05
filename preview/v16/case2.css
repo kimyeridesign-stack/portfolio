@@ -586,7 +586,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wd__pg { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100cqw, 100cqh * var(--w) / var(--h)); aspect-ratio: var(--w) / var(--h); overflow: hidden; display: none; }
 .cf-wd__pg.is-on { display: block; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__mb { overflow: hidden; aspect-ratio: 715 / 3670; }
+.cf-wd__m .cf-ph { width: 100%; }   /* 12/05 모바일은 폰 틀 안 첫 화면 고정 */
+.cf-wd__m .cf-ph__s { background: #fff; }
 @media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──

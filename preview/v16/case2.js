@@ -270,9 +270,8 @@
     var LP = [];   /* 12/05 예리 "첫페이지로 그냥 고정, 안 예쁘다": 롤링 없이 피그마 메인만(다른 페이지 피그마 프레임은 git 6d94e60 img/cmfig) */
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
       PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
-      '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
-      PG(IM("img/cm/mob-bar.webp", 715, 145, 1) + '<div class="cf-wd__mb">' + IM("img/cm/mob-body.webp", 715, 3676, 1) + "</div>", 715, 3815, 0) +
-      LP.map(function (x) { return PG(IM("img/cmfig/mo-" + x[0] + ".webp", 375, x[2], 1), 375, x[2], 1); }).join("") + "</div></div></div>");
+      /* 12/05 예리 "모바일은 핸드폰 안에 넣어줘, pc만 풀페이지로": 모바일 메인 첫 화면을 갤럭시 폰 틀(PH) 안에 고정 */
+      '</div></div><div class="cf-wd__m">' + PH(IM("img/cm/mob-bar.webp", 715, 145, 1) + IM("img/cm/mob-body.webp", 715, 3676, 1)) + "</div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
