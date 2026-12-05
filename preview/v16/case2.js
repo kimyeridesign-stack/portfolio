@@ -227,15 +227,17 @@
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
     /* 12/05 예리 "피그마 시연영상처럼": 한 틀 안에 한 화면 분량 스틸컷(원본 캡처를 틀 비율로 잘라 씀, 늘리지 않음)이 전체 보이고, 메뉴 탭 순서대로 틀 안 화면이 통째로 전환 효과 없이 바뀐다(cmweb.js). 탭 = 캡처 메뉴 이름 */
-    /* 12/05 예리 "전체 풀 페이지로, 그 다음 섹션별로 나오게": PC·모바일 긴 풀페이지(피그마 원본 캡처, 직각)를 높이 맞춰 나란히. 같은 이미지를 섹션 구간으로 나눠 쌓고(이음매 없음),
-       스크롤로 각 섹션이 보일 때 안쪽 화면이 16px 올라오며 0.6초에 나타난다(cmweb.js). 구간 = 캡처 px [시작, 끝] */
-    var WS = function (n, W, H, cuts, top) {
-      return cuts.map(function (c, k) { var h = c[1] - c[0];
-        return '<div class="cf-wd__s" style="aspect-ratio:' + W + " / " + h + '"><div class="cf-wd__si">' + (k === 0 && top ? top : "") +
-          '<img src="img/cm/' + n + '.webp" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async" style="top:' + (-c[0] / h * 100).toFixed(4) + '%"></div></div>'; }).join(""); };
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc">' +
-      WS("pc-main", 1832, 4096, [[0, 1024], [1024, 1680], [1680, 2444], [2444, 2808], [2808, 3536], [3536, 4096]]) +
-      '</div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + WS("mob-body", 715, 3676, [[0, 996], [996, 1384], [1384, 2840], [2840, 3670]]) + "</div></div>");
+    /* 12/05 예리 "풀 페이지로 가만히 있고, 홈페이지 메뉴 따라 자동으로 느리게 띡띡 바뀌게 — 각 페이지 레이아웃을 보여줄 수 있게".
+       PC·모바일 틀 안에 페이지 전체가 잘림 없이(틀 높이에 맞춰 축소) 보이고, 메인 → SHOP → 브랜드 → 1% for SRHR → 지속가능성 순으로 전환 효과 없이 바뀐다(cmweb.js).
+       메인 = 피그마 원본 캡처(img/cm), 나머지 = 공식몰 cheremimaka.com 실제 페이지 전체 캡처(img/cmweb, 12/05 촬영, 늘리지 않음) */
+    var PG = function (src, W, H, k) { return '<div class="cf-wd__pg' + (k ? "" : " is-on") + '" style="--w:' + W + ";--h:" + H + '">' + src + "</div>"; };
+    var IM = function (u, W, H, k) { return '<img src="' + u + '" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async">'; };
+    var LP = [["shop", 4478, 6266], ["brand", 8825, 11436], ["srhr", 6929, 8985], ["sus", 4766, 6386]];
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
+      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmweb/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
+      '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
+      PG(IM("img/cm/mob-bar.webp", 715, 145, 1) + '<div class="cf-wd__mb">' + IM("img/cm/mob-body.webp", 715, 3676, 1) + "</div>", 715, 3815, 0) +
+      LP.map(function (x) { return PG(IM("img/cmweb/mo-" + x[0] + ".webp", 715, x[2], 1), 715, x[2], 1); }).join("") + "</div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=3" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
@@ -279,12 +281,11 @@
       '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
-       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
+       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
     html += '<div class="cf-hero">' + frow([MOB ? i("img/cj/kv-m.webp", 1080, 1278) : i("img/cj/hero-bb.webp", 3480, 2900)], 0, true) + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
-    var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
-    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
+    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
