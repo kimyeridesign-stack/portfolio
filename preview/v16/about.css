@@ -9,7 +9,7 @@
 .abx__l { grid-column: 1 / span 4; grid-row: 1 / span 2; position: sticky; top: calc(var(--ft, 28px) + 56px); }   /* 커리어 표가 길어 왼쪽이 비지 않게, 왼쪽 단은 따라 내려옴 */
 .abx__h { margin: 0; font-size: var(--t-xl); line-height: 1.42; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; text-wrap: balance; max-width: 13em; }
 .abx__rows { margin-top: clamp(32px, 3vw, 48px); }
-.abx__rows li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: center; column-gap: 12px; min-height: 48px; padding: 10px 0; border-top: var(--rule-d); }
+.abx__rows li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: baseline; /* 12/05 예리 "윗쪽 정렬": 값이 두 줄이면 라벨은 첫 줄에 */ column-gap: 12px; min-height: 48px; padding: 10px 0; border-top: var(--rule-d); }
 .abx__rows span { font-family: var(--disp); font-size: var(--t-xs); letter-spacing: 0.04em; color: var(--mute); font-weight: 500; }
 .abx__rows b { font-weight: 400; font-size: var(--t-m); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
 .abx__bio { margin-top: clamp(32px, 3vw, 48px); font-size: var(--t-s); line-height: 1.85; font-weight: 400; color: var(--sec); word-break: keep-all; text-wrap: pretty; }
