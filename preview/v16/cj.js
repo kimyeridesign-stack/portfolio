@@ -98,12 +98,7 @@
 
   window.CJ = {
     logo: function () {
-      return '<div class="cj-lg" data-cjlg>' + guide() +
-        '<div class="cj-lg__r">' +
-          '<div class="cj-lg__p cj-lg__p--neg">' + mark("#fff") + "</div>" +
-          '<div class="cj-lg__p cj-lg__p--pos">' + mark("#0e6bfe") + "</div>" +
-          '<div class="cj-lg__p cj-lg__p--size">' + [1, 2, 3, 4].map(function () { return mark("currentColor"); }).join("") + "</div>" +
-        "</div></div>";
+      return '<div class="cj-lg" data-cjlg>' + guide() + "</div>";
     },
     cuts: function () {
       /* 12/05 예리 "비포로, 핸드폰 목업에 스크롤 내려서": 디자인을 고친 코드 재현(after) 대신 원래 시안 이미지(before.webp 720×6253, 원본 그대로)를 폰 한 대 화면에 넣고 init의 폰 스크롤로 위→아래로 흘린다.

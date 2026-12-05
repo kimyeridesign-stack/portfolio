@@ -164,7 +164,7 @@
 .cj-lg__p--grid { background: var(--paper); color: var(--ink); }
 .cj-lg__g { display: block; width: 100%; height: auto; }
 .cj-lg__gl { stroke: color-mix(in srgb, var(--ink) 5%, transparent); stroke-width: 1; }
-.cj-lg__ln { stroke: var(--ink); stroke-width: 1; fill: none; }
+.cj-lg__ln { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 1; fill: none; }
 .cj-lg__dash { stroke-dasharray: 3 3; }
 .cj-lg__sq { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
 .cj-lg__k { position: absolute; transform: translate(-50%, -50%); font-family: "Instrument Serif", Georgia, serif; font-style: normal; font-size: max(13px, 1.5cqi); line-height: 1; letter-spacing: 0; white-space: nowrap; color: var(--ink); }
