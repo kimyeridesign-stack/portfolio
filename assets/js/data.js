@@ -79,13 +79,13 @@ window.PROJECTS = [
     slug: "cheremimaka",
     title: "Cheremimaka\nRebranding\nProject",
     kor: "체레미마카 리브랜딩 프로젝트",
-    row: { title: "Cheremimaka Rebranding Project", cat: "브랜딩 · 패키지 · 웹", client: "체레미마카", period: "2022" },
+    row: { title: "Cheremimaka Rebranding Project", cat: "브랜딩 · 패키지 · 상세페이지 · 웹", client: "체레미마카", period: "2022" },
     info: [
       ["CLIENT", "체레미마카(인하우스)"],
       ["PERIOD", "2022.02 – 2022.07"],
       ["TYPE", "외주사 협업 + 내부 협업"],
       ["CONTRIBUTION", "70% (기획+외주 디렉팅+실무)"],
-      ["ROLE", "브랜드 기획 / 디렉팅 · 포토그래피 총괄 ·\n패키지 디자인"]
+      ["ROLE", "전 제품 상세페이지 개발 · 브랜드 기획 / 디렉팅 ·\n포토그래피 총괄 · 패키지 디자인"]
     ],
     summary: "지속가능한 섹슈얼 헬스케어라는 새로운 방향에 맞춰,\n전문적이고 고급스러운 감도로 브랜드 아이덴티티부터\n패키지·웹까지 다시 설계했습니다.",
     /* 수상 이력은 넣지 않는다는 규칙에 따라 RESULT의 수상 문장은 제외 */
