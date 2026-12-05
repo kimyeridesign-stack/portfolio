@@ -103,9 +103,13 @@
     cuts: function () {
       /* 12/05 예리 "비포로, 핸드폰 목업에 스크롤 내려서": 디자인을 고친 코드 재현(after) 대신 원래 시안 이미지(before.webp 720×6253, 원본 그대로)를 폰 한 대 화면에 넣고 init의 폰 스크롤로 위→아래로 흘린다.
          폰은 홈 화면에서 쓰던 3D 아이폰 틀(img/phone-frame.webp, v16.css .phone과 같은 화면 자리)을 그대로 쓴다. 무대는 직각 */
-      return '<div class="cj-stage cj-stage--ph"><div class="cj-scr"><div class="cj-col cj-rv"><div class="cj-ph"><div class="cj-ph__scr" data-cjph>' +
-        '<img src="' + I("before") + '" width="720" height="6253" alt="CJ 더마켓 앱 6월 상반기 결산 프로모션 더세페 페이지 전체" loading="eager" decoding="async">' +
-        '</div><img class="cj-ph__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div></div></div>';
+      /* 12/05 예리 "핸드폰 2개, 하나는 KV 움직이는 거, 하나는 스크롤": 왼쪽 = 앱 첫 화면(비포 이미지 위, KV 자리 75~927px에 움직이는 KV 영상 kv.mp4 720×852를 그대로 겹침), 오른쪽 = 비포 전체가 천천히 스크롤 */
+      var bf = '<img src="' + I("before") + '" width="720" height="6253" alt="" loading="eager" decoding="async">';
+      var ph = function (inner, scroll, label) { return '<div class="cj-col cj-rv"><div class="cj-ph" role="img" aria-label="' + label + '"><div class="cj-ph__scr"' + (scroll ? " data-cjph" : "") + ">" + inner + '</div><img class="cj-ph__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div>'; };
+      return '<div class="cj-stage cj-stage--ph"><div class="cj-scr">' +
+        ph('<div class="cj-ph__kv">' + bf + '<video src="img/cj/kv.mp4" poster="' + I("kv-poster") + '" width="720" height="852" muted loop playsinline autoplay preload="metadata"></video></div>', 0, "CJ 더마켓 앱 더세페 프로모션 첫 화면, 움직이는 KV") +
+        ph(bf, 1, "CJ 더마켓 앱 더세페 프로모션 페이지 전체를 위에서 아래로 스크롤") +
+        "</div></div>";
     },
     /* 12/05 예리 "띡띡 멈춤 → 빠르고 자연스럽게": 녹화 영상의 멈춤·중복 프레임을 빼고 스크롤 구간을 일정 속도(초당 화면 0.7장, 시작·끝만 부드럽게)로 다시 짜 60fps로 구움(25초 → 13초).
        비비고 브랜드관(12/05 예리 "스크롤 되면서 애니메이션 나오는 거 스크롤 내려가는 것까지"): 실제 페이지를 1440×900 화면으로 위에서 끝까지 스크롤하며 녹화한 영상.
@@ -151,7 +155,7 @@
         }, { passive: false });
       });
       /* 영상은 화면에 있을 때만 재생 */
-      [].slice.call(root.querySelectorAll(".cj-web video")).forEach(function (v) {
+      [].slice.call(root.querySelectorAll(".cj-web video, .cj-ph video")).forEach(function (v) {
         if (!("IntersectionObserver" in window)) return;
         new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
       });
