@@ -86,7 +86,9 @@
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
     var t = LAST ? "<span>Back to works</span>" : next.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
-    return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") + "</span>" +
+    return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") +
+      /* 12/05 예리(예나 "클릭되는 건지 모르겠다"): 눌러서 넘어간다는 게 보이는 직각 버튼. 카드 전체가 링크인 건 그대로 */
+      '<span class="nxc__go">' + (LAST ? "Back to Works" : "View Project") + NX_ARW + "</span></span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '"' + (NX_H ? ' style="object-position:' + NX_H[1] + '"' : "") + ' alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
   /* 정보 카드 = 제품 정보 라벨(12/03 예리 레퍼 3장: 책 정보 라벨 "디자인과 도덕", 영양성분표, HANNI 영수증).
