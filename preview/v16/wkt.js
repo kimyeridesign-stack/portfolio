@@ -14,6 +14,7 @@
     "kt-jinro": [[V16 + "thumb/kt-jinro", V16 + "crop/w08", V12 + "strip/kt-jinro-collab1-2"], "Collaboration", "KT GiGA Genie"],
     "welcome-kit": [[V16 + "hero/welcome-kit-thumb", V16 + "wk-photos/1", V16 + "wk-photos/2"], "Welcome Kit", "KT Welcome Kit"],
     "kt-diary": [[V16 + "thumb/kt-diary", V12 + "kt-diary/calendar", V12 + "kt-diary/pages"], "Diary", "KT Diary"],
+    "olive-young": [[V16 + "oy/thumb", V16 + "oy/sg-char", V16 + "oy/bf-pa-v"], "Sale", "OLIVE YOUNG"],
     "cj-the-market": [[V16 + "cj/thumb-op", V16 + "cj/thumb-2", V16 + "cj/t-kimchi"], "Promotion", "CJ THE MARKET"],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1", V16 + "posters/femi", V16 + "posters/tikitaka-1"], "Poster", "Event Poster"]
   };

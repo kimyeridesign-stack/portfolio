@@ -79,7 +79,7 @@
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
-  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
   var NX_H = !LAST && HERO[next.slug];
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
@@ -285,6 +285,23 @@
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.cuts());
     var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
     body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
+  } else if (p.slug === "olive-young") {
+    /* 12/05 올영세일 캐릭터. 첫 화면 = 플래너리 PDF 6쪽 표지(점프하는 세일천재 + 벽 포스터, 정보 글자만 같은 사진 배경으로 지움).
+       세일천재 = PDF 7·8쪽 벡터를 고해상도로 렌더해 낱장으로(라벨·캡션 뺌), 이벤트 웹은 PDF 안 원본(1020×3267)을 흐르는 창으로.
+       블랙프라이데이 = 드라이브 2차 보드(1754px)에서 낱장으로 잘라냄 + 스케치 아이디어.ai(벡터) 포즈 6장. 레퍼런스 이미지(남의 캐릭터)는 안 씀 */
+    var OY = function (n, w, h) { return i("img/oy/" + n + ".webp", w, h); };
+    html += '<div class="cf-hero">' + frow([MOB ? OY("hero-m", 1400, 1011) : OY("hero", 2880, 1620)], 0, true) + "</div>";
+    var o1 = secBy("SALE GENIUS"), o2 = secBy("BLACK FRIDAY");
+    body += fsec("sale-genius", fhead(o1.h, o1.desc) + frows([
+      [OY("sg-char", 1400, 1529), OY("sg-video", 757, 424)],
+      [OY("sg-card1", 768, 964), OY("sg-card2", 749, 964), OY("sg-card3", 749, 964)],
+      [OY("sg-xban", 1300, 2071), OY("sg-app", 1000, 1888), win([["img/oy/sg-web.webp", 1020, 3267]], 1000, 1888, 45)]
+    ], 16));
+    var SK = [1, 2, 3, 4, 5, 6].map(function (k) { return OY("bf-sketch-" + k, 1000, 1000); });
+    var PB = [1, 2, 3, 4].map(function (k) { return OY("bf-pb" + k, 335, 502); }), PC = [1, 2, 3, 4].map(function (k) { return OY("bf-pc" + k, 335, 502); });
+    body += fsec("black-friday", fhead(o2.h, o2.desc) + frows([SK.slice(0, 3), SK.slice(3)], 16) +
+      '<div class="cf-gap48">' + frows([[OY("bf-ch-a", 590, 340), OY("bf-ch-b", 770, 315)], [OY("bf-ch-c", 325, 360), OY("bf-ch-x", 560, 320)]], 16) + "</div>" +
+      '<div class="cf-gap48">' + frows([[OY("bf-pa-v", 515, 772), OY("bf-pa-h", 700, 385)], PB, PC], 16) + "</div>");
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
