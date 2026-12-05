@@ -104,8 +104,8 @@
       /* 12/05 예리 "비포로, 핸드폰 목업에 스크롤 내려서": 디자인을 고친 코드 재현(after) 대신 원래 시안 이미지(before.webp 720×6253, 원본 그대로)를 폰 한 대 화면에 넣고 init의 폰 스크롤로 위→아래로 흘린다.
          폰은 홈 화면에서 쓰던 3D 아이폰 틀(img/phone-frame.webp, v16.css .phone과 같은 화면 자리)을 그대로 쓴다. 무대는 직각 */
       /* 12/05 예리 "핸드폰 2개, 하나는 KV 움직이는 거, 하나는 스크롤" → "KV만 꽉 차게": 왼쪽 = 예리가 준 배경 영상에서 누끼 딴 오브제를 폰 비율에 맞게 다시 배치한 코드 모션(파란 그라데이션 + 둥둥), 그 위에 글자·더세페 로고(원본 벡터)·UP TO 70% 원을 진짜 텍스트로 얹음. 위치·크기 비율은 원래 KV(720×852)에서 잰 값. 오른쪽 = 비포 전체가 천천히 스크롤 */
-      var KVO = ["basket", "milk", "gift", "cloud-r", "gift2", "cloud", "cup", "tub", "cloud-2"];   /* 12/05 예리 "누끼 따서 비슷하게 영상": 배경 영상(kv-bg.mp4)의 한 프레임에서 오브제 8개를 누끼(img/cj/kvo), 폰 화면 비율에 맞춰 위아래 고르게 다시 배치하고 CSS로 둥둥 띄움. -2는 같은 그림 재사용 */
-      var bf = '<img src="' + I("before") + '" width="720" height="6253" alt="" loading="eager" decoding="async">';
+      var KVO = ["basket", "milk", "gift", "cloud-r", "gift2", "cloud", "cup", "tub", "cloud-2"];   /* 비포 이미지는 before-v2(12/05 예리 "너무 작은 것만, 디자인 많이 안 달라지게": 보너스 결제 조건·단 N일·유의사항·꼭 확인하세요·TIP·이미지 클릭 안내만 Pretendard 같은 색으로 1.3배, 나머지 원본 그대로). 12/05 예리 "누끼 따서 비슷하게 영상": 배경 영상(kv-bg.mp4)의 한 프레임에서 오브제 8개를 누끼(img/cj/kvo), 폰 화면 비율에 맞춰 위아래 고르게 다시 배치하고 CSS로 둥둥 띄움. -2는 같은 그림 재사용 */
+      var bf = '<img src="' + I("before-v2") + '" width="720" height="6253" alt="" loading="eager" decoding="async">';
       var ph = function (inner, scroll, label) { return '<div class="cj-col cj-rv"><div class="cj-ph" role="img" aria-label="' + label + '"><div class="cj-ph__scr"' + (scroll ? " data-cjph" : "") + ">" + inner + '</div><img class="cj-ph__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div>'; };
       return '<div class="cj-stage cj-stage--ph"><div class="cj-scr">' +
         ph('<div class="cj-ph__kv" data-keepcase><div class="cj-kv__o" aria-hidden="true">' + KVO.map(function (o) { return '<img class="cj-kv__' + o + '" src="img/cj/kvo/' + o.replace(/-\d$/, "") + '.webp" alt="">'; }).join("") + "</div>" +
