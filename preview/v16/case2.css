@@ -645,7 +645,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cml__d b { display: block; font-weight: 600; color: var(--ink); }
 .cml__it.is-on .cml__n { filter: var(--hug, none); }
 .cml__it:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.cml__fig { position: relative; align-self: start; aspect-ratio: 1 / 1; border-radius: var(--r); overflow: hidden; background: var(--card); }
+.cml__fig { position: relative; align-self: center; justify-self: center; width: 86%; aspect-ratio: 1 / 1; border-radius: var(--r); overflow: hidden; background: var(--card); }
+/* 12/05 예리 "살짝 줄여서 여백 확보, 가운데": 사진 칸 86%, 칸 안 가로·세로 가운데(목록 높이는 그대로) */
 .cml__im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--ease); }
 .cml__im.is-on { clip-path: inset(0); z-index: 2; }
 .cml__im.is-was { clip-path: inset(0); z-index: 1; transition: none; }
