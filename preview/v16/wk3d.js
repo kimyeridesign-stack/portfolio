@@ -14,7 +14,7 @@
     "kt-jinro": [[V12 + "kt-jinro/hero", "50% 50%"], [V16 + "crop/w08"], [V12 + "strip/kt-jinro-collab1-2"], [V12 + "strip/kt-jinro-collab2-1"]],
     "welcome-kit": [[V12 + "welcome-kit/hero", "38% 50%"], [V16 + "wk-photos/1"], [V16 + "wk-photos/2"], [V16 + "wk-photos/3"], [V16 + "wk-photos/4"]],
     "kt-diary": [[V12 + "kt-diary/hero", "50% 50%"], [V12 + "kt-diary/calendar"], [V12 + "kt-diary/pages"]],
-    "cj-the-market": [[V16 + "cj/thumb-1", "50% 50%"], [V16 + "cj/thumb-2"], [V16 + "cj/t-rocket"]],
+    "cj-the-market": [[V16 + "cj/thumb-bb", "50% 50%"], [V16 + "cj/thumb-2"], [V16 + "cj/t-rocket"]],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1"], [V16 + "posters/femi"], [V16 + "posters/tikitaka-1"], [V16 + "posters/tikitaka-2"]]
   };
   var list = P.filter(function (p) { return SHOTS[p.slug]; });

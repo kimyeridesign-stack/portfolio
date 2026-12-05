@@ -85,7 +85,7 @@
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
   if (!LAST && !MOB && NX_FIT[next.slug]) NX_H = ["img/thumb/nx-" + next.slug, "50% 50%"];
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=4" : V12(next.slug + "/hero"));
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=5" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
