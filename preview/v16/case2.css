@@ -850,3 +850,6 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 @media (max-width: 1024px) {
   #product-page .cf-mas { width: 86%; gap: 16px !important; }
 }
+
+/* 12/05 예리 "그리드 딱 + 흰색 라인 잘라줘": KT 진로 콜라보2 윗줄 두 컷의 아래 가장자리에 박혀 있던 밝은 1~2px 줄(원본 파일 끝 행)을 잘라냄 — 사진 높이를 4px 늘리고 위 기준으로 맞춰 아래 4px만 가림(두 줄 세로 분할선은 50:50으로 일직선) */
+#collaboration-2 .cf-row:first-child > .c2-m > img { height: calc(100% + 4px); object-position: 50% 0; }
