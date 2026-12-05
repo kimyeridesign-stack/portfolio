@@ -103,11 +103,12 @@
     cuts: function () {
       /* 12/05 예리 "비포로, 핸드폰 목업에 스크롤 내려서": 디자인을 고친 코드 재현(after) 대신 원래 시안 이미지(before.webp 720×6253, 원본 그대로)를 폰 한 대 화면에 넣고 init의 폰 스크롤로 위→아래로 흘린다.
          폰은 홈 화면에서 쓰던 3D 아이폰 틀(img/phone-frame.webp, v16.css .phone과 같은 화면 자리)을 그대로 쓴다. 무대는 직각 */
-      /* 12/05 예리 "핸드폰 2개, 하나는 KV 움직이는 거, 하나는 스크롤" → "KV만 꽉 차게": 왼쪽 = 예리가 준 KV 원본 영상(kv-orig.mp4 720×852)만. 폰 화면(약 9:18)에 cover로 채우면 더세페 글자 양옆이 잘려서, 영상은 폭 맞춤·가운데 두고 위아래는 KV 자체 하늘색(#0c6eff → #48bfff)을 이어 칠함. 오른쪽 = 비포 전체가 천천히 스크롤 */
+      /* 12/05 예리 "핸드폰 2개, 하나는 KV 움직이는 거, 하나는 스크롤" → "KV만 꽉 차게": 왼쪽 = 예리가 준 글자 없는 KV 배경 영상(kv-bg.mp4 1080×1920)을 화면에 꽉(cover), 그 위에 글자·더세페 로고(원본 벡터)·UP TO 70% 원을 진짜 텍스트로 얹음. 위치·크기 비율은 원래 KV(720×852)에서 잰 값. 오른쪽 = 비포 전체가 천천히 스크롤 */
       var bf = '<img src="' + I("before") + '" width="720" height="6253" alt="" loading="eager" decoding="async">';
       var ph = function (inner, scroll, label) { return '<div class="cj-col cj-rv"><div class="cj-ph" role="img" aria-label="' + label + '"><div class="cj-ph__scr"' + (scroll ? " data-cjph" : "") + ">" + inner + '</div><img class="cj-ph__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div>'; };
       return '<div class="cj-stage cj-stage--ph"><div class="cj-scr">' +
-        ph('<div class="cj-ph__kv"><video src="img/cj/kv-orig.mp4" poster="' + I("kv-orig-poster") + '" width="720" height="852" muted loop playsinline autoplay preload="metadata"></video></div>', 0, "CJ 더마켓 앱 더세페 프로모션 KV, 움직이는 화면") +
+        ph('<div class="cj-ph__kv" data-keepcase><video src="img/cj/kv-bg.mp4" poster="' + I("kv-bg-poster") + '" width="1080" height="1920" muted loop playsinline autoplay preload="metadata"></video>' +
+          '<i class="cj-kv__b" aria-hidden="true"><span>UP TO</span><b>70%</b></i><div class="cj-kv__t"><p>상반기 결산 프로모션</p>' + mark("#fff").replace('class="cj-lg__m"', 'class="cj-kv__m"') + "<p>6.01 - 6.30</p></div></div>", 0, "CJ 더마켓 앱 더세페 프로모션 KV, 움직이는 화면") +
         ph(bf, 1, "CJ 더마켓 앱 더세페 프로모션 페이지 전체를 위에서 아래로 스크롤") +
         "</div></div>";
     },
