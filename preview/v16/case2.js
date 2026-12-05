@@ -281,7 +281,7 @@
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
     html += '<div class="cf-hero">' + frow([MOB ? v("img/cj/kv.mp4", "img/cj/kv-poster.webp", 720, 852) : i("img/cj/hero-kv.webp", 3200, 1800)], 0, true) + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
-    body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.cuts());
+    body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
     var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
     body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
   } else if (p.slug === "event-poster") {
