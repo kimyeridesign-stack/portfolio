@@ -1349,10 +1349,17 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
    되돌리기: 이 블록 삭제 (백업 브랜치 backup-hero-original-1205) */
 .cv__blk--a, .cv__blk--b { display: none; }  /* 12/05 2차: 직각 민트 블록 전부 뺌 */
 /* 12/05 3차(예리 "직각 네모 빼고 이 형식"): Portfolio 한 단어만 사이트 공통 민트 곡선(--hug, v16.js)으로 감쌈. Design의 g 꼬리가 민트 위로 오게 Design을 위에 */
-.cv__w--2 { filter: var(--hug, none); }
-.cv__w--1 { z-index: 3; } .cv__w--2 { z-index: 1; } .cv__stage .cv__rule { z-index: 0; }  /* 가로선은 민트 곡선 밑으로 들어가게 */
+.cv__w--1, .cv__w--2 { z-index: 2; } .cv__stage .cv__rule { z-index: 0; }
+/* 4차(예리 "귀엽다, Design에도"): 민트 곡선을 두 단어 다. 한 단어 곡선이 다른 단어 글자를 덮지 않게, 민트만 그리는 복제(.cv__w--bg, 글자색=민트)를 두 단어 밑에 깔고 진짜 글자는 위에 */
+.cv__bg { position: absolute; inset: 0; z-index: 1; font-size: calc(355 * var(--u)); color: var(--accent); filter: var(--hug, none); pointer-events: none; }  /* 두 복제를 한 덩어리로 감싸야 사이 틈이 안 생김 */
+.cv__bg > .cv__w--bg { position: absolute; margin: 0; z-index: auto; }
+.cv__dk { position: relative; } .cv__dk::after { content: ""; position: absolute; left: .17em; right: .17em; top: .36em; bottom: .3em; background: currentColor; border-radius: 45%; }  /* D 속 구멍 메움 */
+.cv__rule--1 { display: none; }  /* Design 밑 선 뺌(예리 12/05) */
+@media (min-width: 761px) { .cv__stage { --rc: calc(var(--lc) + 60 * var(--u)); } .cv__name, .cv__contact { z-index: 2; } }  /* 오른쪽 칸을 곡선 끝에서 떼어 냄 */
+@media (max-width: 760px) { .cv__w--2 { border-top: 0; } .cv__bg { display: none; } .cv__w--1:not(.cv__w--bg), .cv__w--2:not(.cv__w--bg) { position: relative; filter: var(--hug, none); } .cv__w--2:not(.cv__w--bg) { z-index: 3; margin-top: .2em; } }  /* 모바일: 두 단어 각자 곡선, Portfolio를 위에 두고 줄 사이를 살짝 벌려 g 꼬리가 보이게 */  /* 가로선은 민트 곡선 밑으로 들어가게 */
 .cv__rule--2 { display: none; }  /* Portfolio 아래 선은 곡선 사이로 토막나 보여서 뺌 */
 @media (min-width: 761px) { .cv__lines, .cv__fields, .cv__cta { margin-top: calc(24 * var(--u)); } }  /* 곡선 아래 숨 */
 .cv__lines { background: none; }
 .cv__lines li { padding-left: 0; }
+.cv__lines, .cv.is-in .cv__lines { transform: none; transition: none; }  /* 인사말 세 줄은 처음부터 가만히(예리 12/05) */
 @media (max-width: 760px) { .cv__w--1, .cv__w--2 { background: none; } }
