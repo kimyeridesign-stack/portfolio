@@ -16,7 +16,9 @@ function init() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
   if (!renderer.getContext()) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  /* 12/05 예리 "애니메이션 뚝뚝 안 끊기게": 움직이는 동안만 해상도를 낮춰 그리고(LO), 멈추면 원래 선명도(HI)로 한 번 다시 그림 */
+  const HI = Math.min(devicePixelRatio || 1, 2), LO = Math.max(1, HI * 0.6);
+  renderer.setPixelRatio(HI);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; /* radius로 넓게 번지는 그림자(12/03 예리: 딱딱한 그림자 가짜 같음) */
@@ -59,7 +61,9 @@ function init() {
   /* 슬리브: 위·아래·앞·뒤 네 면이 이어진 통, 양쪽 끝은 뚫려 있다 */
   const sleeve = new THREE.Group(); scene.add(sleeve);
   const SW_ = W + T * 2, SD = D + T * 4, SH_ = H + T * 3;
-  const topM = [white, white, (() => { const b = loader.load(new URL("img/kit-layer1.webp?v=2", import.meta.url).href, () => { dirty = true; }); return std({ map: tex("kit-layer1.webp?v=2"), roughness: 0.82, bumpMap: b, bumpScale: 0.9 }); })() /* 뚜껑 인쇄(Hello·WELCOME KIT)를 살짝 눌린 엠보로 */, white, white, white];
+  /* 뚜껑(12/05 외장하드 원본 패키지지기구조.png 7661px에서 다시 조판): 구운 그라데이션 없이 흰 판지 + 빨간 Hello 인쇄 + WELCOME KIT 은박(진짜 금속 반사, I는 홀로) + 은박 자리만 눌린 디보싱 */
+  const topM = [white, white, (() => { const rm = tex("kit-lid-rm.webp"), bp = tex("kit-lid-bump.webp"); rm.colorSpace = bp.colorSpace = THREE.NoColorSpace;
+    return std({ map: tex("kit-lid.webp"), color: 0xf6f9fd, roughness: 1, metalness: 1, roughnessMap: rm, metalnessMap: rm, bumpMap: bp, bumpScale: 1.4, envMapIntensity: 1.7 }); })(), white, white, white];
   box(sleeve, SW_, T, SD, 0, SH_ - T / 2, 0, topM);
   box(sleeve, SW_, T, SD, 0, T / 2, 0, white);
   box(sleeve, SW_, SH_, T, 0, SH_ / 2, SD / 2 - T / 2, white);
@@ -77,7 +81,7 @@ function init() {
      간지에서는 구성품 그림과 투명판 선을 지운 바닥(kit-floor), 구성품 윗면 인쇄는 원본에서 선만 지운 판(kit-items)을 위에서 비춰 입힌다 */
   const IW = W - T * 2, ID = D - T * 2, FY = 0.49, IY = FY + 0.012;  /* 회색 간지(종이)는 트레이 중간 높이: 누운 머그가 간지 구멍에 반쯤 끼워진다(12/03 예리) */
   const PX = x => (x / 1551 - 0.5) * IW, PZ = y => (y / 702 - 0.5) * ID;
-  const itemsT = tex("kit-items.webp"), itemM = std({ map: itemsT, roughness: 0.8 }), sideM = std({ color: 0xf1efea, roughness: 0.85 }), plasM = plastic({ map: itemsT }), plasS = plastic({});
+  const itemsT = tex("kit-items.webp?v=2"), itemM = std({ map: itemsT, roughness: 0.8 }), sideM = std({ color: 0xf1efea, roughness: 0.85 }), plasM = plastic({ map: itemsT }), plasS = plastic({});
   /* 위에서 비추는 UV: 지오메트리의 (x, z) → 간지 원본 좌표 */
   const topUV = (g, ox = 0, oz = 0) => { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (ox + p.getX(i)) / IW + 0.5, 1 - ((oz + p.getZ(i)) / ID + 0.5)); uv.needsUpdate = true; return g; };
   /* 둥근 모서리 판: 위에서 본 둥근 사각형을 밀어 올리고 모든 모서리를 1mm 급으로 굴림(칼같은 모서리가 코드 모델 티의 대부분) */
@@ -117,7 +121,7 @@ function init() {
   /* 실물 사진처럼 옆으로 눕혀 간지 구멍에 끼움: 입구는 상자 안쪽(뒤), 바닥은 앞, 손잡이는 오른쪽으로 바닥과 나란히. 위에서 보면 눈금 인쇄가 있는 옆면이 보인다 */
   mug.rotation.x = -Math.PI / 2; mug.position.set(PX(1060), IY + 0.03, PZ(573)); /* 축이 간지 바로 위: 아래 반은 구멍 속, 손잡이는 간지 위에 납작하게 */
   const steel = new THREE.MeshStandardMaterial({ color: 0xaeb2b7, metalness: 0.9, roughness: 0.36, envMap: scene.environment, envMapIntensity: 1.6 });
-  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 776; /* 둘레:길이 = π·286:340 */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
+  const mugTex = (() => { const c = document.createElement("canvas"); c.width = 4096; c.height = 1552; /* 둘레:길이 = π·286:340 (12/05 발주 PDF 벡터 눈금이라 2배 캔버스) */ const g = c.getContext("2d"); g.fillStyle = "#f6f6f4"; g.fillRect(0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const im = new Image(); im.onload = () => { const h = c.height * 0.715, w = h * im.width / im.height; g.drawImage(im, c.width * 0.88 - w / 2, c.height * 0.144, w, h); t.needsUpdate = true; dirty = true; };
     im.src = new URL("img/kit-mugprint.png", import.meta.url).href; return t; })();
@@ -248,7 +252,7 @@ function init() {
   }
 
   const prog = () => { const r = kit.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
-  let cur = STILL ? prog() : 0, vis = false, dirty = true;
+  let cur = STILL ? prog() : 0, vis = false, dirty = true, lo = false, moved = 0;
   fit(); draw(cur);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { fit(); dirty = true; }, 120); });
   new IntersectionObserver(es => { vis = es[0].isIntersecting; dirty = true; }, { rootMargin: "100px 0px" }).observe(kit);
@@ -256,7 +260,10 @@ function init() {
     requestAnimationFrame(loop);
     if (!vis || document.hidden) return;
     const p = prog(), d = p - cur;
-    if (Math.abs(d) < 1e-4 && !dirty) return;
+    const now = performance.now();
+    if (Math.abs(d) < 1e-4 && !dirty) { if (lo && now - moved > 140) { lo = false; renderer.setPixelRatio(HI); draw(cur); } return; }
+    if (!STILL && !lo && LO < HI) { lo = true; renderer.setPixelRatio(LO); }
+    moved = now;
     cur = STILL ? p : cur + d * 0.12; dirty = false;
     draw(cur);
   })();
