@@ -1189,7 +1189,7 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); filter: var(--hug, none); }
 /* 등장(12/03 예리 "어지럽지 않을 정도의 애니메이션", "민트 쓸고 지나가는 건 에바"): 블록이 화면에 40% 들어오면 한 번.
    줄마다 0.15초 간격으로 단어들이 제자리에서 16px 올라오며 나타남(0.6초). 키워드 민트도 자기 글자와 같이 제자리에서 나타나고, 닦이거나 다른 글자 위로 지나가지 않음 */
-.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; }
+.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; } .hi--k .hi__l:nth-child(4) { --d: .45s; }
 .hi--k.rv .hi__t, .hi--k .hi__k { clip-path: none; transition: transform .6s var(--ease-io) var(--d), opacity .6s var(--ease-io) var(--d); }
 .hi--k .hi__l > :nth-child(2) { transition-delay: calc(var(--d) + .08s); }
 .hi--k .hi__l > :nth-child(3) { transition-delay: calc(var(--d) + .16s); }
