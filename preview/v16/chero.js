@@ -7,30 +7,51 @@
   var slug = new URLSearchParams(location.search).get("p");
   if (ON.indexOf(slug) < 0) return;
   if (matchMedia("(max-width: 760px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* 세로로 긴 화면(세로 태블릿 등)은 사진 칸이 좁고 길어져 주인공이 손톱만 해짐 → 첫 화면 연출 없이 바로 2분할(12/05) */
+  if (innerWidth / innerHeight < 1.15) return;
   var c3 = cs.querySelector(".c3"), fig = cs.querySelector(".c3-main .cf-hero .c2-m, .c3-main .c2-hero .c2-m"), h1 = cs.querySelector(".c3-side .c2-title");
   if (!c3 || !fig || !h1) return;
   var img = fig.querySelector("img"); if (!img) return;
   var side = [].slice.call(cs.querySelectorAll(".c3-side__in > *")).filter(function (e) { return e !== h1; });
+  /* 오른쪽 단의 대표 이미지 아래 내용(본문 등): 첫 화면에서 사진이 살짝만 줄어도 틀 아래로 글자가 비쳐 보이지 않게, 왼쪽 나머지와 같이 늦게 올라옴(12/05 예리 캡처) */
+  var heroEl = fig.closest(".c3-main > *");
+  var mainRest = [].slice.call(cs.querySelectorAll(".c3-main > *")).filter(function (e) { return e !== heroEl; });
 
   /* 스크롤 길이: 화면 한 장 */
   var run = document.createElement("div"); run.className = "chx-run"; c3.parentNode.insertBefore(run, c3);
   var lay = document.createElement("div"); lay.className = "chx"; lay.setAttribute("aria-hidden", "true");
-  lay.innerHTML = '<div class="chx-img"><img alt="" decoding="async"></div>';
-  var box = lay.firstChild, bimg = box.firstChild; bimg.src = img.currentSrc || img.src;
+  lay.innerHTML = '<div class="chx-img"><div class="chx-ph"><img alt="" decoding="async"></div></div>';
+  var box = lay.firstChild, ph = box.firstChild, bimg = ph.firstChild; bimg.src = img.currentSrc || img.src;
   /* 제목 두 벌: 바탕 위 검정(이미지 아래 층) + 이미지 안 밝은 글자(이미지 칸에 잘림) → 이미지 가장자리가 지나가는 자리에서 색이 곧게 바뀐다 */
   var ttl = h1.cloneNode(true); ttl.className = "chx-t"; lay.insertBefore(ttl, box);
   var ttl2 = h1.cloneNode(true); ttl2.className = "chx-t chx-t--in"; box.appendChild(ttl2);
   document.body.appendChild(lay);
-  /* 세로로 긴 표지(KT 다이어리 보드처럼 아래에 글이 박힌 것)는 화면 가득일 때 위쪽을 보여준다 */
-  if (img.naturalHeight / img.naturalWidth > .8 || (+img.getAttribute("height")) / (+img.getAttribute("width")) > .8) bimg.style.objectPosition = "50% 0";
+  /* (체레미마카 왼쪽 .32 = 팔꿈치 앞 회색 바탕까지: 사진 왼쪽 끝 색을 늘리는 면이 살색이 되지 않게) */
+  /* 주요 피사체 칸(12/05 예리 "노트북에서도 안 잘리게"): 사진 안에서 꼭 보여야 하는 물건의 범위 [왼, 오, 위, 아래] (사진 폭·높이 비율).
+     화면 비율이 어떻든 사진 칸이 이 범위를 다 담도록 자리를 옮기고, 그래도 모자라면(좁은 노트북·세로 태블릿) 사진을 덜 확대한다.
+     덜 확대해서 남는 위아래는 사진 가장자리 색 면이 채우고, 사진 끝은 그 면에 녹아든다 */
+  var FOC = { "cheremimaka": [.32, .88, .07, .85], "kt-jinro": [.33, .62, .2, .97], "welcome-kit": [.27, .95, .06, .93], "kt-diary": [.15, .82, .25, .88] };
+  var S = FOC[slug] || [0, 1, 0, 1], MG = .03;   /* 피사체 둘레 여유 = 사진의 3% */
+  var NW = function () { return bimg.naturalWidth || +img.getAttribute("width") || 1; }, NH = function () { return bimg.naturalHeight || +img.getAttribute("height") || 1; };
+  /* 칸(bw×bh) 안에서 사진 칸은 왼쪽 pl 비율 뒤부터. 사진 크기·자리(i*)와 실제로 보이는 창(w*)을 돌려준다 */
+  /* fd = 사진 왼쪽 끝이 색 면에 녹아드는 폭(px). 피사체는 그 녹는 띠 오른쪽에만 놓는다(12/05 예리 "그라데이션이 메인 키비랑 겹치지 않게") */
+  var geo = function (bw, bh, pl, fd) {
+    var W = NW(), H = NH(), rx = pl * bw, rw = bw - rx, rh = bh, cw = rw - (fd || 0);
+    var sc = Math.max(rw / W, rh / H), sf = Math.min(cw / ((S[1] - S[0] + 2 * MG) * W), rh / ((S[3] - S[2] + 2 * MG) * H));
+    var s = Math.min(sc, sf), iw = W * s, ih = H * s;
+    var ix = rx + rw - cw / 2 - (S[0] + S[1]) / 2 * iw, iy = rh / 2 - (S[2] + S[3]) / 2 * ih;
+    ix = iw >= rw ? Math.min(rx, Math.max(rx + rw - iw, ix)) : rx + rw - iw;   /* 사진이 칸보다 좁아지면 오른쪽에 붙임 */
+    iy = ih >= rh ? Math.min(0, Math.max(rh - ih, iy)) : Math.min(rh - ih, Math.max(0, iy));
+    var wx = Math.max(rx, ix), wy = Math.max(0, iy);
+    return { s: s, ix: ix, iy: iy, iw: iw, ih: ih, wx: wx, wy: wy, ww: Math.min(rx + rw, ix + iw) - wx, wh: Math.min(rh, iy + ih) - wy, rh: rh };
+  };
   /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
      사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
   var PW = .58, FE = .24;
   var tone = function () {
     try {
       if (!F || !bimg.naturalWidth) return;
-      var W = bimg.naturalWidth, H = bimg.naturalHeight, bw = F.w * PW, bh = F.h, sx = 0, sy = 0, sw = W, sh = H;
-      if (W / H > bw / bh) { sw = H * bw / bh; sx = (W - sw) / 2; } else { sh = W * bh / bw; sy = bimg.style.objectPosition ? 0 : (H - sh) / 2; }
+      var g = geo(F.w, F.h, 1 - PW, F.w * PW * FE), sx = (g.wx - g.ix) / g.s, sy = (g.wy - g.iy) / g.s, sw = g.ww / g.s, sh = g.wh / g.s;   /* 첫 화면에서 보이는 사진 창의 왼쪽 끝 */
       var N = 16, c = document.createElement("canvas"); c.width = 4; c.height = N; var x = c.getContext("2d");
       x.drawImage(bimg, sx, sy, sw * .03, sh, 0, 0, 4, N);
       var d = x.getImageData(0, 0, 4, N).data, st = [], L = 0, rows = [];
@@ -39,7 +60,7 @@
       var med = function (r, ch) { var v = []; for (var k = Math.max(0, r - 3); k <= Math.min(N - 1, r + 3); k++) v.push(rows[k][ch]); v.sort(function (m, n) { return m - n; }); return Math.round(v[v.length >> 1]); };
       for (var r = 0; r < N; r++) {
         var R0 = med(r, 0), G0 = med(r, 1), B0 = med(r, 2);
-        st.push("rgb(" + R0 + "," + G0 + "," + B0 + ") " + Math.round(r / (N - 1) * 100) + "%");
+        st.push("rgb(" + R0 + "," + G0 + "," + B0 + ") " + ((g.wy + r / (N - 1) * g.wh) / F.h * 100).toFixed(1) + "%");
         if (r >= N * .4) L += .2126 * R0 + .7152 * G0 + .0722 * B0;
       }
       box.style.backgroundImage = "linear-gradient(180deg," + st.join(",") + ")";
@@ -85,8 +106,7 @@
     if (p === last && p !== 0) return; last = p;
     if (p >= 1) {
       document.documentElement.classList.remove("chx-mid"); c3.style.transform = "none";
-      side.forEach(function (e) { e.style.opacity = ""; e.style.transform = ""; });
-      bimg.style.left = "0"; bimg.style.width = "100%"; bimg.style.webkitMaskImage = bimg.style.maskImage = "none";
+      side.concat(mainRest).forEach(function (e) { e.style.opacity = ""; e.style.transform = ""; });
       return;
     }
     document.documentElement.classList.add("chx-mid");
@@ -96,15 +116,21 @@
     box.style.left = bl + "px"; box.style.top = bt + "px";
     box.style.width = lerp(F.w, R.w, e) + "px"; box.style.height = lerp(F.h, R.h, e) + "px";
     box.style.borderRadius = lerp(0, rad, e) + "px";
-    var pl = lerp(1 - PW, 0, e), fe = lerp(FE, 0, e) * 100;
-    bimg.style.left = pl * 100 + "%"; bimg.style.width = (1 - pl) * 100 + "%";
-    bimg.style.webkitMaskImage = bimg.style.maskImage = fe > .3 ? "linear-gradient(90deg, transparent 0, #000 " + fe + "%)" : "none";
+    var pl = lerp(1 - PW, 0, e), fe = lerp(FE, 0, e) * 100, bw = lerp(F.w, R.w, e), fpx = fe / 100 * (1 - pl) * bw, g = geo(bw, lerp(F.h, R.h, e), pl, fpx);
+    ph.style.cssText = "left:" + g.wx + "px;top:" + g.wy + "px;width:" + g.ww + "px;height:" + g.wh + "px";
+    /* 사진 왼쪽 끝은 색 면에 녹아듦(첫 화면 사진 칸 폭의 FE) */
+    ph.style.webkitMaskImage = ph.style.maskImage = fpx > 1 ? "linear-gradient(90deg, transparent 0, #000 " + Math.min(fpx, g.ww) + "px)" : "none";
+    /* 덜 확대해서 위아래가 비면 사진 위아래 끝도 녹아듦 */
+    var vf = Math.min(14, (g.rh - g.ih) / g.rh * 60);
+    bimg.style.cssText = "left:" + (g.ix - g.wx) + "px;top:" + (g.iy - g.wy) + "px;width:" + g.iw + "px;height:" + g.ih + "px;" +
+      (vf > .3 ? "-webkit-mask-image:linear-gradient(180deg,transparent,#000 " + vf + "%,#000 " + (100 - vf) + "%,transparent);mask-image:linear-gradient(180deg,transparent,#000 " + vf + "%,#000 " + (100 - vf) + "%,transparent)" : "");
     /* 제목: 0.1~1 구간에서 왼쪽 아래 큰 글자 → 왼쪽 제목 자리. 이미지 위 밝은 글자 → 바탕 위 검정 */
     var f = ease(seg(p, .1, 1)), s = lerp(s0, 1, f);
     ttl.style.transform = ttl2.style.transform = "translate3d(" + lerp(tx0, 0, f) + "px," + lerp(ty0, 0, f) + "px,0) scale(" + s + ")";
     ttl2.style.left = (T.l - bl) + "px"; ttl2.style.top = (T.t - bt) + "px";
     /* 왼쪽 나머지(부제·정보표·목록·Next): 이미지가 비켜난 뒤 16px 올라옴 */
     side.forEach(function (el, k) { var q = ease(seg(p, .7 + k * .02, .92 + k * .015)); el.style.opacity = q; el.style.transform = q < 1 ? "translateY(" + (1 - q) * 16 + "px)" : ""; });
+    var qm = ease(seg(p, .7, .92)); mainRest.forEach(function (el) { el.style.opacity = qm; el.style.transform = qm < 1 ? "translateY(" + (1 - qm) * 16 + "px)" : ""; });
   };
   var raf = 0;
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });

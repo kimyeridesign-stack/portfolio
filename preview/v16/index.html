@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
-<link rel="stylesheet" href="v16.css?v=149">
+<link rel="stylesheet" href="v16.css?v=150">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="wkt.css?v=14"><!-- 홈 WORK 타이포 판 -->
 <link rel="stylesheet" href="about.css?v=2"><!-- 소개 아래 정보 구조(12/03 예리 A안) -->
@@ -24,8 +24,8 @@
     <div class="cv__stage">
       <div class="cv__blk cv__blk--a" aria-hidden="true"></div>
       <div class="cv__blk cv__blk--b" aria-hidden="true"></div>
-      <h1 class="cv__w cv__w--1" aria-label="Design Portfolio">Design</h1>
-      <p class="cv__w cv__w--2" aria-hidden="true">Portfolio</p>
+      <h1 class="cv__w cv__w--1" aria-label="Design Portfolio"><span aria-hidden="true">D<i class="ov">es</i>ign</span></h1>
+      <p class="cv__w cv__w--2" aria-hidden="true">P<i class="ov">o</i>r<i class="ov ov--t">t</i>f<i class="ov">o</i>li<i class="ov">o</i></p>
       <div class="cv__rule cv__rule--1" aria-hidden="true"></div>
       <div class="cv__rule cv__rule--2" aria-hidden="true"></div>
       <p class="cv__name"><span>Kim Yeri</span><span>Digital &amp; Brand Designer</span></p>
@@ -61,8 +61,8 @@
   <div class="dock__p"><a href="#top" data-sec=".cover">Home</a><a href="#work">Work</a><a href="#about">About</a></div>
 </nav>
 <script src="../../assets/js/data.js?v=8"></script>
-<script src="titlecase.js?v=4"></script>
-<script src="v16.js?v=94"></script>
+<script src="titlecase.js?v=5"></script>
+<script src="v16.js?v=96"></script>
 <script>
 /* 소개 큰 글자: 첫 줄이 양옆 여백 안쪽 폭을 꽉 채우게 글자 크기를 맞춘다 */
 (function(){var h=document.querySelector('.hi'),l=h&&h.querySelector('[data-fit]');if(!l)return;
@@ -87,6 +87,6 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{
 (function(){var o=document.querySelector('.hi__s--o');if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search))return;var raf=0;
 addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;o.style.setProperty('--rot',((innerHeight-r.top)*0.28).toFixed(1)+'deg');});},{passive:true});})();
 </script>
-<script src="wkt.js?v=8"></script>
+<script src="wkt.js?v=9"></script>
 </body>
 </html>
