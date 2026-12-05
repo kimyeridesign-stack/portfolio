@@ -96,8 +96,10 @@ function init() {
     const paint = () => { const c = wc.getContext("2d"); c.fillStyle = "#f1f0ec"; c.fillRect(0, 0, wc.width, wc.height);
       if (!WHITE) { const line = "패키지의 재활용률을 높이기 위해 비닐코팅을 하지 않았습니다."; c.font = "500 40px 'Wanted Sans Variable','Wanted Sans',sans-serif";
         const fs = 40 * wc.width * 0.47 / c.measureText(line).width; /* 실물: 문장 폭이 앞판의 약 절반 */
-        c.font = "500 " + fs.toFixed(1) + "px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.fillStyle = "#3f4246"; c.textAlign = "center"; c.textBaseline = "middle";
-        c.fillText(line, wc.width * 0.53, wc.height * 0.64); }
+        c.font = "500 " + fs.toFixed(1) + "px 'Wanted Sans Variable','Wanted Sans',sans-serif"; c.fillStyle = "#3f4246"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        /* 12/05 예리 "가운데가 아니야": 홈 아래 흰 면(바닥 0 ~ 홈 바닥선 lo+두께)의 가로·세로 정중앙. 글자 실제 잉크 높이로 세로 중심을 맞춤 */
+        const mt = c.measureText(line), cy = wc.height * (1 - (lo + tw) / 2 / H), base = cy + (mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) / 2;
+        c.fillText(line, wc.width * 0.5 + (mt.actualBoundingBoxLeft - mt.actualBoundingBoxRight) / 2, base); }
       wt.needsUpdate = true; dirty = true; };
     paint(); if (document.fonts) document.fonts.load("500 31px 'Wanted Sans Variable'").then(paint, () => {});
     const m = new THREE.Mesh(g, [paper({ map: wt }), paper({ color: 0xf8f6f0 })]); m.position.set(0, T, D / 2 - T * 3.2); m.castShadow = m.receiveShadow = true; box.add(m); }
@@ -121,11 +123,23 @@ function init() {
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; })();
   const FS = W * 5.6 / 11.5, foilT = tex("foil-u.webp"), foilM = new THREE.MeshPhysicalMaterial({ map: foilT, normalMap: foilN, normalScale: new THREE.Vector2(0.38, 0.38), color: WHITE ? 0xf2f4f7 : 0xfff9ee,
     roughness: 0.3, metalness: 0.14, anisotropy: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.32, envMapIntensity: 1.7, alphaTest: 0.5, side: THREE.DoubleSide });
-  const foils = [], fg = new THREE.PlaneGeometry(FS, FS); fg.translate(0, FS / 2, 0);
+  const foils = [], fg = new THREE.PlaneGeometry(FS, FS, 120, 120);
+  /* 12/05 예리 "포일 너무 납작해": 안에 얇은 링(콘돔)이 든 파우치처럼 — 톱니 실링 띠는 납작하게 눌리고, 안쪽은 살짝 부푼 베개,
+     가운데 링 자리만 둥글게 도톰(링 지름 ≈ 포일의 54%), 링 둘레로 포일이 당겨진 잔주름. 앞뒤 두 장 모두 바깥으로 부푼다(같은 지오메트리, 뒷장은 반 바퀴 돌림) */
+  { const p = fg.attributes.position, rnd = (a => () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296)(11), B = 0.066, sm = t => (t = Math.min(1, Math.max(0, t))) * t * (3 - 2 * t);
+    const cr = Array.from({ length: 7 }, () => ({ a: rnd() * Math.PI * 2, w: 0.5 + rnd() * 0.8, ph: rnd() * 6.28 })); /* 링에서 바깥으로 뻗는 당김 주름 몇 가닥 */
+    for (let i = 0; i < p.count; i++) { const u = p.getX(i) / FS + 0.5, v = p.getY(i) / FS + 0.5, d = Math.min(u, v, 1 - u, 1 - v);
+      const inner = sm((d - B) / 0.09), r = Math.hypot(u - 0.5, v - 0.5), ang = Math.atan2(v - 0.5, u - 0.5);
+      const ring = Math.exp(-(((r - 0.27) / 0.034) ** 2)), disc = sm((0.27 - r) / 0.06) * 0.35; /* 말린 링 테두리 + 안쪽 고무막 */
+      let wr = 0; cr.forEach(c => { const da = Math.atan2(Math.sin(ang - c.a), Math.cos(ang - c.a)); wr += Math.exp(-((da * 9 * c.w) ** 2)) * Math.sin(r * 38 + c.ph); });
+      const z = inner * (0.0042 + 0.0095 * ring + 0.0026 * disc + 0.0009 * wr * sm((r - 0.3) / 0.05) * sm((0.48 - r) / 0.08));
+      p.setZ(i, z); }
+    fg.computeVertexNormals(); }
+  fg.translate(0, FS / 2, 0);
   const IN0 = -W / 2 + T * 2, IN1 = W / 2 - T * 2, zF = D / 2 - T * 6.5, zB = -D / 2 + T * 4;
   for (let k = 0; k < 5; k++) {
     const g = new THREE.Group(), m1 = new THREE.Mesh(fg, foilM), m2 = new THREE.Mesh(fg, foilM);
-    m2.position.z = -0.0035; m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
+    m2.position.z = -0.0012; /* 두 장 사이: 실링 띠끼리 맞붙음 */ m2.rotation.y = Math.PI; m1.castShadow = m2.castShadow = m1.receiveShadow = m2.receiveShadow = true; g.add(m1, m2);
     /* 닫힘: 바닥에 똑바로 서서 앞(0)→뒤(4)로 간격 두고. 열림(실물 사진): 앞 묶음일수록 높이 올라오고 왼쪽으로 더 기울며,
        왼쪽 가장자리가 왼쪽 벽 윗선에 기대고, 뒤 묶음일수록 오른쪽으로 비켜 부채꼴 */
     const z = zF - k * 0.032, x0 = IN0 + FS / 2 + 0.02 + k * (IN1 - IN0 - FS - 0.04) / 4;
