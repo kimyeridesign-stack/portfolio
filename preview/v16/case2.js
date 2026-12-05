@@ -30,6 +30,7 @@
     var ar = m.w + " / " + m.h + ";--a:" + (m.w / m.h).toFixed(4), lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
     if (m.t === "sp") return '<div class="c2-m c2-sp" style="aspect-ratio:' + ar + '" aria-hidden="true"></div>';
     if (m.t === "n") return '<figure class="c2-m cf-board" style="--a:' + (m.w / m.h).toFixed(4) + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"><div class="cf-note"><h3>' + esc(m.h3) + "</h3><p>" + esc(m.p) + "</p></div></figure>";
+    if (m.t === "h") return '<figure class="c2-m ' + m.cls + '" style="aspect-ratio:' + ar + '">' + m.html + "</figure>";
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
@@ -263,15 +264,15 @@
     /* 12/05 예리 "피그마 시연영상처럼": 한 틀 안에 한 화면 분량 스틸컷(원본 캡처를 틀 비율로 잘라 씀, 늘리지 않음)이 전체 보이고, 메뉴 탭 순서대로 틀 안 화면이 통째로 전환 효과 없이 바뀐다(cmweb.js). 탭 = 캡처 메뉴 이름 */
     /* 12/05 예리 "풀 페이지로 가만히 있고, 홈페이지 메뉴 따라 자동으로 느리게 띡띡 바뀌게 — 각 페이지 레이아웃을 보여줄 수 있게".
        PC·모바일 틀 안에 페이지 전체가 잘림 없이(틀 높이에 맞춰 축소) 보이고, 메인 → SHOP → 브랜드 → 1% for SRHR → 지속가능성 순으로 전환 효과 없이 바뀐다(cmweb.js).
-       메인 = 피그마 원본 캡처(img/cm), 나머지 = 공식몰 cheremimaka.com 실제 페이지 전체 캡처(img/cmweb, 12/05 촬영, 늘리지 않음) */
+       메인 = 피그마 원본 캡처(img/cm), 나머지 = 12/05 예리 "피그마에서 디자인된 거만 롤링" → 공식몰 캡처 빼고 피그마 파일 ByKLI1ng4hmCeoKVarALYZ 프레임(img/cmfig). PC: SHOP 2304:8062, 브랜드 2361:10141, 1% for SRHR 2348:7832, 지속가능성 2359:9342(1x→1832). 모바일v3: SHOP 43:452, 브랜드 2217:9863, 1% FOR SRHR 2217:8175, 지속가능 환경 2217:8574(원본 375, 늘리지 않음). 아래 빈 흰 여백만 잘라냄 */
     var PG = function (src, W, H, k) { return '<div class="cf-wd__pg' + (k ? "" : " is-on") + '" style="--w:' + W + ";--h:" + H + '">' + src + "</div>"; };
     var IM = function (u, W, H, k) { return '<img src="' + u + '" width="' + W + '" height="' + H + '" alt="' + (k ? "" : ALT) + '" loading="lazy" decoding="async">'; };
-    var LP = [["shop", 4478, 6266], ["brand", 8825, 11436], ["srhr", 6929, 8985], ["sus", 4766, 6386]];
+    var LP = [["brand", 7133, 5236], ["srhr", 6725, 5022], ["sus", 3004, 4008]];   /* 12/05 예리: 피그마 SHOP은 회색 박스 시안이라 뺌 */
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
-      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmweb/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
+      PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
       '</div></div><div class="cf-wd__m"><div class="cf-wd__fr">' +
       PG(IM("img/cm/mob-bar.webp", 715, 145, 1) + '<div class="cf-wd__mb">' + IM("img/cm/mob-body.webp", 715, 3676, 1) + "</div>", 715, 3815, 0) +
-      LP.map(function (x) { return PG(IM("img/cmweb/mo-" + x[0] + ".webp", 715, x[2], 1), 715, x[2], 1); }).join("") + "</div></div></div>");
+      LP.map(function (x) { return PG(IM("img/cmfig/mo-" + x[0] + ".webp", 375, x[2], 1), 375, x[2], 1); }).join("") + "</div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
@@ -301,19 +302,40 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p></div>' + frows([[{ t: "n", src: "img/kt-diary/board-top-sharp.webp", w: 2000, h: 1266, h3: "Tiffany Beucher", p: "프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1350)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
-    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075)], [i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 16));
+    /* 12/05 예리 "전체적으로 손 봐야 돼, 공통된 건 통일": 세 해를 같은 문법으로. 머리(연도·작가) → 소개글(작가 소개도 같은 글 칸, 판 위 글자 없음) → 사진 묶음 틈 0 → 열두 달 6×2 격자(2019와 같은 낱장 칸).
+       키비주얼과 같은 평면 배치 컷(hero-orig)은 첫 화면과 겹쳐 뺌. 2021 열두 달 = 예리 다이어리 판(illustration-desk 2400px)에서 그림만 원본 크기로 잘라냄(y21-mNN, 늘림·샤픈 없음) */
+    var MO = function (pre, w, h) { var o = ""; for (var mi = 1; mi <= 12; mi++) o += '<div class="cf-mo">' + media(i("img/kt-diary/" + pre + (mi < 10 ? "0" : "") + mi + ".webp", w, h)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>"; return '<div class="cf-12">' + o + "</div>"; };
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> 프랑스 파리 출신으로 런던에서 활동하는 일러스트레이터입니다. 선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</p></div>' +
+      frows([[i("img/kt-diary/board-top-sharp.webp", 2000, 1266)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657), i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
+      MO("y21-m", 563, 742));
+    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>VIP용으로 제작한 2020 캘린더와 다이어리입니다. Ruan van Vliet의 일러스트로 검은 상자에 원목 받침과 탁상 캘린더를 함께 담은 VIP 세트를 구성하고, 여러 색 커버의 다이어리를 만들었습니다.</p></div>' + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075), i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 0));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
     var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp", w, h); };
-    var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += '<div class="cf-mo">' + media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>";
+    /* 12/05 예리 "달력 깨져": 4월 캘린더면(y19-cal 999×1441, 구워진 작은 글자가 뭉개짐)을 원본 배치 그대로 진짜 글자로 다시 짬. 단위 --u = 원본 1px. 비헨스 원본은 1400px 장표라 더 작아서 못 씀 */
+    var cal19 = function () {
+      var mini = function (x, lab, first, days, red) {
+        var h = '<div class="cal-mini" style="--x:' + x + '"><b>' + lab + "</b><ol>" + ["S", "M", "T", "W", "T", "F", "S"].map(function (d, k) { return "<li" + (k ? "" : ' class="r"') + ">" + d + "</li>"; }).join("");
+        for (var k = 0; k < first; k++) h += "<li></li>";
+        for (var d = 1; d <= days; d++) h += "<li" + ((first + d - 1) % 7 === 0 || red.indexOf(d) > -1 ? ' class="r"' : "") + ">" + d + "</li>";
+        return h + "</ol></div>";
+      };
+      var note = { 3: "4.3 희생자 추념일", 5: "식목일 · 예비군의 날<br>청 명 · 음 3.1", 6: "한 식", 7: "보건의 날", 13: "대한민국 임시정부<br>수립 기념일", 19: "4.19혁명 기념일<br>음 3.15", 20: "장애인의 날<br>곡 우", 21: "과학의 날", 22: "정보통신의 날<br>지구의 날", 24: "문화가 있는 날", 25: "법의 날", 28: "충무공 탄신일" };
+      var g = '<ol class="cal-wk">' + ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(function (d, k) { return "<li" + (k ? "" : ' class="r"') + ">" + d + "</li>"; }).join("") + '</ol><ol class="cal-days">';
+      for (var c = 0; c < 31; c++) { var d = c; /* 4/1 = 월요일 → 칸 0은 빈 일요일 */
+        if (d > 30) break;
+        g += "<li" + (c % 7 === 0 ? ' class="r"' : "") + ">" + (d ? "<b>" + d + "</b>" + (note[d] ? "<span>" + note[d] + "</span>" : "") : "") + "</li>"; }
+      return '<div class="cal" data-keepcase>' + mini(47, 3, 5, 31, [1]) + mini(732, 5, 3, 31, [5, 6]) +
+        '<p class="cal-big">4</p><p class="cal-mo">APRIL · 2019</p>' + g + "</ol>" +
+        '<p class="cal-sig">PEOPLE. TECHNOLOGY.</p><img class="cal-kt" src="img/kt-diary/y19-kt-mark.webp" width="54" height="44" alt="kt"></div>';
+    };
     /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
-      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16) +
+      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 0) +
       '<div class="cf-intro"><p>2019년판은 뉴욕타임스와 가디언이 주목한 프랑스 아티스트 장 줄리앙과 협업했습니다. 컬러풀하고 위트 있는 그림으로 \u2018KT 5G 세상의 감성 라이프\u2019를 그렸습니다.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
-      '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 0) + "</div>" +
-      '<div class="cf-12">' + m12 + "</div>");
+      '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), { t: "h", cls: "cf-calp", w: 999, h: 1441, html: cal19() }]], 0) + "</div>" +
+      MO("y19-m", 720, 927));
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
