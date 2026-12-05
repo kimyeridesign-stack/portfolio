@@ -829,3 +829,6 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c2-p-digital-design .cf-split { gap: 1.194% !important; }
 .c2-p-digital-design .cf-split__c, .c2-p-digital-design .cf-12 { gap: 1.194cqi !important; }
 .c2-p-digital-design .cf-split + .cf-jps { margin-top: 1.194cqi !important; }
+/* 12/05 예리 "얘는 띄워줘야해": 로고 카드 묶음(cf-rb__logos)은 사진이 아니라 옛 간격 */
+.cf-rb__logos { gap: 1.64cqi !important; }
+@media (max-width: 760px) { .cf-rb__logos { gap: 12px !important; } .cf-rb__logos .c2-m { width: calc(50% - 6px) !important; } }
