@@ -199,21 +199,23 @@
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
-    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc">' + CM("pc-main", 1832, 4096) +
-      '</div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + CM("mob-body", 715, 3676) + "</div></div>");
+    /* 12/05 예리 "탭이 있다던가 해서 움직임을 조금씩 천천히": 긴 캡처를 화면 크기 창(PC 16:10, 폰 390:844)으로 잘라 안에서 페이지가 움직인다. 움직임은 cmweb.js
+       탭 = 원래 사이트 메뉴 이름(피그마 원본 캡처에 있는 글자 그대로). 시안 a 탭+스크롤 / b 자동 스크롤 / c 탭+닦이는 전환 (?wd=b 등으로 미리보기) */
+    var WDM = (/[?&]wd=([abc])/.exec(location.search) || [0, "a"])[1];
+    var WDT = WDM === "b" ? "" : '<div class="cf-wd__tabs" role="tablist">' + ["CHEREMI MAKA", "SHOP", "SRHR", "지속가능성", "브랜드"].map(function (t, k) {
+      return '<button type="button" role="tab" class="cf-wd__tab' + (k ? "" : " is-on") + '" aria-selected="' + (k ? "false" : "true") + '"><span>' + t + "</span></button>"; }).join("") + "</div>";
+    body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd" data-wd="' + WDM + '">' + WDT + '<div class="cf-wd__row"><div class="cf-wd__pc"><div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("pc-main", 1832, 4096) +
+      '</div></div></div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + '<div class="cf-wd__vp"><div class="cf-wd__pg">' + CM("mob-body", 715, 3676) + "</div></div></div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp", 1200, 800)], 0, true) + "</div>";
-    var c1 = secBy("COLLABORATION 1"), c2 = secBy("COLLABORATION 2");
+    var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
-    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
-    var c3 = secBy("COLLABORATION 3"), c4 = secBy("COLLABORATION 4");
+    /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), (12/05 예리: 키티버니포니는 실물이 집 모양 아닌 네모 상자라 3D·전개도 모두 뺌) 옛 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
+    var c3 = secBy("kukka Special Package");
     body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
-    var r4 = frows([[FG("kbp-3d-1", 1699, 1400), FG("kbp-3d-2", 2357, 1400)], [FG("kbp-1", 900, 2170), FG("kbp-2", 900, 2170), FG("kbp-3", 900, 2170)]], 16);
-    r4 = r4.replace(/class="c2-row cf-row"([^>]*>)(?=<figure[^>]*><img src="img\/fig\/kbp-1\.)/, 'class="c2-row cf-row cf-row--3"$1');   /* 펼친 그림 세 장 줄은 폰에서도 한 줄 */
-    body += fsec("collaboration-4", fhead(c4.h, c4.desc) + r4);
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
@@ -224,7 +226,7 @@
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 피그마 09 KT Diary(109:149): 보드 → 키비주얼 → 캘린더 → 페이지 구성 → 일러스트, 전부 전체폭, 간격 16 */
-    html += '<div class="cf-hero">' + frows([[i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i("img/hero/kt-diary-key.webp", 2400, 1682)], [i(V12("kt-diary/board"), 1340, 1272)], [i(V12("kt-diary/hero"), 1340, 1019)], [i(V12("kt-diary/calendar"), 1340, 1110)], [i(V12("kt-diary/pages"), 1340, 1030)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16, true) + "</div>";
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
