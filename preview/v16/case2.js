@@ -185,10 +185,11 @@
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */
-    var CLG = [["ph1-4-hi", 2, 6, 33, 0, 0, 52], ["ph3-1", 66, 56, 26, 50, 58, 50], ["ph1-1-hi", 36, 0, 14, 60, 4, 26], ["ph1-2", 58, 6, 8, 80, 26, 14],
-      ["ph2-1", 80, 10, 15, 0, 58, 30], ["ph2-3-hi", 8, 70, 9, 60, 28, 13], ["ph1-3", 30, 68, 13, 14, 83, 20], ["ph3-3", 52, 74, 9, 36, 84, 12]];
+    /* 12/05 예리: 공식몰 화보 컷으로 교체, 7장. [파일, 가로, 세로, PC x·y·폭(판 기준 %), 모바일 x·y·폭] */
+    var CLG = [["c06", 641, 802, 2, 4, 30, 0, 0, 54], ["c02", 620, 776, 68, 52, 25, 54, 58, 46], ["n6", 1000, 1000, 38, 0, 15, 60, 4, 40], ["c11", 800, 533, 60, 8, 12, 64, 28, 34],
+      ["c09", 798, 798, 82, 6, 13, 0, 58, 30], ["c07", 640, 800, 10, 68, 10, 4, 78, 22], ["c04", 780, 976, 28, 62, 14, 28, 76, 24]];
     /* 12/03 예리 레퍼(Velour & Co 갤러리): 제목을 가운데 두고 사진이 둘레에 흩어짐(아주 큰 것 둘 + 작은 것들). 제목은 사진 위에 얹힘 */
-    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c) { return media(i(CF(c[0]), 434, 543)).replace('style="', 'style="--x:' + c[1] + ";--y:" + c[2] + ";--w:" + c[3] + ";--mx:" + c[4] + ";--my:" + c[5] + ";--mw:" + c[6] + ";"); }).join("") + "</div>";
+    var PH = '<div class="cf-clg"><p class="cf-display cf-clg__t">' + esc(dsp) + "</p>" + CLG.map(function (c, k) { return media(i(c[0] === "n6" ? "img/cm/n6.webp" : CF(c[0]), c[1], c[2])).replace('style="', 'style="--k:' + k + ";--x:" + c[3] + ";--y:" + c[4] + ";--w:" + c[5] + ";--mx:" + c[6] + ";--my:" + c[7] + ";--mw:" + c[8] + ";"); }).join("") + "</div>";
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
       PH);
@@ -289,6 +290,8 @@
   };
   fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
   var io = "IntersectionObserver" in window;
+  /* 체레미 콜라주: 화면에 들어오면 사진이 차례로 곧게 닦여 올라옴 */
+  document.querySelectorAll(".cf-clg").forEach(function (g) { if (!io) { g.classList.add("in"); return; } var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { g.classList.add("in"); o.disconnect(); } }, { threshold: 0.2 }); o.observe(g); });
   /* 영상: 화면 근처에서 받고, 화면 안에서만 재생 */
   var vids = [].slice.call(cs.querySelectorAll("video[data-src]"));
   var load = function (vd) { if (vd.dataset.on) return; vd.dataset.on = 1; vd.poster = vd.dataset.poster; vd.src = vd.dataset.src; vd.preload = "auto"; };
