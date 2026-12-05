@@ -16,7 +16,7 @@
    4) 키워드 민트·사진 간격은 낱말 사이 띄어쓰기 하나로 통일 */
 .wt--a { --wfs: 4.3vw; padding-top: var(--sp-l, 120px); padding-bottom: var(--sp-l, 120px); }
 .wa { border-top: var(--rb); border-bottom: var(--rb); }
-.wa__r { display: block; padding: 1.5vw 0 1.6vw; } /* 12/03 예리: 작업명만. 연도·분야는 "애매해"로 뺌(상세페이지에 있음) */
+.wa__r { display: block; padding: 2vw 0 2.1vw; } /* 12/03 예리: 작업명만. 연도·분야는 "애매해"로 뺌(상세페이지에 있음) */
 .wa__r + .wa__r { border-top: var(--rd); }
 .wa__n { display: block; font-size: var(--wfs); }
 .wa__t { display: block; font: 500 var(--wfs)/1 var(--disp); letter-spacing: -0.04em; white-space: nowrap; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s var(--ease); transition-delay: var(--d, 0s); }
@@ -24,13 +24,14 @@
    예전: 마스크 속 115% 상승 + 키워드만 0.3초 늦게 닦여 제목 가운데가 비어 보였음 */
 .wa__r.in .wa__t { opacity: 1; transform: none; }
 /* 사진 칸(12/03 예리 "크기·세로 가운데 애매"): Inter 대문자 높이(.727em)와 똑같이, 바닥은 기준선 → 대문자 위·아래 선에 정확히 맞물림 */
-.wa__ph { --ph: .727em; display: inline-block; vertical-align: baseline; height: var(--ph); width: 0; margin-left: 0; border-radius: var(--r); overflow: hidden; transition: width .8s var(--ease-io), margin .8s var(--ease-io); }
+.wa__ph { --ph: 1.7em; display: inline-block; vertical-align: baseline; height: var(--ph); width: 0; margin-left: 0; margin-block: calc((var(--ph) - .727em) / -2); border-radius: var(--r); overflow: hidden; transition: width .8s var(--ease-io), margin .8s var(--ease-io); }
 .wa__ph img { height: 100%; width: calc(var(--ph) * 1.9); object-fit: cover; }
 .wa__r.on .wa__ph { width: calc(var(--ph) * 1.9); margin-left: .24em; }
 .wa__r.on .wa__ph--b { margin-left: 0; margin-right: .24em; } /* 키워드 앞에 들어갈 때는 오른쪽에 같은 간격 */
 @media (max-width: 760px) {
   .wt--a { --wfs: 9.2vw; }
   .wa__r { padding: 14px 0 18px; }
+  .wa__ph { --ph: 1.1em; }
   .wa__t { white-space: normal; line-height: 1.06; }
 }
 
