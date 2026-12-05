@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#e7e7e4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>/* 3D가 첫 화면에 있는 상세(이벤트 포스터)만 three.js를 미리 받기 시작(속도 점검 12/01) */try{if(/[?&]p=event-poster(&|$)/.test(location.search)){var l=document.createElement("link");l.rel="modulepreload";l.href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";l.crossOrigin="anonymous";document.head.appendChild(l)}}catch(e){}</script>
-<script>/* 첫 화면 대표 이미지(모바일은 1200px 판, 이벤트 포스터는 첫 화면 LCP인 종이 질감)를 HTML 단계에서 바로 받기 시작(느린 망 LCP, 12/01). 주소는 v16.js가 그리는 img src와 똑같아야 같은 요청을 다시 쓴다 */try{var m=/[?&]p=([a-z-]+)/.exec(location.search),s=m&&m[1],h={"digital-design":"img/dp/cetaphil-1.webp","event-poster":"img/posters/paper-grain.webp"}[s]||(s=="kt-jinro"?"img/hero/kt-jinro.webp":s=="welcome-kit"?"img/hero/welcome-kit"+(matchMedia("(max-width: 760px)").matches?"-m":"")+".webp":/^(cheremimaka|kt-diary)$/.test(s)?"../v12/img/"+s+"/hero"+(matchMedia("(max-width: 760px)").matches?"-m":"")+".webp":"");(h?[h]:[]).forEach(function(u){var k=document.createElement("link");k.rel="preload";k.as="image";k.href=u;k.setAttribute("fetchpriority","high");document.head.appendChild(k)})}catch(e){}</script>
+<script>/* 첫 화면 대표 이미지(모바일은 1200px 판, 이벤트 포스터는 첫 화면 LCP인 종이 질감)를 HTML 단계에서 바로 받기 시작(느린 망 LCP, 12/01). 주소는 v16.js가 그리는 img src와 똑같아야 같은 요청을 다시 쓴다 */try{var m=/[?&]p=([a-z-]+)/.exec(location.search),s=m&&m[1],h={"digital-design":"img/dp/cetaphil-1.webp","event-poster":"img/posters/paper-grain.webp"}[s]||(s=="kt-jinro"?"img/hero/kt-jinro.webp?v=4":s=="welcome-kit"?"img/hero/welcome-kit"+(matchMedia("(max-width: 760px)").matches?"-m":"")+".webp":/^(cheremimaka|kt-diary)$/.test(s)?"../v12/img/"+s+"/hero"+(matchMedia("(max-width: 760px)").matches?"-m":"")+".webp":"");(h?[h]:[]).forEach(function(u){var k=document.createElement("link");k.rel="preload";k.as="image";k.href=u;k.setAttribute("fetchpriority","high");document.head.appendChild(k)})}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500&display=swap">
 <script>try{if(sessionStorage.getItem("pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in");sessionStorage.removeItem("pt")}catch(e){}</script>
 <link rel="stylesheet" href="v16.css?v=151">
 <link rel="stylesheet" href="case2.css?v=116">
-<link rel="stylesheet" href="cj.css?v=4">
+<link rel="stylesheet" href="cj.css?v=6">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <title>Kim Yeri — Design Portfolio</title>
@@ -24,14 +24,14 @@
   <a class="dock__p dock__logo" href="index.html#top">Kim Yeri</a>
   <div class="dock__p"><a href="index.html#top" data-sec=".cover">Home</a><a href="index.html#work" class="is-on" aria-current="page">Work</a><a href="index.html#about">About</a></div>
 </nav>
-<script src="../../assets/js/data.js?v=16"></script>
-<script src="titlecase.js?v=5"></script>
+<script src="../../assets/js/data.js?v=21"></script>
+<script src="titlecase.js?v=6"></script>
 <script src="v16.js?v=102"></script>
-<script src="cj.js?v=5"></script>
-<script src="case2.js?v=110"></script>
+<script src="cj.js?v=8"></script>
+<script src="case2.js?v=116"></script>
 <script src="cmweb.js?v=8"></script>
 <script src="cml.js?v=1"></script>
-<script src="chero.js?v=34"></script>
+<script src="chero.js?v=35"></script>
 <script type="module">/* 3D는 그 프로젝트 화면에 무대가 있을 때만 불러온다(3D 없는 상세는 three.js를 안 받음, 속도 점검 12/01) */
 /* 첫 화면이 아닌 무대(굿즈·웰컴키트 박스)는 화면 두 장 거리로 다가오면 그때 불러온다(첫 화면 대표 이미지가 먼저 오게) */
 [["[data-kit]", "./kit3d.js?v=63", 1], ["[data-pst]", "./poster3d.js?v=5", 0], ["[data-cm3d]", "./cm3d.js?v=19", 1]].forEach(function (m) {

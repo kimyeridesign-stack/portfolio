@@ -142,3 +142,28 @@
   .cj-col { width: 100%; }
   .cj-col + .cj-col { margin-top: 0; }
 }
+
+/* 더세페 로고 가이드(12/05). 레퍼 NASA Graphics Standards Manual: 모눈 그리드 드로잉 한 판 + 바탕색별 사용 두 판 + 크기 사다리 한 판. 판 사이 간격은 섹션 컷 줄 간격과 같게, 모서리 직각 */
+.cj-lg { display: grid; row-gap: max(12px, 1.2cqi); margin-top: max(28px, 2.6cqi); }
+.cj-lg__p { position: relative; overflow: hidden; }
+.cj-lg__p--grid { background: var(--paper); color: var(--ink); }
+.cj-lg__g { display: block; width: 100%; height: auto; }
+.cj-lg__gl { stroke: color-mix(in srgb, var(--ink) 9%, transparent); stroke-width: 1; }
+.cj-lg__ln { stroke: var(--ink); stroke-width: 1; fill: none; }
+.cj-lg__dash { stroke-dasharray: 3 3; }
+.cj-lg__sq { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.cj-lg__k { position: absolute; transform: translate(-50%, -50%); font-family: "Instrument Serif", Georgia, serif; font-style: normal; font-size: max(13px, 1.5cqi); line-height: 1; letter-spacing: 0; white-space: nowrap; color: var(--ink); }
+.cj-lg__r { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: max(12px, 1.2cqi); }
+.cj-lg__r .cj-lg__p { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.cj-lg__m { display: block; width: 62%; height: auto; }
+.cj-lg__p--neg { background: #0e6bfe; }
+.cj-lg__p--pos { background: #fff; }
+.cj-lg__p--size { background: var(--paper); color: var(--ink); flex-direction: column; align-items: flex-start !important; justify-content: center; gap: max(8px, .9cqi); padding-left: 19%; }
+.cj-lg__p--size .cj-lg__m:nth-child(2) { width: 31%; } .cj-lg__p--size .cj-lg__m:nth-child(3) { width: 15.5%; } .cj-lg__p--size .cj-lg__m:nth-child(4) { width: 7.75%; }
+.cj-lg.is-js .cj-lg__p { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.cj-lg.is-js .cj-lg__p.is-in { opacity: 1; transform: none; }
+@media (max-width: 760px) {
+  .cj-lg__r { grid-template-columns: 1fr 1fr; row-gap: 10px; column-gap: 10px; }
+  .cj-lg__p--size { grid-column: 1 / -1; aspect-ratio: 2 / 1 !important; padding-left: 19%; }
+  .cj-lg__k { font-size: 11px; }
+}
