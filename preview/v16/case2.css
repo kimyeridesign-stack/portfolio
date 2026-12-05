@@ -226,7 +226,10 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-intro { margin-top: max(20px, 2.39cqi); width: 75.1%; word-break: keep-all; text-wrap: pretty; }
 .cf-intro p { margin: 0; font-size: var(--fs-b2); line-height: var(--lh-ko); color: var(--ink2); }
 .cf-intro p + p { margin-top: 0.8em; }
-.cf-intro p > b:first-child { display: block; margin-bottom: .2em; }   /* 12/05 예리: 굵은 작가 이름은 한 줄로, 설명은 다음 줄 */
+.cf-intro p > b:first-child { display: block; margin-bottom: .2em; }
+.cf-intro .ln { display: block; }   /* 12/05 예리 "줄바꿈 신경": 작가 소개는 문장마다 한 줄(한두 단어 과부 줄 방지) */
+@media (max-width: 760px) { .cf-intro .ln { display: inline; } }
+.cf-desc, .cf-intro p, .cf-3__c p, .cf-wc__c p, .cf-close p { word-break: keep-all; text-wrap: pretty; }
 .cf-intro + .cf-rows { margin-top: max(20px, 2.39cqi); }
 .cf-12 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.194cqi; margin: 1.194cqi 0; }
 .cf-12 > .cf-mo > .c2-m { flex: none; width: 100%; }
@@ -783,6 +786,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 
 /* 12/05 예리 "폰트 크기·스타일이 달라" / "줄바꿈 신경써줘": 케이스 본문 문단은 전부 cf-desc와 같은 한 벌(16 · ink · lh-ko-l), 한글은 어절 단위로 끊는다. 웰컴키트 마무리 3줄(cf-close)도 같은 문단 */
 .cf-desc, .cf-intro p, .cf-note p, .cf-close p, .cf-wc p { font-family: inherit; font-size: var(--t-m); font-weight: 400; line-height: var(--lh-ko-l); letter-spacing: normal; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.cf-desc, .cf-intro p { text-wrap: balance; }   /* 12/05 예리 "줄바꿈 신경": 소개 문단(5줄 이하)은 줄 길이를 고르게, 마지막 줄에 한두 단어만 남지 않게 */
 .cf-close { width: 75.1%; margin-top: max(20px, 2.39cqi); }   /* 12/05 예리 "사진이랑 좀 붙여": 섹션 간격 말고 사진-글 간격 */
 .cf-close p { margin: 0; }
 .cf-hook, .cf-wc p, .cf-3 p, .cf-t p { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
