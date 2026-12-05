@@ -14,7 +14,7 @@
     "kt-jinro": [[V16 + "thumb/kt-jinro", V16 + "crop/w08", V12 + "strip/kt-jinro-collab1-2"], "Collaboration", "KT GiGA Genie"],
     "welcome-kit": [[V16 + "hero/welcome-kit-thumb", V16 + "wk-photos/1", V16 + "wk-photos/2"], "Welcome Kit", "KT Welcome Kit"],
     "kt-diary": [[V16 + "thumb/kt-diary", V12 + "kt-diary/calendar", V12 + "kt-diary/pages"], "Diary", "KT Diary"],
-    "cj-the-market": [[V16 + "cj/thumb-kv", V16 + "cj/thumb-2", V16 + "cj/t-kimchi"], "Promotion", "CJ THE MARKET"],
+    "cj-the-market": [[V16 + "cj/thumb-bb", V16 + "cj/thumb-2", V16 + "cj/t-kimchi"], "Promotion", "CJ THE MARKET"],
     "event-poster": [[V12 + "strip/event-poster-standup-1-1", V16 + "posters/femi", V16 + "posters/tikitaka-1"], "Poster", "Event Poster"]
   };
   /* 12/05 예리 "가운데에 안맞아 이상하게 잘려": 1.9:1 사진 칸에서 피사체가 가운데 오도록 사진별 맞춤 위치(없으면 가운데). 체레미·KT 진로·다이어리는 피사체 가운데로 다시 자른 1.9:1 썸네일(img/thumb) */
