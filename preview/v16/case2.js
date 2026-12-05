@@ -79,7 +79,7 @@
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
-  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
   var NX_H = !LAST && HERO[next.slug];
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
@@ -134,9 +134,9 @@
       else if (s.h === "SAMSUNG MEMBERS")   /* 왼쪽 662 = 팁 캐러셀, 가운데 세로선, 오른쪽 662 = 기사(335폭) 안에서 흐름 */
         B = '<div class="cf-sam"><div class="cf-sam__l">' + PH(car([i(SM("tip-cover.webp"), 720, 1389), i(SM("tip-2.webp"), 720, 1389), v(SM("tip-3.mp4"), SM("tip-3.webp"), 720, 1389), v(SM("tip-4.mp4"), SM("tip-4.webp"), 720, 1389), i(SM("tip-5.webp"), 720, 1389), i(SM("tip-6.webp"), 720, 1389), i(SM("tip-7.webp"), 720, 1389)], 720, 1389)) +
           '</div><i class="cf-sam__d" aria-hidden="true"></i><div class="cf-sam__r">' + PH(media(win([[SM("article.webp"), 635, 8000]], 335, 730, 90))) + "</div></div>";
-      else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16 */
+      else if (s.h === "CROCS")   /* 248(릴스) 442 354 248(릴스) / 326 408 230 328, 간격 16. 12/05 예리: crocs-7 정지컷 자리 = 마르디콜라보 Day and night switch 영상 */
         B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
-          [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), i(S("crocs-7"), 1080, 1920), i(S("crocs-8"), 1080, 1350)]], 16);
+          [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), v("img/crocs/day-night.mp4", "img/crocs/day-night.webp", 720, 1280), i(S("crocs-8"), 1080, 1350)]], 16);
       else if (s.h === "THERAFLU")   /* 릴스 427×569 두 개 + 454×569 캐러셀 */
         B = '<div class="cf-gap48"><div class="cf-row c2-row" style="--fg:1.194%">' + media(v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel-3.mp4?v=2", IMG + "video/theraflu-reel-3-poster.webp?v=2", 1080, 1920)) +   /* 12/05 예리 "테라플루도 넣어줘": 10월 social 2차(로고 추가) 원본 1080×1920 */
           car([1, 2, 3, 4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }), 1080, 1350) + "</div></div>";
@@ -221,7 +221,7 @@
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=3", 530, PP[k - 1][1])); }).join("") + "</div>"; };
-    body += fsec("product-page", fhead("PRODUCT PAGE", "체레미마카 전 제품의 상세페이지를 개발했습니다.") + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
+    body += fsec("product-page", fhead("PRODUCT PAGE", "콘돔·젤·생리대·생리컵·여성청결제·생리팬티까지, 6개 제품군 20종의 상세페이지를 모두 기획하고 디자인했습니다.") + '<p class="cf-desc">' + flat("브랜드 공통 인증·기부 안내와 제품군별 정보 모듈을 하나의 체계로 정리해, 제품이 늘어나도 같은 톤과 구조로 이어지도록 만들었습니다. 묶음·기획상품 메인 이미지 31종도 함께 제작해 자사몰 전 상품의 상세 화면을 같은 체계로 맞췄습니다.") + "</p>" + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
@@ -280,12 +280,28 @@
       '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
-       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
+       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
     html += '<div class="cf-hero">' + frow([MOB ? i("img/cj/kv-m.webp", 1080, 1278) : i("img/cj/hero-bb.webp", 3480, 2900)], 0, true) + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
-    var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
-    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
+    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
+  } else if (p.slug === "olive-young") {
+    /* 12/05 올영세일 캐릭터. 첫 화면 = 플래너리 PDF 6쪽 표지(점프하는 세일천재 + 벽 포스터, 정보 글자만 같은 사진 배경으로 지움).
+       세일천재 = PDF 7·8쪽 벡터를 고해상도로 렌더해 낱장으로(라벨·캡션 뺌), 이벤트 웹은 PDF 안 원본(1020×3267)을 흐르는 창으로.
+       블랙프라이데이 = 드라이브 2차 보드(1754px)에서 낱장으로 잘라냄 + 스케치 아이디어.ai(벡터) 포즈 6장. 레퍼런스 이미지(남의 캐릭터)는 안 씀 */
+    var OY = function (n, w, h) { return i("img/oy/" + n + ".webp", w, h); };
+    html += '<div class="cf-hero">' + frow([MOB ? OY("hero-m", 1400, 1011) : OY("hero", 2880, 1620)], 0, true) + "</div>";
+    var o1 = secBy("SALE GENIUS"), o2 = secBy("BLACK FRIDAY");
+    body += fsec("sale-genius", fhead(o1.h, o1.desc) + frows([
+      [OY("sg-char", 1400, 1529), OY("sg-video", 757, 424)],
+      [OY("sg-card1", 768, 964), OY("sg-card2", 749, 964), OY("sg-card3", 749, 964)],
+      [OY("sg-xban", 1300, 2071), OY("sg-app", 1000, 1888), win([["img/oy/sg-web.webp", 1020, 3267]], 1000, 1888, 45)]
+    ], 16));
+    var SK = [1, 2, 3, 4, 5, 6].map(function (k) { return OY("bf-sketch-" + k, 1000, 1000); });
+    var PB = [1, 2, 3, 4].map(function (k) { return OY("bf-pb" + k, 335, 502); }), PC = [1, 2, 3, 4].map(function (k) { return OY("bf-pc" + k, 335, 502); });
+    body += fsec("black-friday", fhead(o2.h, o2.desc) + frows([SK.slice(0, 3), SK.slice(3)], 16) +
+      '<div class="cf-gap48">' + frows([[OY("bf-ch-a", 590, 340), OY("bf-ch-b", 770, 315)], [OY("bf-ch-c", 325, 360), OY("bf-ch-x", 560, 320)]], 16) + "</div>" +
+      '<div class="cf-gap48">' + frows([[OY("bf-pa-v", 515, 772), OY("bf-pa-h", 700, 385)], PB, PC], 16) + "</div>");
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {
