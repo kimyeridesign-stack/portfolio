@@ -1,6 +1,6 @@
-/* CJ THE MARKET 상세(12/05 예리 재기획): 더세페 6월 프로모션 모바일 웹(코드로 짠 화면)을 섹션별로 꺼내 두 장씩 놓고, 비비고 브랜드관은 실제 페이지를 작게 연다(웹 속의 웹).
+/* CJ THE MARKET 상세(12/05 예리 재기획): 더세페 6월 프로모션 모바일 웹(코드로 짠 화면)을 섹션별로 꺼내 두 장씩 놓고, 비비고 브랜드관은 실제 페이지를 끝까지 스크롤하는 녹화 영상으로 보여 준다.
    글은 피그마 원문 그대로 다시 쳐 넣었고(이미지에 박힌 글 아님), 모바일에서 작아 보이던 글자만 키웠다. 숫자·이름이 안 맞던 곳은 아래 FIX 주석 참고.
-   case2.js가 window.CJ.cuts()·embed()로 HTML을 받고, window.CJ.init(root)가 동작(섹션 높이 맞춤·웹 속 웹)을 붙인다. */
+   case2.js가 window.CJ.cuts()·scroll()로 HTML을 받고, window.CJ.init(root)가 등장 움직임과 영상 재생을 붙인다. */
 (function () {
   var I = function (n) { return "img/cj/" + n + ".webp"; };
   var img = function (n, w, h, alt) { return '<img src="' + I(n) + '" width="' + w + '" height="' + h + '" alt="' + (alt || "") + '" loading="eager" decoding="async">'; };
@@ -59,39 +59,81 @@
       "</div>";
   }
 
-  /* 섹션 컷: 코드 화면에서 섹션을 하나씩 꺼내 각자 폰 폭(720 기준) 틀에 넣는다. 줄마다 높이가 같도록 init에서 폭을 각 컷의 가로세로비만큼 나눈다 */
-  var ROWS = [[".cj-coupon", ".cj-gray:not(.cj-gongu)"], [".cj-fridge", ".cj-gongu"], [".cj-rank", ".cj-live"]];
-  var BIBIGO = "https://kimyeridesign-stack.github.io/bibigo-brand-page/";
+  /* 섹션 컷(12/05 예리 "상세페이지 어떻게 올렸는지 보고 규칙대로"): 체레미 Web Design과 같은 문법 = 옅은 회색 무대 하나 위에 화면을 틈 없이.
+     모든 섹션을 같은 폭(같은 배율)으로 두 줄기에 이어 붙이고(실제 페이지처럼 섹션끼리 맞닿음), 두 줄기는 아래 끝을 맞춘다. 모바일은 한 줄기.
+     섹션마다 화면에 들어오면 16px·0.6초 올라온다. 박스 테두리·칸 사이 틈·섹션마다 다른 배율은 쓰지 않는다 */
+  var COLS = [[".cj-coupon", ".cj-gray:not(.cj-gongu)", ".cj-fridge"], [".cj-gongu", ".cj-rank", ".cj-live"]];
+  var BIBIGO_V = "img/cj/bb-scroll";
+
+
+  /* 더세페 로고 가이드(12/05 예리 "로고 가이드 쳐서 보이도록"). 로고는 예리 원본 더세페로고.ai 아웃라인 벡터(img/cj/thesepe-logo.svg와 같은 패스, evenodd).
+     레퍼: NASA Graphics Standards Manual(1975, Danne & Blackburn) — 모눈 위 그리드 드로잉 / 바탕색별 사용 / 크기 사다리. 치수는 모두 실제 로고에서 잰 배수(x = 세로획 굵기 52.75, 로고 1011.75×277.25 → 높이 5.3x·폭 19.2x).
+     안내 글자(x·5.2x·19.1x)는 SVG 밖 HTML로 둬서 폰에서도 글자 크기가 유지된다. */
+  var LOGO_D = "M550.83 0.2L502.67 0.24C500.49 0.25 498.34 2.94 498.34 5.18L498.35 68.19L457.61 67.99C455.99 68.94 454.63 71.12 454.25 73.11L453.29 103.01L451.56 128.21C452.26 130.49 454.23 132.55 456.53 132.7L498.38 135.26L498.09 194.38C490.89 179.73 483.09 167.78 471.25 157.72C459.55 147.02 444.83 140.93 428.49 140.43C442.92 97.56 446.9 50.08 446.6 5.32C446.62 2.6 444.46 0.21 441.77 0.21L389.7 0.17C386.81 0.17 384.48 2.34 384.45 5.13L384.18 32.87C383.84 67.39 377.04 113.59 360.34 143.84C351.52 159.82 339.52 173.02 323.3 182.95L323.31 4.75C323.31 1.99 320.06 0.22 317.81 0.22L252.77 0.23C249.43 0.54 247.69 2.96 247.69 6.27L247.75 96.88L172.74 96.81C169.58 96.8 167.31 99.11 167.49 102.2L167.55 164.27C167.88 166.28 169.72 168.14 171.75 168.14L247.61 168.18L247.79 270.14C247.8 275.1 252.22 274.97 255.71 275.35C283.9 278.47 310.14 271.99 334.55 258.02C359.48 243.75 379.8 224.58 397.38 201.82C404.04 193.2 417.29 192.6 426.29 197.77C446.62 209.45 456.06 244.77 460.68 268.32C461.57 272.88 463.8 275.66 468.79 275.66L550.71 275.62C553.37 275.61 555.05 272.75 555.05 270.08L555.07 4.43C555.07 2.1 552.66 0.2 550.83 0.2 M219.05 195C181.49 200.27 145.16 203 107.82 202.06L89.79 199.58C81.95 196.67 78.77 191.11 78.77 183.16L78.74 71.25L221.54 71.27C224.01 71.27 226 68.47 226.07 66.33L226.1 4.2C226.1 2.46 223.56 0.21 221.57 0.21L5.89 0.16C3.32 0.16 0.05 1.89 0.06 4.75L0.33 210.45C0.35 224.73 6.54 238.25 15.63 248.21C35.59 270.07 72.19 274.96 101.41 275.81C142.03 277 182.04 273.45 221.88 265.54C224.12 265.09 226.15 262.52 226.15 260.32L226.07 199.24C226.07 196.23 222.62 194.5 219.05 195 M615.82 0.13L570.78 0.24C569.26 0.25 566.96 2.72 566.96 4.55L567.02 270.91C567.02 273.63 569.34 275.69 571.62 275.68L615.32 275.64C618.4 275.63 619.8 272.78 619.8 270.07L619.68 5.43C619.68 2.55 618.54 0.12 615.82 0.13 M1011.57 5.43C1011.57 2.56 1010.42 0.12 1007.7 0.13L962.66 0.24C961.15 0.25 958.84 2.72 958.84 4.55L958.9 270.91C958.9 273.64 961.22 275.69 963.5 275.68L1007.21 275.64C1010.29 275.63 1011.69 272.78 1011.69 270.07ZM1011.57 5.43 M756.32 257.54L756.37 257.56C756.46 257.51 756.55 257.46 756.64 257.4C756.53 257.45 756.42 257.5 756.32 257.54 M948.17 5.5C948.17 2.1 945.54 0.17 942.82 0.16L890.73 0.09C888.12 0.09 885.77 2.7 885.77 5.36L885.79 105.33L849.65 105.28C849.04 105.28 847.89 105.73 847.08 106.3C846.63 106.62 846.28 106.97 846.19 107.3C845.68 109.25 847.52 117.52 847.8 131.02C848.02 141.8 847.24 155.93 843.46 172.86C843.08 174.58 843.13 177.32 843.75 178.5C844.37 179.67 847.2 180.86 848.7 180.88L885.81 181.3L885.76 270.1C885.75 273.55 888.55 275.69 891.69 275.69L942.75 275.64C946.78 275.64 948.23 272.74 948.23 268.9ZM948.17 5.5 M756.23 179.46C740.42 193.27 729.15 145.47 741.4 107.92C743.5 101.48 748.59 96.04 754.86 95.89C767.43 95.61 772.73 117.93 772.07 131.74C771.23 149.09 768.56 168.68 756.23 179.46M869.69 195.55C858.52 195.86 848.21 194.38 837.42 192.21L820.35 188.04C822.79 182.55 824.92 176.86 826.74 170.97C832.27 153.09 833.78 136.68 833.94 124.92C832.99 116.1 831.25 107.18 828.73 98.23C841.37 93.91 854.29 91.33 867.73 91.34C871.68 91.34 873.79 88.66 873.78 84.62L873.69 4.53C873.69 2.42 871.86 0.14 869.76 0.16C830.79 0.56 792.33 6.82 756.83 23.97C717 7.27 675.4-0.84 632.24 0.5L632.03 87.66C632.02 89.95 634.68 92.06 636.73 92.36C651.37 91.7 665.19 93.75 679.75 98.04C670.76 127.25 671.16 157.91 680.6 188C665.25 186.4 649.93 182.71 634.96 176.75C633.98 177.58 632.37 179.72 632.02 180.86L632.1 271.34C632.1 274.06 634.24 275.82 636.72 276.04C679.06 279.74 722.36 274.93 759.71 255.58C759.71 255.58 771 265.78 782.5 267.77C810.79 275.94 839.94 276.71 869.55 276.06C873.04 275.98 873.7 273.09 873.7 270.21L873.7 199.37C873.37 197.62 871.32 195.5 869.69 195.55";
+  var LW = 1011.75, LH = 277.25, LX = 52.75, LBAR = 567, GK = 559 / LW;   /* 원본 ai 단위. 가이드 판은 559 폭 좌표계라 GK로 줄여 그린다 */
+  var mark = function (fill) { return '<svg class="cj-lg__m" viewBox="0 0 ' + LW + " " + LH + '" aria-hidden="true"><path fill="' + fill + '" fill-rule="evenodd" d="' + LOGO_D + '"/></svg>'; };
+  var guide = function () {
+    var VW = 819, VH = 362, ox = 130, oy = 105, x = LX * GK, bx = ox + LBAR * GK, LW = 559, LH = 277.25 * GK;
+    var P = function (v, t) { return (v / t * 100).toFixed(3) + "%"; };
+    var n = ' vector-effect="non-scaling-stroke"';
+    var tick = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + n + "/>"; };
+    var svg = '<svg class="cj-lg__g" viewBox="0 0 ' + VW + " " + VH + '" aria-hidden="true"><defs><pattern id="cjlgGrid" width="' + x / 2 + '" height="' + x / 2 + '" patternUnits="userSpaceOnUse" patternTransform="translate(' + ox + " " + oy + ')"><path d="M' + x / 2 + ' 0H0V' + x / 2 + '" fill="none" class="cj-lg__gl"' + n + "/></pattern></defs>" +
+      '<rect width="' + VW + '" height="' + VH + '" fill="url(#cjlgGrid)"/>' +
+      '<g class="cj-lg__ln">' +
+        '<rect x="' + (ox - x) + '" y="' + (oy - x) + '" width="' + (LW + 2 * x) + '" height="' + (LH + 2 * x) + '" fill="none"' + n + "/>" +
+        '<rect class="cj-lg__dash" x="' + ox + '" y="' + oy + '" width="' + LW + '" height="' + LH + '" fill="none"' + n + "/>" +
+        '<rect class="cj-lg__sq" x="' + (ox - x) + '" y="' + (oy - x) + '" width="' + x + '" height="' + x + '"' + n + "/>" +
+        '<rect class="cj-lg__sq" x="' + (ox + LW) + '" y="' + (oy + LH) + '" width="' + x + '" height="' + x + '"' + n + "/>" +
+        '<g class="cj-lg__dash">' + tick(bx, oy, bx, 40) + tick(bx + x, oy, bx + x, 40) + "</g>" +
+        tick(bx, 48, bx + x, 48) +
+        tick(60, oy, 60, oy + LH) + tick(52, oy, 68, oy) + tick(52, oy + LH, 68, oy + LH) +
+        tick(ox, 322, ox + LW, 322) + tick(ox, 314, ox, 330) + tick(ox + LW, 314, ox + LW, 330) +
+      "</g>" +
+      '<g transform="translate(' + ox + " " + oy + ") scale(" + GK + ')"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_D + '"/></g></svg>';
+    var lab = function (l, t, s, c) { return '<i class="cj-lg__k' + (c ? " " + c : "") + '" style="left:' + P(l, VW) + ";top:" + P(t, VH) + '">' + s + "</i>"; };
+    return '<div class="cj-lg__p cj-lg__p--grid">' + svg +
+      lab(bx + x / 2, 30, "x") + lab(ox - x / 2, oy - x / 2, "x", "is-sq") + lab(ox + LW + x / 2, oy + LH + x / 2, "x", "is-sq") +
+      lab(36, oy + LH / 2, "5.3x") + lab(ox + LW / 2, 342, "19.2x") + "</div>";
+  };
 
   window.CJ = {
+    logo: function () {
+      return '<div class="cj-lg" data-cjlg>' + guide() +
+        '<div class="cj-lg__r">' +
+          '<div class="cj-lg__p cj-lg__p--neg">' + mark("#fff") + "</div>" +
+          '<div class="cj-lg__p cj-lg__p--pos">' + mark("#0e6bfe") + "</div>" +
+          '<div class="cj-lg__p cj-lg__p--size">' + [1, 2, 3, 4].map(function () { return mark("currentColor"); }).join("") + "</div>" +
+        "</div></div>";
+    },
     cuts: function () {
       var t = document.createElement("div"); t.innerHTML = after();
-      return '<div class="cj-cuts">' + ROWS.map(function (r) {
-        return '<div class="cj-cuts__r">' + r.map(function (q) { var e = t.querySelector(q); return '<div class="cj-cut"><div class="cj" data-keepcase>' + (e ? e.outerHTML : "") + "</div></div>"; }).join("") + "</div>";
-      }).join("") + "</div>";
+      return '<div class="cj-stage"><div class="cj-scr">' + COLS.map(function (c) {
+        return '<div class="cj-col"><div class="cj" data-keepcase>' + c.map(function (q) { var e = t.querySelector(q); return e ? '<div class="cj-rv">' + e.outerHTML + "</div>" : ""; }).join("") + "</div></div>";
+      }).join("") + "</div></div>";
     },
-    /* 웹 속의 웹(PC): 실제 페이지를 1440×900 화면 그대로 칸 폭에 맞게 줄여 넣는다. 처음엔 투명한 덮개가 있어 사이트 스크롤이 그냥 지나가고, 한 번 누르면 안에서 스크롤·클릭. 칸 밖으로 나가면 다시 덮개 */
-    embed: function () {
-      return '<div class="cj-emb" data-cjemb><iframe title="bibigo 브랜드관" data-src="' + BIBIGO + '" tabindex="-1"></iframe><button class="cj-emb__on" type="button" aria-label="비비고 브랜드관 페이지 안에서 둘러보기"></button></div>';
+    /* 비비고 브랜드관(12/05 예리 "스크롤 되면서 애니메이션 나오는 거 스크롤 내려가는 것까지"): 실제 페이지를 1440×900 화면으로 위에서 끝까지 스크롤하며 녹화한 영상.
+       히어로 슬라이드(로고 → 사진)와 섹션 등장 움직임이 그대로 담김. 같은 회색 무대 위, 기기 틀 없이(체레미 Web Design과 같은 문법). PC 2160px·폰 1440px 영상 */
+    scroll: function (mob) {
+      return '<div class="cj-stage cj-stage--web"><div class="cj-web"><video src="' + BIBIGO_V + (mob ? "-m" : "") + '.mp4" poster="' + BIBIGO_V + '-poster.webp" width="1440" height="900" muted loop playsinline autoplay preload="metadata" aria-label="비비고 브랜드관 페이지를 위에서 아래로 스크롤하는 화면"></video></div></div>';
     },
     init: function (root) {
-      /* 줄마다 같은 높이: 컷 폭 비율 = 가로/세로 (모든 크기가 폭 비례라 비율은 폭과 상관없이 같다) */
-      var fit = function () {
-        [].slice.call(root.querySelectorAll(".cj-cuts__r")).forEach(function (r) {
-          [].slice.call(r.children).forEach(function (c) { var h = c.firstChild.offsetHeight, w = c.offsetWidth; if (h && w) c.style.flexGrow = (w / h).toFixed(4); });
-        });
-      };
-      fit(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit);
-      var emb = root.querySelector("[data-cjemb]");
-      if (emb) {
-        var fr = emb.querySelector("iframe"), on = emb.querySelector(".cj-emb__on");
-        var sz = function () { emb.style.setProperty("--s", (emb.clientWidth / 1440).toFixed(5)); };
-        sz(); addEventListener("resize", sz);
-        var load = function () { if (!fr.src) fr.src = fr.dataset.src; };
-        if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "800px 0px" }).observe(emb);
-        else load();
-        on.addEventListener("click", function () { load(); emb.classList.add("is-on"); fr.tabIndex = 0; fr.focus(); });
-        emb.addEventListener("mouseleave", function () { emb.classList.remove("is-on"); fr.tabIndex = -1; });
+      /* 영상은 화면에 있을 때만 재생 */
+      [].slice.call(root.querySelectorAll(".cj-web video")).forEach(function (v) {
+        if (!("IntersectionObserver" in window)) return;
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
+      });
+      var rv = [].slice.call(root.querySelectorAll(".cj-rv, .cj-web"));
+      if (!rv.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      [].slice.call(root.querySelectorAll(".cj-stage")).forEach(function (s) { s.classList.add("is-js"); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      rv.forEach(function (e) { io.observe(e); });
+      /* 로고 가이드 판: 화면에 들어오면 16px 올라오기(사이트 공통 움직임) */
+      var lg = root.querySelector("[data-cjlg]");
+      if (lg && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var ps = [].slice.call(lg.querySelectorAll(".cj-lg__p"));
+        lg.classList.add("is-js");
+        var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); lio.unobserve(e.target); } }); }, { threshold: 0.2 });
+        ps.forEach(function (p) { lio.observe(p); });
       }
     }
   };

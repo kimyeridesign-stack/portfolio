@@ -570,17 +570,16 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 
 /* 체레미 WEB DESIGN(12/03 A안 → 12/05 화면 창 안에서 움직임): PC 1832×4096 · 모바일 715×3676(바닥 흰 줄 6px은 창 밖으로 안 나오게 cmweb.js에서 2268까지만 내려감) */
 .cf-wd { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; padding: 7% 8%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
-/* 12/05 예리 "전체 풀 페이지 + 섹션별로": PC·모바일 긴 풀페이지 직각, 높이 맞춤(PC 66%×4096/1832 = 모바일 27.66%×(145+3670)/715) */
+/* 12/05 예리 "풀 페이지로 가만히, 메뉴 따라 띡띡": 틀 = 메인 풀페이지 비율(PC 1832×4096, 모바일 715×(145+3670)), 높이 맞춤. 페이지마다 틀 안에 전체가 들어가게 축소(가운데 위 정렬), 전환 효과 없음, 직각 */
 .cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; }
+.cf-wd__fr { position: relative; container-type: size; }
+.cf-wd__pc .cf-wd__fr { aspect-ratio: 1832 / 4096; }
+.cf-wd__m .cf-wd__fr { aspect-ratio: 715 / 3815; }
+.cf-wd__pg { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100cqw, 100cqh * var(--w) / var(--h)); aspect-ratio: var(--w) / var(--h); overflow: hidden; display: none; }
+.cf-wd__pg.is-on { display: block; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__s { position: relative; overflow: hidden; }
-.cf-wd__si { position: absolute; inset: 0; }
-.cf-wd__s img { position: absolute; left: 0; width: 100%; height: auto; }
-.cf-wd.is-js .cf-wd__si { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.cf-wd.is-js .cf-wd__s.is-in .cf-wd__si { opacity: 1; transform: none; }
-.cf-wd.is-js .cf-wd__m > img { opacity: 0; transition: opacity .6s var(--ease); }
-.cf-wd.is-js .cf-wd__m.is-in > img { opacity: 1; }
-@media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } .cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; } }
+.cf-wd__mb { overflow: hidden; aspect-ratio: 715 / 3670; }
+@media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
    옆 단: 2px 검정 선 → NEXT PROJECT 줄(점선 아래) → 다음 작업 이름(Instrument Serif, 글자에 붙은 민트 블록)
