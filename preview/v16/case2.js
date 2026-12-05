@@ -238,9 +238,18 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-orig.webp", w: 1340, h: 849, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/calendar-orig.webp", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/illustration-clean.webp", 1340, 3153)]], 16));
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-orig.webp", w: 1340, h: 849, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-orig.webp", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/y2021-stickers.webp", 2400, 1600)], [i("img/kt-diary/illustration-clean.webp?v=2", 1340, 3153)]], 16));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp", 1400, 1075)], [i("img/kt-diary/y2020-2.webp", 1400, 1075)]], 16));
-    body += fsec("year-2019", fhead(y19.h, y19.desc) + frows([[i("img/kt-diary/y2019-1.webp", 950, 2400)], [i("img/kt-diary/y2019-2.webp", 950, 2400)], [i("img/kt-diary/y2019-3.webp", 950, 2400)], [i("img/kt-diary/y2019-4.webp", 950, 1714)]], 16));
+    /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
+       ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
+       ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
+    var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp", w, h); };
+    var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927));
+    body += fsec("year-2019", fhead(y19.h, y19.desc) +
+      '<div class="cf-intro"><p>\u2018뉴욕타임즈\u2019, \u2018가디언\u2019등이 주목해야 할 비주얼 아티스트로 선정한 프랑스 아티스트 장 줄리앙. 그만의 컬러풀하고 위트 있는 표현으로 그려낸 \u2018KT 5G 세상의 감성 라이프\u2019를 만나세요.</p></div>' +
+      frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 16) +
+      '<div class="cf-12">' + m12 + "</div>" +
+      frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16));
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 "CJ 지원 때 만든 웹도 포폴에": 더세페 6월 프로모션(After 코드 + Before 원본 나란히) · 비비고 브랜드관(바이브 코딩) 화면 녹화. 글·구성은 cj.js */
     html += '<div class="cf-hero">' + frow([i("img/cj/hero.webp", 1800, 1000)], 0, true) + "</div>";
