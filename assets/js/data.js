@@ -140,7 +140,7 @@ window.PROJECTS = [
       { blocks: [{ img: "kt-jinro/hero", w: 1800, h: 1367 }] },
       { h: "Jinro Summer Package", desc: "KT의 AI 스피커 ‘기가지니’와 진로 두꺼비 캐릭터의 콜라보레이션 여름 프로모션 패키지를 기획하고 디자인했습니다. 에코백, 소주병 라벨, 폰케이스, 볼펜 등 다양한 굿즈를\n하나의 콘셉트로 묶었습니다.", blocks: [{ img: "kt-jinro/collab1", w: 1800, h: 900 }] },
       { h: "Jinro Chuseok Gift Set", desc: "진로 캐릭터를 활용한 추석 선물세트를 기획하고 디자인했습니다. 전통적인 추석 선물의 품격을 유지하면서도 진로 캐릭터를 통해 친근한 감성을 담아냈습니다.", blocks: [{ img: "kt-jinro/collab2", w: 1800, h: 813 }] },
-      { h: "kukka Special Package", desc: "계절마다 이어진 기가지니 콜라보레이션의 봄 편입니다. 기가지니 미니와 꽃 브랜드 꾸까의 꽃을 한 상자에 담은 스페셜 패키지로, 300개 한정으로 실제 생산했습니다.", blocks: [] }
+      { h: "kukka Special Package", desc: "계절마다 이어진 기가지니 콜라보레이션의 봄 편입니다. 기가지니 미니와 꾸까의 꽃을 한 상자에 담아, 봄을 맞는 마음까지 함께 건네는 스페셜 패키지로 디자인했습니다.", blocks: [] }
     ]
   },
   {
