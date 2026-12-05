@@ -983,22 +983,22 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
    가로: 세로축 3개만 쓴다 — 0(왼쪽 여백선) / --lb(Portfolio 시작) / --lc(Design 민트 끝 = 오른쪽 단 시작)
    세로: 0 = Design 대문자 윗선 = 민트 윗선 = Kim Yeri 대문자 윗선 / --b1 = Design 기준선 = 민트 아랫선 = 굵은 선 위
          --t2 = 선 아래 = Portfolio 대문자 윗선 = 소개 글 첫 줄 윗선 / --b2 = Portfolio 기준선 = 둘째 굵은 선 위 / --t3 = 민트 줄 칸 시작 */
-.cv__stage { --C: calc(258.1 * var(--u)); --lb: calc(100% - 1277 * var(--u)); --lc: calc(1056.4 * var(--u)); --rc: calc(var(--lc) + 22 * var(--u)); --sw: 3px; --hi: calc(8 * var(--u)); --hf: calc(12 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + var(--sw) - 1px + var(--hf)); --b2: calc(var(--t2) + var(--C)); --t3: calc(var(--b2) + var(--sw) - 1px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
+.cv__stage { --C: calc(258.1 * var(--u)); --lb: calc(100% - 1277 * var(--u)); --lc: calc(1056.4 * var(--u)); --rc: calc(var(--lc) + 22 * var(--u)); --sw: 3px; --hi: calc(8 * var(--u)); --hf: calc(12 * var(--u)); --b1: var(--C); --t2: calc(var(--b1) + var(--sw) - 1px + var(--hf)); --b2: calc(var(--t2) + var(--C) - 2px); --t3: calc(var(--b2) + var(--sw) - 1px); --row: calc(56 * var(--u)); --in: calc(22 * var(--u));
   position: absolute; left: var(--gut); right: var(--gut); top: calc(50% + 29px); height: calc(var(--t3) + 3 * var(--row) + 40 * var(--u) + 60 * var(--u)); transform: translateY(-50%); }
 .cv__stage > * { position: absolute; margin: 0; }
 .cv__blk { background: var(--accent); transform-origin: 0 50%; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(0); transition: transform 1s var(--ease-io); }
 .cv.is-in .cv__blk { transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))) scaleX(1); }
 .cv.is-set .cv__blk { transition: none; }
 .cv__blk--a { --dx: 0; left: 0; top: calc(-1 * var(--hi)); width: var(--lc); height: calc(var(--b1) + var(--hi)); }
-.cv__blk--b { --dx: 0; left: var(--lb); right: 0; top: calc(var(--b1) + var(--sw) - 1px); height: calc(var(--C) + var(--hf)); transition-delay: .12s; }
+.cv__blk--b { --dx: 0; left: var(--lb); right: 0; top: calc(var(--b1) + var(--sw) - 1px); height: calc(var(--C) + var(--hf) - 2px); transition-delay: .12s; }
 .cv__rule { height: var(--sw); background: var(--ink); right: 0; }
 .cv__rule--1 { left: 0; top: calc(var(--b1) - 1px); }
 .cv__rule--2 { left: var(--lb); top: calc(var(--b2) - 1px); }
 .cv__w .ov { font-style: normal; position: relative; top: -.0114em; }
 .cv__w .ov--t { top: -.0071em; }
 .cv__w { font-weight: 400; font-size: calc(355 * var(--u)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; transform: translateX(calc(var(--dx, 0) * var(--p) * var(--u))); }
-.cv__w--1 { --dx: 0; left: calc(-27.7 * var(--u)); top: calc(-48.6 * var(--u)); }
-.cv__w--2 { --dx: 0; left: calc(var(--lb) - 27.7 * var(--u)); top: calc(var(--t2) - 48.6 * var(--u)); }
+.cv__w--1 { --dx: 0; left: -.0864em; top: calc(-48.6 * var(--u)); }
+.cv__w--2 { --dx: 0; left: calc(var(--lb) - .0864em); top: calc(var(--t2) - 48.6 * var(--u) - 2px); }
 /* 이름: 53u·줄 60u → 대문자 윗선이 상자 위에서 10.8u 아래. 그만큼 올려 Design 윗선(0)에 맞춤 */
 .cv__name { left: var(--rc); right: 0; top: calc(-10.8 * var(--u)); font-size: calc(53 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -0.02em; }
 .cv__name span { display: block; padding-bottom: calc(8 * var(--u)); margin-bottom: 1px; border-bottom: 1px dashed var(--dot); }
@@ -1010,7 +1010,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .cv__lead strong { display: block; font-weight: 700; font-size: max(14px, calc(22 * var(--u))); line-height: 1.45; margin-bottom: calc(16 * var(--u)); }
 .cv__lead p { font-weight: 500; font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; }
 /* 분야: 반 칸(28u) 줄높이로 1·3·5번째가 민트 줄 1·2·3칸 가운데에 걸린다 */
-.cv__fields { left: var(--lb); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
+.cv__fields { left: calc(var(--lb) - .074em); top: calc(var(--t3) + var(--row) / 4); font-weight: 500; font-size: max(12px, calc(18 * var(--u))); line-height: calc(var(--row) / 2); }
 .cv__lines { left: var(--rc); right: 0; top: var(--t3); background: var(--accent); font-family: var(--sans); transform-origin: 50% 0; transform: scaleY(0); transition: transform .8s var(--ease-io) .3s; }
 .cv.is-in .cv__lines { transform: none; }
 .cv__lines li { height: var(--row); display: flex; align-items: center; padding-left: var(--in); font-weight: 700; font-size: max(12px, calc(21 * var(--u))); border-bottom: 1px dashed var(--dot); white-space: nowrap; }
@@ -1028,7 +1028,7 @@ a.wk__c:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .cv__stage > * { position: static; }
   .cv__blk, .cv__rule { display: none; }
   /* 모바일도 데스크톱과 같은 규칙: 민트 = 대문자 높이 띠(줄높이 .727 → 윗선·기준선이 상자 위·아래와 일치), 글자 잉크 양 끝 = 민트 양 끝(왼쪽 여백 .078em 당김, 폭은 잰 잉크 폭) */
-  .cv__w { font-size: 21.5vw; line-height: .727; padding-top: .0225em !important; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.078em; transform: none; }
+  .cv__w { font-size: 21.5vw; line-height: .727; padding-top: .0225em !important; letter-spacing: -0.035em; background: var(--accent); padding: 0; text-indent: -0.0864em; transform: none; }
   .cv__w--1 { margin-top: 40px; width: 2.951em; }
   .cv__w--2 { margin-left: auto; width: 3.557em; border-top: 2px solid var(--ink); padding-top: .034em !important; }
   .cv__name { margin-top: 24px; font-size: 30px; line-height: 1.2; }
@@ -1189,7 +1189,7 @@ html.lenis { scroll-behavior: auto !important; }
 .hi--k .hi__k span { position: relative; padding: 0 .02em; transform: translateY(.04em); filter: var(--hug, none); }
 /* 등장(12/03 예리 "어지럽지 않을 정도의 애니메이션", "민트 쓸고 지나가는 건 에바"): 블록이 화면에 40% 들어오면 한 번.
    줄마다 0.15초 간격으로 단어들이 제자리에서 16px 올라오며 나타남(0.6초). 키워드 민트도 자기 글자와 같이 제자리에서 나타나고, 닦이거나 다른 글자 위로 지나가지 않음 */
-.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; }
+.hi--k .hi__l { --d: 0s; } .hi--k .hi__l:nth-child(2) { --d: .15s; } .hi--k .hi__l:nth-child(3) { --d: .3s; } .hi--k .hi__l:nth-child(4) { --d: .45s; }
 .hi--k.rv .hi__t, .hi--k .hi__k { clip-path: none; transition: transform .6s var(--ease-io) var(--d), opacity .6s var(--ease-io) var(--d); }
 .hi--k .hi__l > :nth-child(2) { transition-delay: calc(var(--d) + .08s); }
 .hi--k .hi__l > :nth-child(3) { transition-delay: calc(var(--d) + .16s); }
@@ -1301,7 +1301,7 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .acc__pad ul { border-top: 0; }
 .acc__pad li { border-bottom: 0; border-top: var(--rule-d); }
 .dock { border-top: var(--rule-f); }
-.cv__rule { height: 2px; }
+.cv__rule { height: 3px; }
 
 /* 예리 12/03 "대문자로 전체 한 건 없도록": CSS로 대문자 바꾸던 곳 모두 해제(글 자체는 titlecase.js가 첫 글자만 대문자로) */
 *, *::before, *::after { text-transform: none !important; }
