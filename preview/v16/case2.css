@@ -586,8 +586,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-wd__pg { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100cqw, 100cqh * var(--w) / var(--h)); aspect-ratio: var(--w) / var(--h); overflow: hidden; display: none; }
 .cf-wd__pg.is-on { display: block; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__m .cf-ph { width: 100%; }   /* 12/05 모바일은 폰 틀 안 첫 화면 고정 */
-.cf-wd__m .cf-ph__s { background: #fff; }
+/* 12/05 모바일은 3D 아이폰 틀(phone-frame.webp) 안 첫 화면 고정. 화면 자리는 cj.css .cj-ph__scr 값 그대로 */
+.cf-ip { position: relative; width: 100%; aspect-ratio: 615 / 1200; }
+.cf-ip__s { position: absolute; left: 3.209%; top: 1.293%; width: 93.582%; height: 96.445%; border-radius: 13.5% / 6.7%; overflow: hidden; background: #fff; }
+.cf-ip__f { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 @media (max-width: 760px) { .cf-wd { gap: 4%; padding: 7% 6%; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
@@ -835,7 +837,8 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 @media (max-width: 760px) { .cf-rb__logos { gap: 12px !important; } .cf-rb__logos .c2-m { width: calc(50% - 6px) !important; } }
 
 /* 12/05 예리 "인티밋젤 상세 세 기둥 작게, 간격 띄워서(깨짐 안 보이게 다른 것보다 더 작게)": 원본이 530px라 화면에서 거의 원본 크기로만 보이게 폭 66%, 가운데, 기둥·카드 사이 틈 */
-#product-page .cf-mas { width: 66%; margin-left: auto; margin-right: auto; gap: 4% !important; }
+/* 12/05 예리 "이거보다 살짝 크게": 66→76% */
+#product-page .cf-mas { width: 76%; margin-left: auto; margin-right: auto; gap: 4% !important; }
 #product-page .cf-mas__c { gap: max(16px, 2.4cqi) !important; }
 @media (max-width: 1024px) {
   #product-page .cf-mas { width: 86%; gap: 16px !important; }

@@ -273,7 +273,7 @@
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
     var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=3", 530, PP[k - 1][1])); }).join("") + "</div>"; };
-    body += fsec("product-page", fhead("PRODUCT PAGE", "콘돔·젤·생리대·생리컵·여성청결제·생리팬티까지, 6개 제품군 20종의 상세페이지를 모두 기획하고 디자인했습니다.") + '<p class="cf-desc">' + flat("브랜드 공통 인증·기부 안내와 제품군별 정보 모듈을 하나의 체계로 정리해, 제품이 늘어나도 같은 톤과 구조로 이어지도록 만들었습니다. 묶음·기획상품 메인 이미지 31종도 함께 제작해 자사몰 전 상품의 상세 화면을 같은 체계로 맞췄습니다.") + "</p>" + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
+    body += fsec("product-page", fhead("PRODUCT PAGE", "") /* 12/05 예리 "별 말 쓰지 말자": 소개 문단 두 개 뺌 */ + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
     var CM = function (n, w, h) { return '<img src="img/cm/' + n + '.webp" width="' + w + '" height="' + h + '" alt="' + ALT + '" loading="lazy" decoding="async">'; };
@@ -286,8 +286,8 @@
     var LP = [];   /* 12/05 예리 "첫페이지로 그냥 고정, 안 예쁘다": 롤링 없이 피그마 메인만(다른 페이지 피그마 프레임은 git 6d94e60 img/cmfig) */
     body += fsec("web-design", fhead(wb.h, wb.desc) + '<div class="cf-wd"><div class="cf-wd__pc"><div class="cf-wd__fr">' +
       PG(IM("img/cm/pc-main.webp", 1832, 4096, 0), 1832, 4096, 0) + LP.map(function (x, k) { return PG(IM("img/cmfig/pc-" + x[0] + ".webp", 1832, x[1], 1), 1832, x[1], 1); }).join("") +
-      /* 12/05 예리 "모바일은 핸드폰 안에 넣어줘, pc만 풀페이지로": 모바일 메인 첫 화면을 갤럭시 폰 틀(PH) 안에 고정 */
-      '</div></div><div class="cf-wd__m">' + PH(IM("img/cm/mob-bar.webp", 715, 145, 1) + IM("img/cm/mob-body.webp", 715, 3676, 1)) + "</div></div>");
+      /* 12/05 예리 "모바일은 핸드폰 안에 넣어줘, pc만 풀페이지로" → "아이폰으로": 홈·CJ에서 쓰는 3D 아이폰 틀(img/phone-frame.webp 615×1200, 상태바 없음) 안에 모바일 메인 첫 화면 고정. 상태바는 피그마 캡처(11:05) 한 줄만 */
+      '</div></div><div class="cf-wd__m"><div class="cf-ip"><div class="cf-ip__s">' + IM("img/cm/mob-bar.webp", 715, 145, 1) + IM("img/cm/mob-body.webp", 715, 3676, 1) + '</div><img class="cf-ip__f" src="img/phone-frame.webp" width="615" height="1200" alt="" aria-hidden="true"></div></div></div>');
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
