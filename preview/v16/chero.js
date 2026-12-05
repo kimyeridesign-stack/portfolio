@@ -2,7 +2,7 @@
    PC만. 진짜 레이아웃(.c3)은 그대로 두고, 들어오는 동안만 제자리에 붙여 둔 채(transform) 그 위에서 이미지·제목 복제본이 움직인다. 끝나는 순간 진짜와 같은 자리라 이음매가 없다.
    움직임 문법: 곧게(흐림·튕김 없음), 스크롤에 붙음 */
 (function () {
-  var ON = ["cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
+  var ON = ["digital-design", "cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
   var cs = document.querySelector("[data-cv2]"); if (!cs) return;
   var slug = new URLSearchParams(location.search).get("p");
   if (ON.indexOf(slug) < 0) return;
