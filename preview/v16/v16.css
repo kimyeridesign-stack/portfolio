@@ -1371,7 +1371,7 @@ html .cv__cta::before, html .nxc__go::before, html .c3-next::before { content: "
 @media (max-width: 760px) { html .cv__cta { position: relative; top: auto; left: auto; right: auto; } }
 /* 홈 표지 간격(12/05 예리 "여백감 좋게"): 연락처는 이름 밑 한 줄로 올려 곡선과 떼고, 아래 줄(분야·인사말·버튼)은 곡선 밑에 넉넉히 */
 @media (min-width: 761px) {
-  .cv__contact { top: calc(159 * var(--u)); display: flex; gap: calc(28 * var(--u)); }
+  .cv__contact { top: calc(145 * var(--u)); display: flex; gap: calc(28 * var(--u)); }
   .cv__lines, .cv__fields, .cv__cta { margin-top: calc(60 * var(--u)); }
   .cv__cta { top: calc(var(--t3) + 3 * var(--row) + 32 * var(--u)); }
 }
