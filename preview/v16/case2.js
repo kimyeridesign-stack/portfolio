@@ -149,7 +149,7 @@
           "detail-pages/cetaphil-m3": [["cetaphil-g9", 14616 - 13619, 750]]
         };
         B = '<div class="cf-mas">' + bl.m.map(function (c) {
-          var f = media(i(V12(c[0]) + "?v=3", c[1], c[2])), g = GIF[c[0]];
+          var f = media(i(V12(c[0]) + (/braun/.test(c[0]) ? "?v=4" : "?v=3"), c[1], c[2])), g = GIF[c[0]];
           if (g) f = f.replace("</figure>", g.map(function (x) { return '<video class="c2-ov" muted loop playsinline preload="none" aria-hidden="true" data-poster="" data-src="img/dp/' + x[0] + '.mp4" style="top:' + (x[1] / c[2] * 100).toFixed(4) + "%;height:" + (x[2] / c[2] * 100).toFixed(4) + '%"></video>'; }).join("") + "</figure>");
           return '<div class="cf-mas__c">' + f + "</div>";
         }).join("") + "</div>";
