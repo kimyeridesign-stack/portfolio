@@ -194,7 +194,7 @@ function init() {
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight; mobile = w < 700;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const tanH = Math.tan(cam.fov * Math.PI / 360), fw = mobile ? 0.86 : 0.7, fh = mobile ? 0.46 : 0.52;
+    const tanH = Math.tan(cam.fov * Math.PI / 360), fw = mobile ? 0.86 : 0.64, fh = mobile ? 0.46 : 0.5;
     dist = Math.max(W * 1.06 / (fw * 2 * tanH * cam.aspect), H * 1.15 / (fh * 2 * tanH));
     if (!pinned) dist *= 1.12; /* 정지 화면은 열린 모습 전체가 들어오게 */
     dirty = true;
