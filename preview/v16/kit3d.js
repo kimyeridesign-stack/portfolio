@@ -248,9 +248,19 @@ function init() {
     const tx = e2 * S * 0.5, ty = 0.35 + e2 * 0.15 + e3 * 0.3;
     cam.position.set(tx + Math.sin(az) * Math.cos(el) * dist * FK, ty + Math.sin(el) * dist * FK, Math.cos(az) * Math.cos(el) * dist * FK);
     cam.lookAt(tx, ty, e3 * 0.25);
+    center(e2);
     renderer.render(scene, cam);
   }
 
+  /* 12/05 예리 "가운데에 맞춰줘": 매 장면 상자(슬리브+트레이+투명판)의 화면 속 테두리를 재서, 그 한가운데가 무대 한가운데에 오도록 화면만 평행이동(setViewOffset). 슬리브가 비켜나는 동안(e2)은 트레이+판 기준으로 부드럽게 넘어간다 */
+  const _b = new THREE.Box3(), _v = new THREE.Vector3();
+  const ndcBox = objs => { const r = [1e9, 1e9, -1e9, -1e9]; objs.forEach(o => { _b.setFromObject(o); if (_b.isEmpty()) return; for (let k = 0; k < 8; k++) { _v.set(k & 1 ? _b.max.x : _b.min.x, k & 2 ? _b.max.y : _b.min.y, k & 4 ? _b.max.z : _b.min.z).project(cam); r[0] = Math.min(r[0], _v.x); r[1] = Math.min(r[1], _v.y); r[2] = Math.max(r[2], _v.x); r[3] = Math.max(r[3], _v.y); } }); return [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]; };
+  function center(e2) {
+    cam.clearViewOffset(); cam.updateMatrixWorld();
+    const a = ndcBox([sleeve, tray, plate]), b = e2 > 0 ? ndcBox([tray, plate]) : a;
+    const cx = a[0] + (b[0] - a[0]) * e2, cy = a[1] + (b[1] - a[1]) * e2;
+    cam.setViewOffset(SW, SH, cx * SW / 2, -cy * SH / 2, SW, SH);
+  }
   const prog = () => { const r = kit.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
   let cur = STILL ? prog() : 0, vis = false, dirty = true, lo = false, moved = 0;
   fit(); draw(cur);
