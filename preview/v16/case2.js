@@ -86,8 +86,7 @@
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
     var t = LAST ? "<span>Back to works</span>" : next.title.split("\n").map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
-    return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" + (LAST ? "" : '<span class="nxc__k">' + esc(next.kor) + "</span>") +
-      /* 12/05 예리(예나 "클릭되는 건지 모르겠다"): 눌러서 넘어간다는 게 보이는 직각 버튼. 카드 전체가 링크인 건 그대로 */
+    return '<a class="nxc' + (LAST ? " nxc--last" : "") + '" href="' + NX_HREF + '">' + row + '<span class="nxc__txt"><span class="nx__t">' + t + "</span>" +       /* 12/05 예리(예나 "클릭되는 건지 모르겠다"): 눌러서 넘어간다는 게 보이는 직각 버튼. 카드 전체가 링크인 건 그대로 */
       '<span class="nxc__go">' + (LAST ? "Back to Works" : "View Project") + NX_ARW + "</span></span>" +
       (NX_IMG ? '<span class="nxc__im"><img src="' + NX_IMG + '"' + (NX_H ? ' style="object-position:' + NX_H[1] + '"' : "") + ' alt="" loading="lazy" decoding="async"></span>' : "") + "</a>";
   };
@@ -136,7 +135,7 @@
         B = frows([[v("img/crocs/put-finger.mp4", "img/crocs/put-finger.webp", 720, 1280), i(S("crocs-2"), 1080, 1080), i(S("crocs-3"), 1080, 1350), v("img/crocs/calling-friends.mp4", "img/crocs/calling-friends.webp", 720, 1280)],
           [i(S("crocs-5"), 1080, 1350), i(S("crocs-6"), 1080, 1080), i(S("crocs-7"), 1080, 1920), i(S("crocs-8"), 1080, 1350)]], 16);
       else if (s.h === "THERAFLU")   /* 릴스 427×569 두 개 + 454×569 캐러셀 */
-        B = '<div class="cf-gap48"><div class="cf-row c2-row" style="--fg:1.194%">' + media(v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)) +
+        B = '<div class="cf-gap48"><div class="cf-row c2-row" style="--fg:1.194%">' + media(v(IMG + "video/theraflu-reel-1.mp4", IMG + "video/theraflu-reel-1-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel.mp4", IMG + "video/theraflu-reel-poster.webp", 720, 960)) + media(v(IMG + "video/theraflu-reel-3.mp4?v=2", IMG + "video/theraflu-reel-3-poster.webp?v=2", 1080, 1920)) +   /* 12/05 예리 "테라플루도 넣어줘": 10월 social 2차(로고 추가) 원본 1080×1920 */
           car([1, 2, 3, 4, 5].map(function (k) { return i("img/theraflu/tip-0" + k + ".webp", 1080, 1350); }), 1080, 1350) + "</div></div>";
       else if (DP[s.h]) {   /* 상세페이지: 피그마 세 기둥(396, 간격 32), 기둥마다 이어 붙인 긴 원본 한 장 */
         var bl = blockOf(s, "img");
@@ -205,7 +204,7 @@
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1900, 603)]], 0) +
       CML +
-      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=3", 1800, 730)]], 0) + "</div>");
+      '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=4", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/03 예리 C안: 일러스트가 같은 장면 사진(폼·실리콘) 자리를 대신하고, 거의 같은 REAL 컷(ph3-2)도 빼서 4칸 두 줄 8장. 칸은 모두 434×543, 큰 원본 있는 컷은 v9 원본을 4:5로 자른 -hi(868×1086) */
     /* 콜라주 자리: [파일, PC x·y·폭(판 기준 %), 모바일 x·y·폭]. 모두 4:5로 잘라 보여줌 */

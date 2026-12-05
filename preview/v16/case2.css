@@ -571,7 +571,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nx__row svg { width: 22px; height: 22px; flex: none; transition: transform var(--dur-m, .4s) var(--ease, ease); }
 @media (hover: hover) { .nx:hover .nx__row svg, .nxc:hover .nx__row svg { transform: translate(3px, -3px); } }
 .nx__t { display: block; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
-.nx__t > span { padding: .02em .1em 0 .04em; filter: var(--hug, none); }   /* 민트 왼쪽 끝 = 2px 선 왼쪽 끝 */
+.nx__t > span { padding: 0; }   /* 12/05 예리 "글자 효과 빼서 검은색으로만": Next 제목은 민트 없이 검정, 글자 왼쪽 끝 = 2px 선 왼쪽 끝 */
 /* 옆 단 */
 .c3-side__in > .nx--side { margin-top: auto; padding: 0; }
 .nx--side .nx__t { margin-top: 8px; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.1; }
@@ -581,12 +581,11 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .nxc__txt { display: block; margin-top: max(24px, 2.5cqi); }
 .nxc .nx__t { font-size: max(48px, 8.6cqi); line-height: .98; }
 .nxc .nx__t > span { display: table; }
-.nxc__k { display: block; margin-top: 18px; font-size: var(--t-m); }
-/* 12/05 Next 버튼: 검정 직각 판 + 흰 글자, 카드에 마우스 올리면 민트가 왼쪽에서 곧게 닦임 */
-.nxc__go { display: inline-flex; align-items: center; gap: 10px; margin-top: max(28px, 2.6cqi); height: 52px; padding: 0 22px 0 24px; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0 100% no-repeat var(--ink); color: var(--bg); font: 500 16px/1 var(--disp); letter-spacing: -0.01em; transition: background-size .6s var(--ease), color .6s var(--ease); }
-.nxc__go svg { width: 18px; height: 18px; transition: transform .6s var(--ease); }
-@media (hover: hover) { .nxc:hover .nxc__go { background-size: 100% 100%; color: var(--ink); } .nxc:hover .nxc__go svg { transform: translate(3px, -3px); } }
-@media (max-width: 760px) { .nxc__go { height: 48px; margin-top: 24px; font-size: 15px; } }
+/* 12/05 Next 버튼(예리 "더 크게 해서 버튼답게"): 민트 직각 판 + 검정 글자, 카드에 마우스 올리면 검정이 왼쪽에서 곧게 닦이고 글자는 민트 */
+.nxc__go { display: inline-flex; align-items: center; gap: 16px; margin-top: max(36px, 3.4cqi); height: 76px; padding: 0 36px 0 40px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat var(--accent); color: var(--ink); font: 500 24px/1 var(--disp); letter-spacing: -0.015em; transition: background-size .6s var(--ease), color .6s var(--ease); }
+.nxc__go svg { width: 24px; height: 24px; transition: transform .6s var(--ease); }
+@media (hover: hover) { .nxc:hover .nxc__go { background-size: 100% 100%; color: var(--accent); } .nxc:hover .nxc__go svg { transform: translate(3px, -3px); } }
+@media (max-width: 760px) { .nxc__go { height: 60px; margin-top: 28px; padding: 0 26px 0 28px; gap: 12px; font-size: 19px; } .nxc__go svg { width: 20px; height: 20px; } }
 .nxc__im { display: block; margin-top: max(24px, 2.5cqi); aspect-ratio: 4 / 5; border-radius: var(--media-r, var(--r)); overflow: hidden; background: var(--line); }
 .nxc__im img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nxc--last { grid-template-columns: 1fr; }
@@ -642,10 +641,10 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cml__list { border-bottom: 0; }   /* 라인업 목록도 닫는 선 없음 */
 /* 12/03 예리 "네모박스가 아니라 다 폰트를 감싸는 느낌으로": Next 이름 민트를 섹션 목록 현재 항목과 같은 방식으로
    (대문자 높이 띠 20~84% + 글자에 .22em 민트 외곽 → 꼬리·솟은 획 둘레만 둥글게 붙음, 사각 상자 없음) */
-.nx__t > span { padding: 0 .06em; }
+.nx__t > span { padding: 0; }
 .nxc .nx__t > span { display: table; margin-top: .08em; }
 .nx--side .nx__t { margin-top: 12px; }
-.nxc .nx__t > span { padding: 0 .04em; }
+.nxc .nx__t > span { padding: 0; }
 /* 예리 12/03 "행간 조정" → 큰 제목 줄 간격을 벌려 J 같은 내림 획이 다음 줄 대문자에 닿지 않게(첫 화면 연출 중에도 같은 값) */
 .c3-side .c2-title { line-height: 1.04; }
 /* 예리 12/03 "아래쪽에도 ____ 필요" → 상세 틀 아래도 윗선과 같은 여백(--ft) + 1px 가로선으로 닫는다. 사진이 창 모서리(둥근 창 귀퉁이)까지 닿지 않게 */
