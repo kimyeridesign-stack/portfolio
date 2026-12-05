@@ -73,13 +73,13 @@
   var LW = 1011.75, LH = 277.25, LX = 52.75, LBAR = 567, GK = 559 / LW;   /* 원본 ai 단위. 가이드 판은 559 폭 좌표계라 GK로 줄여 그린다 */
   var mark = function (fill) { return '<svg class="cj-lg__m" viewBox="0 0 ' + LW + " " + LH + '" aria-hidden="true"><path fill="' + fill + '" fill-rule="evenodd" d="' + LOGO_D + '"/></svg>'; };
   var guide = function () {
-    var VW = 819, VH = 362, ox = 130, oy = 105, x = LX * GK, bx = ox + LBAR * GK, LW = 559, LH = 277.25 * GK;
+    var K0 = 1.25, VW = Math.round(819 * K0), VH = Math.round(362 * K0), dx = (VW - 819) / 2, dy = (VH - 362) / 2, ox = 130, oy = 105, x = LX * GK, bx = ox + LBAR * GK, LW = 559, LH = 277.25 * GK;
     var P = function (v, t) { return (v / t * 100).toFixed(3) + "%"; };
     var n = ' vector-effect="non-scaling-stroke"';
     var tick = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + n + "/>"; };
-    var svg = '<svg class="cj-lg__g" viewBox="0 0 ' + VW + " " + VH + '" aria-hidden="true"><defs><pattern id="cjlgGrid" width="' + x / 2 + '" height="' + x / 2 + '" patternUnits="userSpaceOnUse" patternTransform="translate(' + ox + " " + oy + ')"><path d="M' + x / 2 + ' 0H0V' + x / 2 + '" fill="none" class="cj-lg__gl"' + n + "/></pattern></defs>" +
+    var svg = '<svg class="cj-lg__g" viewBox="0 0 ' + VW + " " + VH + '" aria-hidden="true"><defs><pattern id="cjlgGrid" width="' + x / 2 + '" height="' + x / 2 + '" patternUnits="userSpaceOnUse" patternTransform="translate(' + (ox + dx) + " " + (oy + dy) + ')"><path d="M' + x / 2 + ' 0H0V' + x / 2 + '" fill="none" class="cj-lg__gl"' + n + "/></pattern></defs>" +
       '<rect width="' + VW + '" height="' + VH + '" fill="url(#cjlgGrid)"/>' +
-      '<g class="cj-lg__ln">' +
+      '<g transform="translate(' + dx + " " + dy + ')"><g class="cj-lg__ln">' +
         '<rect x="' + (ox - x) + '" y="' + (oy - x) + '" width="' + (LW + 2 * x) + '" height="' + (LH + 2 * x) + '" fill="none"' + n + "/>" +
         '<rect class="cj-lg__dash" x="' + ox + '" y="' + oy + '" width="' + LW + '" height="' + LH + '" fill="none"' + n + "/>" +
         '<rect class="cj-lg__sq" x="' + (ox - x) + '" y="' + (oy - x) + '" width="' + x + '" height="' + x + '"' + n + "/>" +
@@ -89,8 +89,8 @@
         tick(60, oy, 60, oy + LH) + tick(52, oy, 68, oy) + tick(52, oy + LH, 68, oy + LH) +
         tick(ox, 322, ox + LW, 322) + tick(ox, 314, ox, 330) + tick(ox + LW, 314, ox + LW, 330) +
       "</g>" +
-      '<g transform="translate(' + ox + " " + oy + ") scale(" + GK + ')"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_D + '"/></g></svg>';
-    var lab = function (l, t, s, c) { return '<i class="cj-lg__k' + (c ? " " + c : "") + '" style="left:' + P(l, VW) + ";top:" + P(t, VH) + '">' + s + "</i>"; };
+      '<g transform="translate(' + ox + " " + oy + ") scale(" + GK + ')"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_D + '"/></g></g></svg>';
+    var lab = function (l, t, s, c) { return '<i class="cj-lg__k' + (c ? " " + c : "") + '" style="left:' + P(l + dx, VW) + ";top:" + P(t + dy, VH) + '">' + s + "</i>"; };
     return '<div class="cj-lg__p cj-lg__p--grid">' + svg +
       lab(bx + x / 2, 30, "x") + lab(ox - x / 2, oy - x / 2, "x", "is-sq") + lab(ox + LW + x / 2, oy + LH + x / 2, "x", "is-sq") +
       lab(36, oy + LH / 2, "5.3x") + lab(ox + LW / 2, 342, "19.2x") + "</div>";
