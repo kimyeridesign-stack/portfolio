@@ -188,9 +188,9 @@
         "</div>");
     }
     /* 12/03 예리 2안: 라인업 단체컷 아래 제품명 목록 + 사진 한 장. 사진은 공식몰 상세페이지 연출컷(12/03 예리), 이름은 패키지에 찍힌 그대로, 오른쪽 정보는 공식몰 상세·패키지 문구 그대로. 줄에 올리거나 누르면 사진이 곧게 닦이며 바뀐다(cml.js) */
-    var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 휴대용 콘돔", "0.045–0.050mm · 3pcs"], ["original", "ORIGINAL", "오리지널 콘돔 RRI", "0.045–0.049mm"], ["real", "REAL 0.035", "리얼 0.035 콘돔", "0.035–0.039mm"], ["fingerdom", "FINGERDOM", "핑거돔", "윤활제량 200–300mg"], ["regular", "REGULAR", "순면커버 생리대 중형", "의약외품 · 생리대"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"]];
+    var CMLP = [["ultrathin", "ULTRATHIN", "울트라씬 콘돔", "0.045–0.050mm · 10pcs"], ["lube", "LUBRICANT", "윤활제", "인티밋 젤 내추럴 · MD루브 실리콘"], ["pad", "SANITARY PAD", "순면커버 생리대", "롱라이너 · 중형 · 대형 · 오버나이트"], ["panty", "PERIOD PANTY", "생리팬티", "라이트 · 오버나이트"], ["cup", "MENSTRUAL CUP", "생리컵", "미니 20ml · 스몰 25ml · 라지 30ml"], ["foam", "FOAM WASH", "여성 청결제 거품형", "외음부 세정제"]];
     var CML = '<div class="cml" data-cml><ul class="cml__list">' + CMLP.map(function (c, k) { return '<li><button type="button" class="cml__it' + (k ? "" : " is-on") + '" data-k="' + k + '"><span class="cml__n">' + c[1] + '</span><span class="cml__d"><b>' + c[2] + "</b>" + c[3] + "</span></button></li>"; }).join("") + '</ul><div class="cml__fig">' +
-      CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp?v=3" width="800" height="1000" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
+      CMLP.map(function (c, k) { return '<img class="cml__im' + (k ? "" : " is-on") + '" src="img/cm/sku-' + c[0] + '.webp?v=5" width="900" height="900" alt="' + (k ? "" : esc(p.kor)) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy" decoding="async">'; }).join("") + "</div></div>";
     var pk = secBy("PRODUCT PACKAGE");
     body += fsec("product-package", fhead(pk.h, pk.desc) + '<div class="cf-cm3d" data-cm3d></div>' + frows([[i(V12("cheremimaka/package"), 1800, 571)]], 0) +
       CML +
