@@ -84,7 +84,7 @@
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
   if (!LAST && !MOB && NX_FIT[next.slug]) NX_H = ["img/thumb/nx-" + next.slug, "50% 50%"];
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=3" : V12(next.slug + "/hero"));
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=4" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
@@ -213,7 +213,7 @@
     var GAL = [[796, 773], [796, 1156], [796, 585], [796, 1059], [796, 884], [796, 780], [796, 796], [796, 621], [796, 592], [625, 939], [796, 1156], [796, 996], [796, 733], [796, 972], [696, 696], [796, 856], [1196, 1191], [796, 892], [796, 422], [796, 574], [796, 1156], [796, 716], [711, 474], [796, 465], [796, 957], [696, 694], [796, 732], [796, 1156], [796, 543], [696, 752], [956, 1276]];
     var gdot = GAL.map(function (g, k) { return '<button type="button" class="cf-gal__d" aria-label="' + (k + 1) + '번째 사진"></button>'; }).join("");
     var PH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
-      '<div class="cf-gal__v"><div class="cf-gal__tr">' + GAL.map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp" width="' + g[0] + '" height="' + g[1] + '" alt="' + ALT + '"' + (k < 2 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div>" +
+      '<div class="cf-gal__v"><div class="cf-gal__tr">' + GAL.map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=2" width="' + g[0] + '" height="' + g[1] + '" alt="' + ALT + '"' + (k < 2 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
       '<div class="cf-gal__nav"><span class="cf-gal__n"><b>1</b> / ' + GAL.length + '</span><div class="cf-gal__ds">' + gdot + "</div></div></div>";
     body += fsec("brand-photography", fhead(ph.h) +
@@ -221,7 +221,7 @@
       PH);
     /* PRODUCT PAGE: 피그마 세 기둥(396, 간격 32) 엇갈린 카드 */
     var PP = [[1, 1187], [2, 793], [3, 855], [4, 707], [5, 897], [6, 1044], [7, 887], [8, 850], [9, 849], [10, 697], [11, 894]];
-    var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=2", 530, PP[k - 1][1])); }).join("") + "</div>"; };
+    var col = function (a) { return '<div class="cf-mas__c">' + a.map(function (k) { return media(i(CF("pp" + k) + "?v=3", 530, PP[k - 1][1])); }).join("") + "</div>"; };
     body += fsec("product-page", fhead("PRODUCT PAGE", "체레미마카 전 제품의 상세페이지를 개발했습니다.") + '<div class="cf-mas">' + col([1, 2, 3, 4]) + col([5, 6, 7]) + col([8, 9, 10, 11]) + "</div>");
     var wb = secBy("WEB DESIGN");
     /* WEB DESIGN(12/03 예리 A안): PC·모바일 전체 페이지를 틀 없이 긴 띠로 나란히, 높이 맞춤(피그마 원본 img/cm) */
@@ -238,8 +238,8 @@
       '</div><div class="cf-wd__m">' + CM("mob-bar", 715, 145) + WS("mob-body", 715, 3676, [[0, 996], [996, 1384], [1384, 2840], [2840, 3670]]) + "</div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
-    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[123]$/.test(n) ? "?v=2" : ""), w, h); };
-    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=2", 1200, 800)], 0, true) + "</div>";
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=3" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
+    html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=4", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
       /* 12/05 예리 "진로 썸머 패키지 연출컷 더해줘": 2020.07 보도용 연출컷(같은 지니이즈백 패키지, 출처 /mnt/project-files/jinro-summer/sources.md). 침실·타월 → 모델 두 장(패키지 전체 컷은 위 jinro1-1과 겹쳐 뺌, 원본 1000~1280px라 한 장 풀폭 대신 두 장씩), 칸 폭 = 각 비율 */
@@ -264,8 +264,8 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-orig.webp", w: 1340, h: 849, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-orig.webp", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/y2021-stickers.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
-    body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp", 1400, 1075)], [i("img/kt-diary/y2020-2.webp", 1400, 1075)]], 16));
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-sharp.webp", w: 2000, h: 1266, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-sharp.webp", 2000, 1657)], [i("img/kt-diary/pages-sharp.webp", 2000, 1537)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/y2021-stickers.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
+    body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp?v=2", 1400, 1075)], [i("img/kt-diary/y2020-2.webp?v=2", 1400, 1075)]], 16));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
