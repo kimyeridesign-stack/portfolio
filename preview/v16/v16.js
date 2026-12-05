@@ -52,6 +52,18 @@
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 
+/* 찌글 버튼(12/05 예리 "버튼들도 찌글찌글한 느낌"): 민트 채움 버튼은 바탕(::before)에만 이 필터를 걸어 가장자리를 물결처럼 흔든다. 글자는 그대로 선명 */
+(function () {
+  function mk() {
+    if (document.getElementById("wob")) return;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true"); svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    svg.innerHTML = '<filter id="wob" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".014 .03" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="6"/><feComponentTransfer result="m"><feFuncA type="linear" slope="18" intercept="-8.5"/></feComponentTransfer><feFlood style="flood-color: var(--accent, #00F5A1)"/><feComposite operator="in" in2="m"/></filter>';  /* 흔들고 → 번졌다 문턱으로 잘라 매끈한 물렁 곡선(--hug와 같은 결) */
+    document.body.appendChild(svg);
+  }
+  if (document.body) mk(); else document.addEventListener("DOMContentLoaded", mk);
+})();
+
 (function () {
   var P = window.PROJECTS || [];
   var IMG = "../v12/img/";

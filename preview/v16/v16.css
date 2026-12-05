@@ -1363,3 +1363,18 @@ html:has(body.has-cover)::before { content: ""; position: fixed; top: var(--ft);
 .cv__lines li { padding-left: 0; }
 .cv__lines, .cv.is-in .cv__lines { transform: none; transition: none; }  /* 인사말 세 줄은 처음부터 가만히(예리 12/05) */
 @media (max-width: 760px) { .cv__w--1, .cv__w--2 { background: none; } }
+
+/* 찌글 버튼(12/05 예리): 민트 채움 버튼(홈 View Portfolio, 상세 View Project·Next)은 바탕을 ::before로 빼서 #wob 필터(v16.js)로 가장자리를 물결지게. 글자·화살표는 그대로. 작은 링크·네비는 제외 */
+html .cv__cta, html .nxc__go, html .c3-next { position: absolute; background: none; isolation: isolate; }
+html .nxc__go, html .c3-next { position: relative; }
+html .cv__cta::before, html .nxc__go::before, html .c3-next::before { content: ""; position: absolute; inset: -3px -2px; z-index: -1; background: var(--accent); border-radius: 22px; filter: url(#wob); }
+@media (max-width: 760px) { html .cv__cta { position: relative; top: auto; left: auto; right: auto; } }
+/* 홈 표지 간격(12/05 예리 "여백감 좋게"): 연락처는 이름 밑 한 줄로 올려 곡선과 떼고, 아래 줄(분야·인사말·버튼)은 곡선 밑에 넉넉히 */
+@media (min-width: 761px) {
+  .cv__contact { top: calc(159 * var(--u)); display: flex; gap: calc(28 * var(--u)); }
+  .cv__lines, .cv__fields, .cv__cta { margin-top: calc(60 * var(--u)); }
+  .cv__cta { top: calc(var(--t3) + 3 * var(--row) + 32 * var(--u)); }
+}
+/* PC 최적화 안내(12/05 예리 "홈 커버 구석에"): 왼쪽 칸 맨 아래, 버튼 아래선에 맞춘 작은 회색 한 줄 */
+.cv__note { left: 0; top: calc(var(--t3) + 3 * var(--row) + 32 * var(--u) + 60 * var(--u) + 60 * var(--u)); transform: translateY(-100%); font-family: var(--sans); font-size: max(11px, calc(13 * var(--u))); line-height: 1.4; color: rgba(17,17,17,.5); white-space: nowrap; }
+@media (max-width: 760px) { .cv__note { order: 8; margin-top: 20px; transform: none; font-size: calc(11 * var(--tu)); } }
