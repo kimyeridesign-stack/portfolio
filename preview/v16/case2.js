@@ -235,7 +235,7 @@
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 16);
   } else if (p.slug === "kt-diary") {
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
-    html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=2", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
     body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[i(V12("kt-diary/board") + "?v=2", 1340, 1272)], [i(V12("kt-diary/hero") + "?v=2", 1340, 1019)], [i(V12("kt-diary/calendar") + "?v=2", 1340, 1110)], [i(V12("kt-diary/pages") + "?v=2", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i(V12("kt-diary/illustration"), 1340, 3153)]], 16));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp", 1400, 1075)], [i("img/kt-diary/y2020-2.webp", 1400, 1075)]], 16));
