@@ -79,7 +79,7 @@
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
-  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "99% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
   var NX_H = !LAST && HERO[next.slug];
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
@@ -160,7 +160,7 @@
     /* 12/03 예리 "오른쪽 작업물도 피그마처럼 다시 정렬": 피그마 07 Cheremi Maka(26:169) 오른쪽 단 배치·순서·크기·간격 그대로.
        폭·간격은 피그마 오른쪽 단 1340px 기준 비율(%·cqi), 글자 크기만 사이트 토큰 */
     var CF = function (n) { return "img/cmf/" + n + ".webp"; };
-    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero"), 1389, 1180)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frow([i(V12("cheremimaka/hero") + "?v=2", 1920, 1080)], 0, true) + "</div>";
     var d = blockOf(secBy("REBRANDING"), "brand").brand;
     var LG = function (src) { return '<figure class="c2-m" style="aspect-ratio:4346 / 4105"><img src="' + src + '" width="4346" height="4105" alt="' + ALT + '" loading="lazy" decoding="async"></figure>'; };
     var P = function (t) { return "<p>" + flat(t) + "</p>"; };
@@ -274,7 +274,7 @@
       LP.map(function (x) { return PG(IM("img/cmweb/mo-" + x[0] + ".webp", 715, x[2], 1), 715, x[2], 1); }).join("") + "</div></div></div>");
   } else if (p.slug === "kt-jinro") {
     /* 피그마 06 KT x JINRO(26:240): 키비주얼 전체 → COLLABORATION 1 = 왼쪽 662 한 장 + 오른쪽 662 두 장 쌓기(간격 16) → COLLABORATION 2 = 662 두 장 */
-    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=3" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
+    var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (n === "jinro1-1" ? "?v=4" : n === "jinro2-1" ? "?v=2" : /^jinro1-[23]$/.test(n) ? "?v=2" : ""), w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=4", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
     body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
