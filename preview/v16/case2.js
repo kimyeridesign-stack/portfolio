@@ -30,6 +30,7 @@
     var ar = m.w + " / " + m.h + ";--a:" + (m.w / m.h).toFixed(4), lazy = first ? ' fetchpriority="high"' : ' loading="lazy"';
     if (m.t === "sp") return '<div class="c2-m c2-sp" style="aspect-ratio:' + ar + '" aria-hidden="true"></div>';
     if (m.t === "n") return '<figure class="c2-m cf-board" style="--a:' + (m.w / m.h).toFixed(4) + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"><div class="cf-note"><h3>' + esc(m.h3) + "</h3><p>" + esc(m.p) + "</p></div></figure>";
+    if (m.t === "h") return '<figure class="c2-m ' + m.cls + '" style="aspect-ratio:' + ar + '">' + m.html + "</figure>";
     if (m.t === "i") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + ALT + '"' + lazy + ' decoding="async"></figure>';
     if (m.t === "v") return '<figure class="c2-m" style="aspect-ratio:' + ar + '"><video muted loop playsinline preload="none" width="' + m.w + '" height="' + m.h + '" data-poster="' + m.poster + '" data-src="' + m.src + '"></video></figure>';
     var set = m.list.map(function (x) { return '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" alt="' + ALT + '" loading="lazy" decoding="async">'; }).join("");
@@ -307,12 +308,29 @@
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
        ④ 실물 맥락 컷 3장(탁상·벽걸이·평면 배치, 950px 장표라 작게 한 번만). 레퍼: Koto Index Press(원본 낱장→디테일→맥락), Pearlfisher(클로즈업 페어) */
     var Y = function (n, w, h) { return i("img/kt-diary/y19-" + n + ".webp", w, h); };
+    /* 12/05 예리 "달력 깨져": 4월 캘린더면(y19-cal 999×1441, 구워진 작은 글자가 뭉개짐)을 원본 배치 그대로 진짜 글자로 다시 짬. 단위 --u = 원본 1px. 비헨스 원본은 1400px 장표라 더 작아서 못 씀 */
+    var cal19 = function () {
+      var mini = function (x, lab, first, days, red) {
+        var h = '<div class="cal-mini" style="--x:' + x + '"><b>' + lab + "</b><ol>" + ["S", "M", "T", "W", "T", "F", "S"].map(function (d, k) { return "<li" + (k ? "" : ' class="r"') + ">" + d + "</li>"; }).join("");
+        for (var k = 0; k < first; k++) h += "<li></li>";
+        for (var d = 1; d <= days; d++) h += "<li" + ((first + d - 1) % 7 === 0 || red.indexOf(d) > -1 ? ' class="r"' : "") + ">" + d + "</li>";
+        return h + "</ol></div>";
+      };
+      var note = { 3: "4.3 희생자 추념일", 5: "식목일 · 예비군의 날<br>청 명 · 음 3.1", 6: "한 식", 7: "보건의 날", 13: "대한민국 임시정부<br>수립 기념일", 19: "4.19혁명 기념일<br>음 3.15", 20: "장애인의 날<br>곡 우", 21: "과학의 날", 22: "정보통신의 날<br>지구의 날", 24: "문화가 있는 날", 25: "법의 날", 28: "충무공 탄신일" };
+      var g = '<ol class="cal-wk">' + ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(function (d, k) { return "<li" + (k ? "" : ' class="r"') + ">" + d + "</li>"; }).join("") + '</ol><ol class="cal-days">';
+      for (var c = 0; c < 31; c++) { var d = c; /* 4/1 = 월요일 → 칸 0은 빈 일요일 */
+        if (d > 30) break;
+        g += "<li" + (c % 7 === 0 ? ' class="r"' : "") + ">" + (d ? "<b>" + d + "</b>" + (note[d] ? "<span>" + note[d] + "</span>" : "") : "") + "</li>"; }
+      return '<div class="cal" data-keepcase>' + mini(47, 3, 5, 31, [1]) + mini(732, 5, 3, 31, [5, 6]) +
+        '<p class="cal-big">4</p><p class="cal-mo">APRIL · 2019</p>' + g + "</ol>" +
+        '<p class="cal-sig">PEOPLE. TECHNOLOGY.</p><img class="cal-kt" src="img/kt-diary/y19-kt-mark.webp" width="54" height="44" alt="kt"></div>';
+    };
     var m12 = ""; for (var mi = 1; mi <= 12; mi++) m12 += '<div class="cf-mo">' + media(Y("m" + (mi < 10 ? "0" : "") + mi, 720, 927)) + '<span class="cf-mo__n" aria-hidden="true">' + mi + "</span></div>";
     /* 12/05 예리 "목업이 먼저, 좀 달력답게": ① 실물 목업(탁상·벽걸이·낱장 배치) 맨 위 → ② 소개글 → ③ 4월 한 면을 스프링 제본 달력 펼침면으로(일러스트 | 캘린더면) → ④ 12달을 한 장씩 넘기는 달력 낱장 6×2(월 숫자) */
     body += fsec("year-2019", fhead(y19.h, y19.desc) +
       frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16) +
       '<div class="cf-intro"><p>2019년판은 뉴욕타임스와 가디언이 주목한 프랑스 아티스트 장 줄리앙과 협업했습니다. 컬러풀하고 위트 있는 그림으로 \u2018KT 5G 세상의 감성 라이프\u2019를 그렸습니다.</p><p>Monthly Story. \u2018인류의 삶을 변화시킬 KT의 혁신기술 14선\u2019을 2018년 11월부터 2019년 12월까지 14달의 그림에 하나씩 담고, 달마다 \u20185G 세상, 어디까지 가봤니?\u2019처럼 질문 한 줄을 붙였습니다.</p></div>' +
-      '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), Y("cal", 999, 1441)]], 0) + "</div>" +
+      '<div class="cf-spread">' + frows([[Y("close", 1565, 1508), { t: "h", cls: "cf-calp", w: 999, h: 1441, html: cal19() }]], 0) + "</div>" +
       '<div class="cf-12">' + m12 + "</div>");
   } else if (p.slug === "cj-the-market") {
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.

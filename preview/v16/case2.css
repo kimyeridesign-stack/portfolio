@@ -781,3 +781,26 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .cf-close p + p { margin-top: 0.8em; }
 .cf-hook, .cf-wc p, .cf-3 p, .cf-t p { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 @media (max-width: 760px) { .cf-close { width: auto; } }
+
+/* 12/05 KT 2019 4월 캘린더면: 이미지 대신 진짜 글자(원본 999×1441 배치, --u = 원본 1px) */
+.cf-calp { container-type: inline-size; background: #fff; overflow: hidden; }
+.cal { --u: calc(100cqi / 999); --c: #424242; --red: #d2232a; position: absolute; inset: 0; color: var(--c); font-family: var(--sans); font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; font-variant: normal; }
+.cal ol { list-style: none; margin: 0; padding: 0; }
+.cal p { margin: 0; }
+.cal .r { color: var(--red); }
+.cal-mini { position: absolute; left: calc(var(--x) * var(--u)); top: calc(128 * var(--u)); width: calc(224 * var(--u)); }
+.cal-mini b { display: block; padding-left: calc(10 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 600; }
+.cal-mini ol { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: calc(22.5 * var(--u)); margin-top: calc(22 * var(--u)); }
+.cal-mini li { display: flex; align-items: center; justify-content: center; font-size: calc(14 * var(--u)); }
+.cal-big { position: absolute; left: 0; right: 0; top: calc(136 * var(--u)); text-align: center; font-size: calc(104 * var(--u)); font-weight: 700; }
+.cal-mo { position: absolute; left: 0; right: 0; top: calc(259 * var(--u)); text-align: center; font-size: calc(21 * var(--u)); font-weight: 600; letter-spacing: .01em; }
+.cal-wk, .cal-days { position: absolute; left: calc(50 * var(--u)); width: calc(899 * var(--u)); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: calc(6 * var(--u)); }
+.cal-wk { top: calc(383 * var(--u)); }
+.cal-wk li { padding-left: calc(12 * var(--u)); font-size: calc(19 * var(--u)); font-weight: 500; }
+.cal-days { top: calc(422 * var(--u)); grid-auto-rows: calc(185 * var(--u)); }
+.cal-days li { display: flex; align-items: flex-start; gap: calc(8 * var(--u)); padding: calc(20 * var(--u)) 0 0 calc(12 * var(--u)); border-top: max(1px, calc(1.2 * var(--u))) solid #8a8a8a; }
+.cal-days li.r { border-top: max(1px, calc(2 * var(--u))) solid var(--red); }
+.cal-days b { font-size: calc(39 * var(--u)); font-weight: 400; }
+.cal-days span { padding-top: calc(3 * var(--u)); font-size: calc(10.5 * var(--u)); line-height: 1.45; color: #555; letter-spacing: -0.02em; white-space: nowrap; }
+.cal-sig { position: absolute; right: calc(112 * var(--u)); top: calc(1360 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
+.cal-kt { position: absolute; left: calc(897 * var(--u)); top: calc(1344 * var(--u)); width: calc(54 * var(--u)); height: auto; }
