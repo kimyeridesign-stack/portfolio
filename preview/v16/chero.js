@@ -2,7 +2,7 @@
    PC만. 진짜 레이아웃(.c3)은 그대로 두고, 들어오는 동안만 제자리에 붙여 둔 채(transform) 그 위에서 이미지·제목 복제본이 움직인다. 끝나는 순간 진짜와 같은 자리라 이음매가 없다.
    움직임 문법: 곧게(흐림·튕김 없음), 스크롤에 붙음 */
 (function () {
-  var ON = ["digital-design", "cheremimaka", "kt-jinro", "welcome-kit", "kt-diary"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
+  var ON = ["digital-design", "cheremimaka", "kt-jinro", "welcome-kit", "kt-diary", "cj-the-market"];   /* 예리 12/03 승인. 디지털 디자인(대표 이미지 없음)·이벤트 포스터(3D 포스터)는 제외 */
   var cs = document.querySelector("[data-cv2]"); if (!cs) return;
   var slug = new URLSearchParams(location.search).get("p");
   if (ON.indexOf(slug) < 0) return;
@@ -39,7 +39,7 @@
   /* 주요 피사체 칸(12/05 예리 "노트북에서도 안 잘리게"): 사진 안에서 꼭 보여야 하는 물건의 범위 [왼, 오, 위, 아래] (사진 폭·높이 비율).
      화면 비율이 어떻든 사진 칸이 이 범위를 다 담도록 자리를 옮기고, 그래도 모자라면(좁은 노트북·세로 태블릿) 사진을 덜 확대한다.
      덜 확대해서 남는 위아래는 사진 가장자리 색 면이 채우고, 사진 끝은 그 면에 녹아든다 */
-  var FOC = { "digital-design": [.3, .98, .04, .96], "cheremimaka": [.31, 1, 0, 1], "kt-jinro": [.40, .74, .15, .88], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96] };
+  var FOC = { "digital-design": [.05, 1, .05, .95], "cheremimaka": [.31, 1, 0, 1], "kt-jinro": [.40, .74, .15, .88], "welcome-kit": [.31, .96, .0, .97], "kt-diary": [.36, 1, 0, .96], "cj-the-market": [.46, 1, 0, 1] };
   var S = FOC[slug] || [0, 1, 0, 1], MG = .03;   /* 피사체 둘레 여유 = 사진의 3% */
   var NW = function () { return bimg.naturalWidth || +img.getAttribute("width") || 1; }, NH = function () { return bimg.naturalHeight || +img.getAttribute("height") || 1; };
   /* 칸(bw×bh) 안에서 사진 칸은 왼쪽 pl 비율 뒤부터. 사진 크기·자리(i*)와 실제로 보이는 창(w*)을 돌려준다 */
@@ -57,7 +57,7 @@
   };
   /* 그라데이션 확장(12/03 예리): 첫 화면에서 사진은 오른쪽 PW 폭에만, 왼쪽 빈 쪽은 사진 왼쪽 가장자리 색을 위→아래 띠로 뽑아 이어 늘림.
      사진 왼쪽 끝은 FE 폭만큼 투명하게 풀려 그 색 면에 녹아든다. 제목은 이 깨끗한 면 위에 앉는다. 칸이 줄면서 사진이 다시 칸 전체를 채운다 */
-  var CFG = { "kt-jinro": [.70, .08, .34], "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.9, .12, .36, 1] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
+  var CFG = { "digital-design": [1, .001, .3, 1], "kt-jinro": [.70, .08, .34], "welcome-kit": [.74, .025, .34, 1], "kt-diary": [.72, .08, .40, 1], "cheremimaka": [.9, .12, .36, 1], "cj-the-market": [1, .001, .34, 1] };   /* 슬러그별 [사진 칸 폭, 녹는 띠, 제목 폭]: 물건이 가로로 넓은 컷은 사진 칸을 넓혀 물건이 크게 (12/05 예리 "크기가 이렇게 작으면 안 돼") */
   var PW = (CFG[slug] || [])[0] || .58, FE = (CFG[slug] || [])[1] || .24, FILL = (CFG[slug] || [])[3], TW = (CFG[slug] || [])[2] || (1 - PW + PW * FE * .35);
   var tone = function () {
     try {

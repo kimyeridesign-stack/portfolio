@@ -79,7 +79,7 @@
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
-  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-kv", "74% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
   var NX_H = !LAST && HERO[next.slug];
   var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=2" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
@@ -120,7 +120,7 @@
   if (p.slug === "digital-design") {
     /* 피그마 04 Social Content(26:344) + 05 Detail Pages(27:274) 오른쪽 단 그대로. 맨 위 대표 줄 없이 바로 첫 섹션 */
     var SM = function (n) { return "img/samsung/" + n; };
-    html += '<div class="cf-hero">' + frow([v("img/hero/digital-design.mp4", "img/hero/digital-design.webp?v=4", 1800, 1000)], 0, true) + "</div>";
+    html += '<div class="cf-hero">' + frows([[i("img/hero/digital-design-crocs.webp", 1920, 1078)], [i("img/hero/digital-design-samsung.webp", 1920, 1079)]], 0, true) + "</div>";
     var DP = { "CETAPHIL": "cetaphil", "DOLCE GUSTO": "dolcegusto", "BRAUN × MONAMI": "braun" };
     p.sections.forEach(function (s) {
       var id = slugify(s.h), B = "";
@@ -238,7 +238,7 @@
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
     var y21 = secBy("2021"), y20 = secBy("2020"), y19 = secBy("2019");
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-orig.webp", w: 1340, h: 849, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-orig.webp", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/y2021-stickers.webp", 2400, 1600)], [i("img/kt-diary/illustration-clean.webp?v=2", 1340, 3153)]], 16));
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + frows([[{ t: "n", src: "img/kt-diary/board-top-orig.webp", w: 1340, h: 849, h3: "일상을 관통하는 따뜻한 시각과 다채로움", p: "프랑스 파리 출신으로 런던에서 활동 중인 티파니 브쉐어는 기발하고 감동적인 일러스트로 따뜻한 메시지를 대중에게 전하고 있으며, 그녀의 작품은 명확한 디자인과 발랄한 색상으로 한 눈에 알아볼 수 있는 개성을 가지고 있습니다. 그녀의 일러스트는 장난스럽고 상대적이며 긍정적인 시각을 통해 보여지는 우리들 일상의 모습을 반영하고 있습니다. 2021년도 다이어리는 티파니 브쉐어와의 콜라보를 통하여 KT의 혁신 기술과 서비스가 한 사람 한 사람의 일상에서 따뜻함의 가치로 전달되는 모습을 위트있게 표현하였습니다." }], [i("img/kt-diary/hero-orig.webp", 1340, 1018)], [i("img/kt-diary/y2021-diagonal.webp", 2400, 1600)], [i("img/kt-diary/calendar-orig.webp", 1340, 1110)], [i("img/kt-diary/pages-clean.webp", 1340, 1030)], [i("img/kt-diary/planner-2021.gif", 960, 740)], [i("img/kt-diary/y2021-mint.webp", 2400, 1600)], [i("img/kt-diary/y2021-pens.webp", 2400, 1600)], [i("img/kt-diary/y2021-stickers.webp", 2400, 1600)], [i("img/kt-diary/illustration-desk.webp", 1340, 3153)]], 16));
     body += fsec("year-2020", fhead(y20.h, y20.desc) + frows([[i("img/kt-diary/y2020-1.webp", 1400, 1075)], [i("img/kt-diary/y2020-2.webp", 1400, 1075)]], 16));
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
@@ -251,11 +251,13 @@
       '<div class="cf-12">' + m12 + "</div>" +
       frows([[Y("desk", 950, 730), Y("wall", 480, 737), Y("flat", 950, 735)]], 16));
   } else if (p.slug === "cj-the-market") {
-    /* 12/05 예리 "CJ 지원 때 만든 웹도 포폴에": 더세페 6월 프로모션(After 코드 + Before 원본 나란히) · 비비고 브랜드관(바이브 코딩) 화면 녹화. 글·구성은 cj.js */
-    html += '<div class="cf-hero">' + frow([i("img/cj/hero.webp", 1800, 1000)], 0, true) + "</div>";
+    /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
+       June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = PC는 실제 페이지가 작게 열리는 웹 속의 웹, 모바일은 원본이 1440 고정이라 화면 6컷 캐러셀 */
+    html += '<div class="cf-hero">' + frow([MOB ? v("img/cj/kv.mp4", "img/cj/kv-poster.webp", 720, 852) : i("img/cj/hero-kv.webp", 3200, 1800)], 0, true) + "</div>";
     var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
-    body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.page());
-    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.bibigo());
+    body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.cuts());
+    var BB = [1, 2, 3, 4, 5, 6].map(function (k) { return i("img/cj/bb-" + k + ".webp", 1440, 900); });
+    body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + (MOB ? '<div class="cj-bbm">' + car(BB, 1440, 900) + "</div>" : window.CJ.embed()));
   } else if (p.slug === "event-poster") {
     var PO = [["femi", 1160, 1641], ["tikitaka-1", 1080, 1440], ["tikitaka-2", 1080, 1440]];
     html += '<div class="c2-hero c2-poster"><div class="pst" data-pst>' + PO.map(function (x, k) {

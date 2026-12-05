@@ -1,6 +1,6 @@
-/* CJ THE MARKET 상세(12/05 예리): 채용 실기 과제로 만든 더세페 6월 프로모션 모바일 웹을 코드로 다시 짠 "After" + 피그마 원본 "Before" 나란히, 비비고 브랜드관 웹(바이브 코딩) 화면.
+/* CJ THE MARKET 상세(12/05 예리 재기획): 더세페 6월 프로모션 모바일 웹(코드로 짠 화면)을 섹션별로 꺼내 두 장씩 놓고, 비비고 브랜드관은 실제 페이지를 작게 연다(웹 속의 웹).
    글은 피그마 원문 그대로 다시 쳐 넣었고(이미지에 박힌 글 아님), 모바일에서 작아 보이던 글자만 키웠다. 숫자·이름이 안 맞던 곳은 아래 FIX 주석 참고.
-   case2.js가 window.CJ.page()를 불러 HTML을 받고, window.CJ.init(root)가 동작(자동 스크롤·카운트다운)을 붙인다. */
+   case2.js가 window.CJ.cuts()·embed()로 HTML을 받고, window.CJ.init(root)가 동작(섹션 높이 맞춤·웹 속 웹)을 붙인다. */
 (function () {
   var I = function (n) { return "img/cj/" + n + ".webp"; };
   var img = function (n, w, h, alt) { return '<img src="' + I(n) + '" width="' + w + '" height="' + h + '" alt="' + (alt || "") + '" loading="eager" decoding="async">'; };
@@ -25,16 +25,10 @@
   };
 
   function after() {
-    return '<div class="cj" data-cj data-keepcase>' +
-      '<div class="cj-bar">종료까지 남은 시간 <b data-cjtime>00일 00시간 00분 00초</b></div>' +
-      '<div class="cj-kv"><video src="img/cj/kv.mp4" poster="img/cj/kv-poster.webp" muted loop playsinline autoplay preload="metadata" width="720" height="852"></video></div>' +
-      '<nav class="cj-tabs" aria-label="바로가기"><a>최대 20%<br>중복 쿠폰</a><a>보너스<br>결제혜택</a><a>인증<br>이벤트</a><a>MD<br>추천상품</a><a>실시간<br>BEST</a></nav>' +
-
+    return '<div class="cj">' +
       '<section class="cj-s cj-coupon"><p class="cj-eb">매일매일 혜택 받으세요!</p><h3 class="cj-h">장바구니 중복 <i class="cj-pur">할인 쿠폰</i></h3>' +
         '<div class="cj-cps">' + coupon("3,000원", "3만원 이상 구매 시", chip("APP 전용")) + coupon("7,000원", "5만원 이상 구매 시", chip("APP 전용")) + coupon("20%", "3만원 이상 구매 시", chip("APP 전용", "is-pur") + chip("첫 구매 혜택", "is-pur")).replace("cj-cp\"", "cj-cp is-pur\"") + "</div>" +
         '<a class="cj-btn">쿠폰 한 번에 받기</a><div class="cj-btns"><a class="cj-btn is-line">쿠폰 적용 상품</a><a class="cj-btn is-line">내 쿠폰 함</a></div></section>' +
-
-      '<a class="cj-ship"><div class="cj-ship__t"><i>6월, 물가 안정 프로젝트</i><b>온도 구분 없이<br><em>4만원 이상 무료배송</em></b><span>자세히보기 ›</span></div>' + img("truck", 400, 325) + "</a>" +
 
       '<section class="cj-s cj-gray"><p class="cj-eb">잊지 말고 챙기세요</p><h3 class="cj-h"><i class="cj-pur">보너스</i> 결제 혜택</h3>' +
         '<ul class="cj-bns">' + bonus("5,000원 캐시백", "4만원 이상 결제 시", "6월 1일~3일<br>단 3일만", "logo-shinhan", 360, 106) + bonus("8,000원 결제일 할인", "7만원 이상 결제 시", "6월 5일<br>단 하루", "logo-lotte", 358, 90) + bonus("8,000원 결제일 할인", "7만원 이상 결제 시", "6월 10일<br>단 하루", "logo-samsung", 354, 78) + "</ul>" +   /* FIX: 6월 프로모션인데 날짜가 4월 */
@@ -65,55 +59,40 @@
       "</div>";
   }
 
-  /* 피그마 원본 전체 화면(글자 크기를 키우기 전). 같은 폭에서 After와 나란히 */
-  function before() { return '<img class="cj-before" src="img/cj/before.webp" width="720" height="6253" alt="" loading="lazy" decoding="async">'; }
-
-  function phone(cls, inner) { return '<div class="cj-ph ' + cls + '"><div class="cj-ph__s" data-cjs>' + inner + "</div></div>"; }
+  /* 섹션 컷: 코드 화면에서 섹션을 하나씩 꺼내 각자 폰 폭(720 기준) 틀에 넣는다. 줄마다 높이가 같도록 init에서 폭을 각 컷의 가로세로비만큼 나눈다 */
+  var ROWS = [[".cj-coupon", ".cj-gray:not(.cj-gongu)"], [".cj-fridge", ".cj-gongu"], [".cj-rank", ".cj-live"]];
+  var BIBIGO = "https://kimyeridesign-stack.github.io/bibigo-brand-page/";
 
   window.CJ = {
-    page: function () {
-      return '<div class="cj-pair"><div class="cj-col"><h3 class="cf-lab">AFTER</h3>' + phone("cj-ph--after", after()) + '</div><div class="cj-col"><h3 class="cf-lab">BEFORE</h3>' + phone("cj-ph--before", before()) + "</div></div>";
+    cuts: function () {
+      var t = document.createElement("div"); t.innerHTML = after();
+      return '<div class="cj-cuts">' + ROWS.map(function (r) {
+        return '<div class="cj-cuts__r">' + r.map(function (q) { var e = t.querySelector(q); return '<div class="cj-cut"><div class="cj" data-keepcase>' + (e ? e.outerHTML : "") + "</div></div>"; }).join("") + "</div>";
+      }).join("") + "</div>";
     },
-    bibigo: function () {
-      return '<div class="cj-br"><div class="cj-br__bar" aria-hidden="true"><i></i><i></i><i></i></div><video src="img/cj/bibigo.mp4" poster="img/cj/bibigo-poster.webp" muted loop playsinline autoplay preload="metadata" width="1440" height="900"></video></div>' +
-        '<a class="cj-open" href="https://kimyeridesign-stack.github.io/bibigo-brand-page/" target="_blank" rel="noopener"><span>Open live page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>';
+    /* 웹 속의 웹(PC): 실제 페이지를 1440×900 화면 그대로 칸 폭에 맞게 줄여 넣는다. 처음엔 투명한 덮개가 있어 사이트 스크롤이 그냥 지나가고, 한 번 누르면 안에서 스크롤·클릭. 칸 밖으로 나가면 다시 덮개 */
+    embed: function () {
+      return '<div class="cj-emb" data-cjemb><iframe title="bibigo 브랜드관" data-src="' + BIBIGO + '" tabindex="-1"></iframe><button class="cj-emb__on" type="button" aria-label="비비고 브랜드관 페이지 안에서 둘러보기"></button></div>';
     },
     init: function (root) {
-      var scrs = [].slice.call(root.querySelectorAll("[data-cjs]"));
-      if (scrs.length === 2) {
-        var A = scrs[0], B = scrs[1], t0 = 0, run = true, paused = false, last = 0, drive = null;
-        var ratio = function (e) { return e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight); };
-        var setR = function (e, r) { e.scrollTop = r * (e.scrollHeight - e.clientHeight); };
-        var r = 0, dir = 1, vis = false;
-        var stop = function () { paused = true; clearTimeout(drive); drive = setTimeout(function () { paused = false; r = ratio(A); }, 4000); };
-        scrs.forEach(function (s) {
-          ["wheel", "touchstart", "pointerdown"].forEach(function (ev) { s.addEventListener(ev, stop, { passive: true }); });
-          s.addEventListener("scroll", function () { if (paused) { var o = s === A ? B : A; setR(o, ratio(s)); } }, { passive: true });
+      /* 줄마다 같은 높이: 컷 폭 비율 = 가로/세로 (모든 크기가 폭 비례라 비율은 폭과 상관없이 같다) */
+      var fit = function () {
+        [].slice.call(root.querySelectorAll(".cj-cuts__r")).forEach(function (r) {
+          [].slice.call(r.children).forEach(function (c) { var h = c.firstChild.offsetHeight, w = c.offsetWidth; if (h && w) c.style.flexGrow = (w / h).toFixed(4); });
         });
-        var tick = function (t) {
-          if (vis && !paused && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            var dt = Math.min(64, t - last); r += dir * dt * 0.000028;   /* 한 화면 길이를 약 36초에 */
-            if (r >= 1) { r = 1; dir = -1; } else if (r <= 0) { r = 0; dir = 1; }
-            setR(A, r); setR(B, r);
-          }
-          last = t; requestAnimationFrame(tick);
-        };
-        if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.25 }).observe(A.parentNode);
-        else vis = true;
-        requestAnimationFrame(tick);
+      };
+      fit(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit);
+      var emb = root.querySelector("[data-cjemb]");
+      if (emb) {
+        var fr = emb.querySelector("iframe"), on = emb.querySelector(".cj-emb__on");
+        var sz = function () { emb.style.setProperty("--s", (emb.clientWidth / 1440).toFixed(5)); };
+        sz(); addEventListener("resize", sz);
+        var load = function () { if (!fr.src) fr.src = fr.dataset.src; };
+        if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "800px 0px" }).observe(emb);
+        else load();
+        on.addEventListener("click", function () { load(); emb.classList.add("is-on"); fr.tabIndex = 0; fr.focus(); });
+        emb.addEventListener("mouseleave", function () { emb.classList.remove("is-on"); fr.tabIndex = -1; });
       }
-      /* 카운트다운(데모): 원본의 00일 00시간… 자리에 숫자가 흐르게 */
-      var tm = root.querySelector("[data-cjtime]");
-      if (tm) {
-        var end = Date.now() + (12 * 864e5 + 5 * 36e5 + 30 * 6e4);
-        var z = function (n) { return (n < 10 ? "0" : "") + n; };
-        setInterval(function () { var d = Math.max(0, end - Date.now()), s = Math.floor(d / 1e3); tm.textContent = z(Math.floor(s / 86400)) + "일 " + z(Math.floor(s % 86400 / 3600)) + "시간 " + z(Math.floor(s % 3600 / 60)) + "분 " + z(s % 60) + "초"; }, 1000);
-      }
-      /* 영상은 화면에 들어올 때만 재생 */
-      [].slice.call(root.querySelectorAll("video")).forEach(function (vd) {
-        if (!("IntersectionObserver" in window)) return;
-        new IntersectionObserver(function (es) { if (es[0].isIntersecting) vd.play().catch(function () {}); else vd.pause(); }, { threshold: 0.15 }).observe(vd);
-      });
     }
   };
 })();
