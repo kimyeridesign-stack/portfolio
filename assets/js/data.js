@@ -176,7 +176,7 @@ window.PROJECTS = [
     row: { title: "KT Diary Design", cat: "인쇄 · 굿즈", client: "KT", period: "2019 – 2020" },
     info: [
       ["CLIENT", "KT"],
-      ["PERIOD", "2019.06 – 2020.11"],
+      ["PERIOD", "2018"],
       ["TYPE", "일러스트 작가 협업"],
       ["CONTRIBUTION", "60%"],
       ["ROLE", "작가 선정 · 스케치 제안 · 내지·굿즈 디자인"]
