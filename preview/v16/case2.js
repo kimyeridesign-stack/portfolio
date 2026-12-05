@@ -79,7 +79,7 @@
   var NX_LAB = LAST ? "BACK TO WORKS" : "NEXT PROJECT";
   var NX_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
-  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
+  var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "99% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-bb", "50% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"], "olive-young": ["img/oy/thumb", "50% 50%"] };
   var NX_H = !LAST && HERO[next.slug];
   /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
   var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
