@@ -524,28 +524,22 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .c3-side .c2-facts b { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 떨어지지 않게 */
 
 /* 체레미 WEB DESIGN(12/03 A안 → 12/05 화면 창 안에서 움직임): PC 1832×4096 · 모바일 715×3676(바닥 흰 줄 6px은 창 밖으로 안 나오게 cmweb.js에서 2268까지만 내려감) */
-.cf-wd { padding: 5.5% 5.5%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
-/* 12/05 예리 "피그마 시연영상처럼": 피그마 web-design-artwork처럼 PC 화면(옅은 그림자) + 폰 틀 안에서 페이지가 천천히 내려감. PC 16:10 창, 폰은 베젤 포함 높이가 PC와 같게(폭 20.8%·베젤 3.6%) */
-.cf-wd__row { display: flex; justify-content: center; align-items: center; gap: 5%; }
-.cf-wd__pc { width: 69%; border-radius: var(--r); overflow: hidden; box-shadow: 0 .6cqi 1cqi color-mix(in srgb, var(--ink) 22%, transparent); }
-.cf-wd__m { width: 20.8%; }
-.cf-wd__ph { background: var(--ink); padding: 3.6%; border-radius: 12% / 5.6%; overflow: hidden; box-shadow: 0 .6cqi 1cqi color-mix(in srgb, var(--ink) 22%, transparent); }
-.cf-wd__ph > img { border-radius: 8% 8% 0 0 / 3.4% 3.4% 0 0; }
-.cf-wd__ph .cf-wd__vp { border-radius: 0 0 8% 8% / 0 0 3.4% 3.4%; }
+.cf-wd { padding: 4.5% 8% 7%; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: var(--r); }
+/* 12/05 예리: 폰 틀·스크롤·잘림 없이 PC·모바일 전체 한 판(원본 캡처, 직각)을 높이 맞춰 나란히, 탭을 넘기면 그 메뉴 구간만 밝게 뚝뚝(전환 없음) */
+.cf-wd__row { display: flex; justify-content: center; align-items: flex-start; gap: 4.4%; }
+.cf-wd__pc { width: 66%; } .cf-wd__m { width: 27.66%; }   /* 높이 맞춤: PC 66%×4096/1832 = 모바일 폭×(145+3676−6)/715 */
+.cf-wd__m .cf-wd__im:last-child { margin-bottom: -.84%; }   /* 모바일 원본 바닥 흰 줄 6px 잘라냄 */
+.cf-wd__pc, .cf-wd__m { overflow: hidden; }
 .cf-wd img { display: block; width: 100%; height: auto; }
-.cf-wd__vp { position: relative; overflow: hidden; }
-.cf-wd__pc .cf-wd__vp { aspect-ratio: 1832 / 1145; }
-.cf-wd__m .cf-wd__vp { aspect-ratio: 715 / 1402; }
-.cf-wd__pg { position: absolute; inset: 0 0 auto 0; will-change: transform; }
-.cf-wd__pg.is-wipe { clip-path: inset(0 100% 0 0); }
-.cf-wd__pg.is-wipe.is-in { clip-path: inset(0 0 0 0); transition: clip-path .5s cubic-bezier(.65, 0, .35, 1); }
-.cf-wd__tabs { display: flex; flex-wrap: wrap; gap: 6px max(18px, 2.2cqi); margin: 0 0 max(18px, 2.4cqi) calc((100% - 69% - 5% - 20.8%) / 2); }
+.cf-wd__im { position: relative; }
+.cf-wd__dim { position: absolute; inset: 0; pointer-events: none; }
+.cf-wd__tabs { position: sticky; top: 28px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px max(18px, 2.2cqi); margin: 0 0 max(18px, 2.4cqi); padding: 12px 0; background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }   /* 긴 한 판을 내려보는 동안에도 탭이 위에 붙어 있음 */
 .cf-wd__tab { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; font-size: var(--t-s, 15px); font-weight: 500; letter-spacing: .01em; line-height: 1.4; color: var(--mute); transition: color .3s var(--ease); }
 .cf-wd__tab span { display: inline-block; padding: 0 .1em; }
 .cf-wd__tab.is-on { color: var(--ink); }
 .cf-wd__tab.is-on span { filter: var(--hug, none); }
 @media (hover: hover) { .cf-wd__tab:hover { color: var(--ink); } }
-@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: column; gap: 24px; } .cf-wd__pc { width: 100%; } .cf-wd__m { width: 58%; } .cf-wd__tabs { margin-left: 0; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .cf-wd__tab { flex: none; font-size: 12px; } }
+@media (max-width: 760px) { .cf-wd { padding: 7% 6% 8%; } .cf-wd__row { flex-direction: row; gap: 3%; } .cf-wd__pc { width: 66%; } .cf-wd__m { width: 28.6%; } .cf-wd__tabs { gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .cf-wd__tab { flex: none; font-size: 12px; } }
 
 /* ── Next project 다시 잡기(12/03 예리 C안, 레퍼 Koto "Next up" + Lundgren+Lindqvist 2px 선) ──
    옆 단: 2px 검정 선 → NEXT PROJECT 줄(점선 아래) → 다음 작업 이름(Instrument Serif, 글자에 붙은 민트 블록)
