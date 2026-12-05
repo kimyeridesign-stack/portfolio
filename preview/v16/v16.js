@@ -255,7 +255,7 @@
       if (bl.brand) {
         var d = bl.brand, cell = function (h, b, wide) { return '<div class="brand__cell' + (wide ? " brand__cell--wide" : "") + '"><p class="brand__h">' + h + "</p>" + b + "</div>"; };
         /* 원본은 두 로고 사이에 흰 띠가 있는 한 장이라, 둘로 나눈 파일(v15/img)을 쓴다 */
-        var lg = function (f) { return '<img src="img/' + f + '.webp" width="592" height="558" alt="' + esc(p.kor) + '" loading="lazy" decoding="async">'; };
+        var lg = function (f) { return '<img src="img/' + f + '.webp?v=2" width="592" height="558" alt="' + esc(p.kor) + '" loading="lazy" decoding="async">'; };
         return '<div class="brand rv"><div class="brand__logos">' + lg("cm-logo-eve") + lg("cm-logo-cm") + '</div><div class="brand__grid">' +
           cell("OVERVIEW", "<p>" + flat(d.overview) + "</p>") + cell("PROBLEM", "<p>" + flat(d.problem) + "</p>") +
           cell("LOGO CONCEPT", d.logo.map(function (t) { return "<p>" + flat(t) + "</p>"; }).join("")) +

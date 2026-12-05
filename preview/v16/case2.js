@@ -166,7 +166,7 @@
     var P = function (t) { return "<p>" + flat(t) + "</p>"; };
     /* REBRANDING: 왼쪽 434 = 이전 로고 위·리브랜딩 로고 아래 / 가운데 412 · 오른쪽 412 = OVERVIEW·PROBLEM → LOGO CONCEPT·CORE VALUE → BRAND STORY(두 칸에 걸침) */
     body += fsec("rebranding", fhead("REBRANDING") +
-      '<div class="cf-rb"><div class="cf-rb__logos">' + LG("img/cm-logo-eve.svg?v=2") + LG("img/cm-logo-cm.svg") + "</div>" +
+      '<div class="cf-rb"><div class="cf-rb__logos">' + LG("img/cm-logo-eve.svg?v=2") + LG("img/cm-logo-cm.svg?v=2") + "</div>" +
         flab("OVERVIEW", P(d.overview), "cf-rb__m") + flab("PROBLEM", P(d.problem), "cf-rb__r") +
         flab("LOGO CONCEPT", '<div class="cf-lc"><div><img class="cf-lc__g" src="img/cmf/globe-hd.webp" width="640" height="640" alt="" loading="lazy">' + P(d.logo[0]) + '</div><div><img class="cf-lc__a" src="img/cmf/arc.svg" width="138" height="18" alt="" loading="lazy">' + P(d.logo[1]) + "</div></div>", "cf-rb__m cf-rb__2") +
         flab("CORE VALUE", '<ul class="cf-cv">' + d.core.map(function (c) { return '<li><span class="cf-cv__o"><b>' + esc(c[0]) + "</b></span><span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>", "cf-rb__r cf-rb__2") +
