@@ -719,3 +719,16 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
   .bg-pal > .bg-pal__col:nth-of-type(5), .bg-pal__h:nth-of-type(3) + .bg-pal__col { grid-column: 1 / -1; }
 }
 .chx-img img, .chx-img video { position: absolute; left: 0; top: 0; }   /* 그라데이션 확장: 사진이 칸 안에서 오른쪽에 붙었다가 전체로 */
+
+/* 12/05 진로 썸머 연출컷(cf-jps): 위 2분할과 같은 간격으로 이어 붙이고, 모바일에서도 한 줄 두 장 높이 맞춤(칸 폭 = 비율) */
+.cf-split + .cf-jps { margin-top: 1.194cqi; }
+.cf-jps { gap: 1.194cqi; }
+.cf-jps .cf-row { gap: 1.194cqi; }
+.cf-jps .cf-row + .cf-row { margin-top: 0; }
+.cf-jps .cf-row > .c2-m { flex: var(--a) 1 0%; min-width: 0; }
+@media (max-width: 760px) {
+  .cf-split + .cf-jps { margin-top: 8px; }
+  .cf-jps, .cf-jps .cf-row { gap: 8px; }
+  .cf-jps .cf-row { flex-wrap: nowrap; }
+  .cf-jps .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
+}

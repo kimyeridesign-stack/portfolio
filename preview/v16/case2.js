@@ -238,7 +238,9 @@
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp" + (/^jinro1-[123]$/.test(n) ? "?v=2" : ""), w, h); };
     html += '<div class="cf-hero">' + frow([i("img/hero/kt-jinro.webp?v=2", 1200, 800)], 0, true) + "</div>";
     var c1 = secBy("Jinro Summer Package"), c2 = secBy("Jinro Chuseok Gift Set");
-    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>");
+    body += fsec("collaboration-1", fhead(c1.h, c1.desc) + '<div class="cf-split">' + '<div class="cf-split__c">' + media(FG("jinro1-1", 887, 898)) + '</div><div class="cf-split__c">' + media(FG("jinro1-2", 887, 437)) + media(FG("jinro1-3", 887, 437)) + "</div></div>" +
+      /* 12/05 예리 "진로 썸머 패키지 연출컷 더해줘": 2020.07 보도용 연출컷(같은 지니이즈백 패키지, 출처 /mnt/project-files/jinro-summer/sources.md). 침실·타월 → 모델 두 장(패키지 전체 컷은 위 jinro1-1과 겹쳐 뺌, 원본 1000~1280px라 한 장 풀폭 대신 두 장씩), 칸 폭 = 각 비율 */
+      '<div class="cf-rows cf-jps">' + frow([FG("jinro1-p1", 1280, 853), FG("jinro1-p3", 1024, 576)], 16) + frow([FG("jinro1-p4", 1000, 563), FG("jinro1-p5", 1200, 627)], 16) + "</div>");
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
     /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), (12/05 예리: 키티버니포니는 실물이 집 모양 아닌 네모 상자라 3D·전개도 모두 뺌) 옛 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
     var c3 = secBy("kukka Special Package");
