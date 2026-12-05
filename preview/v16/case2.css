@@ -320,6 +320,8 @@ img.c2-fi.c2-ld { opacity: 1; }
 .cf-wc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.48%; margin-top: max(48px, 4.78cqi); }   /* 12/05 예리 "오른쪽 이빨 빠진 것 같아" → 두 칸이 오른쪽 단 폭을 꽉 채움 */
 .cf-wc__h { margin: 0; padding-bottom: max(10px, .9cqi); border-bottom: 1px solid var(--line); font-size: var(--fs-m); font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
 .cf-wc p { margin: var(--gap-t) 0 0; font-size: calc(14 * var(--tu)); line-height: var(--lh-ko); color: var(--ink2); }
+.cf-hook { margin: max(20px, 2cqi) 0 0; font-size: var(--t-l); font-weight: 500; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }   /* 12/05 콘셉트 한 줄 훅 */
+.cf-hook + .cf-desc { margin-top: 12px; }
 .cf-struct { margin-top: max(48px, 4.78cqi); padding: 7% 6%; background: #5a5a5a; }   /* 구조도 판: 이미지 바탕색 그대로 넓힌 직각 판 */
 .cf-struct .c2-m { margin: 0; background: none; }
 .cf-kit { margin-top: max(48px, 4.78cqi); }

@@ -81,7 +81,10 @@
   /* 12/03 예리 "썸네일 더 예쁜 컷": 진로·웰컴키트·다이어리 대표 컷은 플래너리 포폴 PDF 원본 고화질 사진(img/hero). 체레미마카는 원래 컷 유지 */
   var HERO = { "kt-jinro": ["img/hero/kt-jinro", "50% 55%"], "welcome-kit": ["img/hero/welcome-kit", "80% 50%"], "kt-diary": ["img/hero/kt-diary", "62% 50%"], "cj-the-market": ["img/cj/hero-kv", "74% 50%"], "cheremimaka": ["img/hero/cheremimaka-next", "50% 52%"] };
   var NX_H = !LAST && HERO[next.slug];
-  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=2" : V12(next.slug + "/hero"));
+  /* 12/05 예리 "모든 박스는 가운데, 꽉 차 보이게": PC 4:5 칸은 피사체를 가운데로 다시 자른 컷(img/thumb/nx-*) */
+  var NX_FIT = { "kt-jinro": 1, "kt-diary": 1, "cj-the-market": 1 };
+  if (!LAST && !MOB && NX_FIT[next.slug]) NX_H = ["img/thumb/nx-" + next.slug, "50% 50%"];
+  var NX_IMG = LAST ? "" : (next.slug === "digital-design" ? "img/dp/cetaphil-1.webp" : NX_H ? NX_H[0] + ".webp?v=3" : V12(next.slug + "/hero"));
   var nextBtn = function (cls) {
     var row = '<span class="nx__row"><span>' + NX_LAB + "</span>" + NX_ARW + "</span>";
     if (cls === "c3-next--side") return '<a class="nx nx--side c3-next--side" href="' + NX_HREF + '">' + row + (LAST ? "" : '<span class="nx__t"><span>' + esc(next.row.title) + "</span></span>") + "</a>";
@@ -242,12 +245,14 @@
     body += fsec("collaboration-2", fhead(c2.h, c2.desc) + frows([[FG("jinro2-1", 887, 811), FG("jinro2-2", 887, 811)]], 16));
     /* 12/03 예리: 기가지니 시즌 콜라보 추가. 3 = 미니×꾸까 봄(2021 플래너리 포폴 실물 컷), (12/05 예리: 키티버니포니는 실물이 집 모양 아닌 네모 상자라 3D·전개도 모두 뺌) 옛 4 = 키티버니포니 크리스마스(드라이브 7차 최종 시안 벡터: 겉면·안쪽 A·B). 위 행은 같은 벡터를 입힌 three.js 렌더(닫힘·여는 중, 집 상자 137×108×용마루 80, 길이 235 비율, 예리 확인 구조: 커버가 바닥→벽→지붕을 감쌈). 같은 2장·3장 행 문법 */
     var c3 = secBy("kukka Special Package");
-    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1", 1028, 1021), FG("kukka-2", 1040, 1080)]], 16));
+    body += fsec("collaboration-3", fhead(c3.h, c3.desc) + frows([[FG("kukka-1c", 810, 805), FG("kukka-2", 1040, 1080)]], 16));
   } else if (p.slug === "welcome-kit") {
     /* 피그마 08 Welcome Kit(26:294): 키비주얼 → BOX PACKAGE · CONCEPT 두 칸(420, 간격 60, 실선) → 구조 판(여기선 3D 서랍) → 551+773 → 579+414+315 */
     var FG = function (n, w, h) { return i("img/fig/" + n + ".webp", w, h); };
     html += '<div class="cf-hero">' + frow([i(MOB ? "img/hero/welcome-kit-keym.webp" : "img/hero/welcome-kit-key.webp", MOB ? 1400 : 3200, MOB ? 1125 : 1800)], 0, true) + "</div>";
     var wc = blockOf(p.sections[0], "cols").cols;
+    /* 12/05 예리 "콘셉트가 먼저 나와야": 한 줄 훅 + 설명 → 세부(Box Package·Clear Cover) */
+    if (p.concept) body += fsec("concept", fhead("CONCEPT") + '<p class="cf-hook">' + esc(p.concept[0]) + '</p><p class="cf-desc">' + flat(p.concept[1]) + "</p>");
     body += '<div class="cf-wc">' + wc.map(function (c) { return '<div class="cf-wc__c"><h3 class="cf-wc__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" +
       /* 12/05 예리 "이것도 넣어줘": 피그마 BOX PACKAGE·CONCEPT 아래 layer 1·2·3 구조도(고화질 원본, 이름표는 피그마 그대로), 그다음 3D 서랍 */
       '<div class="cf-struct">' + media(i(V12("welcome-kit/structure") + "?v=3", 3600, 1153)) + "</div>" +
