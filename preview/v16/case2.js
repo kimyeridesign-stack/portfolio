@@ -210,12 +210,11 @@
       '<div class="cf-sub">' + fhead("APPLICATION") + frows([[i("img/cmf/application.svg?v=4", 1800, 730)]], 0) + "</div>");
     var ph = secBy("BRAND PHOTOGRAPHY"), pc = blockOf(ph, "cols").cols, dsp = blockOf(ph, "display").display;
     /* 12/05 예리 "갤러리처럼, 최대한 많이": 상세페이지 통이미지에서 사진만 한 장씩 잘라 슬라이드(img/cmg/gNN). [가로, 세로] */
-    var GAL = [[796, 773], [796, 1156], [796, 585], [796, 1059], [796, 884], [796, 780], [796, 796], [796, 621], [796, 592], [625, 939], [796, 1156], [796, 996], [796, 733], [796, 972], [696, 696], [796, 856], [1196, 1191], [796, 892], [796, 422], [796, 574], [796, 1156], [796, 716], [711, 474], [796, 465], [796, 957], [696, 694], [796, 732], [796, 1156], [796, 543], [696, 752], [956, 1276]];
-    var gdot = GAL.map(function (g, k) { return '<button type="button" class="cf-gal__d" aria-label="' + (k + 1) + '번째 사진"></button>'; }).join("");
+    var GAL = 25; /* 12/05 예리 "한 화면에 5장씩, 칸에 맞게 크롭·가운데": 모두 4:5로 잘라 둠(피사체 무게중심 기준) */
     var PH = '<div class="cf-gal" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(dsp) + '"><p class="cf-display cf-gal__t">' + esc(dsp) + "</p>" +
-      '<div class="cf-gal__v"><div class="cf-gal__tr">' + GAL.map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=2" width="' + g[0] + '" height="' + g[1] + '" alt="' + ALT + '"' + (k < 2 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div>" +
+      '<div class="cf-gal__v"><div class="cf-gal__w"><div class="cf-gal__tr">' + Array.apply(null, Array(GAL)).map(function (g, k) { var n = (k < 9 ? "0" : "") + (k + 1); return '<figure class="cf-gal__s"><img src="img/cmg/g' + n + '.webp?v=3" width="800" height="1000" alt="' + ALT + '"' + (k < 5 ? "" : ' loading="lazy"') + ' decoding="async"></figure>'; }).join("") + "</div></div>" +
       '<button class="arrow cf-gal__b cf-gal__b--p" type="button" aria-label="이전" hidden>' + chev(-1) + '</button><button class="arrow cf-gal__b cf-gal__b--n" type="button" aria-label="다음">' + chev(1) + "</button></div>" +
-      '<div class="cf-gal__nav"><span class="cf-gal__n"><b>1</b> / ' + GAL.length + '</span><div class="cf-gal__ds">' + gdot + "</div></div></div>";
+      '<div class="cf-gal__nav"><span class="cf-gal__n"></span><div class="cf-gal__ds"></div></div></div>';
     body += fsec("brand-photography", fhead(ph.h) +
       '<div class="cf-3">' + pc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3>" + P(c[1]) + "</div>"; }).join("") + "</div>" +
       PH);
@@ -352,18 +351,21 @@
   };
   fitSide(); addEventListener("resize", fitSide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSide);
   var io = "IntersectionObserver" in window;
-  /* 체레미 갤러리: 버튼·점·좌우키·스와이프, 곧게 밀려 넘어감 */
+  /* 체레미 갤러리: 한 번에 5장(폰 2장)씩, 버튼·점·좌우키·스와이프로 한 묶음씩 곧게 밀려 넘어감 */
   cs.querySelectorAll(".cf-gal").forEach(function (g) {
-    var tr = g.querySelector(".cf-gal__tr"), sl = tr.children, n = sl.length, k = 0, bp = g.querySelector(".cf-gal__b--p"), bn = g.querySelector(".cf-gal__b--n"), num = g.querySelector(".cf-gal__n b"), ds = g.querySelectorAll(".cf-gal__d");
-    var go = function (j) { k = Math.max(0, Math.min(n - 1, j)); tr.style.transform = "translateX(" + (-100 * k) + "%)"; bp.hidden = k === 0; bn.hidden = k === n - 1; num.textContent = k + 1;
-      ds.forEach(function (d, i) { d.classList.toggle("is-on", i === k); }); [k + 1, k + 2].forEach(function (i) { if (sl[i]) sl[i].querySelector("img").loading = "eager"; }); };
+    var tr = g.querySelector(".cf-gal__tr"), sl = tr.children, n = sl.length, k = 0, per = 5, pages = 1, bp = g.querySelector(".cf-gal__b--p"), bn = g.querySelector(".cf-gal__b--n"), num = g.querySelector(".cf-gal__n"), dw = g.querySelector(".cf-gal__ds"), ds = [];
+    var go = function (j) { k = Math.max(0, Math.min(pages - 1, j)); tr.style.transform = "translateX(" + (-100 * k) + "%)"; bp.hidden = k === 0; bn.hidden = k === pages - 1;
+      num.innerHTML = "<b>" + (k + 1) + "</b> / " + pages; ds.forEach(function (d, i) { d.classList.toggle("is-on", i === k); });
+      for (var i = 0; i < Math.min(n, (k + 2) * per); i++) sl[i].querySelector("img").loading = "eager"; };
+    var lay = function () { var p = matchMedia("(max-width: 760px)").matches ? 2 : 5; if (p === per && ds.length) return; var first = k * per; per = p; pages = Math.ceil(n / per);
+      dw.innerHTML = Array.apply(null, Array(pages)).map(function (x, i) { return '<button type="button" class="cf-gal__d" aria-label="' + (i + 1) + '번째 묶음"></button>'; }).join("");
+      ds = [].slice.call(dw.children); ds.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); }); g.style.setProperty("--per", per); go(Math.floor(first / per)); };
     bp.addEventListener("click", function () { go(k - 1); }); bn.addEventListener("click", function () { go(k + 1); });
-    ds.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
     g.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { go(k - 1); e.preventDefault(); } if (e.key === "ArrowRight") { go(k + 1); e.preventDefault(); } });
     var x0 = null, v = g.querySelector(".cf-gal__v");
     v.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     v.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(k + (dx < 0 ? 1 : -1)); x0 = null; });
-    go(0);
+    lay(); addEventListener("resize", lay);
   });
   /* 영상: 화면 근처에서 받고, 화면 안에서만 재생 */
   var vids = [].slice.call(cs.querySelectorAll("video[data-src]"));

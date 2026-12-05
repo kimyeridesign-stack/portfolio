@@ -239,13 +239,15 @@ img.c2-fi.c2-ld { opacity: 1; }
 /* 12/05 예리 "갤러리처럼": 체레미 Naked with Nature 사진 한 장씩 슬라이드. 종이 면 박스 안 가운데, 직각, 넘김은 곧게 밀림 */
 .cf-gal { margin-top: max(56px, 7.16cqi); outline: none; }
 .cf-gal__t.cf-display { margin: 0 0 max(28px, 3.6cqi); text-align: center; font-size: clamp(44px, 8.6cqi, 124px); }
-.cf-gal__v { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--paper); touch-action: pan-y; }
+.cf-gal__v { position: relative; touch-action: pan-y; }
+.cf-gal__w { overflow: hidden; }
 .cf-gal__tr { display: flex; height: 100%; transition: transform .6s var(--ease, ease); }
-.cf-gal__s { flex: 0 0 100%; height: 100%; margin: 0; display: grid; place-items: center; padding: 5% 10%; box-sizing: border-box; }
-.cf-gal__s img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 0; display: block; }
-.cf-gal .arrow { width: 48px; height: 48px; margin-top: -24px; }
-.cf-gal .cf-gal__b--p { left: 16px; } .cf-gal .cf-gal__b--n { right: 16px; }
-.cf-gal__nav { display: flex; align-items: center; gap: 20px; margin-top: 16px; }
+.cf-gal__s { flex: 0 0 calc(100% / var(--per, 5)); margin: 0; padding: 0 0.5%; box-sizing: border-box; }
+.cf-gal__s img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; display: block; }
+.cf-gal .arrow { width: 40px; height: 40px; margin-top: -20px; background: none; border: 0; box-shadow: none; }
+.cf-gal .arrow svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 1.4; }
+.cf-gal .cf-gal__b--p { left: -44px; } .cf-gal .cf-gal__b--n { right: -44px; }
+.cf-gal__nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; }
 .cf-gal__n { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 4.5em; }
 .cf-gal__ds { display: flex; flex-wrap: wrap; gap: 6px; }
 .cf-gal__d { width: 8px; height: 8px; padding: 0; border: 1px solid var(--ink, #111); border-radius: 50%; background: transparent; cursor: pointer; }
@@ -314,9 +316,8 @@ img.c2-fi.c2-ld { opacity: 1; }
   .cf-kit + .cf-rows .cf-row > .c2-m { flex: var(--a) 1 0% !important; width: auto !important; }
   #year-2019 .cf-12 { gap: 8px; margin: 8px 0; }   /* 키티버니포니 겉면·안쪽 세 장은 폰에서도 한 줄 */
   .cf-gal__t.cf-display { font-size: 13.5vw; }
-  .cf-gal__v { aspect-ratio: 4 / 5; }
-  .cf-gal__s { padding: 8% 6%; }
-  .cf-gal .arrow { width: 40px; height: 40px; margin-top: -20px; } .cf-gal .arrow svg { width: 16px; height: 16px; } .cf-gal .cf-gal__b--p { left: 10px; } .cf-gal .cf-gal__b--n { right: 10px; }
+  .cf-gal .arrow { width: 20px; height: 40px; } .cf-gal .arrow svg { width: 16px; height: 16px; } .cf-gal .cf-gal__b--p { left: -22px; } .cf-gal .cf-gal__b--n { right: -22px; }
+  
   .cf-gal__ds { gap: 5px; } .cf-gal__d { width: 7px; height: 7px; }
   .cf-mas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
   .cf-mas__c { display: contents; }
