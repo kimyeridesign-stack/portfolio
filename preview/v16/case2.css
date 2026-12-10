@@ -714,6 +714,7 @@ html:has([data-cv2])::before { content: ""; position: fixed; top: var(--ft, 16px
 .bg-ty__k { font-size: var(--t-s); font-weight: 600; letter-spacing: .01em; padding-top: .1em; }
 .bg-ty__s, .bg-ty__w, .bg-ty__s { width: calc(var(--w) * var(--k) * 1.35); }
 .bg-ty__w { width: calc(var(--w) * var(--k) * 1.15); }
+.bg-ty__w { object-position: 0 50%; }   /* 12/10 예리 "정렬이 안 맞네": 칸이 그림보다 넓어 가운데로 밀리던 것 → 한글·영문 견본 왼쪽 시작점 맞춤 */
 /* 23쪽 컬러 표: 그룹 이름 줄 + 칩(Pantone·CMYK·RGB·HEX) + 10% 틴트 9단, Sub는 세 칸 세로 쌓기. 칸 폭은 PDF 221:221:93:93:93:121 */
 .bg-pal { grid-column: 1 / -1; display: grid; grid-template-columns: 221fr 221fr 93fr 93fr 93fr 121fr; grid-template-rows: auto auto 1fr; margin-top: max(18px, 1.6cqi); }
 .bg-pal__d { grid-column: 1 / -1; grid-row: 1; margin: 0 0 max(20px, 2cqi); max-width: 34em; font-size: var(--t-s); line-height: var(--lh-ko-s); color: var(--ink2); word-break: keep-all; }
