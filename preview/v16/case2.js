@@ -480,6 +480,28 @@
     var x0 = null; c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     c.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
   });
+  /* 12/10 예리 "릴스는 릴스끼리 묶어서 크게, 그리드가 정신없어": 폰 + 디지털 페이지에서만, 한 묶음 안의 세로 영상(릴스)을 빼서
+     옆으로 넘기는 띠(cf-reels)로 크게 모으고, 남은 사진은 한 줄로 합쳐 아래 2열 계산에 맡긴다. PC로 넓히면 새로고침해 원래 배치로 */
+  (function () {
+    if (!MOB || p.slug !== "digital-design") return;
+    var groups = [].slice.call(cs.querySelectorAll(".cf-rows")).concat([].slice.call(cs.querySelectorAll(".cf-row")).filter(function (r) { return !r.parentElement.classList.contains("cf-rows"); }));
+    groups.forEach(function (g) {
+      var rows = g.classList.contains("cf-row") ? [g] : [].slice.call(g.children).filter(function (r) { return r.classList.contains("cf-row"); });
+      if (!rows.length || rows.some(function (r) { return [].some.call(r.children, function (e) { return !e.classList.contains("c2-m"); }); })) return;
+      var items = []; rows.forEach(function (r) { items = items.concat([].slice.call(r.children)); });
+      var reels = items.filter(function (e) { return e.querySelector("video") && (parseFloat(e.style.getPropertyValue("--a")) || 1) <= 0.8; });
+      if (reels.length < 2) return;
+      var strip = document.createElement("div"); strip.className = "cf-reels";
+      reels.forEach(function (e) { strip.appendChild(e); });
+      var first = rows[0];
+      items.forEach(function (e) { if (reels.indexOf(e) < 0) first.appendChild(e); });
+      rows.slice(1).forEach(function (r) { r.remove(); });
+      (g.classList.contains("cf-row") ? g.parentNode : g).insertBefore(strip, g.classList.contains("cf-row") ? g : first);
+      if (!first.children.length) first.remove();
+    });
+    var mq = matchMedia("(max-width: 760px)"), re = function () { if (!mq.matches) location.reload(); };
+    if (mq.addEventListener) mq.addEventListener("change", re);
+  })();
   /* 12/10 폰 사진 묶음: 한 줄(PC)을 폰에선 두 장씩(2열, 홀수면 마지막 장 반 칸) 끊고, 같은 줄 사진 높이를 같게 맞출 폭 비율(--w)만 계산해 둔다.
      m.css(폰 전용)만 --w를 쓰므로 PC 화면에는 영향 없음 */
   (function () {
@@ -490,7 +512,7 @@
       var n = it.length, lines = [], i = 0;
       for (; i < n; i += 2) lines.push(it.slice(i, i + 2));   /* 12/10 예리 "2열 그리드로 통일": 한 줄 두 장, 홀수면 마지막 장은 반 칸 */
       lines.forEach(function (ln) {
-        if (ln.length === 1 && n > 1) { ln[0].style.setProperty("--w", "calc((100% - var(--mg, 0px)) / 2)"); return; }
+        if (ln.length === 1 && n > 1) { ln[0].style.setProperty("--w", "100%"); return; }   /* 12/10 예리 "이빨이 뚫려 있어": 홀수 마지막 장은 반 칸 대신 한 줄 꽉 */
         var S = ln.reduce(function (t, e) { return t + (parseFloat(e.style.getPropertyValue("--a")) || 1); }, 0);
         ln.forEach(function (e) { var a = parseFloat(e.style.getPropertyValue("--a")) || 1; e.style.setProperty("--w", "calc((100% - " + (ln.length - 1) + " * var(--mg, 0px)) * " + (a / S).toFixed(5) + ")"); });
       });

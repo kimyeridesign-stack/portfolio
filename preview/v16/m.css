@@ -128,3 +128,12 @@
 .cj-stage--ph .cj-col:first-child { display: none; }
 .cj-stage--ph .cj-col { width: 94%; }
 .cj-stage--ph .cj-col + .cj-col { margin-top: 0; }
+
+/* 25. 표지 D 속 구멍(12/10 예리 "구멍 뚫린 거 막아줘"): 폰은 줄높이 .727이라 PC용 메움 값(.36em/.3em)이면 메움이 6px로 쪼그라듦 → 폰 글자 상자에 맞춘 값 */
+.cv__dk::after { top: .12em; bottom: .1em; left: .16em; right: .2em; }
+
+/* 26. 디지털 페이지(12/10 예리 "릴스는 릴스끼리 크게", "이빨 뚫려 있어"): 릴스는 case2.js가 옆으로 넘기는 띠로 모음, 남은 사진은 2열(홀수 마지막 장은 한 줄 꽉) */
+.cf-reels { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 0 8px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cf-reels::-webkit-scrollbar { display: none; }
+.cf-reels > .c2-m { flex: 0 0 66% !important; width: auto !important; scroll-snap-align: start; }
+.cf-reels > .c2-m:last-child { scroll-snap-align: end; }
