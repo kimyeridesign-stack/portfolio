@@ -473,7 +473,25 @@
     var t = c.querySelector(".cf-car__t"), n = t.children.length, k = 0, bp = c.querySelector(".cf-car__b--p"), bn = c.querySelector(".cf-car__b--n");
     var go = function (d) { k = Math.max(0, Math.min(n - 1, k + d)); t.style.transform = "translateX(" + (-100 * k) + "%)"; bp.hidden = k === 0; bn.hidden = k === n - 1; };
     bp.addEventListener("click", function () { go(-1); }); bn.addEventListener("click", function () { go(1); }); go(0);
+    /* 12/10 폰: 카드뉴스 캐러셀도 옆으로 밀어서 넘김(터치에서만 동작, PC 화면은 그대로) */
+    var x0 = null; c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
   });
+  /* 12/10 폰 사진 묶음: 한 줄(PC)을 폰에선 두 장씩(홀수면 첫 줄 세 장) 끊고, 같은 줄 사진 높이를 같게 맞출 폭 비율(--w)만 계산해 둔다.
+     m.css(폰 전용)만 --w를 쓰므로 PC 화면에는 영향 없음. 세 장 이하 줄은 그대로 한 줄 */
+  (function () {
+    var rows = [].slice.call(cs.querySelectorAll(".cf-row"));
+    rows.forEach(function (r) {
+      var it = [].slice.call(r.children).filter(function (e) { return e.classList.contains("c2-m"); });
+      if (it.length !== r.children.length) return;
+      var n = it.length, lines = [], i = 0;
+      if (n <= 3) lines.push(it); else { if (n % 2) { lines.push(it.slice(0, 3)); i = 3; } for (; i < n; i += 2) lines.push(it.slice(i, i + 2)); }
+      lines.forEach(function (ln) {
+        var S = ln.reduce(function (t, e) { return t + (parseFloat(e.style.getPropertyValue("--a")) || 1); }, 0);
+        ln.forEach(function (e) { var a = parseFloat(e.style.getPropertyValue("--a")) || 1; e.style.setProperty("--w", "calc((100% - " + (ln.length - 1) + " * var(--mg, 0px)) * " + (a / S).toFixed(5) + ")"); });
+      });
+    });
+  })();
   /* 흐르는 창: 화면 밖에서는 멈춤 */
   if (io) { var wio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-run", e.isIntersecting); }); }); cs.querySelectorAll(".c2-win").forEach(function (w) { wio.observe(w); }); }
   else cs.querySelectorAll(".c2-win").forEach(function (w) { w.classList.add("is-run"); });

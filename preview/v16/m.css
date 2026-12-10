@@ -1,0 +1,40 @@
+/* 모바일 전용 다듬기 (12/10 예리 "PC는 그대로, 모바일 완성").
+   이 파일은 html에서 media="(max-width: 760px)"로만 불러온다. PC 폭에서는 브라우저가 아예 적용하지 않으니 PC 화면은 바뀌지 않는다.
+   기존 css 안의 760px 규칙은 그대로 두고, 여기서 덮어쓴다(이 파일이 맨 마지막에 불린다). */
+
+/* 1. 긴 상세페이지 기둥(cf-mas): 폰에서 2열 격자로 바뀌며 세 번째 기둥이 아래로 떨어져 빈칸이 생겼음.
+      PC처럼 기둥을 그대로 나란히 두고, 기둥마다 위에서 아래로 이어지게(읽는 순서도 PC와 같음) */
+.cf-mas { display: flex !important; align-items: flex-start; gap: 10px !important; }
+.cf-mas__c { display: flex !important; flex-direction: column; flex: 1 1 0; min-width: 0; gap: 10px !important; }
+#product-page .cf-mas { width: 100%; }
+
+/* 2. 사진 묶음: 폰에서 반씩 잘라 두 장씩 놓다 보니 비율이 다른 사진끼리 높이가 안 맞아 구멍이 생겼음.
+      두 장씩(홀수면 첫 줄 세 장) 끊고 같은 줄 사진 높이를 같게(폭 비율 --w는 case2.js가 계산). 꽉 차고 안 잘림 */
+.cf-row { flex-wrap: wrap; --mg: 0px; gap: var(--mg) !important; }   /* 사진 틈 0 규칙 그대로 */
+.c2-p-digital-design .cf-row { --mg: 8px; }   /* 디지털 페이지만 옛 간격(12/05 예리) */
+.cf-row > .c2-m { flex: 0 0 var(--w, 100%) !important; width: auto !important; min-width: 0; }
+
+/* 3. 캐러셀 버튼: 작아진 사진 칸에서 흰 원이 사진을 가려서 원을 줄이고 모서리 쪽으로 */
+.cf-car .arrow { width: 22px; height: 22px; margin-top: -11px; }
+.cf-car .arrow svg { width: 9px; height: 9px; }
+.cf-car .cf-car__b--p { left: 6px; } .cf-car .cf-car__b--n { right: 6px; }
+/*    체레미 갤러리 꺾쇠: 사진 밖으로 나가 테두리에 걸쳤음 → 아래 번호 줄 오른쪽 끝으로(꺾쇠만 그대로) */
+.cf-gal .arrow { top: calc(100% + 20px); margin-top: 0; width: 32px; height: 22px; }
+.cf-gal .arrow svg { width: 15px; height: 15px; }
+.cf-gal .cf-gal__b--n { right: -8px; } .cf-gal .cf-gal__b--p { left: auto; right: 26px; }
+.cf-gal__nav { min-height: 22px; }
+
+/* 4. 케이스 첫 화면 정보 칸의 Next Project: 폰에선 맨 아래 큰 Next Project와 두 번 나와서 위쪽 것을 뺌 */
+.c3-next--side { display: none !important; }
+
+/* 5. 웰컴키트 3D 상자: 폰에서 빈 화면이 길게 이어져서 스크롤 구간을 줄이고, layer 이름표 9px → 11px */
+[data-cv2] .cf-kit .kit.is-3d { height: 135vh; }
+.cf-struct__l { font-size: 11px; }
+
+/* 7. 홈 표지 맨 위 메뉴 글자 10px → 12px(다른 작은 라벨과 같은 크기) */
+.cv__strip { font-size: var(--t-xs); }
+
+/* 8. 마지막 케이스(CJ) 끝: Back To Works가 라벨·제목·버튼으로 세 번 나와서 버튼만 남김 */
+.nxc--last .nx__row, .nxc--last .nx__t { display: none; }
+.nxc--last .nxc__go { margin-top: 28px; }
+.cf-car { touch-action: pan-y; }
