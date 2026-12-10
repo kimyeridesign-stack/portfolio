@@ -50,7 +50,7 @@ function init() {
 
   const loader = new THREE.TextureLoader();
   let dirty = true;
-  const tex = (f, rot = 0) => { if (WHITE) return null; const t = loader.load(new URL("img/cm3d/" + f + "?v=4", import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
+  const tex = (f, rot = 0) => { if (WHITE) return null; const t = loader.load(new URL("img/cm3d/" + f + "?v=5", import.meta.url).href, () => { dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; } return t; };
   const grain = (() => { const N = 512, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), im = g.createImageData(N, N);
     const f = new Float32Array(N * N); for (let i = 0; i < f.length; i++) f[i] = Math.random();
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, v = (f[i] * 2 + f[y * N + (x + 1) % N] + f[y * N + (x + 2) % N]) / 4, n = 122 + v * 12, o = i * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = n; im.data[o + 3] = 255; }
