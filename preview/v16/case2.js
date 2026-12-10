@@ -229,7 +229,7 @@
     var GI = function (n, w, h, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + G(n) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" decoding="async">'; };
     {
       /* A안 v2(12/03 예리 "레퍼보다 구림" → Koto Index Press 정체성 판처럼): 칸 사이 좁게, 칸마다 큰 것 하나 + 왼쪽 위 작은 이름표. 색은 가이드 8색만 */
-      var ST = [["WHY", "더 나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
+      var ST = [["WHY", "더\u00a0나은 성(性)이 모든 사람에게 당연한 세상을 만들기 위해"], ["HOW", "Inclusive, Healthy, Refined한 방식으로 성의 지속가능성을 실현하는"], ["WHAT", "섹슈얼 헬스케어 브랜드입니다."]];
       var TY = [["Korean", "ko", 128, 74, 200, 45], ["English", "en", 124, 68, 260, 45]];
       var PAL = [["Primary Color", 2, [["Pantone 5463 C", "C95 M79 Y71 K53|R2 G38 B45", "#02262D", 1, "해가 진 뒤의 깊은 바다. 브랜드의 목소리가 가장 낮고 단단해지는 색입니다."], ["Pantone 7614 C", "C47 M60 Y64 K2|R152 G112 B91", "#98705B", 1, "햇볕에 데워진 흙과 맨살. 몸과 지구가 같은 결이라는 이야기를 담았습니다."]]],
         ["Accent Color", 2, [["Pantone 2436 C", "C40 M78 Y76 K4|R164 G81 B64", "#A45140", 1, "속에서 도는 체온. 꼭 필요한 순간에만 짚는 강조색입니다."], ["Pantone Black C", "C78 M75 Y78 K54|R42 G40 B34", "#2A2822", 1, "군더더기 없이 정리하는 마지막 한 획."]]],
@@ -249,8 +249,8 @@
           var sw1 = function (x) { return '<div class="bg-pal__c"' + (x[3] ? " data-dk" : "") + ' style="--c:' + x[2] + '">' + x[0].split("|").map(esc).join("<br>") + "<br>" + x[1].split("|").join("<br>") + "<br>" + x[2] + (x[4] ? '<span class="bg-pal__x">' + esc(x[4]) + "</span>" : "") + "</div>"; };
           return g[3] ? '<div class="bg-pal__s">' + c.map(sw1).join("") + "</div>" : '<div class="bg-pal__col" style="--c:' + c[2] + '">' + sw1(c) + '<ul class="bg-pal__tn" aria-hidden="true">' + [90, 80, 70, 60, 50, 40, 30, 20, 10].map(function (t) { return '<li style="--t:' + t + '%"></li>'; }).join("") + "</ul></div>"; }).join(""); }).join("") + "</div>" +
         /* 12/05 예리 "라인 넣고 점 3개 지워": 서체 판과 같은 줄 문법(첫 줄 2px 검정 여는 선, 줄 사이 dashed), 주석 가이드선 1px, 오른쪽 ··· 삭제. 이전: 12/05 예리 "원래 PDF대로": 가이드 32쪽 Pattern system 판(패턴 A·B·C 줄마다 정사각·세로 확장·가로 확장, 고정영역·확장가능 표시)을 PATSVG로 다시 그림(직각·진짜 글자, 사파리에서도 보이게) */
-        T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
-          [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
+        T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할\u00a0수 있습니다. 모서리\u00a0그래픽\u00a0규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨\u00a0온\u00a0그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
+          [["A", "지평선 위로 떠오르는 지구. 딥\u00a0네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지\u00a0않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         /* 12/05 예리 "어플리케이션을 위로 올려서 패턴이랑 같이 붙이자": PRODUCT PACKAGE 끝에 있던 APPLICATION 판을 패턴 판 바로 아래 같은 격자 칸으로(틈 0, 이름표는 다른 칸과 같게) */
         T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="' + (MOB ? "img/cmf/application-m.svg?v=1" : "img/cmf/application.svg?v=7") + '" width="' + (MOB ? "1600" : "1800") + '" height="' + (MOB ? "3895" : "730") + '" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
         "</div>");
@@ -315,7 +315,7 @@
       '<div class="cf-kit"><div class="kit" data-kit><div class="kit__pin"><div class="kit__stage"></div></div></div></div>' +
       frows([[FG("wk2-1", 738, 491), FG("wk2-2", 1036, 491)], [FG("wk3-1", 776, 517), FG("wk3-2", 554, 517), FG("wk3-3", 421, 517)]], 0) +
       /* 12/05 예리 "너무 갑작스럽게 끝나니까": 마지막 사진 아래 퀘스트 카드 마무리 3줄(콘셉트 문장, 사실은 사진·케이스 텍스트의 퀘스트 가이드·1~4 카드·커스텀 스티커만) */
-      '<div class="cf-close"><p>웰컴키트는 물건을 건네는 데서 끝나지 않고, 첫 미션을 건네며 마무리됩니다. \u2018두근두근 QUEST 가이드\u2019와 1~4번 카드, 커스텀 스티커를 함께 담아, 신규 입사자가 입사 첫날부터 퀘스트를 깨듯 회사를 하나씩 알아가도록 했습니다.</p></div>';   /* 12/05 예리 "다른 사진들처럼 패딩 없이": 칸 사이 틈 0 */
+      '<div class="cf-close"><p>웰컴키트는 물건을 건네는 데서 끝나지 않고, 첫 미션을 건네며 마무리됩니다. \u2018두근두근 QUEST 가이드\u2019와 1~4번 카드, 커스텀 스티커를 함께 담아, 신규 입사자가 입사 첫날부터 퀘스트를 깨듯 회사를 하나씩\u00a0알아가도록 했습니다.</p></div>';   /* 12/05 예리 "다른 사진들처럼 패딩 없이": 칸 사이 틈 0 */
   } else if (p.slug === "kt-diary") {
     /* 12/05 예리 A안(연도 목차형): 첫 화면(위 키비주얼)은 그대로, 아래는 최신 연도부터 2021 → 2020 → 2019. 왼쪽 목록은 섹션 이름(연도)이 자동으로 들어감. 2021=피그마 09 KT Diary(109:149)+플래너 GIF, 2020=플래너리 PDF 17쪽 사진 2컷, 2019=외장하드 웹 장표 4장(950px 원본). 작가: 이력서·장표 원문 */
     html += '<div class="cf-hero">' + frows([[i((MOB ? "img/hero/kt-diary-keym.webp" : "img/hero/kt-diary-key.webp") + "?v=3", MOB ? 1698 : 2535, 1426)]], 16, true) + "</div>";
@@ -323,10 +323,10 @@
     /* 12/05 예리 "카피 세트감": 세 해 소개글 = ① 연도 프로젝트명. 작가 그림으로 담은 것 + 만든 것 ② 굵은 작가 이름 + 활동 지역·그림 결 한 줄(루안 = 더블린, 밝고 장난스러운·엉뚱한 그림: hotpress·lernerbooks 소개). 12/05 예리 "전체적으로 손 봐야 돼, 공통된 건 통일": 세 해를 같은 문법으로. 머리(연도·작가) → 소개글(작가 소개도 같은 글 칸, 판 위 글자 없음) → 사진 묶음 틈 0 → 열두 달 6×2 격자(2019와 같은 낱장 칸).
        키비주얼과 같은 평면 배치 컷(hero-orig)은 첫 화면과 겹쳐 뺌. 12/05 예리: 사선 다이어리 컷은 높이 잘라 16:9(diagonal-wide), 민트 다이어리 컷(y2021-mint)·벽걸이 달력 컷(calendar-sharp) 삭제. 2021 열두 달 = 예리 다이어리 판(illustration-desk 2400px)에서 그림만 원본 크기로 잘라냄(y21-mNN, 늘림·샤픈 없음) */
     var MO = function (pre, w, h) { var o = ""; for (var mi = 1; mi <= 12; mi++) o += '<div class="cf-mo">' + media(i("img/kt-diary/" + pre + (mi < 10 ? "0" : "") + mi + ".webp?v=2", w, h)) + '<span class="cf-mo__n" aria-hidden="true">' + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mi - 1] + "</span></div>"; return '<div class="cf-12">' + o + "</div>"; };
-    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한 사람 한 사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용·마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> <span class="ln">프랑스 출신으로 영국에서 활동하는 일러스트레이터입니다.</span> <span class="ln">선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</span></p></div>' +
+    body += fsec("year-2021", fhead(y21.h, y21.desc) + '<div class="cf-intro"><p>2021 MEMORY GIFT PROJECT. 티파니 브쉐어의 그림으로 KT의 기술과 서비스가 한\u00a0사람 한\u00a0사람의 일상에 따뜻하게 닿는 장면을 담았습니다. 직원용\u2060·\u2060마케팅용 다이어리와 벽걸이·탁상 캘린더, 볼펜까지 같은 그림체로 묶었습니다.</p><p><b>Tiffany Beucher</b> <span class="ln">프랑스 출신으로 영국에서 활동하는 일러스트레이터입니다.</span> <span class="ln">선명한 형태와 밝은 색으로 일상의 장면을 위트 있게 그립니다.</span></p></div>' +
       frows([[i("img/kt-diary/board-top-wide.webp", 2660, 1266)], [i("img/kt-diary/y2021-diagonal-wide.webp", 2400, 1350)], [v("img/kt-diary/pages-2021.mp4", "img/kt-diary/pages-2021-poster.webp", 2400, 1844), i("img/kt-diary/y2021-pens.webp", 2400, 1600)]], 0) +
       MO("y21-m", 563, 742));
-    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>2020 MEMORY GIFT PROJECT. 루안 반 블리엣의 그림으로 VIP용 캘린더와 다이어리를 만들었습니다. 검은 상자에 원목 받침과 탁상 캘린더를 함께 담아 VIP 세트를 구성하고, 다이어리는 여러 색 커버로 묶었습니다.</p><p><b>Ruan van Vliet</b> <span class="ln">아일랜드 더블린에서 활동하는 일러스트레이터입니다.</span> <span class="ln">밝은 색과 장난스러운 형태로 엉뚱한 장면을 그립니다.</span></p></div>' + frows([[i("img/kt-diary/y2020-1-z.webp", 1120, 860), i("img/kt-diary/y2020-2-z.webp", 1120, 860)]], 0) +
+    body += fsec("year-2020", fhead(y20.h, y20.desc) + '<div class="cf-intro"><p>2020 MEMORY GIFT PROJECT. 루안 반 블리엣의 그림으로 VIP용 캘린더와 다이어리를 만들었습니다. 검은\u00a0상자에 원목 받침과 탁상 캘린더를 함께 담아 VIP 세트를 구성하고, 다이어리는 여러 색 커버로 묶었습니다.</p><p><b>Ruan van Vliet</b> <span class="ln">아일랜드 더블린에서 활동하는 일러스트레이터입니다.</span> <span class="ln">밝은 색과 장난스러운 형태로 엉뚱한 장면을 그립니다.</span></p></div>' + frows([[i("img/kt-diary/y2020-1-z.webp", 1120, 860), i("img/kt-diary/y2020-2-z.webp", 1120, 860)]], 0) +
       MO("y20-m", 198, 266));   /* 12/05 예리 "내지 크게": 내지 펼침 판을 종이 여백 잘라 전체 폭으로 맨 앞. 열두 달은 칸마다 그림 경계에 맞춰 다시 잘라 흰 줄 없앰. 평면 구성 컷(y2020-flat)·내지 펼침 판(y2020-inner)·다섯 권 컷(y2020-stack)은 예리가 뺌 */   /* 12/05 예리 "2021과 세트감": 비헨스 원본(1400px)으로 평면 구성 → VIP·탁상 → 다이어리·내지 → 열두 달(비헨스 낱장 판에서 그림만 원본 크기 크롭, 늘림 없음) */
     /* 12/05 예리 "통째로 넣지 말고 부분부분 쪼개서": 웹 장표 4장 대신 인쇄 원본(외장하드 2019-hires)에서 쪼갬.
        ① 장표 소개글은 진짜 글자 ② 4월 한 달: 일러스트 클로즈업 + 같은 달 캘린더면(원본 데이터) ③ 12달 일러스트 6×2(원본 크롭)
@@ -359,7 +359,7 @@
     /* 12/05 예리 재기획: 첫 화면 = 더세페 메인 KV(원본 그대로 + 하늘·구름만 늘린 가로판, 모바일은 원본 세로 KV 영상) → 2분할.
        June Promotion = 코드로 짠 프로모션 화면을 섹션별로 꺼내 두 장씩(Before·폰 스크롤 창 없음). Bibigo = 실제 페이지를 끝까지 스크롤하며 녹화한 영상(12/05, 웹 속 웹·6컷 캐러셀 대신). 두 섹션 모두 체레미 Web Design과 같은 회색 무대 */
     html += '<div class="cf-hero">' + frow([i("img/cj/hero-bb.webp?v=2", 3480, 2900)], 0, true)   /* 12/05 예리 "OUR PRODUCTS 이미지로": 모바일도 더세페 KV 대신 PC와 같은 비비고 OUR PRODUCTS 컷 */ + "</div>"; /* 12/05 예리 "덜 허전하게": 바탕화면 CJ 폴더 비비고 상품 컷(만두·치킨·김치·롤) 4개를 원본 크기 이하로 더 얹음 */
-    var cj1 = secBy("JUNE PROMOTION"), cj2 = secBy("BIBIGO BRAND PAGE"), cjc = blockOf(cj1, "cols").cols;
+    var cj1 = secBy("PROMOTION DESIGN"), cj2 = secBy("BRAND PAGE DESIGN"), cjc = blockOf(cj1, "cols").cols;
     body += fsec("june-promotion", fhead(cj1.h, cj1.desc) + '<div class="cf-3">' + cjc.map(function (c) { return '<div class="cf-3__c"><h3 class="cf-3__h">' + esc(c[0]) + "</h3><p>" + flat(c[1]) + "</p></div>"; }).join("") + "</div>" + window.CJ.logo() + window.CJ.cuts());
     body += fsec("bibigo-brand-page", fhead(cj2.h, cj2.desc) + window.CJ.scroll(MOB));
   } else if (p.slug === "olive-young") {
