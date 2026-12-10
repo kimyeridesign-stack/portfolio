@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # 연달아 푸시해도 앞 배포를 끊지 않고 순서대로(끊기면 "실패" 메일이 감)
 
 jobs:
   deploy:
