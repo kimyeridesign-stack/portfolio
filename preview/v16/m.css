@@ -137,3 +137,6 @@
 .cf-reels::-webkit-scrollbar { display: none; }
 .cf-reels > .c2-m { flex: 0 0 66% !important; width: auto !important; scroll-snap-align: start; }
 .cf-reels > .c2-m:last-child { scroll-snap-align: end; }
+
+/* 27. 문단 줄바꿈 표시(data.js의 |)는 PC 폭 기준이라 폰에선 끄고, 문장 끝(||)만 살림 */
+.br-l { display: none; }

@@ -7,7 +7,7 @@
   if (!cs) return;
   var P = window.PROJECTS || [], IMG = "../v12/img/";
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var flat = function (s) { return esc(s).replace(/\s*\n\s*/g, " "); };
+  var flat = function (s) { return esc(s).replace(/\s*\n\s*/g, " ").replace(/\|\|\s*/g, ' <br class="br-s">').replace(/\|\s*/g, ' <br class="br-l">'); };   /* 12/10 예리 "문장 단위로 끊어서": data.js에서 || = 문장 끝 줄바꿈, | = PC 줄바꿈(폰에선 m.css가 숨김) */
   var keep = function (v) { var a = flat(v).split(" · "); return a.map(function (t, i) { return '<span class="nw">' + t + (i < a.length - 1 ? "\u00a0·" : "") + "</span>"; }).join(" "); };
   var slugify = function (h) { return String(h).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var MOB = matchMedia("(max-width: 760px)").matches;
