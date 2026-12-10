@@ -252,7 +252,7 @@
         T("bg-type bg-pat", "--c:#FFFFFF", "Pattern system", '<div class="bg-ty"><p class="bg-ty__d">아래 3종의 그래픽을 면적에 따라 변형하여 적용할 수 있습니다. 모서리 그래픽 규칙을 지켜 적용합니다. 로고의 지평선 곡선을 네모 안으로 옮겨 온 그래픽이라, 면적이 달라져도 곡선이 시작되는 자리는 지키고 나머지 면만 늘려 패키지 옆면부터 웹 배너까지 같은 표정으로 이어집니다.</p>' +
           [["A", "지평선 위로 떠오르는 지구. 딥 네이비가 땅을, 곡선이 하늘을 나눕니다."], ["B", "한 겹 감싸 안은 곡선. 사진이나 글을 품는 액자처럼 씁니다."], ["C", "위아래로 마주 보는 두 곡선, 멈추지 않고 순환하는 흐름."]].map(function (q, n) { var k = q[0]; return '<div class="bg-ty__r bg-pat__r' + (n ? "" : " is-first") + '"><div class="bg-pat__k"><b class="bg-ty__k">pattern ' + k + '</b><p>' + q[1] + "</p></div>" + PATSVG(k, "bg-pat__im") + "</div>"; }).join("") + "</div>") +
         /* 12/05 예리 "어플리케이션을 위로 올려서 패턴이랑 같이 붙이자": PRODUCT PACKAGE 끝에 있던 APPLICATION 판을 패턴 판 바로 아래 같은 격자 칸으로(틈 0, 이름표는 다른 칸과 같게) */
-        T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="img/cmf/application.svg?v=7" width="1800" height="730" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
+        T("bg-t--app", "--c:#4A4843;--i:#EEECEA", "Application", '<img class="bg-app" src="' + (MOB ? "img/cmf/application-m.svg?v=1" : "img/cmf/application.svg?v=7") + '" width="' + (MOB ? "1600" : "1800") + '" height="' + (MOB ? "3895" : "730") + '" alt="체레미마카 명함, 사원증, 회사소개서 표지" loading="lazy" decoding="async">') +
         "</div>");
     }
     /* 12/05 예리 "전에 쓴 연출컷으로, 종이 패키지 같이 나오게(젤·워시는 병만 OK)": 울트라씬·생리컵 = 예전 sku 연출컷, 윤활제 = g40(인티밋 젤 라벤더), 생리대 = g41, 워시 = g25, 생리팬티 = 기존(박스 든 모델컷). 9:10, 피사체 가운데, 약한 샤픈만 */
@@ -462,9 +462,12 @@
   });
   /* 영상: 화면 근처에서 받고, 화면 안에서만 재생 */
   var vids = [].slice.call(cs.querySelectorAll("video[data-src]"));
-  var load = function (vd) { if (vd.dataset.on) return; vd.dataset.on = 1; vd.poster = vd.dataset.poster; vd.src = vd.dataset.src; vd.preload = "auto"; };
+  /* 12/10 폰 영상 로딩: 폰에선 같은 영상을 작게 다시 구운 가벼운 판(-m.mp4, 원본 축소만)을 쓰고, 첫 프레임 포스터는 처음부터 깔아 둔다 */
+  var VM = /(abbvie-reel-[123]|theraflu-reel(-1|-3)?|crocs\/(calling-friends|day-night|put-finger)|samsung\/tip-[134]|kt-diary\/pages-2021)\.mp4/;
+  var load = function (vd) { if (vd.dataset.on) return; vd.dataset.on = 1; vd.poster = vd.dataset.poster; vd.src = MOB && VM.test(vd.dataset.src) ? vd.dataset.src.replace(".mp4", "-m.mp4") : vd.dataset.src; vd.preload = "auto"; };
+  if (MOB) vids.forEach(function (vd) { if (vd.dataset.poster) vd.poster = vd.dataset.poster; });
   if (io) {
-    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: "900px 0px" });
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: MOB ? "1600px 0px" : "900px 0px" });
     var see = new IntersectionObserver(function (es) { es.forEach(function (e) { var vd = e.target; if (e.isIntersecting) { load(vd); var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause(); }); }, { threshold: 0.15 });
     vids.forEach(function (vd) { near.observe(vd); see.observe(vd); });
   } else vids.forEach(function (vd) { load(vd); vd.autoplay = true; });
@@ -477,20 +480,52 @@
     var x0 = null; c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     c.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
   });
-  /* 12/10 폰 사진 묶음: 한 줄(PC)을 폰에선 두 장씩(홀수면 첫 줄 세 장) 끊고, 같은 줄 사진 높이를 같게 맞출 폭 비율(--w)만 계산해 둔다.
-     m.css(폰 전용)만 --w를 쓰므로 PC 화면에는 영향 없음. 세 장 이하 줄은 그대로 한 줄 */
+  /* 12/10 폰 사진 묶음: 한 줄(PC)을 폰에선 두 장씩(2열, 홀수면 마지막 장 반 칸) 끊고, 같은 줄 사진 높이를 같게 맞출 폭 비율(--w)만 계산해 둔다.
+     m.css(폰 전용)만 --w를 쓰므로 PC 화면에는 영향 없음 */
   (function () {
     var rows = [].slice.call(cs.querySelectorAll(".cf-row"));
     rows.forEach(function (r) {
       var it = [].slice.call(r.children).filter(function (e) { return e.classList.contains("c2-m"); });
       if (it.length !== r.children.length) return;
       var n = it.length, lines = [], i = 0;
-      if (n <= 3) lines.push(it); else { if (n % 2) { lines.push(it.slice(0, 3)); i = 3; } for (; i < n; i += 2) lines.push(it.slice(i, i + 2)); }
+      for (; i < n; i += 2) lines.push(it.slice(i, i + 2));   /* 12/10 예리 "2열 그리드로 통일": 한 줄 두 장, 홀수면 마지막 장은 반 칸 */
       lines.forEach(function (ln) {
+        if (ln.length === 1 && n > 1) { ln[0].style.setProperty("--w", "calc((100% - var(--mg, 0px)) / 2)"); return; }
         var S = ln.reduce(function (t, e) { return t + (parseFloat(e.style.getPropertyValue("--a")) || 1); }, 0);
         ln.forEach(function (e) { var a = parseFloat(e.style.getPropertyValue("--a")) || 1; e.style.setProperty("--w", "calc((100% - " + (ln.length - 1) + " * var(--mg, 0px)) * " + (a / S).toFixed(5) + ")"); });
       });
     });
+  })();
+  /* 12/10 예리 "표지가 하단에 있어서 이상": 폰에선 표지 사진을 제목·한글 제목 바로 아래(정보 표 위)로 옮긴다. PC로 넓히면 원래 자리로 */
+  (function () {
+    var hero = cs.querySelector(".c3-main > .cf-hero"), kor = cs.querySelector(".c3-side .c2-kor"); if (!hero || !kor) return;
+    var home = hero.parentNode, next = hero.nextSibling, mq = matchMedia("(max-width: 760px)");
+    var put = function () { if (mq.matches) { if (hero.parentNode !== kor.parentNode) { kor.parentNode.insertBefore(hero, kor.nextSibling); hero.classList.add("cf-hero--up"); } }
+      else if (hero.parentNode !== home) { home.insertBefore(hero, next); hero.classList.remove("cf-hero--up"); } };
+    put(); if (mq.addEventListener) mq.addEventListener("change", put);
+  })();
+  /* 12/10 예리 "1줄 접기로": 폰에선 긴 상세페이지 기둥(cf-mas)을 한 줄로 이어 붙이고, 화면 한 장 반만 보이다가 "전체 보기"로 펼친다.
+     버튼은 폰일 때만 만들고 PC로 넓히면 지운다(PC 화면은 그대로) */
+  (function () {
+    var mq = matchMedia("(max-width: 760px)"), mas = [].slice.call(cs.querySelectorAll(".cf-mas"));
+    if (!mas.length) return;
+    var set = function () {
+      mas.forEach(function (m) {
+        var b = m.nextElementSibling && m.nextElementSibling.classList.contains("cf-more") ? m.nextElementSibling : null;
+        if (!mq.matches) { m.classList.remove("cf-mas--fold", "is-open"); if (b) b.remove(); return; }
+        if (b) return;
+        m.classList.add("cf-mas--fold");
+        b = document.createElement("button"); b.type = "button"; b.className = "cf-more"; b.setAttribute("aria-expanded", "false");
+        b.innerHTML = '<span>상세페이지 전체 보기</span><i aria-hidden="true"></i>';
+        b.addEventListener("click", function () {
+          var open = !m.classList.contains("is-open"); m.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open ? "true" : "false");
+          b.firstChild.textContent = open ? "접기" : "상세페이지 전체 보기";
+          if (!open) { var y = m.getBoundingClientRect().top + scrollY - 80; if (y < scrollY) scrollTo(0, y); }
+        });
+        m.parentNode.insertBefore(b, m.nextSibling);
+      });
+    };
+    set(); if (mq.addEventListener) mq.addEventListener("change", set);
   })();
   /* 흐르는 창: 화면 밖에서는 멈춤 */
   if (io) { var wio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-run", e.isIntersecting); }); }); cs.querySelectorAll(".c2-win").forEach(function (w) { wio.observe(w); }); }
