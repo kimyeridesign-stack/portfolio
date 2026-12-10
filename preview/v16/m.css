@@ -59,6 +59,11 @@
 
 /* 10. 소개 경력: 회사마다 붙은 "– 항목" 목록이 폰에서 너무 길어서 폰에서만 숨김(12/10 예리). 기간·직급·회사·한 줄 소개는 그대로, PC는 그대로 다 보임 */
 .abx__w > ul { display: none; }
+/*     → 12/10 예리 "날려서 축약하라고 안 했어, 접을 수 있게": 숨기지 않고 "상세 경력 +" 버튼으로 펼침(v16.js) */
+.abx__w > ul.is-open { display: block; margin-top: 10px; }
+.abx__more { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 4px 0; font: inherit; font-size: var(--t-s, 14px); font-weight: 600; color: var(--ink); background: none; border: 0; }
+.abx__more .acc__plus { width: 12px; height: 12px; }
+.abx__more[aria-expanded="true"] .acc__plus::after { transform: rotate(0); }
 
 /* 11. 케이스 표지 사진(12/10 예리 "표지가 하단에 있어서 이상"): case2.js가 폰에서 표지를 제목 바로 아래로 옮김(.cf-hero--up). 위아래 간격은 정보 표 간격(28px)과 같게 */
 .cf-hero--up { margin-top: 28px; }

@@ -854,3 +854,26 @@
     cta.classList.toggle("here", e[0].isIntersecting);
   }, { threshold: 0.35 }).observe(bye);
 })();
+
+/* 폰 전용(12/10 예리 "상세 경력을 접을 수 있게"): 경력 칸마다 세부 목록(ul)은 접어 두고 "상세 경력 +" 버튼으로 펼침. PC는 손대지 않음 */
+(function () {
+  var mq = matchMedia("(max-width: 760px)");
+  function set() {
+    document.querySelectorAll(".abx__w > ul").forEach(function (ul) {
+      var b = ul.previousElementSibling && ul.previousElementSibling.classList.contains("abx__more") ? ul.previousElementSibling : null;
+      if (mq.matches && !b) {
+        b = document.createElement("button");
+        b.type = "button"; b.className = "abx__more"; b.setAttribute("aria-expanded", "false");
+        b.innerHTML = '<span>상세 경력</span><i class="acc__plus" aria-hidden="true"></i>';
+        b.addEventListener("click", function () {
+          var o = b.getAttribute("aria-expanded") !== "true";
+          b.setAttribute("aria-expanded", o ? "true" : "false");
+          ul.classList.toggle("is-open", o);
+        });
+        ul.parentNode.insertBefore(b, ul);
+      } else if (!mq.matches && b) { b.remove(); ul.classList.remove("is-open"); }
+    });
+  }
+  set();
+  mq.addEventListener ? mq.addEventListener("change", set) : mq.addListener(set);
+})();
