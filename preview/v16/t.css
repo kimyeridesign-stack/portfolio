@@ -1,0 +1,26 @@
+/* 아이패드(태블릿) 전용 — 12/10 예리 "아이패드용은 살짝만, PC 무너지지 않게"
+   index.html이 media="(min-width: 761px) and (hover: none) and (pointer: coarse)"로 불러옴
+   → 마우스 쓰는 PC는 폭과 상관없이 이 파일을 안 읽는다. 폰(760 이하)은 m.css 담당 */
+
+/* 1. 표지: 판을 살짝 줄여 Portfolio 곡선이 오른쪽 틀선에 붙지 않게 */
+.cover.cv { --cw: calc((100vw - var(--gut) * 2) * .93); }
+
+/* 2. 세로 모드: 판이 좁아 왼쪽 소개 글이 Design·Portfolio에 겹침 → 소개 글은 아래 줄로 내리고, 판을 그만큼 키워 위아래 빈 곳을 채움 */
+@media (orientation: portrait) { .cover.cv { --cw: calc(100vw - var(--gut) * 2); } }
+@media (orientation: portrait) {
+  .cv__contact { font-size: 12px; gap: 14px; }
+  .cv__stage { height: calc(var(--t3) + 3 * var(--row) + 152 * var(--u) + 200px); }
+  .cv__lead { top: calc(var(--t3) + 3 * var(--row) + 152 * var(--u) + 40px); transform: none; width: auto; right: 0; min-width: 0; display: flex; gap: 32px; align-items: baseline; padding-top: 20px; border-top: 1px dashed var(--dot); }
+  .cv__lead strong { flex: 0 0 max(calc(var(--lb) - 32px), 180px); margin: 0; font-size: 18px; }
+  .cv__lead p { font-size: 13px; }
+  .cv__fields { top: calc(var(--t3) + 2px); }
+  .cv__note { top: auto; bottom: 0; transform: none; }
+}
+
+/* 3. Contact: 화면 한 장 높이 대신 내용 높이로(위 빈 곳 줄임), 메일 글자는 폭을 더 채워 크게. 두 줄 구성은 PC와 같게 */
+.bye { min-height: 0; }
+.bye .bye__mail { --mail-fill: .82; margin-top: clamp(96px, 10vh, 140px); }
+@media (orientation: portrait) { .bye .bye__mail { --mail-fill: 1; } }
+
+/* 4. 분야 네 줄: 판이 작아지면 줄높이가 글자보다 작아져 붙음 → 최소 1.4배 */
+.cv__fields { line-height: max(calc(var(--row) / 2), 1.4em); }
