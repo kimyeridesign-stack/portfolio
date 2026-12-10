@@ -35,7 +35,7 @@ window.PROJECTS = [
       },
       {
         h: "SAMSUNG MEMBERS",
-        desc: "삼성 멤버스 앱의 프로모션 콘텐츠를 디자인했습니다. 주제가 바뀌어도 챕터를 갈아 끼울 수 있는 모듈형 레이아웃으로, 콘텐츠를 본 사용자가 구매와 피드백으로 자연스럽게 이어지게 했습니다. 팁스 시리즈는 업무·컨퍼런스처럼 기능을 실제로 쓰는 상황을 먼저 보여 주고, 기능 소개와 사용 화면 영상, 활용 예시로 이어지는 캐러셀로 처음 쓰는 사람도 그대로 따라 할 수 있게 구성했습니다.",
+        desc: "삼성 멤버스 앱에 들어가는 팁스 콘텐츠를 디자인했습니다. 갤럭시 사용자가 일상에서 바로 쓸 수 있는 폰 사용 팁을 골라, 그 기능이 필요한 상황을 먼저 보여 주고 사용 화면 영상과 활용 예시로 따라 하는 방법을 소개했습니다.",
         rows: [
           { cols: 2, items: [
             { r: "662/820", slides: ["social-content/samsung-1", "social-content/samsung-2", "social-content/samsung-3", "social-content/samsung-4", "social-content/samsung-5", "social-content/samsung-6", "social-content/samsung-7"] },
@@ -45,7 +45,7 @@ window.PROJECTS = [
       },
       {
         h: "CROCS",
-        desc: "크록스의 밝고 경쾌한 브랜드 톤앤매너에 맞는 SNS 콘텐츠를 제작했습니다. 외부 제작사에 맡기던 SNS 콘텐츠를 레오버넷 내부 제작으로 가져왔고,\n이후 레오버넷의 추가 계약으로 이어졌습니다.",
+        desc: "크록스의 밝고 경쾌한 브랜드 톤앤매너에 맞는 SNS 콘텐츠를 제작했습니다. 외부 제작사에 맡기던 SNS 콘텐츠를 제가 속한 광고대행사의\n내부 제작으로 가져왔고, 이후 추가 계약으로 이어졌습니다.",
         rows: [
           { cols: "248fr 442fr 354fr 248fr", items: [
             { r: "248/442", video: true, src: "social-content/crocs-1" },
